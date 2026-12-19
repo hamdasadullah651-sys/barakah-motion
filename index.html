@@ -1514,7 +1514,7 @@
       project: JSON.parse(JSON.stringify(DEMO_PROJECTS[0])),
       look: VIDEO_LOOKS[0],
       aspect: '16:9',
-      playing: true,
+      playing: false,
       elapsed: 0,
       lastNow: performance.now(),
       showSafeZone: false,
@@ -1881,6 +1881,8 @@
     function _bmPlaySfx(type) {
       try {
         if (state && state.sfxEnabled === false) return;
+        const _vc = document.getElementById('videoCanvas');
+        if (!_vc || _vc.offsetParent === null) return;
         const ac = _bmEnsureAudioGraph();
         if (!ac || ac.state === 'suspended') return;
         const out = _bmMasterGain || ac.destination;
@@ -3357,7 +3359,9 @@ ${castSpec}
     }
 
     setInterval(() => {
-      if (!state || !state.playing || !state.project || !Array.isArray(state.project.scenes)) {
+      const _vc = document.getElementById('videoCanvas');
+      const _edVis = !!(_vc && _vc.offsetParent !== null);
+      if (!state || !state.playing || !_edVis || !state.project || !Array.isArray(state.project.scenes)) {
         if (window._bmLastSpokenSceneIdx !== -1) {
           window._bmLastSpokenSceneIdx = -1;
           if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
