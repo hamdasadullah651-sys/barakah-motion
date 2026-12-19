@@ -77,6 +77,375 @@
       if (_s && _s.email) document.documentElement.classList.add('bm-authed');
     } catch (e) {}
   </script>
+<style>
+/* ==================== BARAKAH TOON (বারাকাহ টুন) FULL STUDIO STYLES ==================== */
+#barakahToonApp {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: #F2F6F3;
+  color: #132A20;
+  font-family: 'Hind Siliguri', 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  --bt-bg: #F2F6F3;
+  --bt-card: #FFFFFF;
+  --bt-card-alt: #EAF2ED;
+  --bt-border: #D4E4DA;
+  --bt-text: #132A20;
+  --bt-muted: #567063;
+  --bt-primary: #0D6E48;
+  --bt-primary-2: #12875A;
+  --bt-accent: #E69A12;
+  --bt-shadow: 0 4px 16px rgba(13, 62, 42, 0.08);
+}
+#barakahToonApp.bt-open { display: flex; }
+#barakahToonApp.bt-dark {
+  --bt-bg: #081A15;
+  --bt-card: #0F2720;
+  --bt-card-alt: #15352B;
+  --bt-border: #204A3D;
+  --bt-text: #ECFDF5;
+  --bt-muted: #93B8A8;
+  --bt-primary: #149663;
+  --bt-primary-2: #1AB478;
+  --bt-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  background: var(--bt-bg);
+  color: var(--bt-text);
+}
+#barakahToonApp * { box-sizing: border-box; }
+.bt-topbar {
+  height: 54px;
+  padding: 0 12px;
+  background: var(--bt-card);
+  border-bottom: 1px solid var(--bt-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.bt-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--bt-text);
+}
+.bt-brand-badge {
+  background: linear-gradient(135deg, #0D6E48, #199E6A);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+.bt-icon-btn {
+  background: var(--bt-card-alt);
+  border: 1px solid var(--bt-border);
+  color: var(--bt-text);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bt-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px 12px 86px;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+.bt-card {
+  background: var(--bt-card);
+  border: 1px solid var(--bt-border);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--bt-shadow);
+  margin-bottom: 12px;
+}
+.bt-btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--bt-primary), var(--bt-primary-2));
+  color: #FFFFFF;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(13, 110, 72, 0.25);
+}
+.bt-btn-primary:active { transform: scale(0.98); }
+.bt-btn-soft {
+  width: 100%;
+  background: var(--bt-card-alt);
+  color: var(--bt-text);
+  border: 1px solid var(--bt-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.bt-btn-gold {
+  width: 100%;
+  background: linear-gradient(135deg, #E59400, #F7B733);
+  color: #1D1400;
+  border: none;
+  border-radius: 14px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.bt-input, .bt-textarea, .bt-select {
+  width: 100%;
+  background: var(--bt-bg);
+  color: var(--bt-text);
+  border: 1.5px solid var(--bt-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+.bt-input:focus, .bt-textarea:focus, .bt-select:focus {
+  border-color: var(--bt-primary);
+}
+.bt-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--bt-muted);
+  margin-bottom: 5px;
+}
+.bt-stepbar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.bt-step-pill {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--bt-muted);
+}
+.bt-step-pill .bt-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: var(--bt-border);
+  margin-bottom: 4px;
+}
+.bt-step-pill.active { color: var(--bt-primary); }
+.bt-step-pill.active .bt-bar, .bt-step-pill.done .bt-bar { background: var(--bt-primary); }
+
+.bt-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.bt-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bt-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+
+.bt-option-card {
+  background: var(--bt-card);
+  border: 1.5px solid var(--bt-border);
+  border-radius: 14px;
+  padding: 10px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+.bt-option-card.selected {
+  border-color: var(--bt-primary);
+  background: rgba(13, 110, 72, 0.08);
+  box-shadow: 0 0 0 2px rgba(13, 110, 72, 0.14);
+}
+.bt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--bt-border);
+  background: var(--bt-card);
+  color: var(--bt-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bt-chip.selected {
+  background: var(--bt-primary);
+  border-color: var(--bt-primary);
+  color: #fff;
+}
+.bt-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+  display: inline-block;
+}
+.bt-swatch.selected {
+  border-color: var(--bt-text);
+  transform: scale(1.12);
+}
+.bt-tabs-scroll {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 10px;
+  scrollbar-width: none;
+}
+.bt-tabs-scroll::-webkit-scrollbar { display: none; }
+.bt-tab-btn {
+  white-space: nowrap;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bt-border);
+  background: var(--bt-card-alt);
+  color: var(--bt-text);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bt-tab-btn.active {
+  background: var(--bt-primary);
+  border-color: var(--bt-primary);
+  color: #fff;
+}
+.bt-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: var(--bt-card);
+  border-top: 1px solid var(--bt-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 9995;
+  padding: 0 6px;
+}
+.bt-nav-item {
+  background: none;
+  border: none;
+  color: var(--bt-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+.bt-nav-item.active { color: var(--bt-primary); }
+.bt-fab {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0D6E48, #199E6A);
+  color: #fff;
+  border: 4px solid var(--bt-bg);
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -22px;
+  box-shadow: 0 6px 16px rgba(13, 110, 72, 0.35);
+  cursor: pointer;
+}
+.bt-canvas-wrap {
+  background: #10201A;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--bt-border);
+}
+.bt-scene-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px;
+}
+.bt-scene-thumb {
+  flex-shrink: 0;
+  width: 82px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--bt-border);
+  background: var(--bt-card);
+  cursor: pointer;
+  position: relative;
+}
+.bt-scene-thumb.active {
+  border-color: var(--bt-primary);
+  box-shadow: 0 0 0 2px rgba(13, 110, 72, 0.25);
+}
+.bt-modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  z-index: 9998;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+}
+.bt-modal-bg.open { display: flex; }
+.bt-modal {
+  width: 100%;
+  max-width: 520px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--bt-card);
+  color: var(--bt-text);
+  border-radius: 22px;
+  padding: 16px;
+  border: 1px solid var(--bt-border);
+}
+.bt-toast {
+  position: fixed;
+  bottom: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #112C21;
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 9999;
+  display: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  max-width: 90vw;
+  text-align: center;
+}
+.bt-hidden { display: none !important; }
+
+</style>
 </head>
 <body>
   
@@ -491,6 +860,17 @@
 
       <!-- ==================== VIEW 1: HOME (Exact Barakah Motion v4.1.0) ==================== -->
       <section id="viewHome" class="space-y-3">
+        <!-- BARAKAH TOON (বারাকাহ টুন) FULL CARTOON STUDIO LAUNCHER -->
+        <button type="button" onclick="window.BT_openApp && window.BT_openApp()" class="w-full text-left rounded-2xl p-3.5 border border-emerald-400/50 bg-gradient-to-r from-[#0D6E48] via-[#12875A] to-[#0B5A3B] shadow-lg active:scale-[0.99] transition">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-300/20 border border-amber-300/40 text-amber-200 text-[10px] font-extrabold mb-1">✨ নতুন ফুল স্টুডিও • বারাকাহ টুন</div>
+              <div class="text-base font-extrabold text-white">🎬 Barakah Toon — কার্টুন সিরিজ স্টুডিও</div>
+              <div class="text-[11px] text-emerald-100/90 mt-0.5">নিজের হাতে চরিত্র বানান • ২১+ সেট/ব্যাকগ্রাউন্ড • ৫ ধাপে সিরিজ • স্প্লিট-স্ক্রিন কল • এডিটর ও এক্সপোর্ট</div>
+            </div>
+            <div class="shrink-0 px-3 py-2 rounded-xl bg-white text-[#0D6E48] text-xs font-extrabold shadow">খুলুন ›</div>
+          </div>
+        </button>
         <!-- 2x3 Quick Actions Grid -->
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" data-open="paste" class="card rounded-2xl p-3 text-left border-[#FECF43]/40 hover:border-[#FECF43] transition">
@@ -7513,5 +7893,2807 @@ ${plot}
       });
     })();
   </script>
+
+<!-- ==================== BARAKAH TOON (বারাকাহ টুন) FULL CARTOON STUDIO ==================== -->
+<div id="barakahToonApp">
+  <!-- Top Bar -->
+  <header class="bt-topbar">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" class="bt-icon-btn" onclick="BT_closeApp()">← মোশন</button>
+      <div class="bt-brand">
+        <span>🎬 বারাকাহ টুন</span>
+        <span class="bt-brand-badge">Barakah Toon</span>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <button type="button" id="btBtnTheme" class="bt-icon-btn" onclick="BT_toggleTheme()">🌙</button>
+    </div>
+  </header>
+
+  <!-- Scrollable Main Area -->
+  <main class="bt-main" id="btMainScroll">
+
+    <!-- ===== VIEW 1: HOME ===== -->
+    <section id="btViewHome">
+      <div class="bt-card" id="btContinueCard">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <span style="font-size:12px;font-weight:800;color:var(--bt-primary);">▶ চালিয়ে যান</span>
+          <span id="btContinueMeta" style="font-size:11px;color:var(--bt-muted);"></span>
+        </div>
+        <div class="bt-canvas-wrap" style="height:145px;margin-bottom:10px;">
+          <canvas id="btHomePreviewCanvas" width="480" height="240" style="width:100%;height:100%;object-fit:cover;"></canvas>
+        </div>
+        <div id="btContinueTitle" style="font-size:17px;font-weight:800;margin-bottom:2px;">উল্টা এন্ড পাল্টা — পর্ব ১</div>
+        <div id="btContinueSub" style="font-size:12px;color:var(--bt-muted);margin-bottom:10px;">নিজের সিরিজ, চরিত্র ও সেট দিয়ে কার্টুন বানান</div>
+        <div class="bt-grid-2">
+          <button type="button" class="bt-btn-primary" onclick="BT_openEpisodeMaker()">🎬 পর্ব বানান</button>
+          <button type="button" class="bt-btn-soft" onclick="BT_playDemoOtpEpisode()">▶ ডেমো দেখুন</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
+        <button type="button" class="bt-option-card" style="display:flex;align-items:center;gap:12px;" onclick="BT_startNewSeries()">
+          <div style="width:42px;height:42px;border-radius:12px;background:var(--bt-card-alt);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--bt-primary);font-weight:800;">+</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;">নতুন সিরিজ / চ্যানেল</div>
+            <div style="font-size:11px;color:var(--bt-muted);">নাম, কালার, চরিত্র, সেট — ধাপে ধাপে</div>
+          </div>
+        </button>
+
+        <button type="button" class="bt-option-card" style="display:flex;align-items:center;gap:12px;" onclick="BT_openCharBuilder(null)">
+          <div style="width:42px;height:42px;border-radius:12px;background:#FFF4D6;display:flex;align-items:center;justify-content:center;font-size:21px;">🧑‍🎨</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;">নিজের হাতে ক্যারেক্টার বানান</div>
+            <div style="font-size:11px;color:var(--bt-muted);">শরীর, মুখ, চুল, পোশাক, জিনিস, অভ্যাস, আঞ্চলিক গলা</div>
+          </div>
+        </button>
+
+        <button type="button" class="bt-option-card" style="display:flex;align-items:center;gap:12px;" onclick="BT_openSetDesigner(null)">
+          <div style="width:42px;height:42px;border-radius:12px;background:#E2F4FF;display:flex;align-items:center;justify-content:center;font-size:21px;">🏡</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;">সেট ও ব্যাকগ্রাউন্ড স্টুডিও (২১+ সেট)</div>
+            <div style="font-size:11px;color:var(--bt-muted);">নিজের ঘর সাজান বা গ্রাম, শহর, ব্যাংক, থানা, ক্লাসরুম নিন</div>
+          </div>
+        </button>
+
+        <button type="button" class="bt-option-card" style="display:flex;align-items:center;gap:12px;" onclick="BT_openJsonModal()">
+          <div style="width:42px;height:42px;border-radius:12px;background:#F3E8FF;display:flex;align-items:center;justify-content:center;font-size:21px;">✨</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;">Claude / Gemini-এর JSON থেকে ভিডিও</div>
+            <div style="font-size:11px;color:var(--bt-muted);">গল্পের বা সেটআপের JSON পেস্ট করলেই সাথে সাথে কার্টুন!</div>
+          </div>
+        </button>
+      </div>
+
+      <div class="bt-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <div style="font-size:14px;font-weight:800;">📚 আমার সিরিজ</div>
+          <button type="button" class="bt-icon-btn" onclick="BT_startNewSeries()">+ নতুন</button>
+        </div>
+        <div id="btSeriesList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+
+      <div class="bt-card">
+        <div style="font-size:14px;font-weight:800;margin-bottom:8px;">🎞️ সাম্প্রতিক প্রজেক্ট</div>
+        <div id="btRecentProjects" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 2: 5-STEP SERIES WIZARD ===== -->
+    <section id="btViewSeries" class="bt-hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <button type="button" class="bt-icon-btn" onclick="BT_wizardPrev()">‹ আগের ধাপ</button>
+        <div style="font-size:15px;font-weight:800;" id="btWizTitle">নতুন সিরিজ</div>
+        <button type="button" class="bt-icon-btn" onclick="BT_showView('home')">✕ বন্ধ</button>
+      </div>
+
+      <div class="bt-stepbar" id="btWizSteps">
+        <div class="bt-step-pill active" data-step="1"><div class="bt-bar"></div>কোথায়</div>
+        <div class="bt-step-pill" data-step="2"><div class="bt-bar"></div>পরিচয়</div>
+        <div class="bt-step-pill" data-step="3"><div class="bt-bar"></div>চরিত্র</div>
+        <div class="bt-step-pill" data-step="4"><div class="bt-bar"></div>সেট</div>
+        <div class="bt-step-pill" data-step="5"><div class="bt-bar"></div>পর্ব ১</div>
+      </div>
+
+      <!-- Step 1: Platform -->
+      <div id="btWizStep1">
+        <h3 style="font-size:18px;font-weight:800;margin:4px 0 4px;">ভিডিও কোথায় দেবেন?</h3>
+        <p style="font-size:12px;color:var(--bt-muted);margin:0 0 12px;">এটা দেখে মাপ নিজে ঠিক হবে — পরে বদলানো যাবে</p>
+        <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;" id="btPlatformList"></div>
+        <button type="button" class="bt-btn-primary" onclick="BT_wizardGo(2)">পরের ধাপ ›</button>
+      </div>
+
+      <!-- Step 2: Series Identity -->
+      <div id="btWizStep2" class="bt-hidden">
+        <div class="bt-card">
+          <div style="margin-bottom:10px;">
+            <label class="bt-label">সিরিজের নাম</label>
+            <input id="btSeriesName" class="bt-input" placeholder="যেমন: ব্যাংক একাউন্ট থেকে টাকা চুরি বা রাজুর স্কুল" />
+          </div>
+          <div style="margin-bottom:10px;">
+            <label class="bt-label">চ্যানেল / পেজের নাম (ইন্ট্রোতে দেখাবে)</label>
+            <input id="btChannelName" class="bt-input" placeholder="যেমন: উল্টা এন্ড পাল্টা দুই বন্ধু!" />
+          </div>
+          <div style="margin-bottom:10px;">
+            <label class="bt-label">ছোট পরিচয় (ঐচ্ছিক)</label>
+            <input id="btSeriesBio" class="bt-input" placeholder="যেমন: প্রতি শুক্রবার নতুন বাংলা কার্টুন গল্প" />
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="bt-label">থিম রঙ</label>
+            <div id="btThemeSwatches" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+          <div style="margin-bottom:12px;">
+            <label class="bt-label">কোন ধরনের কার্টুন?</label>
+            <div id="btGenreGrid" class="bt-grid-2"></div>
+          </div>
+          <div>
+            <label class="bt-label">চরিত্রের ধাঁচ</label>
+            <div id="btArtStyleRow" class="bt-grid-3"></div>
+          </div>
+        </div>
+        <button type="button" class="bt-btn-primary" onclick="BT_wizardGo(3)">পরের ধাপ ›</button>
+      </div>
+
+      <!-- Step 3: Characters -->
+      <div id="btWizStep3" class="bt-hidden">
+        <div class="bt-card">
+          <div style="font-size:14px;font-weight:800;margin-bottom:4px;">🤖 AI দিয়ে চরিত্র আর সেট একসাথে</div>
+          <p style="font-size:11px;color:var(--bt-muted);margin:0 0 8px;">গল্পের ধরন ১ লাইনে লিখুন—Gemini বা Claude পুরো সিরিজের চরিত্র ও সেট সাজিয়ে দেবে</p>
+          <textarea id="btAiSetupIdea" class="bt-textarea" rows="2" placeholder="যেমন: ঢাকার এক মেসে থাকে দুই বন্ধু উল্টা ও পাল্টা, ব্যাংক ওটিপি হ্যাকারের সাথে মজার ঘটনা"></textarea>
+          <div class="bt-grid-2" style="margin-top:8px;">
+            <button type="button" class="bt-btn-primary" style="font-size:12px;padding:10px;" onclick="BT_sendSetupToAI('claude')">✨ Claude-এ পাঠান</button>
+            <button type="button" class="bt-btn-gold" style="font-size:12px;padding:10px;" onclick="BT_sendSetupToAI('gemini')">🔵 Gemini-তে পাঠান</button>
+          </div>
+          <button type="button" class="bt-btn-soft" style="margin-top:8px;" onclick="BT_openJsonModal('setup')">📋 উত্তর পেস্ট করুন (JSON)</button>
+        </div>
+
+        <div class="bt-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div style="font-size:14px;font-weight:800;">👥 সিরিজের চরিত্র (<span id="btWizCastCount">0</span>)</div>
+            <button type="button" class="bt-icon-btn" style="background:var(--bt-primary);color:#fff;" onclick="BT_openCharBuilder(null)">+ নিজে চরিত্র বানান</button>
+          </div>
+          <div id="btWizCastGrid" class="bt-grid-2"></div>
+        </div>
+
+        <button type="button" class="bt-btn-primary" onclick="BT_wizardGo(4)">পরের ধাপ (সেট) ›</button>
+      </div>
+
+      <!-- Step 4: Sets / Backgrounds -->
+      <div id="btWizStep4" class="bt-hidden">
+        <div class="bt-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <div style="font-size:14px;font-weight:800;">🏡 আমার সেট (<span id="btWizSetCount">0</span>)</div>
+            <button type="button" class="bt-icon-btn" style="background:var(--bt-primary);color:#fff;" onclick="BT_openSetDesigner(null)">+ নতুন সেট</button>
+          </div>
+          <div id="btWizSetGrid" class="bt-grid-2"></div>
+          <button type="button" class="bt-btn-soft" style="margin-top:10px;" onclick="BT_autoFillDefaultSets()">🎲 AI ছাড়াই অটো সেট যোগ করুন (বাড়ি, গ্রাম, ব্যাংক, থানা, স্কুল, চায়ের দোকান)</button>
+        </div>
+        <button type="button" class="bt-btn-primary" onclick="BT_wizardGo(5)">পরের ধাপ (তৈরি সম্পন্ন) ›</button>
+      </div>
+
+      <!-- Step 5: Done -->
+      <div id="btWizStep5" class="bt-hidden">
+        <div class="bt-card" style="text-align:center;padding:22px 14px;">
+          <div style="width:60px;height:60px;border-radius:50%;background:var(--bt-primary);color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">✓</div>
+          <h3 id="btWizDoneTitle" style="font-size:19px;font-weight:800;margin:0 0 6px;">সিরিজ তৈরি!</h3>
+          <p id="btWizDoneMeta" style="font-size:12px;color:var(--bt-muted);margin:0 0 16px;"></p>
+          <button type="button" class="bt-btn-primary" style="margin-bottom:8px;" onclick="BT_openEpisodeMaker()">🎬 প্রথম পর্ব বানান</button>
+          <button type="button" class="bt-btn-soft" onclick="BT_showView('home')">হোমে ফিরে যান</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 3: VISUAL CHARACTER BUILDER ===== -->
+    <section id="btViewCharBuilder" class="bt-hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <button type="button" class="bt-icon-btn" onclick="BT_closeCharBuilder()">← ফিরে যান</button>
+        <div style="font-size:15px;font-weight:800;">🧑‍🎨 চরিত্র বানান</div>
+        <button type="button" class="bt-icon-btn" onclick="BT_randomizeChar()">🎲 এলোমেলো</button>
+      </div>
+
+      <div class="bt-card" style="padding:10px;">
+        <div class="bt-canvas-wrap" style="height:200px;background:radial-gradient(circle at 50% 45%,#F4FAF6,#DCECE3);margin-bottom:8px;">
+          <canvas id="btCharCanvas" width="320" height="240" style="height:100%;width:auto;"></canvas>
+        </div>
+        <div class="bt-grid-4" style="margin-bottom:8px;">
+          <button type="button" class="bt-tab-btn active" data-cpose="idle" onclick="BT_setCharPose('idle')">সামনে</button>
+          <button type="button" class="bt-tab-btn" data-cpose="walk" onclick="BT_setCharPose('walk')">হাঁটা</button>
+          <button type="button" class="bt-tab-btn" data-cpose="wave" onclick="BT_setCharPose('wave')">দেখবে</button>
+          <button type="button" class="bt-tab-btn" data-cpose="talk" onclick="BT_setCharPose('talk')">কথা</button>
+        </div>
+        <div style="text-align:center;font-size:11px;font-weight:700;color:var(--bt-primary);margin-bottom:8px;">
+          ✓ ইউনিক কোড: <span id="btCharCode">BT-101A</span>
+        </div>
+        <div class="bt-grid-2">
+          <input id="btCharName" class="bt-input" placeholder="নাম (যেমন: উল্টা)" />
+          <input id="btCharRole" class="bt-input" placeholder="ভূমিকা (যেমন: বন্ধু / হ্যাকার)" />
+        </div>
+      </div>
+
+      <div class="bt-tabs-scroll" id="btCharTabs">
+        <button type="button" class="bt-tab-btn active" onclick="BT_switchCharTab('body')">শরীর</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchCharTab('face')">মুখ</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchCharTab('hair')">চুল</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchCharTab('outfit')">পোশাক</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchCharTab('colors')">রঙ</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchCharTab('props')">জিনিস</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchCharTab('traits')">ভঙ্গি ও অভ্যাস</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchCharTab('voice')">গলা</button>
+      </div>
+
+      <div class="bt-card" id="btCharTabPanel"></div>
+
+      <button type="button" class="bt-btn-primary" onclick="BT_saveChar()">✓ চরিত্র সেভ করুন</button>
+    </section>
+
+    <!-- ===== VIEW 4: SET / BACKGROUND DESIGNER ===== -->
+    <section id="btViewSetDesigner" class="bt-hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <button type="button" class="bt-icon-btn" onclick="BT_closeSetDesigner()">← ফিরে যান</button>
+        <div style="font-size:15px;font-weight:800;">🏡 সেট ও ব্যাকগ্রাউন্ড</div>
+        <button type="button" class="bt-icon-btn" onclick="BT_randomizeSet()">🎲 এলোমেলো</button>
+      </div>
+
+      <div class="bt-card" style="padding:10px;">
+        <div class="bt-canvas-wrap" style="height:175px;margin-bottom:8px;">
+          <canvas id="btSetCanvas" width="480" height="270" style="width:100%;height:100%;object-fit:cover;"></canvas>
+        </div>
+        <div class="bt-grid-2" style="margin-bottom:8px;">
+          <input id="btSetName" class="bt-input" placeholder="সেটের নাম (যেমন: উল্টা-পাল্টার মেস)" />
+          <input id="btSetId" class="bt-input" placeholder="আইডি (যেমন: mess)" />
+        </div>
+        <div class="bt-tabs-scroll" style="margin-bottom:6px;">
+          <button type="button" class="bt-tab-btn active" id="btSetModeCustomBtn" onclick="BT_switchSetMode('custom')">🎨 নিজের ঘর সাজান</button>
+          <button type="button" class="bt-tab-btn" id="btSetModeGalleryBtn" onclick="BT_switchSetMode('gallery')">🖼️ ২১+ রেডি সেট গ্যালারি</button>
+        </div>
+        <div id="btSetControls"></div>
+      </div>
+
+      <button type="button" class="bt-btn-primary" onclick="BT_saveSet()">✓ সেট সেভ করুন</button>
+    </section>
+
+    <!-- ===== VIEW 5: EPISODE MAKER ===== -->
+    <section id="btViewEpisode" class="bt-hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <button type="button" class="bt-icon-btn" onclick="BT_showView('home')">← হোম</button>
+        <div style="font-size:15px;font-weight:800;" id="btEpHeaderTitle">নতুন পর্ব বানান</div>
+        <button type="button" class="bt-icon-btn" onclick="BT_openJsonModal('episode')">📋 JSON</button>
+      </div>
+
+      <div class="bt-card">
+        <label class="bt-label">১. গল্পের আইডিয়া বা স্ক্রিপ্ট লিখুন</label>
+        <textarea id="btEpIdea" class="bt-textarea" rows="3" placeholder="যেমন: ব্যাংক থেকে ফোন দিয়ে হ্যাকার উল্টার কাছে ওটিপি চায়, উল্টা দিতে গিয়ে পাল্টা ধরে ফেলে — শেষে পুলিশ চোরকে ধরে!"></textarea>
+      </div>
+
+      <div class="bt-card">
+        <label class="bt-label">২. কারা থাকবে (ট্যাপ করে বাছুন)</label>
+        <div id="btEpCastChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+
+        <label class="bt-label">৩. কোন জায়গা / সেটে হবে</label>
+        <div id="btEpSetChips" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"></div>
+
+        <label class="bt-label">৪. ভিডিওর মাপ</label>
+        <div class="bt-grid-4" id="btEpAspectRow" style="margin-bottom:12px;">
+          <button type="button" class="bt-option-card selected" data-asp="4:5" onclick="BT_setEpAspect('4:5')" style="text-align:center;padding:8px 4px;"><div style="font-size:12px;font-weight:800;">FB পোস্ট</div><div style="font-size:10px;color:var(--bt-muted);">4:5</div></button>
+          <button type="button" class="bt-option-card" data-asp="9:16" onclick="BT_setEpAspect('9:16')" style="text-align:center;padding:8px 4px;"><div style="font-size:12px;font-weight:800;">Reels</div><div style="font-size:10px;color:var(--bt-muted);">9:16</div></button>
+          <button type="button" class="bt-option-card" data-asp="16:9" onclick="BT_setEpAspect('16:9')" style="text-align:center;padding:8px 4px;"><div style="font-size:12px;font-weight:800;">YouTube</div><div style="font-size:10px;color:var(--bt-muted);">16:9</div></button>
+          <button type="button" class="bt-option-card" data-asp="1:1" onclick="BT_setEpAspect('1:1')" style="text-align:center;padding:8px 4px;"><div style="font-size:12px;font-weight:800;">স্কয়ার</div><div style="font-size:10px;color:var(--bt-muted);">1:1</div></button>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bt-bg);padding:9px 12px;border-radius:12px;border:1px solid var(--bt-border);">
+          <div>
+            <div style="font-size:13px;font-weight:800;">🔊 অটো ভয়েস</div>
+            <div style="font-size:10px;color:var(--bt-muted);">ভিডিও প্লে করলে সংলাপ পড়ে শোনাবে (এডিটরে নিজের অডিও দেওয়া যাবে)</div>
+          </div>
+          <input type="checkbox" id="btEpAutoVoice" checked style="width:20px;height:20px;accent-color:var(--bt-primary);" />
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="bt-btn-primary" onclick="BT_generateInstantEpisode()">⚡ সরাসরি কার্টুন ভিডিও বানান (তাৎক্ষণিক)</button>
+        <div class="bt-grid-2">
+          <button type="button" class="bt-btn-soft" onclick="BT_sendStoryToAI('claude')">📖 Claude-এ গল্প বানান</button>
+          <button type="button" class="bt-btn-gold" onclick="BT_sendStoryToAI('gemini')">🔵 Gemini-তে গল্প বানান</button>
+        </div>
+        <button type="button" class="bt-btn-soft" onclick="BT_openJsonModal('episode')">📋 Claude / Gemini উত্তর পেস্ট করে ভিডিও বানান</button>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 6: STORY PREVIEW ===== -->
+    <section id="btViewStoryPreview" class="bt-hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <button type="button" class="bt-icon-btn" onclick="BT_showView('episode')">‹ ফিরে যান</button>
+        <div style="font-size:15px;font-weight:800;">📖 গল্প প্রিভিউ</div>
+        <span></span>
+      </div>
+      <div id="btStoryPreviewBody"></div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+        <button type="button" class="bt-btn-primary" onclick="BT_buildVideoFromStory()">🎬 এই গল্পে ভিডিও বানান</button>
+        <div class="bt-grid-2">
+          <button type="button" class="bt-btn-soft" onclick="BT_sendVideoPromptFromStory('claude')">✨ Claude ভিডিও JSON</button>
+          <button type="button" class="bt-btn-gold" onclick="BT_sendVideoPromptFromStory('gemini')">🔵 Gemini ভিডিও JSON</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIEW 7: CARTOON EDITOR ===== -->
+    <section id="btViewEditor" class="bt-hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <button type="button" class="bt-icon-btn" onclick="BT_stopAndLeaveEditor()">‹ হোম</button>
+        <div id="btEdTitle" style="font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;">কার্টুন পর্ব</div>
+        <button type="button" class="bt-icon-btn" style="background:var(--bt-primary);color:#fff;" onclick="BT_openExportModal()">⬇ এক্সপোর্ট</button>
+      </div>
+
+      <!-- Video Preview Canvas -->
+      <div class="bt-canvas-wrap" id="btEdCanvasWrap" style="margin-bottom:6px;touch-action:none;">
+        <canvas id="btEdCanvas" width="540" height="675" style="max-height:360px;width:auto;max-width:100%;display:block;"></canvas>
+      </div>
+      <div style="text-align:center;font-size:10px;color:var(--bt-muted);margin-bottom:8px;">
+        👆 ক্যানভাসে চরিত্র টেনে সরান • প্রতিটি সিন নিচে থেকে এডিট করুন
+      </div>
+
+      <!-- Transport Controls -->
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+        <button type="button" id="btEdPlayBtn" onclick="BT_togglePlay()" style="width:42px;height:42px;border-radius:50%;background:var(--bt-primary);color:#fff;border:none;font-size:17px;font-weight:800;cursor:pointer;flex-shrink:0;">▶</button>
+        <input type="range" id="btEdScrub" min="0" max="1000" value="0" oninput="BT_scrubTo(this.value)" style="flex:1;accent-color:var(--bt-primary);" />
+        <span id="btEdTimeLabel" style="font-size:11px;font-weight:700;color:var(--bt-muted);min-width:68px;text-align:right;">00:00/00:00</span>
+      </div>
+
+      <!-- Scene Thumbnail Strip -->
+      <div class="bt-scene-strip" id="btEdSceneStrip" style="margin-bottom:10px;"></div>
+
+      <!-- 6 Editor Tabs -->
+      <div class="bt-tabs-scroll" id="btEdTabs">
+        <button type="button" class="bt-tab-btn active" onclick="BT_switchEdTab('scenes')">সিন</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchEdTab('voice')">ভয়েস</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchEdTab('bg')">ছবি/সেট</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchEdTab('text')">টেক্সট</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchEdTab('music')">মিউজিক</button>
+        <button type="button" class="bt-tab-btn" onclick="BT_switchEdTab('actors')">ক্যারেক্টার</button>
+      </div>
+
+      <div class="bt-card" id="btEdTabPanel"></div>
+    </section>
+
+    <!-- ===== VIEW 8: SETTINGS ===== -->
+    <section id="btViewSettings" class="bt-hidden">
+      <div class="bt-card">
+        <h3 style="font-size:16px;font-weight:800;margin:0 0 8px;">⚙️ বারাকাহ টুন সেটিংস</h3>
+        <p style="font-size:12px;color:var(--bt-muted);margin:0 0 12px;">সব সিরিজ, চরিত্র ও সেট আপনার ফোনে অটোমেটিক সেভ থাকে।</p>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <button type="button" class="bt-btn-primary" onclick="BT_copySkillPrompt()">📋 Barakah Toon AI Skill কপি করুন (Claude / Gemini)</button>
+          <button type="button" class="bt-btn-soft" onclick="BT_toggleTheme()">🌓 লাইট / ডার্ক থিম বদলান</button>
+          <button type="button" class="bt-btn-soft" onclick="BT_closeApp()">← বারাকাহ মোশন এডিটরে ফিরুন</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bt-bottom-nav" id="btBottomNav">
+    <button type="button" class="bt-nav-item active" data-bnav="home" onclick="BT_showView('home')">
+      <span style="font-size:18px;">🏠</span><span>হোম</span>
+    </button>
+    <button type="button" class="bt-nav-item" data-bnav="series" onclick="BT_startNewSeries()">
+      <span style="font-size:18px;">📚</span><span>সিরিজ</span>
+    </button>
+    <button type="button" class="bt-fab" onclick="BT_openEpisodeMaker()" title="নতুন পর্ব">+</button>
+    <button type="button" class="bt-nav-item" data-bnav="editor" onclick="BT_openLastEditor()">
+      <span style="font-size:18px;">🎬</span><span>ভিডিও</span>
+    </button>
+    <button type="button" class="bt-nav-item" data-bnav="settings" onclick="BT_showView('settings')">
+      <span style="font-size:18px;">⚙️</span><span>সেটিংস</span>
+    </button>
+  </nav>
+
+  <!-- JSON Import / AI Paste Modal -->
+  <div class="bt-modal-bg" id="btJsonModal">
+    <div class="bt-modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="font-size:15px;font-weight:800;">✨ Claude / Gemini JSON পেস্ট করুন</div>
+        <button type="button" class="bt-icon-btn" onclick="BT_closeJsonModal()">✕</button>
+      </div>
+      <p style="font-size:11px;color:var(--bt-muted);margin:0 0 8px;">সিরিজ সেটআপ JSON, গল্পের JSON, অথবা পূর্ণ ভিডিও JSON (`"toon": "2.0"`)—যেকোনোটা পেস্ট করলেই নিজে বুঝে নেবে!</p>
+      <textarea id="btJsonInput" class="bt-textarea" rows="8" placeholder='এখানে JSON পেস্ট করুন...'></textarea>
+      <div class="bt-grid-2" style="margin-top:10px;">
+        <button type="button" class="bt-btn-soft" onclick="BT_pasteClipboardToJson()">📋 ক্লিপবোর্ড পেস্ট</button>
+        <button type="button" class="bt-btn-primary" onclick="BT_importJsonText()">✓ ইমপোর্ট করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export & YouTube/FB SEO Modal -->
+  <div class="bt-modal-bg" id="btExportModal">
+    <div class="bt-modal">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-size:15px;font-weight:800;">⬇ ভিডিও এক্সপোর্ট ও YouTube/FB রেডি প্যাক</div>
+        <button type="button" class="bt-icon-btn" onclick="BT_closeExportModal()">✕</button>
+      </div>
+      <div id="btExportStatus" style="font-size:12px;color:var(--bt-muted);margin-bottom:10px;">ভিডিও রেকর্ড করে সরাসরি ফোনে সেভ করুন—সাথে টাইটেল, ডেসক্রিপশন ও হ্যাশট্যাগ রেডি!</div>
+      <div id="btExportProgressWrap" class="bt-hidden" style="margin-bottom:10px;">
+        <div style="height:8px;background:var(--bt-border);border-radius:99px;overflow:hidden;">
+          <div id="btExportProgressBar" style="height:100%;width:0%;background:var(--bt-primary);transition:width 0.15s;"></div>
+        </div>
+      </div>
+      <button type="button" id="btBtnStartExport" class="bt-btn-primary" style="margin-bottom:10px;" onclick="BT_exportVideo()">🎬 ভিডিও তৈরি ও সেভ করুন</button>
+      <div id="btSeoBox" style="background:var(--bt-bg);border:1px solid var(--bt-border);border-radius:12px;padding:10px;font-size:11px;white-space:pre-wrap;margin-bottom:8px;max-height:200px;overflow-y:auto;"></div>
+      <button type="button" class="bt-btn-soft" onclick="BT_copySeoPack()">📋 টাইটেল + ডেসক্রিপশন + হ্যাশট্যাগ সব কপি করুন</button>
+    </div>
+  </div>
+
+  <div class="bt-toast" id="btToast"></div>
+</div>
+
+<script>
+/* ==================== BARAKAH TOON — 2D VECTOR BACKGROUND, CHARACTER & FX RENDER ENGINE ==================== */
+(function () {
+  const BT_READY_SETS = [
+    { id: 'mess', name: 'উল্টা-পাল্টার মেস', cat: 'ঘর', indoor: true, wall: '#BFD3CE', floor: 'tiles', windowView: 'city', time: 'day', items: ['bed', 'bookshelf', 'clock', 'window', 'table'] },
+    { id: 'bank', name: 'টাকাপয়সা ব্যাংক', cat: 'শহর', indoor: true, wall: '#E8E3D5', floor: 'tiles', windowView: 'city', time: 'day', items: ['counter', 'clock', 'sign_bank', 'plants'] },
+    { id: 'atm', name: 'মোড়ের এটিএম বুথ', cat: 'শহর', indoor: false, wall: '#1B2D48', floor: 'cement', windowView: 'night', time: 'night', items: ['atm_booth', 'streetlight'] },
+    { id: 'hideout', name: 'গোপন আস্তানা', cat: 'শহর', indoor: true, wall: '#2B3640', floor: 'checkered', windowView: 'night', time: 'night', items: ['computers', 'lamp', 'window'] },
+    { id: 'teastall', name: 'মামার চায়ের দোকান', cat: 'গ্রাম', indoor: false, wall: '#87CEEB', floor: 'road', windowView: 'village', time: 'day', items: ['tea_stall', 'trees', 'bench'] },
+    { id: 'thana', name: 'দারোগার থানা', cat: 'শহর', indoor: true, wall: '#C7D3D9', floor: 'cement', windowView: 'city', time: 'day', items: ['police_desk', 'jail_bars', 'clock', 'board'] },
+    { id: 'classroom', name: 'স্কুলের ক্লাসরুম', cat: 'ঘর', indoor: true, wall: '#E5EFE8', floor: 'wood', windowView: 'garden', time: 'day', items: ['blackboard', 'clock', 'window', 'benches'] },
+    { id: 'study', name: 'স্টাডি রুম / লাইব্রেরি', cat: 'ঘর', indoor: true, wall: '#312A54', floor: 'checkered', windowView: 'night', time: 'night', items: ['bookshelf', 'clock', 'lamp', 'curtain'] },
+    { id: 'roof', name: 'মেসের ছাদ', cat: 'শহর', indoor: false, wall: '#1E2942', floor: 'cement', windowView: 'night', time: 'night', items: ['railing', 'moon', 'skyline'] },
+    { id: 'living_room', name: 'বসার ঘর', cat: 'ঘর', indoor: true, wall: '#EAE3D2', floor: 'wood', windowView: 'garden', time: 'day', items: ['sofa', 'picture', 'clock', 'window', 'lamp', 'plants'] },
+    { id: 'bedroom', name: 'শোয়ার ঘর', cat: 'ঘর', indoor: true, wall: '#DCE6F2', floor: 'wood', windowView: 'night', time: 'night', items: ['bed', 'almirah', 'lamp', 'window'] },
+    { id: 'dining_room', name: 'খাবার ঘর', cat: 'ঘর', indoor: true, wall: '#F2E7D8', floor: 'tiles', windowView: 'garden', time: 'day', items: ['dining_table', 'picture', 'clock', 'window'] },
+    { id: 'kitchen', name: 'রান্নাঘর', cat: 'ঘর', indoor: true, wall: '#EBF2ED', floor: 'tiles', windowView: 'garden', time: 'day', items: ['kitchen_shelf', 'stove', 'window'] },
+    { id: 'village_home', name: 'গ্রামের বাড়ি', cat: 'গ্রাম', indoor: false, wall: '#9BD5F0', floor: 'grass', windowView: 'village', time: 'day', items: ['tin_hut', 'palm_tree', 'fence'] },
+    { id: 'village_road', name: 'গ্রামের রাস্তা', cat: 'গ্রাম', indoor: false, wall: '#9DD8F2', floor: 'dirt_road', windowView: 'village', time: 'day', items: ['trees', 'tin_hut', 'paddy'] },
+    { id: 'village_school', name: 'গ্রামের স্কুল', cat: 'গ্রাম', indoor: false, wall: '#99D6F2', floor: 'grass', windowView: 'village', time: 'day', items: ['school_building', 'flag', 'trees'] },
+    { id: 'paddy_field', name: 'সবুজ ধানক্ষেত', cat: 'গ্রাম', indoor: false, wall: '#A8E0F7', floor: 'paddy', windowView: 'village', time: 'day', items: ['paddy', 'palm_tree', 'sun'] },
+    { id: 'bazaar', name: 'ভিড়ের বাজার', cat: 'গ্রাম', indoor: false, wall: '#F2D0A4', floor: 'road', windowView: 'village', time: 'evening', items: ['market_stalls', 'banner'] },
+    { id: 'pond', name: 'পুকুর পাড়', cat: 'গ্রাম', indoor: false, wall: '#9BD8F4', floor: 'water', windowView: 'village', time: 'day', items: ['pond_water', 'trees', 'ghat'] },
+    { id: 'river_ghat', name: 'নদীর ঘাট', cat: 'গ্রাম', indoor: false, wall: '#F7C98B', floor: 'water', windowView: 'village', time: 'evening', items: ['river_boat', 'sun', 'trees'] },
+    { id: 'city_night', name: 'রাতের শহর', cat: 'শহর', indoor: false, wall: '#101A33', floor: 'road', windowView: 'night', time: 'night', items: ['skyline', 'streetlight', 'moon'] },
+    { id: 'rickshaw_road', name: 'রিকশার রাস্তা', cat: 'শহর', indoor: false, wall: '#B4DDF0', floor: 'road', windowView: 'city', time: 'day', items: ['skyline', 'rickshaw', 'trees'] }
+  ];
+
+  window.BT_READY_SETS = BT_READY_SETS;
+
+  function drawRoundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function drawWindow(ctx, x, y, w, h, view, time) {
+    ctx.save();
+    // Sky inside window
+    const sky = (view === 'night' || time === 'night') ? '#13203D' : (time === 'evening' ? '#F5A962' : '#8FD3F4');
+    ctx.fillStyle = sky;
+    ctx.fillRect(x, y, w, h);
+    if (view === 'night' || time === 'night') {
+      ctx.fillStyle = '#FFF3B0';
+      ctx.beginPath(); ctx.arc(x + w * 0.72, y + h * 0.28, Math.min(w, h) * 0.14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      for (let i = 0; i < 6; i++) {
+        ctx.fillRect(x + ((i * 29) % (w - 8)) + 4, y + ((i * 19) % (h * 0.5)) + 4, 2, 2);
+      }
+    } else if (view === 'garden' || view === 'village') {
+      ctx.fillStyle = '#4AA96C';
+      ctx.beginPath(); ctx.arc(x + w * 0.25, y + h * 0.85, w * 0.35, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#388E56';
+      ctx.beginPath(); ctx.arc(x + w * 0.72, y + h * 0.9, w * 0.38, 0, Math.PI * 2); ctx.fill();
+    } else if (view === 'city') {
+      ctx.fillStyle = '#536A80';
+      ctx.fillRect(x + w * 0.1, y + h * 0.45, w * 0.28, h * 0.55);
+      ctx.fillRect(x + w * 0.45, y + h * 0.32, w * 0.32, h * 0.68);
+    }
+    // Frame + panes
+    ctx.strokeStyle = '#6E4B3A';
+    ctx.lineWidth = Math.max(3, w * 0.06);
+    ctx.strokeRect(x, y, w, h);
+    ctx.beginPath();
+    ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + h);
+    ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawClock(ctx, cx, cy, r) {
+    ctx.save();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = '#2A3B34';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - r * 0.58);
+    ctx.moveTo(cx, cy); ctx.lineTo(cx + r * 0.45, cy + r * 0.12);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawBookshelf(ctx, x, y, w, h) {
+    ctx.save();
+    ctx.fillStyle = '#6C4327';
+    ctx.strokeStyle = '#3B2212';
+    ctx.lineWidth = 2;
+    ctx.fillRect(x, y, w, h);
+    ctx.strokeRect(x, y, w, h);
+    const colors = ['#E63946', '#F4A261', '#2A9D8F', '#457B9D', '#E9C46A', '#9B5DE5'];
+    const rows = 4;
+    const rh = h / rows;
+    for (let r = 0; r < rows; r++) {
+      const sy = y + r * rh + rh - 4;
+      ctx.fillStyle = '#4B2D19';
+      ctx.fillRect(x + 3, sy, w - 6, 4);
+      let bx = x + 6;
+      let idx = r * 3;
+      while (bx < x + w - 12) {
+        const bw = 6 + (idx % 3) * 2;
+        const bh = rh * (0.55 + (idx % 3) * 0.1);
+        ctx.fillStyle = colors[idx % colors.length];
+        ctx.fillRect(bx, sy - bh, bw, bh);
+        bx += bw + 2;
+        idx++;
+      }
+    }
+    ctx.restore();
+  }
+
+  function drawTree(ctx, cx, groundY, scale) {
+    ctx.save();
+    ctx.fillStyle = '#6B4226';
+    ctx.fillRect(cx - 6 * scale, groundY - 48 * scale, 12 * scale, 48 * scale);
+    ctx.fillStyle = '#2F8F4E';
+    ctx.beginPath(); ctx.arc(cx, groundY - 62 * scale, 26 * scale, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#3DA85F';
+    ctx.beginPath(); ctx.arc(cx - 16 * scale, groundY - 52 * scale, 18 * scale, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 16 * scale, groundY - 52 * scale, 18 * scale, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  function BT_drawBackground(ctx, W, H, setCfg, t) {
+    ctx.save();
+    const cfg = setCfg || BT_READY_SETS[0];
+    const items = Array.isArray(cfg.items) ? cfg.items : [];
+    const groundY = Math.round(H * 0.68);
+    const time = cfg.time || 'day';
+
+    // 1. Wall or Sky
+    if (cfg.indoor) {
+      ctx.fillStyle = cfg.wall || '#E5EFE8';
+      ctx.fillRect(0, 0, W, groundY);
+      // Baseboard trim
+      ctx.fillStyle = 'rgba(0,0,0,0.12)';
+      ctx.fillRect(0, groundY - 8, W, 8);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, 0, groundY);
+      if (time === 'night') {
+        grad.addColorStop(0, '#0B132B');
+        grad.addColorStop(1, '#1C2E54');
+      } else if (time === 'evening') {
+        grad.addColorStop(0, '#D97B48');
+        grad.addColorStop(1, '#F7C98B');
+      } else {
+        grad.addColorStop(0, '#6BC5F2');
+        grad.addColorStop(1, '#C9EEFF');
+      }
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, groundY);
+      if (time === 'night') {
+        // Moon + stars
+        ctx.fillStyle = '#FFF6C2';
+        ctx.beginPath(); ctx.arc(W * 0.82, H * 0.16, Math.min(W, H) * 0.06, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        for (let i = 0; i < 20; i++) {
+          const sx = ((i * 73) % (W - 20)) + 10;
+          const sy = ((i * 37) % Math.floor(groundY * 0.65)) + 10;
+          ctx.fillRect(sx, sy, 2, 2);
+        }
+      } else {
+        // Soft clouds
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        const drift = ((t || 0) * 6) % (W + 120) - 60;
+        [0.2, 0.65].forEach((p, idx) => {
+          const cx = (W * p + drift * (idx ? 0.6 : 1)) % (W + 80) - 40;
+          const cy = H * (idx ? 0.18 : 0.12);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+          ctx.arc(cx + 16, cy - 4, 22, 0, Math.PI * 2);
+          ctx.arc(cx + 34, cy, 16, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
+    // 2. Floor / Ground
+    const floorType = cfg.floor || 'wood';
+    if (floorType === 'checkered') {
+      const sz = Math.max(18, Math.round(W / 16));
+      for (let y = groundY; y < H; y += sz) {
+        for (let x = 0; x < W; x += sz) {
+          const dark = ((Math.floor(x / sz) + Math.floor((y - groundY) / sz)) % 2) === 0;
+          ctx.fillStyle = dark ? '#1E242B' : '#EAECEF';
+          ctx.fillRect(x, y, sz, sz);
+        }
+      }
+    } else if (floorType === 'tiles') {
+      ctx.fillStyle = '#D5DFDA';
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 36) { ctx.beginPath(); ctx.moveTo(x, groundY); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = groundY; y < H; y += 26) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    } else if (floorType === 'wood') {
+      ctx.fillStyle = '#B88958';
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.strokeStyle = 'rgba(70,40,15,0.22)';
+      for (let y = groundY + 14; y < H; y += 16) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+    } else if (floorType === 'road') {
+      ctx.fillStyle = '#4B5563';
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.fillStyle = '#9CA3AF';
+      ctx.fillRect(0, groundY, W, 10);
+      ctx.fillStyle = '#FACC15';
+      for (let x = 14; x < W; x += 54) ctx.fillRect(x, groundY + (H - groundY) * 0.48, 28, 5);
+    } else if (floorType === 'dirt_road') {
+      ctx.fillStyle = '#65B258';
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.fillStyle = '#C9A273';
+      ctx.fillRect(0, groundY + 18, W, H - groundY - 26);
+    } else if (floorType === 'paddy' || floorType === 'grass') {
+      ctx.fillStyle = floorType === 'paddy' ? '#6CC24A' : '#58A94B';
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.fillStyle = '#468E3B';
+      for (let x = 10; x < W; x += 28) ctx.fillRect(x, groundY + 12, 3, 14);
+    } else if (floorType === 'water') {
+      ctx.fillStyle = '#3B9AD9';
+      ctx.fillRect(0, groundY, W, H - groundY);
+      ctx.fillStyle = 'rgba(255,255,255,0.35)';
+      for (let i = 0; i < 8; i++) ctx.fillRect(((i * 68) + ((t || 0) * 14)) % W, groundY + 14 + (i % 3) * 18, 36, 3);
+    } else {
+      ctx.fillStyle = '#8C969E';
+      ctx.fillRect(0, groundY, W, H - groundY);
+    }
+
+    // 3. Specific Props & Set Landmarks
+    if (items.includes('skyline')) {
+      const bCols = time === 'night' ? ['#1B263B', '#24344D', '#152033'] : ['#7B93A8', '#8FA7BC', '#6B8296'];
+      for (let i = 0; i < 8; i++) {
+        const bx = i * (W / 7.5);
+        const bw = W / 7 + 8;
+        const bh = H * (0.22 + (i % 3) * 0.09);
+        ctx.fillStyle = bCols[i % bCols.length];
+        ctx.fillRect(bx, groundY - bh, bw, bh);
+        ctx.fillStyle = time === 'night' ? '#FDE68A' : 'rgba(255,255,255,0.45)';
+        for (let wy = groundY - bh + 10; wy < groundY - 12; wy += 16) {
+          for (let wx = bx + 8; wx < bx + bw - 10; wx += 14) {
+            if ((wx + wy + i) % 3 !== 0) ctx.fillRect(wx, wy, 7, 9);
+          }
+        }
+      }
+    }
+
+    if (items.includes('window')) {
+      drawWindow(ctx, W * 0.64, H * 0.14, W * 0.22, H * 0.25, cfg.windowView || 'garden', time);
+    }
+    if (items.includes('clock')) {
+      drawClock(ctx, W * 0.5, H * 0.15, Math.min(W, H) * 0.045);
+    }
+    if (items.includes('bookshelf')) {
+      drawBookshelf(ctx, W * 0.07, groundY - H * 0.44, W * 0.22, H * 0.44);
+    }
+    if (items.includes('blackboard')) {
+      const bx = W * 0.2, by = H * 0.12, bw = W * 0.56, bh = H * 0.34;
+      ctx.fillStyle = '#1E4A36';
+      ctx.strokeStyle = '#7C4D2B';
+      ctx.lineWidth = 6;
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeRect(bx, by, bw, bh);
+      ctx.fillStyle = '#F3F7F4';
+      ctx.font = `bold ${Math.max(12, Math.round(W * 0.032))}px sans-serif`;
+      ctx.fillText('অ আ ক খ', bx + 16, by + bh * 0.36);
+      ctx.fillText('১ + ১ = ২', bx + bw * 0.52, by + bh * 0.72);
+    }
+    if (items.includes('counter') || items.includes('sign_bank')) {
+      // Bank counter with glass divider
+      ctx.fillStyle = '#387A5C';
+      ctx.fillRect(W * 0.12, H * 0.1, W * 0.76, 30);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `bold ${Math.max(12, Math.round(W * 0.032))}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText('🏦 টাকাপয়সা ব্যাংক লিমিটেড', W * 0.5, H * 0.1 + 20);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(180,230,250,0.45)';
+      ctx.fillRect(W * 0.08, groundY - 76, W * 0.84, 34);
+      ctx.fillStyle = '#7E5233';
+      ctx.fillRect(W * 0.08, groundY - 42, W * 0.84, 42);
+    }
+    if (items.includes('computers')) {
+      // Hacker hideout monitors
+      ctx.fillStyle = '#1F2937';
+      ctx.fillRect(W * 0.14, groundY - 36, W * 0.72, 36);
+      [0.22, 0.44, 0.66].forEach((p) => {
+        ctx.fillStyle = '#0F172A';
+        ctx.fillRect(W * p, groundY - 82, W * 0.16, 42);
+        ctx.fillStyle = '#10B981';
+        ctx.fillRect(W * p + 4, groundY - 78, W * 0.16 - 8, 32);
+      });
+    }
+    if (items.includes('police_desk') || items.includes('jail_bars')) {
+      ctx.fillStyle = '#475569';
+      ctx.fillRect(W * 0.66, groundY - H * 0.44, W * 0.28, H * 0.44);
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = 4;
+      for (let x = W * 0.68; x < W * 0.94; x += 16) {
+        ctx.beginPath(); ctx.moveTo(x, groundY - H * 0.44); ctx.lineTo(x, groundY); ctx.stroke();
+      }
+      ctx.fillStyle = '#7C5230';
+      ctx.fillRect(W * 0.1, groundY - 42, W * 0.42, 42);
+    }
+    if (items.includes('tea_stall')) {
+      // Bangladeshi Cha-er Dokan
+      const tx = W * 0.18, ty = groundY - H * 0.42, tw = W * 0.64, th = H * 0.42;
+      ctx.fillStyle = '#7F4F24';
+      ctx.fillRect(tx, ty + 20, tw, th - 20);
+      ctx.fillStyle = '#2B9348';
+      ctx.fillRect(tx - 10, ty, tw + 20, 26);
+      ctx.fillStyle = '#FFF3B0';
+      ctx.font = `bold ${Math.max(11, Math.round(W * 0.03))}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText('☕ মামার চায়ের দোকান', tx + tw / 2, ty + 18);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#3F2712';
+      ctx.fillRect(tx + 12, ty + 32, tw - 24, th * 0.42);
+      // Hanging bananas
+      ctx.fillStyle = '#FACC15';
+      for (let i = 0; i < 4; i++) ctx.fillRect(tx + 22 + i * 10, ty + 34, 6, 16);
+    }
+    if (items.includes('tin_hut')) {
+      const hx = W * 0.18, hy = groundY - H * 0.34, hw = W * 0.46, hh = H * 0.34;
+      ctx.fillStyle = '#E6D5B8';
+      ctx.fillRect(hx, hy + 26, hw, hh - 26);
+      ctx.fillStyle = '#A44A3F';
+      ctx.beginPath();
+      ctx.moveTo(hx - 14, hy + 28); ctx.lineTo(hx + hw / 2, hy - 8); ctx.lineTo(hx + hw + 14, hy + 28);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#6B4226';
+      ctx.fillRect(hx + hw * 0.4, hy + hh * 0.45, hw * 0.2, hh * 0.55);
+    }
+    if (items.includes('school_building')) {
+      const sx = W * 0.12, sy = groundY - H * 0.36, sw = W * 0.76, sh = H * 0.36;
+      ctx.fillStyle = '#F4E8C1';
+      ctx.fillRect(sx, sy + 20, sw, sh - 20);
+      ctx.fillStyle = '#B84A39';
+      ctx.fillRect(sx - 8, sy, sw + 16, 22);
+      ctx.fillStyle = '#0D6E48';
+      ctx.fillRect(sx + sw * 0.34, sy + 26, sw * 0.32, 18);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = `bold ${Math.max(10, Math.round(W * 0.025))}px sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText('সরকারি প্রাথমিক বিদ্যালয়', sx + sw * 0.5, sy + 39);
+      ctx.textAlign = 'left';
+    }
+    if (items.includes('atm_booth')) {
+      const ax = W * 0.26, ay = groundY - H * 0.46, aw = W * 0.48, ah = H * 0.46;
+      ctx.fillStyle = '#1E3A5F';
+      ctx.fillRect(ax, ay, aw, ah);
+      ctx.fillStyle = '#38BDF8';
+      ctx.fillRect(ax + 12, ay + 10, aw - 24, 22);
+      ctx.fillStyle = '#0F172A';
+      ctx.font = 'bold 12px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('24/7 ATM BOOTH', ax + aw / 2, ay + 25);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#94A3B8';
+      ctx.fillRect(ax + aw * 0.25, ay + 48, aw * 0.5, ah - 58);
+      ctx.fillStyle = '#22D3EE';
+      ctx.fillRect(ax + aw * 0.32, ay + 58, aw * 0.36, 26);
+    }
+    if (items.includes('sofa')) {
+      const sx = W * 0.26, sy = groundY - 46, sw = W * 0.48, sh = 46;
+      ctx.fillStyle = '#2E6F5E';
+      drawRoundedRect(ctx, sx, sy, sw, sh, 10); ctx.fill();
+      ctx.fillStyle = '#235749';
+      ctx.fillRect(sx - 8, sy + 16, 12, 30);
+      ctx.fillRect(sx + sw - 4, sy + 16, 12, 30);
+    }
+    if (items.includes('bed')) {
+      const bx = W * 0.32, by = groundY - 40, bw = W * 0.54, bh = 40;
+      ctx.fillStyle = '#7F4F24';
+      ctx.fillRect(bx, by + 12, bw, bh - 12);
+      ctx.fillStyle = '#F8FAFC';
+      ctx.fillRect(bx + 6, by + 2, bw - 12, 16);
+      ctx.fillStyle = '#E76F51';
+      ctx.fillRect(bx + bw * 0.3, by + 4, bw * 0.65, 18);
+    }
+    if (items.includes('dining_table') || items.includes('table')) {
+      const tx = W * 0.34, ty = groundY - 36, tw = W * 0.32;
+      ctx.fillStyle = '#8B5A2B';
+      ctx.fillRect(tx, ty, tw, 9);
+      ctx.fillRect(tx + 8, ty + 9, 6, 27);
+      ctx.fillRect(tx + tw - 14, ty + 9, 6, 27);
+    }
+    if (items.includes('picture')) {
+      ctx.fillStyle = '#F3C969';
+      ctx.strokeStyle = '#6B4226';
+      ctx.lineWidth = 3;
+      ctx.fillRect(W * 0.14, H * 0.15, W * 0.18, H * 0.15);
+      ctx.strokeRect(W * 0.14, H * 0.15, W * 0.18, H * 0.15);
+    }
+    if (items.includes('lamp')) {
+      ctx.fillStyle = '#4B5563';
+      ctx.fillRect(W * 0.86, groundY - 76, 5, 76);
+      ctx.fillStyle = '#FDE047';
+      ctx.beginPath(); ctx.moveTo(W * 0.82, groundY - 68); ctx.lineTo(W * 0.885, groundY - 90); ctx.lineTo(W * 0.94, groundY - 68); ctx.closePath(); ctx.fill();
+    }
+    if (items.includes('railing')) {
+      ctx.strokeStyle = '#64748B';
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, groundY - 36); ctx.lineTo(W, groundY - 36); ctx.stroke();
+      for (let x = 16; x < W; x += 38) {
+        ctx.beginPath(); ctx.moveTo(x, groundY - 36); ctx.lineTo(x, groundY); ctx.stroke();
+      }
+    }
+    if (items.includes('trees') || items.includes('palm_tree')) {
+      drawTree(ctx, W * 0.12, groundY, Math.min(1, W / 420));
+      drawTree(ctx, W * 0.88, groundY, Math.min(0.95, W / 440));
+    }
+    if (items.includes('market_stalls')) {
+      [0.08, 0.4, 0.72].forEach((p, i) => {
+        const sx = W * p, sw = W * 0.24, sy = groundY - 68;
+        ctx.fillStyle = ['#D62828', '#0D6E48', '#E59400'][i];
+        ctx.fillRect(sx, sy, sw, 18);
+        ctx.fillStyle = '#7F4F24';
+        ctx.fillRect(sx + 6, sy + 18, sw - 12, 50);
+      });
+    }
+    if (items.includes('river_boat')) {
+      const bx = W * 0.32 + Math.sin((t || 0) * 1.4) * 14, by = groundY + 24;
+      ctx.fillStyle = '#5C3A21';
+      ctx.beginPath();
+      ctx.moveTo(bx, by); ctx.lineTo(bx + 110, by); ctx.lineTo(bx + 90, by + 18); ctx.lineTo(bx + 20, by + 18);
+      ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#D97706';
+      ctx.beginPath(); ctx.arc(bx + 55, by, 26, Math.PI, 0); ctx.fill();
+    }
+    if (items.includes('streetlight')) {
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(W * 0.88, groundY - 120, 6, 120);
+      ctx.fillStyle = '#FEF08A';
+      ctx.beginPath(); ctx.arc(W * 0.86, groundY - 118, 9, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function BT_drawCharacter(ctx, ch, opts) {
+    ctx.save();
+    const x = opts.x || 200;
+    const y = opts.y || 300;
+    const scale = opts.scale || 1;
+    const t = opts.t || 0;
+    const action = opts.action || 'idle';
+    const speaking = !!opts.speaking;
+    const artStyle = opts.artStyle || 'barakah'; // barakah | chubby | flat
+    const facing = opts.facing === 'left' ? -1 : 1;
+
+    ctx.translate(x, y);
+    ctx.scale(scale * facing, scale);
+
+    // Subtle idle breathing / walking bounce / dance / fall
+    let bob = Math.sin(t * 3.5) * 2;
+    let rot = 0;
+    if (action === 'walk') bob = Math.abs(Math.sin(t * 9)) * -7;
+    else if (action === 'dance') { bob = Math.abs(Math.sin(t * 10)) * -9; rot = Math.sin(t * 6) * 0.1; }
+    else if (action === 'laugh') bob = Math.abs(Math.sin(t * 14)) * -5;
+    else if (action === 'fall') { rot = 1.25; bob = 28; }
+    ctx.translate(0, bob);
+    ctx.rotate(rot);
+
+    const strokeW = artStyle === 'flat' ? 0 : (artStyle === 'chubby' ? 3.2 : 2.6);
+    const outline = '#1A1E1D';
+    const skin = ch.skin || '#C68642';
+    const shirt = ch.shirtColor || '#2563EB';
+    const pants = ch.pantsColor || '#1E293B';
+    const hairCol = ch.hairColor || '#1A1614';
+    const isFemale = ch.body === 'girl' || ch.body === 'woman' || ch.body === 'old_woman';
+    const isOld = ch.body === 'old_man' || ch.body === 'old_woman';
+    const headR = artStyle === 'chubby' ? 30 : 26;
+    const torsoW = ch.build === 'chubby' || artStyle === 'chubby' ? 44 : (ch.build === 'slim' ? 30 : 36);
+    const torsoH = ch.outfit === 'panjabi' || ch.outfit === 'saree' ? 62 : 50;
+
+    // Ground shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.18)';
+    ctx.beginPath(); ctx.ellipse(0, 6, 26, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+    // Legs
+    const legSwing = action === 'walk' ? Math.sin(t * 9) * 10 : 0;
+    ctx.lineWidth = strokeW;
+    ctx.strokeStyle = outline;
+    [[-9, legSwing], [9, -legSwing]].forEach(([lx, sw]) => {
+      ctx.save();
+      ctx.translate(lx, -42);
+      ctx.rotate(sw * 0.03);
+      ctx.fillStyle = pants;
+      drawRoundedRect(ctx, -6, 0, 12, 36, 5);
+      ctx.fill();
+      if (strokeW) ctx.stroke();
+      // Shoe
+      ctx.fillStyle = '#262626';
+      drawRoundedRect(ctx, -7, 32, 16, 8, 4);
+      ctx.fill();
+      ctx.restore();
+    });
+
+    // Torso / Outfit
+    ctx.fillStyle = ch.outfit === 'police' ? '#2F3E46' : (ch.outfit === 'school' ? '#F8FAFC' : shirt);
+    drawRoundedRect(ctx, -torsoW / 2, -42 - torsoH + 8, torsoW, torsoH, artStyle === 'chubby' ? 14 : 10);
+    ctx.fill();
+    if (strokeW) ctx.stroke();
+
+    // Outfit details
+    if (ch.outfit === 'shirt' || ch.outfit === 'school' || ch.outfit === 'police') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.moveTo(-8, -42 - torsoH + 8); ctx.lineTo(0, -42 - torsoH + 18); ctx.lineTo(8, -42 - torsoH + 8);
+      ctx.closePath(); ctx.fill();
+    }
+    if (ch.outfit === 'police') {
+      ctx.fillStyle = '#FACC15';
+      ctx.fillRect(-torsoW / 2 + 2, -42 - torsoH + 22, 8, 4);
+      ctx.fillRect(torsoW / 2 - 10, -42 - torsoH + 22, 8, 4);
+    }
+    if (ch.outfit === 'hoodie') {
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(-5, -42 - torsoH + 16); ctx.lineTo(-5, -42 - torsoH + 30); ctx.moveTo(5, -42 - torsoH + 16); ctx.lineTo(5, -42 - torsoH + 30); ctx.stroke();
+    }
+
+    // Arms
+    const shoulderY = -42 - torsoH + 16;
+    let leftArmRot = action === 'walk' ? -Math.sin(t * 9) * 0.45 : (action === 'dance' ? -1.4 + Math.sin(t * 8) * 0.5 : 0.15);
+    let rightArmRot = action === 'walk' ? Math.sin(t * 9) * 0.45 : -0.15;
+    if (action === 'wave' || action === 'salute') rightArmRot = -2.2 + Math.sin(t * 8) * 0.3;
+    if (action === 'phone') rightArmRot = -2.0;
+    if (action === 'facepalm') rightArmRot = -2.35;
+
+    [[-torsoW / 2 - 2, leftArmRot, false], [torsoW / 2 + 2, rightArmRot, true]].forEach(([ax, arot, isRight]) => {
+      ctx.save();
+      ctx.translate(ax, shoulderY);
+      ctx.rotate(arot);
+      ctx.fillStyle = ch.outfit === 'police' ? '#2F3E46' : shirt;
+      drawRoundedRect(ctx, -5, 0, 10, 32, 5);
+      ctx.fill();
+      if (strokeW) ctx.stroke();
+      // Hand
+      ctx.fillStyle = skin;
+      ctx.beginPath(); ctx.arc(0, 34, 5.5, 0, Math.PI * 2); ctx.fill();
+      if (strokeW) ctx.stroke();
+      // Phone prop in hand
+      if (isRight && (action === 'phone' || (ch.props && ch.props.includes('phone')))) {
+        ctx.fillStyle = '#0F172A';
+        drawRoundedRect(ctx, -4, 30, 10, 16, 2); ctx.fill();
+        ctx.fillStyle = '#38BDF8';
+        ctx.fillRect(-2, 32, 6, 11);
+      }
+      // Umbrella prop
+      if (isRight && ch.props && ch.props.includes('umbrella')) {
+        ctx.strokeStyle = '#374151'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(0, 34); ctx.lineTo(0, -44); ctx.stroke();
+        ctx.fillStyle = '#E63946';
+        ctx.beginPath(); ctx.arc(0, -42, 32, Math.PI, 0); ctx.fill();
+      }
+      // Stick prop for old_man
+      if (!isRight && (isOld || (ch.props && ch.props.includes('stick')))) {
+        ctx.strokeStyle = '#78350F'; ctx.lineWidth = 3.5;
+        ctx.beginPath(); ctx.moveTo(0, 34); ctx.lineTo(0, 72); ctx.stroke();
+      }
+      ctx.restore();
+    });
+
+    // Head
+    const headY = -42 - torsoH - headR + 14;
+    // Hijab / long hair back layer
+    if (ch.hair === 'hijab' || (isFemale && ch.hair === 'long')) {
+      ctx.fillStyle = ch.hair === 'hijab' ? (ch.shirtColor || '#0D6E48') : hairCol;
+      ctx.beginPath(); ctx.arc(0, headY + 4, headR + 5, 0, Math.PI * 2); ctx.fill();
+      if (strokeW) ctx.stroke();
+    }
+    // Face circle
+    ctx.fillStyle = skin;
+    ctx.beginPath(); ctx.arc(0, headY, headR, 0, Math.PI * 2); ctx.fill();
+    if (strokeW) ctx.stroke();
+
+    // Hair / Tupi / Police cap
+    if (ch.outfit === 'police') {
+      ctx.fillStyle = '#1E293B';
+      ctx.beginPath(); ctx.arc(0, headY - 8, headR + 2, Math.PI, 0); ctx.fill();
+      ctx.fillRect(-headR - 4, headY - 12, (headR + 4) * 2, 7);
+      ctx.fillStyle = '#FACC15';
+      ctx.beginPath(); ctx.arc(0, headY - 22, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (ch.hair === 'tupi') {
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath(); ctx.arc(0, headY - 6, headR - 1, Math.PI, 0); ctx.fill();
+      if (strokeW) ctx.stroke();
+    } else if (ch.hair !== 'bald' && ch.hair !== 'hijab') {
+      ctx.fillStyle = isOld ? '#D1D5DB' : hairCol;
+      ctx.beginPath();
+      ctx.arc(0, headY - 5, headR + 1, Math.PI * 1.05, Math.PI * -0.05);
+      ctx.closePath();
+      ctx.fill();
+      if (ch.hair === 'spiky') {
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath();
+          ctx.moveTo(i * 8 - 5, headY - headR + 4);
+          ctx.lineTo(i * 8, headY - headR - 10);
+          ctx.lineTo(i * 8 + 5, headY - headR + 4);
+          ctx.fill();
+        }
+      } else if (ch.hair === 'curly') {
+        for (let i = -2; i <= 2; i++) {
+          ctx.beginPath(); ctx.arc(i * 9, headY - headR + 2, 8, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+
+    // Eyes (with natural blink + eye_pop FX)
+    const blink = (Math.sin(t * 2.1 + (x * 0.01)) > 0.96);
+    const eyePop = opts.fx === 'eye_pop';
+    const eyeR = eyePop ? 7.5 : 5;
+    [-9, 9].forEach((ex) => {
+      if (blink && !eyePop) {
+        ctx.strokeStyle = '#111'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ex - 4, headY - 2); ctx.lineTo(ex + 4, headY - 2); ctx.stroke();
+      } else {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath(); ctx.arc(ex, headY - 2, eyeR, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#111'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = '#111111';
+        ctx.beginPath(); ctx.arc(ex + 1, headY - 2, eyePop ? 2.8 : 2.6, 0, Math.PI * 2); ctx.fill();
+      }
+    });
+
+    // Glasses
+    if (ch.glasses && ch.glasses !== 'none') {
+      ctx.strokeStyle = '#111827';
+      ctx.lineWidth = 2;
+      if (ch.glasses === 'round') {
+        ctx.beginPath(); ctx.arc(-9, headY - 2, 7.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(9, headY - 2, 7.5, 0, Math.PI * 2); ctx.stroke();
+      } else {
+        ctx.strokeRect(-16, headY - 8, 13, 11);
+        ctx.strokeRect(3, headY - 8, 13, 11);
+      }
+      ctx.beginPath(); ctx.moveTo(-1.5, headY - 2); ctx.lineTo(1.5, headY - 2); ctx.stroke();
+    }
+
+    // Beard
+    if (ch.beard || isOld) {
+      ctx.fillStyle = isOld ? '#E5E7EB' : hairCol;
+      ctx.beginPath();
+      ctx.arc(0, headY + 6, headR - 4, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.fill();
+    }
+
+    // Mouth (lip-sync when speaking!)
+    const mouthOpen = speaking ? (Math.abs(Math.sin(t * 16)) * 6 + 2) : 0;
+    ctx.fillStyle = '#7F1D1D';
+    ctx.strokeStyle = '#111';
+    ctx.lineWidth = 1.8;
+    if (speaking || action === 'laugh') {
+      ctx.beginPath();
+      ctx.ellipse(0, headY + 11, 6, Math.max(3, mouthOpen), 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+    } else if (ch.mood === 'angry') {
+      ctx.beginPath(); ctx.arc(0, headY + 15, 6, Math.PI * 1.15, Math.PI * 1.85); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(0, headY + 8, 6, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    }
+
+    // Comic FX overlays
+    if (opts.fx === 'sweat') {
+      ctx.fillStyle = '#38BDF8';
+      ctx.beginPath(); ctx.arc(headR - 2, headY - 12, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (opts.fx === 'sparkles') {
+      ctx.fillStyle = '#FACC15';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('✨', -headR - 14, headY - 14);
+      ctx.fillText('✨', headR + 2, headY - 10);
+    } else if (opts.fx === 'blush') {
+      ctx.fillStyle = 'rgba(244, 63, 94, 0.35)';
+      ctx.beginPath(); ctx.arc(-13, headY + 6, 5, 0, Math.PI * 2); ctx.arc(13, headY + 6, 5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    ctx.restore();
+  }
+
+  function BT_playSfx(sound) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ac = window._btAudioCtx || (window._btAudioCtx = new AC());
+      if (ac.state === 'suspended') ac.resume();
+      const now = ac.currentTime;
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.connect(g); g.connect(ac.destination);
+      if (sound === 'ring') {
+        o.type = 'sine'; o.frequency.setValueAtTime(880, now); o.frequency.setValueAtTime(1100, now + 0.08);
+        g.gain.setValueAtTime(0.14, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+        o.start(now); o.stop(now + 0.26);
+      } else if (sound === 'vine_boom' || sound === 'boom') {
+        o.type = 'sine'; o.frequency.setValueAtTime(130, now); o.frequency.exponentialRampToValueAtTime(36, now + 0.45);
+        g.gain.setValueAtTime(0.32, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        o.start(now); o.stop(now + 0.5);
+      } else if (sound === 'boing') {
+        o.type = 'triangle'; o.frequency.setValueAtTime(220, now); o.frequency.exponentialRampToValueAtTime(620, now + 0.22);
+        g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+        o.start(now); o.stop(now + 0.3);
+      } else {
+        o.type = 'sine'; o.frequency.setValueAtTime(660, now); o.frequency.exponentialRampToValueAtTime(980, now + 0.14);
+        g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        o.start(now); o.stop(now + 0.2);
+      }
+    } catch {}
+  }
+
+  window.BT_drawBackground = BT_drawBackground;
+  window.BT_drawCharacter = BT_drawCharacter;
+  window.BT_playSfx = BT_playSfx;
+})();
+
+</script>
+<script>
+/* ==================== BARAKAH TOON — FULL INTERACTIVE STUDIO ENGINE ==================== */
+(function () {
+  const STORE_KEY = 'barakah_toon_studio_v1';
+
+  const PLATFORMS = [
+    { id: 'yt', badge: 'YT', color: '#E11D48', name: 'YouTube চ্যানেল', sub: '১৬:৯ ভিডিও + ৯:১৬ Shorts', aspect: '16:9' },
+    { id: 'fb', badge: 'FB', color: '#2563EB', name: 'Facebook পেজ', sub: '৪:৫ পোস্ট + ৯:১৬ Reels', aspect: '4:5' },
+    { id: 'both', badge: '২', color: '#7C3AED', name: 'দুটাই', sub: 'এক গল্প — দুই মাপ একসাথে', aspect: '4:5' },
+    { id: 'none', badge: '⚡', color: '#475569', name: 'চ্যানেল ছাড়া', sub: 'শুধু ভিডিও, পরিচয় লাগবে না', aspect: '9:16' }
+  ];
+
+  const GENRES = [
+    { id: 'kids', icon: '🧒', name: 'বাচ্চাদের কার্টুন', sub: 'সহজ কথা, উজ্জ্বল রঙ, ছোট্ট শিক্ষা' },
+    { id: 'islamic', icon: '🕌', name: 'ইসলামিক', sub: 'আদব, দোয়া, সুন্নাহ, শালীন পোশাক' },
+    { id: 'comedy', icon: '😄', name: 'বড়দের কমেডি', sub: 'অফিস, সংসার, বাজার, মজার সংলাপ' },
+    { id: 'meme', icon: '😂', name: 'FB মিম রীল', sub: '১৫–৪৫ সেকেন্ড, ৪:৫, উপরে-নিচে লেখা' },
+    { id: 'edu', icon: '📚', name: 'শিক্ষামূলক', sub: 'বিজ্ঞান, অংক, ইংরেজি, প্রশ্ন-উত্তর' },
+    { id: 'horror', icon: '👻', name: 'ভূতের গল্প', sub: 'রাত, ঝড়, ভয়ের মিউজিক, চমক' },
+    { id: 'action', icon: '⚡', name: 'অ্যাকশন / সুপারহিরো', sub: 'শক্তি, লড়াই, ঠিক-ভুল, ধামাকা' },
+    { id: 'village', icon: '🏡', name: 'গ্রাম ও পরিবার', sub: 'মাঠ, উঠান, মায়া-মমতা, গ্রামীণ সুর' },
+    { id: 'fairy', icon: '🏰', name: 'রূপকথা', sub: 'রাজা-রানি, জাদু, প্রাসাদ, ড্রাগন' },
+    { id: 'drama', icon: '💖', name: 'নাটক / রোমান্টিক', sub: 'অনুভূতি, বৃষ্টি, ছাদ, নরম সংলাপ' }
+  ];
+
+  const ART_STYLES = [
+    { id: 'barakah', name: 'বারাকাহ মোশন', sub: 'স্পষ্ট আউটলাইন ২ডি' },
+    { id: 'chubby', name: 'গোলগাল', sub: 'কিউট রাউন্ডেড স্টাইল' },
+    { id: 'flat', name: 'সমতল', sub: 'ফ্ল্যাট ভেক্টর লুক' }
+  ];
+
+  const THEME_COLORS = ['#EA6A32', '#F59E0B', '#10B981', '#0D6E48', '#0EA5E9', '#3B82F6', '#7C3AED', '#EC4899'];
+  const SKINS = ['#FDE2C8', '#F2C59B', '#D99B66', '#C68642', '#9C6233', '#6E4122'];
+  const OUTFIT_COLORS = ['#2563EB', '#0D6E48', '#E11D48', '#F59E0B', '#7C3AED', '#0F172A', '#EC4899', '#14B8A6', '#D97706', '#64748B'];
+  const DIALECTS = ['শুদ্ধ', 'সিলেটি', 'চাটগাঁইয়া', 'বরিশাইল্লা', 'নোয়াখাইল্লা', 'পুরান ঢাকা', 'রংপুরি', 'ময়মনসিংহী'];
+
+  function makeCode(prefix) {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let s = '';
+    for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+    return (prefix || 'BT') + '-' + s;
+  }
+
+  function defaultCast() {
+    return [
+      { id: 'ulta', code: 'BT-UL01', name: 'উল্টা', role: 'সহজ-সরল বন্ধু', body: 'boy', build: 'chubby', skin: '#9C6233', hair: 'short', hairColor: '#1A1614', glasses: 'none', beard: false, outfit: 'panjabi', shirtColor: '#EAB308', pantsColor: '#334155', props: ['phone'], mood: 'happy', habits: ['সালাম দেয়'], skills: ['গ্যাজেট'], dialect: 'শুদ্ধ', voiceType: 'boy', pitch: 1.15, rate: 1.05 },
+      { id: 'palta', code: 'BT-PL02', name: 'পাল্টা', role: 'বুদ্ধিমান বন্ধু', body: 'boy', build: 'normal', skin: '#D99B66', hair: 'parted', hairColor: '#1A1614', glasses: 'round', beard: false, outfit: 'hoodie', shirtColor: '#2563EB', pantsColor: '#1E293B', props: [], mood: 'normal', habits: ['বই পড়ে'], skills: ['গ্যাজেট'], dialect: 'শুদ্ধ', voiceType: 'man', pitch: 0.98, rate: 1.0 },
+      { id: 'habul', code: 'BT-HB03', name: 'হাবলু হ্যাকার', role: 'চালাক চোর', body: 'man', build: 'normal', skin: '#9C6233', hair: 'curly', hairColor: '#1A1614', glasses: 'none', beard: true, outfit: 'coat', shirtColor: '#1E293B', pantsColor: '#0F172A', props: ['phone'], mood: 'angry', habits: ['সবসময় ফোন'], skills: ['গ্যাজেট'], dialect: 'পুরান ঢাকা', voiceType: 'man', pitch: 0.85, rate: 1.08 },
+      { id: 'jabbar', code: 'BT-JB04', name: 'দারোগা জব্বার', role: 'পুলিশ অফিসার', body: 'man', build: 'chubby', skin: '#9C6233', hair: 'short', hairColor: '#1A1614', glasses: 'none', beard: true, outfit: 'police', shirtColor: '#2F3E46', pantsColor: '#1E293B', props: [], mood: 'normal', habits: ['সাহায্য করে'], skills: ['মারামারি'], dialect: 'বরিশাইল্লা', voiceType: 'old', pitch: 0.78, rate: 0.94 }
+    ];
+  }
+
+  function defaultSets() {
+    const ids = ['mess', 'bank', 'hideout', 'teastall', 'thana', 'roof', 'classroom', 'village_home'];
+    return ids.map((id) => JSON.parse(JSON.stringify(window.BT_READY_SETS.find((s) => s.id === id) || window.BT_READY_SETS[0])));
+  }
+
+  function buildDemoOtpEpisode(series) {
+    return {
+      id: 'ep_demo_otp',
+      title: 'ওটিপি দিলাম, টাকা গেল!',
+      channel: series.channelName || 'উল্টা এন্ড পাল্টা দুই বন্ধু!',
+      aspect: '4:5',
+      artStyle: series.artStyle || 'chubby',
+      themeColor: series.themeColor || '#EA6A32',
+      lesson: 'ব্যাংক কখনো ফোনে ওটিপি বা পিন চায় না। কেউ চাইলেই বুঝবেন, সে চোর!',
+      scenes: [
+        {
+          id: 's0', type: 'intro', dur: 3.5, bg: 'mess',
+          title: series.channelName || 'উল্টা এন্ড পাল্টা দুই বন্ধু!',
+          subtitle: 'ওটিপি দিলাম, টাকা গেল!',
+          actors: [{ ref: 'ulta', x: 0.5, y: 0.88, action: 'wave', facing: 'right' }],
+          lines: [{ by: 'ulta', text: 'হ্যালো বন্ধুরা! আজকের মজার গল্প — ওটিপি দিলাম, টাকা গেল!' }],
+          sfx: 'ding'
+        },
+        {
+          id: 's1', dur: 7.5, bg: 'mess',
+          meme_top: 'যখন অচেনা নম্বর বলে, স্যার আমি ব্যাংক থেকে বলছি...',
+          meme_bottom: '৪ সেকেন্ডে ৫০০০ টাকা উধাও!',
+          call: { topRef: 'habul', topBg: 'hideout', botRef: 'ulta', botBg: 'mess' },
+          actors: [
+            { ref: 'ulta', x: 0.35, y: 0.88, action: 'phone', facing: 'right' },
+            { ref: 'palta', x: 0.72, y: 0.88, action: 'facepalm', facing: 'left' }
+          ],
+          lines: [
+            { by: 'habul', text: 'হ্যালো স্যার! একাউন্ট বন্ধ হবে, ওটিপিটা জলদি বলুন!' },
+            { by: 'ulta', text: 'জি স্যার! চার... দুই... শূন্য... সাত!' },
+            { by: 'palta', text: 'থাআআম গাধা! ওটা চোর!' }
+          ],
+          fx: 'eye_pop', sfx: 'ring'
+        },
+        {
+          id: 's2', dur: 6.5, bg: 'bank',
+          meme_top: 'যখন চোর নিজেই ঠিকানায় হাজির হয়!',
+          meme_bottom: 'ডেলিভারি সফল ✅',
+          actors: [
+            { ref: 'ulta', x: 0.24, y: 0.88, action: 'laugh', facing: 'right' },
+            { ref: 'habul', x: 0.50, y: 0.88, action: 'fall', facing: 'left' },
+            { ref: 'jabbar', x: 0.78, y: 0.88, action: 'salute', facing: 'left' }
+          ],
+          lines: [
+            { by: 'habul', text: 'স্যার, ওটিপিটা নিতে আসছিলাম...' },
+            { by: 'jabbar', text: 'ওটিপি না, হাতকড়া নিন!' },
+            { by: 'ulta', text: 'আরে! আমার এক টাকার কয়েন!' }
+          ],
+          fx: 'sweat', sfx: 'vine_boom'
+        },
+        {
+          id: 's3', dur: 6.0, bg: 'roof',
+          meme_top: 'শিক্ষা পাওয়ার পরের দিন',
+          meme_bottom: 'নতুন সমস্যা: বন্ধুও ব্লকড! 😂',
+          actors: [
+            { ref: 'ulta', x: 0.36, y: 0.88, action: 'phone', facing: 'right' },
+            { ref: 'palta', x: 0.68, y: 0.88, action: 'wave', facing: 'left' }
+          ],
+          lines: [
+            { by: 'ulta', text: 'কেউ ওটিপি পাবে না! তাই তোকেও ব্লক করে দিলাম!' },
+            { by: 'palta', text: 'আরে ভাই, আমি তোর বন্ধু পাল্টা!' }
+          ],
+          fx: 'sparkles', sfx: 'boing'
+        }
+      ]
+    };
+  }
+
+  function loadStore() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (raw && Array.isArray(raw.series) && raw.series.length) return raw;
+    } catch {}
+    const s0 = {
+      id: 'ser_ulta_palta',
+      code: 'S2-BT01',
+      platform: 'fb',
+      name: 'ব্যাংক একাউন্ট থেকে টাকা চুরি',
+      channelName: 'উল্টা এন্ড পাল্টা দুই বন্ধু!',
+      bio: 'প্রতি শুক্রবার নতুন বাংলা কার্টুন গল্প',
+      themeColor: '#EA6A32',
+      genre: 'meme',
+      artStyle: 'chubby',
+      cast: defaultCast(),
+      sets: defaultSets()
+    };
+    const ep0 = buildDemoOtpEpisode(s0);
+    return { dark: false, activeSeriesId: s0.id, series: [s0], projects: [ep0] };
+  }
+
+  const BT = {
+    store: loadStore(),
+    view: 'home',
+    wizStep: 1,
+    wizDraft: null,
+    charDraft: null,
+    charEditIdx: -1,
+    charTab: 'body',
+    charPose: 'idle',
+    charReturnView: 'home',
+    setDraft: null,
+    setEditIdx: -1,
+    setMode: 'custom',
+    setReturnView: 'home',
+    epAspect: '4:5',
+    epSelectedCast: [],
+    epSelectedSets: [],
+    pendingStory: null,
+    editorEp: null,
+    edSceneIdx: 0,
+    edTab: 'scenes',
+    playing: false,
+    playTime: 0,
+    autoVoice: true,
+    lastSpokenKey: '',
+    voiceAudioUrl: null,
+    voiceAudioEl: new Audio(),
+    musicAudioUrl: null,
+    musicAudioEl: new Audio(),
+    customBgImages: {},
+    draggingActorIdx: -1,
+    rafId: null,
+    lastFrameTs: 0,
+    mediaRecorder: null,
+    micChunks: []
+  };
+
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(BT.store)); } catch {}
+  }
+
+  function activeSeries() {
+    return BT.store.series.find((s) => s.id === BT.store.activeSeriesId) || BT.store.series[0];
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('btToast');
+    if (!el) return;
+    el.textContent = msg;
+    el.style.display = 'block';
+    clearTimeout(BT._toastT);
+    BT._toastT = setTimeout(() => { el.style.display = 'none'; }, 2800);
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+  }
+
+  function cancelSpeech() {
+    try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch {}
+    try { BT.voiceAudioEl.pause(); } catch {}
+    try { BT.musicAudioEl.pause(); } catch {}
+  }
+
+  // ==================== APP OPEN / CLOSE / NAVIGATION ====================
+  window.BT_openApp = function () {
+    const root = document.getElementById('barakahToonApp');
+    if (!root) return;
+    root.classList.add('bt-open');
+    root.classList.toggle('bt-dark', !!BT.store.dark);
+    document.getElementById('btBtnTheme').textContent = BT.store.dark ? '☀️' : '🌙';
+    BT_showView('home');
+    startRaf();
+  };
+
+  window.BT_closeApp = function () {
+    BT.playing = false;
+    cancelSpeech();
+    const root = document.getElementById('barakahToonApp');
+    if (root) root.classList.remove('bt-open');
+    if (BT.rafId) { cancelAnimationFrame(BT.rafId); BT.rafId = null; }
+  };
+
+  window.BT_toggleTheme = function () {
+    BT.store.dark = !BT.store.dark;
+    saveStore();
+    const root = document.getElementById('barakahToonApp');
+    if (root) root.classList.toggle('bt-dark', !!BT.store.dark);
+    document.getElementById('btBtnTheme').textContent = BT.store.dark ? '☀️' : '🌙';
+  };
+
+  window.BT_showView = function (name) {
+    if (BT.view === 'editor' && name !== 'editor') {
+      BT.playing = false;
+      cancelSpeech();
+    }
+    BT.view = name;
+    const map = {
+      home: 'btViewHome',
+      series: 'btViewSeries',
+      char: 'btViewCharBuilder',
+      set: 'btViewSetDesigner',
+      episode: 'btViewEpisode',
+      story: 'btViewStoryPreview',
+      editor: 'btViewEditor',
+      settings: 'btViewSettings'
+    };
+    Object.values(map).forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('bt-hidden');
+    });
+    const target = document.getElementById(map[name] || 'btViewHome');
+    if (target) target.classList.remove('bt-hidden');
+
+    document.querySelectorAll('#btBottomNav .bt-nav-item').forEach((b) => {
+      b.classList.toggle('active', b.dataset.bnav === name);
+    });
+    const sc = document.getElementById('btMainScroll');
+    if (sc) sc.scrollTop = 0;
+
+    if (name === 'home') renderHome();
+    else if (name === 'editor') renderEditorUI();
+  };
+
+  // ==================== HOME RENDER ====================
+  function renderHome() {
+    const ser = activeSeries();
+    document.getElementById('btContinueTitle').textContent = `${ser.name} • পর্ব ১`;
+    document.getElementById('btContinueSub').textContent = `${ser.channelName} • ${ser.cast.length} চরিত্র • ${ser.sets.length} সেট`;
+    document.getElementById('btContinueMeta').textContent = ser.code || 'BT-S1';
+
+    // Draw Home Preview
+    const cv = document.getElementById('btHomePreviewCanvas');
+    if (cv) {
+      const ctx = cv.getContext('2d');
+      const set0 = ser.sets[0] || window.BT_READY_SETS[0];
+      window.BT_drawBackground(ctx, cv.width, cv.height, set0, 0);
+      ser.cast.slice(0, 3).forEach((ch, idx) => {
+        window.BT_drawCharacter(ctx, ch, { x: 110 + idx * 130, y: 215, scale: 0.95, t: 0, artStyle: ser.artStyle || 'chubby' });
+      });
+    }
+
+    // Series list
+    const sList = document.getElementById('btSeriesList');
+    sList.innerHTML = BT.store.series.map((s) => {
+      const p = PLATFORMS.find((x) => x.id === s.platform) || PLATFORMS[0];
+      const active = s.id === ser.id;
+      return `<div class="bt-option-card ${active ? 'selected' : ''}" onclick="BT_selectSeries('${s.id}')" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:38px;height:38px;border-radius:10px;background:${s.themeColor || '#0D6E48'};color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;">${p.badge}</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;">${s.name}</div>
+            <div style="font-size:11px;color:var(--bt-muted);">${s.channelName} • ${s.cast.length} চরিত্র • ${s.sets.length} সেট</div>
+          </div>
+        </div>
+        <button type="button" class="bt-icon-btn" onclick="event.stopPropagation();BT_editSeries('${s.id}')">এডিট</button>
+      </div>`;
+    }).join('');
+
+    // Recent projects
+    const pList = document.getElementById('btRecentProjects');
+    pList.innerHTML = (BT.store.projects || []).map((ep, i) => `
+      <div class="bt-option-card" onclick="BT_openProject(${i})" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <div style="font-size:13px;font-weight:800;">🎬 ${ep.title}</div>
+          <div style="font-size:11px;color:var(--bt-muted);">${ep.scenes.length} সিন • ${ep.aspect || '4:5'} • ${ep.channel || ''}</div>
+        </div>
+        <span style="font-size:12px;font-weight:800;color:var(--bt-primary);">খুলুন ›</span>
+      </div>
+    `).join('') || '<div style="font-size:12px;color:var(--bt-muted);">কোনো প্রজেক্ট নেই — নতুন পর্ব বানান!</div>';
+  }
+
+  window.BT_selectSeries = function (id) {
+    BT.store.activeSeriesId = id;
+    saveStore();
+    renderHome();
+    toast('✓ সিরিজ সিলেক্ট করা হয়েছে');
+  };
+
+  window.BT_editSeries = function (id) {
+    BT.store.activeSeriesId = id;
+    BT.wizDraft = JSON.parse(JSON.stringify(activeSeries()));
+    BT_showView('series');
+    BT_wizardGo(2);
+  };
+
+  window.BT_openProject = function (idx) {
+    const ep = BT.store.projects[idx];
+    if (!ep) return;
+    BT.editorEp = JSON.parse(JSON.stringify(ep));
+    BT.edSceneIdx = 0;
+    BT.playTime = 0;
+    BT.playing = false;
+    BT_showView('editor');
+  };
+
+  window.BT_openLastEditor = function () {
+    if (BT.editorEp) { BT_showView('editor'); return; }
+    if (BT.store.projects && BT.store.projects.length) { BT_openProject(0); return; }
+    BT_playDemoOtpEpisode();
+  };
+
+  window.BT_playDemoOtpEpisode = function () {
+    const ep = buildDemoOtpEpisode(activeSeries());
+    BT.editorEp = ep;
+    BT.edSceneIdx = 0;
+    BT.playTime = 0;
+    BT.playing = false;
+    BT_showView('editor');
+    toast('▶ প্লে বাটন চাপুন — ডেমো কার্টুন চলবে!');
+  };
+
+  // ==================== 5-STEP SERIES WIZARD ====================
+  window.BT_startNewSeries = function () {
+    BT.wizDraft = {
+      id: 'ser_' + Date.now(),
+      code: makeCode('S2'),
+      platform: 'yt',
+      name: '',
+      channelName: activeSeries()?.channelName || 'আমার কার্টুন চ্যানেল',
+      bio: '',
+      themeColor: '#EA6A32',
+      genre: 'meme',
+      artStyle: 'chubby',
+      cast: JSON.parse(JSON.stringify(activeSeries()?.cast || defaultCast())),
+      sets: JSON.parse(JSON.stringify(activeSeries()?.sets || defaultSets()))
+    };
+    BT_showView('series');
+    BT_wizardGo(1);
+  };
+
+  window.BT_wizardPrev = function () {
+    if (BT.wizStep <= 1) BT_showView('home');
+    else BT_wizardGo(BT.wizStep - 1);
+  };
+
+  window.BT_wizardGo = function (step) {
+    if (BT.wizStep === 2 && BT.wizDraft) {
+      BT.wizDraft.name = (document.getElementById('btSeriesName')?.value || '').trim() || BT.wizDraft.name || 'আমার নতুন সিরিজ';
+      BT.wizDraft.channelName = (document.getElementById('btChannelName')?.value || '').trim() || BT.wizDraft.channelName || 'বারাকাহ টুন';
+      BT.wizDraft.bio = (document.getElementById('btSeriesBio')?.value || '').trim();
+    }
+    BT.wizStep = step;
+    for (let i = 1; i <= 5; i++) {
+      const el = document.getElementById('btWizStep' + i);
+      if (el) el.classList.toggle('bt-hidden', i !== step);
+    }
+    document.querySelectorAll('#btWizSteps .bt-step-pill').forEach((p) => {
+      const s = Number(p.dataset.step);
+      p.classList.toggle('active', s === step);
+      p.classList.toggle('done', s < step);
+    });
+
+    if (step === 1) renderWizStep1();
+    else if (step === 2) renderWizStep2();
+    else if (step === 3) renderWizStep3();
+    else if (step === 4) renderWizStep4();
+    else if (step === 5) finishWizardSeries();
+  };
+
+  function renderWizStep1() {
+    const box = document.getElementById('btPlatformList');
+    box.innerHTML = PLATFORMS.map((p) => `
+      <button type="button" class="bt-option-card ${BT.wizDraft.platform === p.id ? 'selected' : ''}" onclick="BT_setWizField('platform','${p.id}')" style="display:flex;align-items:center;gap:12px;">
+        <div style="width:40px;height:40px;border-radius:10px;background:${p.color};color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;">${p.badge}</div>
+        <div>
+          <div style="font-size:14px;font-weight:800;">${p.name}</div>
+          <div style="font-size:11px;color:var(--bt-muted);">${p.sub}</div>
+        </div>
+      </button>
+    `).join('');
+  }
+
+  function renderWizStep2() {
+    document.getElementById('btSeriesName').value = BT.wizDraft.name || '';
+    document.getElementById('btChannelName').value = BT.wizDraft.channelName || '';
+    document.getElementById('btSeriesBio').value = BT.wizDraft.bio || '';
+
+    document.getElementById('btThemeSwatches').innerHTML = THEME_COLORS.map((c) => `
+      <span class="bt-swatch ${BT.wizDraft.themeColor === c ? 'selected' : ''}" style="background:${c};" onclick="BT_setWizField('themeColor','${c}')"></span>
+    `).join('');
+
+    document.getElementById('btGenreGrid').innerHTML = GENRES.map((g) => `
+      <button type="button" class="bt-option-card ${BT.wizDraft.genre === g.id ? 'selected' : ''}" onclick="BT_setWizField('genre','${g.id}')">
+        <div style="font-size:20px;margin-bottom:3px;">${g.icon}</div>
+        <div style="font-size:13px;font-weight:800;">${g.name}</div>
+        <div style="font-size:10px;color:var(--bt-muted);">${g.sub}</div>
+      </button>
+    `).join('');
+
+    document.getElementById('btArtStyleRow').innerHTML = ART_STYLES.map((a) => `
+      <button type="button" class="bt-option-card ${BT.wizDraft.artStyle === a.id ? 'selected' : ''}" onclick="BT_setWizField('artStyle','${a.id}')" style="text-align:center;padding:8px 6px;">
+        <div style="font-size:12px;font-weight:800;">${a.name}</div>
+        <div style="font-size:10px;color:var(--bt-muted);">${a.sub}</div>
+      </button>
+    `).join('');
+  }
+
+  function renderWizStep3() {
+    const cast = BT.wizDraft.cast || [];
+    document.getElementById('btWizCastCount').textContent = cast.length;
+    const grid = document.getElementById('btWizCastGrid');
+    grid.innerHTML = cast.map((ch, idx) => `
+      <div class="bt-option-card" onclick="BT_openCharBuilder(${idx}, 'series')" style="text-align:center;">
+        <canvas id="btMiniChar_${idx}" width="120" height="100" style="width:100px;height:84px;margin:0 auto;display:block;"></canvas>
+        <div style="font-size:13px;font-weight:800;">${ch.name}</div>
+        <div style="font-size:10px;color:var(--bt-muted);">${ch.role || ''} • ${ch.code || ''}</div>
+      </div>
+    `).join('');
+    setTimeout(() => {
+      cast.forEach((ch, idx) => {
+        const cv = document.getElementById('btMiniChar_' + idx);
+        if (cv) window.BT_drawCharacter(cv.getContext('2d'), ch, { x: 60, y: 92, scale: 0.65, t: 0, artStyle: BT.wizDraft.artStyle });
+      });
+    }, 20);
+  }
+
+  function renderWizStep4() {
+    const sets = BT.wizDraft.sets || [];
+    document.getElementById('btWizSetCount').textContent = sets.length;
+    const grid = document.getElementById('btWizSetGrid');
+    grid.innerHTML = sets.map((st, idx) => `
+      <div class="bt-option-card" onclick="BT_openSetDesigner(${idx}, 'series')" style="padding:6px;">
+        <canvas id="btMiniSet_${idx}" width="200" height="110" style="width:100%;height:74px;border-radius:8px;display:block;margin-bottom:5px;"></canvas>
+        <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${st.name}</div>
+        <div style="font-size:10px;color:var(--bt-muted);">${st.id}</div>
+      </div>
+    `).join('');
+    setTimeout(() => {
+      sets.forEach((st, idx) => {
+        const cv = document.getElementById('btMiniSet_' + idx);
+        if (cv) window.BT_drawBackground(cv.getContext('2d'), cv.width, cv.height, st, 0);
+      });
+    }, 20);
+  }
+
+  function finishWizardSeries() {
+    const d = BT.wizDraft;
+    if (!d.name) d.name = 'আমার বারাকাহ সিরিজ';
+    const existingIdx = BT.store.series.findIndex((s) => s.id === d.id);
+    if (existingIdx >= 0) BT.store.series[existingIdx] = d;
+    else BT.store.series.unshift(d);
+    BT.store.activeSeriesId = d.id;
+    saveStore();
+    document.getElementById('btWizDoneTitle').textContent = `${d.name} তৈরি!`;
+    document.getElementById('btWizDoneMeta').textContent = `${d.cast.length}টা চরিত্র • ${d.sets.length}টা সেট • পরিচয় কোড ${d.code}`;
+  }
+
+  window.BT_setWizField = function (k, v) {
+    BT.wizDraft[k] = v;
+    if (BT.wizStep === 1) renderWizStep1();
+    else if (BT.wizStep === 2) renderWizStep2();
+  };
+
+  window.BT_autoFillDefaultSets = function () {
+    const target = BT.wizDraft || activeSeries();
+    target.sets = defaultSets();
+    if (!BT.wizDraft) saveStore();
+    if (BT.view === 'series') renderWizStep4();
+    toast('✓ ৮টি জনপ্রিয় বাংলা সেট যুক্ত হয়েছে!');
+  };
+
+  // ==================== VISUAL CHARACTER BUILDER ====================
+  window.BT_openCharBuilder = function (idx, returnView) {
+    const src = (returnView === 'series' && BT.wizDraft) ? BT.wizDraft : activeSeries();
+    BT.charReturnView = returnView || 'home';
+    BT.charEditIdx = (typeof idx === 'number' && idx >= 0) ? idx : -1;
+    BT.charDraft = BT.charEditIdx >= 0
+      ? JSON.parse(JSON.stringify(src.cast[BT.charEditIdx]))
+      : { id: 'ch_' + Date.now(), code: makeCode('BT'), name: '', role: '', body: 'boy', build: 'normal', skin: '#D99B66', hair: 'short', hairColor: '#1A1614', glasses: 'none', beard: false, outfit: 'shirt', shirtColor: '#2563EB', pantsColor: '#1E293B', props: [], mood: 'happy', habits: ['সালাম দেয়'], skills: ['গ্যাজেট'], dialect: 'শুদ্ধ', voiceType: 'boy', pitch: 1.05, rate: 1.0 };
+    BT.charPose = 'idle';
+    BT.charTab = 'body';
+    document.getElementById('btCharCode').textContent = BT.charDraft.code;
+    document.getElementById('btCharName').value = BT.charDraft.name || '';
+    document.getElementById('btCharRole').value = BT.charDraft.role || '';
+    BT_showView('char');
+    BT_switchCharTab('body');
+  };
+
+  window.BT_closeCharBuilder = function () {
+    BT_showView(BT.charReturnView === 'series' ? 'series' : 'home');
+    if (BT.charReturnView === 'series') BT_wizardGo(3);
+  };
+
+  window.BT_setCharPose = function (pose) {
+    BT.charPose = pose;
+    document.querySelectorAll('[data-cpose]').forEach((b) => b.classList.toggle('active', b.dataset.cpose === pose));
+  };
+
+  window.BT_randomizeChar = function () {
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+    BT.charDraft.body = pick(['boy', 'girl', 'man', 'woman', 'old_man']);
+    BT.charDraft.skin = pick(SKINS);
+    BT.charDraft.hair = pick(['short', 'parted', 'spiky', 'curly', 'long', 'tupi', 'hijab']);
+    BT.charDraft.outfit = pick(['shirt', 'tshirt', 'panjabi', 'hoodie', 'coat', 'school', 'police']);
+    BT.charDraft.shirtColor = pick(OUTFIT_COLORS);
+    BT.charDraft.glasses = pick(['none', 'none', 'round', 'square']);
+    BT.charDraft.code = makeCode('BT');
+    document.getElementById('btCharCode').textContent = BT.charDraft.code;
+    BT_switchCharTab(BT.charTab);
+  };
+
+  window.BT_setCharField = function (k, v) {
+    BT.charDraft[k] = v;
+    BT_switchCharTab(BT.charTab);
+  };
+
+  window.BT_toggleCharArr = function (k, v) {
+    const arr = BT.charDraft[k] || (BT.charDraft[k] = []);
+    const i = arr.indexOf(v);
+    if (i >= 0) arr.splice(i, 1); else arr.push(v);
+    BT_switchCharTab(BT.charTab);
+  };
+
+  window.BT_testCharVoice = function () {
+    try {
+      if (!('speechSynthesis' in window)) return toast('ব্রাউজার ভয়েস সাপোর্ট নেই');
+      window.speechSynthesis.cancel();
+      const nm = document.getElementById('btCharName')?.value.trim() || BT.charDraft.name || 'আমি বারাকাহ টুনের নতুন চরিত্র';
+      const u = new SpeechSynthesisUtterance(`আসসালামু আলাইকুম! আমি ${nm}, আমার আঞ্চলিক টান ${BT.charDraft.dialect || 'শুদ্ধ'}।`);
+      u.lang = 'bn-BD';
+      u.pitch = Number(BT.charDraft.pitch) || 1.0;
+      u.rate = Number(BT.charDraft.rate) || 1.0;
+      window.speechSynthesis.speak(u);
+      BT_setCharPose('talk');
+      u.onend = () => BT_setCharPose('idle');
+    } catch {}
+  };
+
+  window.BT_switchCharTab = function (tab) {
+    BT.charTab = tab;
+    const order = ['body', 'face', 'hair', 'outfit', 'colors', 'props', 'traits', 'voice'];
+    document.querySelectorAll('#btCharTabs .bt-tab-btn').forEach((b, i) => b.classList.toggle('active', order[i] === tab));
+    const p = document.getElementById('btCharTabPanel');
+    const c = BT.charDraft;
+
+    if (tab === 'body') {
+      const bodies = [['boy', '👦 ছেলে'], ['girl', '👧 মেয়ে'], ['man', '👨 পুরুষ'], ['woman', '👩 নারী'], ['old_man', '👴 দাদা/বুড়ো'], ['old_woman', '👵 দাদি']];
+      const builds = [['slim', 'চিকন'], ['normal', 'স্বাভাবিক'], ['chubby', 'গোলগাল']];
+      p.innerHTML = `<label class="bt-label">চরিত্রের ধরন</label>
+        <div class="bt-grid-3" style="margin-bottom:10px;">${bodies.map(([id, lb]) => `<button type="button" class="bt-option-card ${c.body === id ? 'selected' : ''}" onclick="BT_setCharField('body','${id}')" style="text-align:center;font-size:12px;font-weight:700;">${lb}</button>`).join('')}</div>
+        <label class="bt-label">শরীরের গড়ন</label>
+        <div class="bt-grid-3">${builds.map(([id, lb]) => `<button type="button" class="bt-option-card ${c.build === id ? 'selected' : ''}" onclick="BT_setCharField('build','${id}')" style="text-align:center;font-size:12px;font-weight:700;">${lb}</button>`).join('')}</div>`;
+    } else if (tab === 'face') {
+      p.innerHTML = `<label class="bt-label">গায়ের রঙ</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">${SKINS.map((s) => `<span class="bt-swatch ${c.skin === s ? 'selected' : ''}" style="background:${s};" onclick="BT_setCharField('skin','${s}')"></span>`).join('')}</div>
+        <label class="bt-label">চশমা</label>
+        <div class="bt-grid-3" style="margin-bottom:10px;">${[['none', 'চশমা ছাড়া'], ['round', '👓 গোল চশমা'], ['square', '🕶️ চৌকো']].map(([id, lb]) => `<button type="button" class="bt-option-card ${c.glasses === id ? 'selected' : ''}" onclick="BT_setCharField('glasses','${id}')" style="text-align:center;font-size:12px;font-weight:700;">${lb}</button>`).join('')}</div>
+        <button type="button" class="bt-chip ${c.beard ? 'selected' : ''}" onclick="BT_setCharField('beard',${!c.beard})">🧔 দাড়ি ${c.beard ? 'আছে' : 'নেই'}</button>`;
+    } else if (tab === 'hair') {
+      const hairs = [['short', 'ছোট চুল'], ['parted', 'সিঁথি'], ['spiky', 'খাড়া'], ['curly', 'কোঁকড়া'], ['long', 'লম্বা চুল'], ['bald', 'টাক'], ['tupi', '🕌 টুপি'], ['hijab', '🧕 হিজাব']];
+      p.innerHTML = `<label class="bt-label">চুল / মাথায়</label>
+        <div class="bt-grid-4">${hairs.map(([id, lb]) => `<button type="button" class="bt-option-card ${c.hair === id ? 'selected' : ''}" onclick="BT_setCharField('hair','${id}')" style="text-align:center;font-size:11px;font-weight:700;padding:8px 4px;">${lb}</button>`).join('')}</div>`;
+    } else if (tab === 'outfit') {
+      const outs = [['shirt', '👔 শার্ট'], ['tshirt', '👕 টি-শার্ট'], ['panjabi', '🧥 পাঞ্জাবি'], ['hoodie', '🧥 হুডি'], ['coat', '🧥 ওভারকোট'], ['school', '🎒 স্কুল ড্রেস'], ['saree', '👗 কামিজ/শাড়ি'], ['police', '👮 পুলিশ']];
+      p.innerHTML = `<label class="bt-label">পোশাক বাছুন</label>
+        <div class="bt-grid-4">${outs.map(([id, lb]) => `<button type="button" class="bt-option-card ${c.outfit === id ? 'selected' : ''}" onclick="BT_setCharField('outfit','${id}')" style="text-align:center;font-size:11px;font-weight:700;padding:8px 4px;">${lb}</button>`).join('')}</div>`;
+    } else if (tab === 'colors') {
+      p.innerHTML = `<label class="bt-label">জামার রঙ</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">${OUTFIT_COLORS.map((col) => `<span class="bt-swatch ${c.shirtColor === col ? 'selected' : ''}" style="background:${col};" onclick="BT_setCharField('shirtColor','${col}')"></span>`).join('')}</div>
+        <label class="bt-label">প্যান্টের রঙ</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">${['#1E293B', '#0F172A', '#334155', '#475569', '#78350F', '#14532D'].map((col) => `<span class="bt-swatch ${c.pantsColor === col ? 'selected' : ''}" style="background:${col};" onclick="BT_setCharField('pantsColor','${col}')"></span>`).join('')}</div>`;
+    } else if (tab === 'props') {
+      const props = [['phone', '📱 মোবাইল ফোন'], ['umbrella', '☂️ ছাতা'], ['stick', '🦯 লাঠি'], ['bag', '🎒 স্কুল ব্যাগ']];
+      p.innerHTML = `<label class="bt-label">হাতে বা সাথে কী থাকবে (একাধিক বাছা যায়)</label>
+        <div class="bt-grid-2">${props.map(([id, lb]) => `<button type="button" class="bt-option-card ${(c.props || []).includes(id) ? 'selected' : ''}" onclick="BT_toggleCharArr('props','${id}')" style="font-size:12px;font-weight:700;">${lb}</button>`).join('')}</div>`;
+    } else if (tab === 'traits') {
+      const moods = [['happy', '😊 হাসিখুশি'], ['normal', '😐 স্বাভাবিক'], ['angry', '😠 রাগী']];
+      const habits = ['সালাম দেয়', 'বই পড়ে', 'সাহায্য করে', 'সবসময় ফোন', 'মাথা চুলকায়', 'রাগ দেখায়'];
+      const skills = ['গ্যাজেট', 'নাচ', 'মারামারি', 'ফুটবল', 'ক্রিকেট', 'সাইকেল'];
+      p.innerHTML = `<label class="bt-label">মূল ভঙ্গি</label>
+        <div class="bt-grid-3" style="margin-bottom:10px;">${moods.map(([id, lb]) => `<button type="button" class="bt-option-card ${c.mood === id ? 'selected' : ''}" onclick="BT_setCharField('mood','${id}')" style="text-align:center;font-size:12px;font-weight:700;">${lb}</button>`).join('')}</div>
+        <label class="bt-label">অভ্যাস</label>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${habits.map((h) => `<button type="button" class="bt-chip ${(c.habits || []).includes(h) ? 'selected' : ''}" onclick="BT_toggleCharArr('habits','${h}')">${h}</button>`).join('')}</div>
+        <label class="bt-label">দক্ষতা</label>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">${skills.map((s) => `<button type="button" class="bt-chip ${(c.skills || []).includes(s) ? 'selected' : ''}" onclick="BT_toggleCharArr('skills','${s}')">${s}</button>`).join('')}</div>`;
+    } else if (tab === 'voice') {
+      p.innerHTML = `<label class="bt-label">আঞ্চলিক টান</label>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">${DIALECTS.map((d) => `<button type="button" class="bt-chip ${c.dialect === d ? 'selected' : ''}" onclick="BT_setCharField('dialect','${d}')">${d}</button>`).join('')}</div>
+        <label class="bt-label">উঁচু-নিচু (Pitch): ${Number(c.pitch || 1).toFixed(2)}</label>
+        <input type="range" min="0.65" max="1.45" step="0.05" value="${c.pitch || 1}" oninput="BT_setCharField('pitch', parseFloat(this.value))" style="width:100%;accent-color:var(--bt-primary);margin-bottom:8px;" />
+        <label class="bt-label">কথার গতি (Speed): ${Number(c.rate || 1).toFixed(2)}</label>
+        <input type="range" min="0.75" max="1.35" step="0.05" value="${c.rate || 1}" oninput="BT_setCharField('rate', parseFloat(this.value))" style="width:100%;accent-color:var(--bt-primary);margin-bottom:10px;" />
+        <button type="button" class="bt-btn-soft" onclick="BT_testCharVoice()">▶ শুনে দেখুন</button>`;
+    }
+  };
+
+  window.BT_saveChar = function () {
+    const nm = document.getElementById('btCharName')?.value.trim() || 'নতুন চরিত্র';
+    const rl = document.getElementById('btCharRole')?.value.trim() || 'বন্ধু';
+    BT.charDraft.name = nm;
+    BT.charDraft.role = rl;
+    const target = (BT.charReturnView === 'series' && BT.wizDraft) ? BT.wizDraft : activeSeries();
+    if (BT.charEditIdx >= 0) target.cast[BT.charEditIdx] = BT.charDraft;
+    else target.cast.push(BT.charDraft);
+    if (BT.charReturnView !== 'series') saveStore();
+    toast(`✓ "${nm}" চরিত্র সেভ হয়েছে!`);
+    BT_closeCharBuilder();
+  };
+
+  // ==================== SET / BACKGROUND DESIGNER ====================
+  window.BT_openSetDesigner = function (idx, returnView) {
+    const src = (returnView === 'series' && BT.wizDraft) ? BT.wizDraft : activeSeries();
+    BT.setReturnView = returnView || 'home';
+    BT.setEditIdx = (typeof idx === 'number' && idx >= 0) ? idx : -1;
+    BT.setDraft = BT.setEditIdx >= 0
+      ? JSON.parse(JSON.stringify(src.sets[BT.setEditIdx]))
+      : JSON.parse(JSON.stringify(window.BT_READY_SETS[9])); // living_room default
+    document.getElementById('btSetName').value = BT.setDraft.name || '';
+    document.getElementById('btSetId').value = BT.setDraft.id || '';
+    BT_showView('set');
+    BT_switchSetMode('custom');
+  };
+
+  window.BT_closeSetDesigner = function () {
+    BT_showView(BT.setReturnView === 'series' ? 'series' : 'home');
+    if (BT.setReturnView === 'series') BT_wizardGo(4);
+  };
+
+  window.BT_randomizeSet = function () {
+    const pick = window.BT_READY_SETS[Math.floor(Math.random() * window.BT_READY_SETS.length)];
+    BT.setDraft = JSON.parse(JSON.stringify(pick));
+    document.getElementById('btSetName').value = BT.setDraft.name;
+    document.getElementById('btSetId').value = BT.setDraft.id;
+    renderSetControls();
+    drawSetPreview();
+  };
+
+  window.BT_switchSetMode = function (mode) {
+    BT.setMode = mode;
+    document.getElementById('btSetModeCustomBtn').classList.toggle('active', mode === 'custom');
+    document.getElementById('btSetModeGalleryBtn').classList.toggle('active', mode === 'gallery');
+    renderSetControls();
+    drawSetPreview();
+  };
+
+  window.BT_setSetField = function (k, v) {
+    BT.setDraft[k] = v;
+    renderSetControls();
+    drawSetPreview();
+  };
+
+  window.BT_toggleSetItem = function (item) {
+    const arr = BT.setDraft.items || (BT.setDraft.items = []);
+    const i = arr.indexOf(item);
+    if (i >= 0) arr.splice(i, 1); else arr.push(item);
+    renderSetControls();
+    drawSetPreview();
+  };
+
+  window.BT_pickGallerySet = function (id) {
+    const found = window.BT_READY_SETS.find((s) => s.id === id);
+    if (!found) return;
+    BT.setDraft = JSON.parse(JSON.stringify(found));
+    document.getElementById('btSetName').value = BT.setDraft.name;
+    document.getElementById('btSetId').value = BT.setDraft.id;
+    drawSetPreview();
+    toast(`✓ "${found.name}" বেছে নেওয়া হয়েছে`);
+  };
+
+  function drawSetPreview() {
+    const cv = document.getElementById('btSetCanvas');
+    if (cv && BT.setDraft) window.BT_drawBackground(cv.getContext('2d'), cv.width, cv.height, BT.setDraft, 0);
+  }
+
+  function renderSetControls() {
+    const box = document.getElementById('btSetControls');
+    const st = BT.setDraft;
+    if (BT.setMode === 'gallery') {
+      box.innerHTML = `<div class="bt-grid-2" style="max-height:290px;overflow-y:auto;">${window.BT_READY_SETS.map((s) => `
+        <div class="bt-option-card ${st.id === s.id ? 'selected' : ''}" onclick="BT_pickGallerySet('${s.id}')" style="padding:6px;">
+          <canvas id="btGal_${s.id}" width="180" height="100" style="width:100%;height:68px;border-radius:8px;display:block;margin-bottom:4px;"></canvas>
+          <div style="font-size:11px;font-weight:800;">${s.name}</div>
+        </div>
+      `).join('')}</div>`;
+      setTimeout(() => {
+        window.BT_READY_SETS.forEach((s) => {
+          const cv = document.getElementById('btGal_' + s.id);
+          if (cv) window.BT_drawBackground(cv.getContext('2d'), cv.width, cv.height, s, 0);
+        });
+      }, 25);
+    } else {
+      const walls = ['#EAE3D2', '#BFD3CE', '#DCE6F2', '#E5EFE8', '#F2E7D8', '#312A54', '#2B3640', '#F5D0C5'];
+      const floors = [['wood', 'কাঠ'], ['tiles', 'টাইলস'], ['checkered', 'চেক টাইলস'], ['cement', 'সিমেন্ট'], ['grass', 'ঘাস'], ['road', 'রাস্তা']];
+      const times = [['day', '☀️ দিন'], ['evening', '🌇 সন্ধ্যা'], ['night', '🌙 রাত']];
+      const props = [['window', '🪟 জানালা'], ['clock', '🕒 ঘড়ি'], ['picture', '🖼️ ছবি'], ['bookshelf', '📚 বইয়ের তাক'], ['sofa', '🛋️ সোফা'], ['bed', '🛏️ খাট'], ['table', '🪑 টেবিল'], ['lamp', '💡 ল্যাম্প'], ['blackboard', '🏫 ব্ল্যাকবোর্ড'], ['computers', '💻 কম্পিউটার'], ['counter', '🏦 ব্যাংক কাউন্টার'], ['tea_stall', '☕ চায়ের দোকান']];
+      box.innerHTML = `
+        <div style="display:flex;gap:8px;margin-bottom:8px;">
+          <button type="button" class="bt-chip ${st.indoor ? 'selected' : ''}" onclick="BT_setSetField('indoor',true)">🏠 ঘরের ভেতর</button>
+          <button type="button" class="bt-chip ${!st.indoor ? 'selected' : ''}" onclick="BT_setSetField('indoor',false)">🌳 বাইরে</button>
+        </div>
+        <label class="bt-label">দেয়ালের রঙ</label>
+        <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;">${walls.map((w) => `<span class="bt-swatch ${st.wall === w ? 'selected' : ''}" style="background:${w};" onclick="BT_setSetField('wall','${w}')"></span>`).join('')}</div>
+        <label class="bt-label">মেঝে / মাটি</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">${floors.map(([id, lb]) => `<button type="button" class="bt-chip ${st.floor === id ? 'selected' : ''}" onclick="BT_setSetField('floor','${id}')">${lb}</button>`).join('')}</div>
+        <label class="bt-label">সময়</label>
+        <div style="display:flex;gap:6px;margin-bottom:10px;">${times.map(([id, lb]) => `<button type="button" class="bt-chip ${st.time === id ? 'selected' : ''}" onclick="BT_setSetField('time','${id}')">${lb}</button>`).join('')}</div>
+        <label class="bt-label">ঘরের জিনিস ও আসবাব (ট্যাপ করে বসান)</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">${props.map(([id, lb]) => `<button type="button" class="bt-chip ${(st.items || []).includes(id) ? 'selected' : ''}" onclick="BT_toggleSetItem('${id}')">${lb}</button>`).join('')}</div>`;
+    }
+  }
+
+  window.BT_saveSet = function () {
+    BT.setDraft.name = document.getElementById('btSetName')?.value.trim() || 'আমার সেট';
+    BT.setDraft.id = (document.getElementById('btSetId')?.value.trim() || 'set_' + Date.now()).replace(/\s+/g, '_');
+    const target = (BT.setReturnView === 'series' && BT.wizDraft) ? BT.wizDraft : activeSeries();
+    if (BT.setEditIdx >= 0) target.sets[BT.setEditIdx] = BT.setDraft;
+    else target.sets.push(BT.setDraft);
+    if (BT.setReturnView !== 'series') saveStore();
+    toast(`✓ "${BT.setDraft.name}" সেট সেভ হয়েছে!`);
+    BT_closeSetDesigner();
+  };
+
+  // ==================== EPISODE MAKER & AI WORKFLOW ====================
+  window.BT_openEpisodeMaker = function () {
+    const ser = activeSeries();
+    BT.epSelectedCast = ser.cast.slice(0, 3).map((c) => c.id);
+    BT.epSelectedSets = ser.sets.slice(0, 3).map((s) => s.id);
+    BT.epAspect = (PLATFORMS.find((p) => p.id === ser.platform) || PLATFORMS[0]).aspect;
+    document.getElementById('btEpHeaderTitle').textContent = `${ser.name} — নতুন পর্ব`;
+    renderEpisodeMakerChips();
+    BT_setEpAspect(BT.epAspect);
+    BT_showView('episode');
+  };
+
+  function renderEpisodeMakerChips() {
+    const ser = activeSeries();
+    document.getElementById('btEpCastChips').innerHTML = ser.cast.map((c) => `
+      <button type="button" class="bt-chip ${BT.epSelectedCast.includes(c.id) ? 'selected' : ''}" onclick="BT_toggleEpCast('${c.id}')">${c.name}</button>
+    `).join('');
+    document.getElementById('btEpSetChips').innerHTML = ser.sets.map((s) => `
+      <button type="button" class="bt-chip ${BT.epSelectedSets.includes(s.id) ? 'selected' : ''}" onclick="BT_toggleEpSet('${s.id}')">${s.name}</button>
+    `).join('');
+  }
+
+  window.BT_toggleEpCast = function (id) {
+    const i = BT.epSelectedCast.indexOf(id);
+    if (i >= 0) BT.epSelectedCast.splice(i, 1); else BT.epSelectedCast.push(id);
+    renderEpisodeMakerChips();
+  };
+
+  window.BT_toggleEpSet = function (id) {
+    const i = BT.epSelectedSets.indexOf(id);
+    if (i >= 0) BT.epSelectedSets.splice(i, 1); else BT.epSelectedSets.push(id);
+    renderEpisodeMakerChips();
+  };
+
+  window.BT_setEpAspect = function (asp) {
+    BT.epAspect = asp;
+    document.querySelectorAll('#btEpAspectRow [data-asp]').forEach((b) => b.classList.toggle('selected', b.dataset.asp === asp));
+  };
+
+  window.BT_generateInstantEpisode = function () {
+    const ser = activeSeries();
+    const idea = (document.getElementById('btEpIdea')?.value || '').trim() || ser.name || 'মজার কার্টুন গল্প';
+    const castIds = BT.epSelectedCast.length ? BT.epSelectedCast : ser.cast.slice(0, 2).map((c) => c.id);
+    const setIds = BT.epSelectedSets.length ? BT.epSelectedSets : ser.sets.slice(0, 3).map((s) => s.id);
+    const c1 = ser.cast.find((c) => c.id === castIds[0]) || ser.cast[0];
+    const c2 = ser.cast.find((c) => c.id === castIds[1]) || ser.cast[1] || c1;
+    const c3 = ser.cast.find((c) => c.id === castIds[2]) || ser.cast[2] || c2;
+
+    const ep = {
+      id: 'ep_' + Date.now(),
+      title: idea.slice(0, 42),
+      channel: ser.channelName,
+      aspect: BT.epAspect,
+      artStyle: ser.artStyle,
+      themeColor: ser.themeColor,
+      lesson: 'বুদ্ধি আর সততা থাকলে যেকোনো বিপদ জয় করা যায়!',
+      scenes: [
+        {
+          id: 's0', type: 'intro', dur: 3.2, bg: setIds[0] || 'mess',
+          title: ser.channelName, subtitle: idea.slice(0, 40),
+          actors: [{ ref: c1.id, x: 0.5, y: 0.88, action: 'wave', facing: 'right' }],
+          lines: [{ by: c1.id, text: `${ser.channelName}! আজকের পর্ব — ${idea.slice(0, 48)}` }],
+          sfx: 'ding'
+        },
+        {
+          id: 's1', dur: 6.5, bg: setIds[0] || 'mess',
+          meme_top: idea.slice(0, 46),
+          meme_bottom: 'কী ঘটতে যাচ্ছে দেখুন!',
+          actors: [
+            { ref: c1.id, x: 0.32, y: 0.88, action: 'phone', facing: 'right' },
+            { ref: c2.id, x: 0.70, y: 0.88, action: 'idle', facing: 'left' }
+          ],
+          lines: [
+            { by: c1.id, text: `আরে ${c2.name}, শোন! আজকে দারুণ একটা কাণ্ড ঘটেছে!` },
+            { by: c2.id, text: `কী হয়েছে ${c1.name}? তাড়াতাড়ি বল, নাহলে আবার ঝামেলায় পড়বি!` }
+          ],
+          fx: 'eye_pop', sfx: 'ring'
+        },
+        {
+          id: 's2', dur: 6.5, bg: setIds[1] || setIds[0] || 'bank',
+          meme_top: 'ঘটনার আসল মোড়!',
+          meme_bottom: 'চমকে উঠলো সবাই!',
+          actors: [
+            { ref: c1.id, x: 0.26, y: 0.88, action: 'walk', facing: 'right' },
+            { ref: c3.id, x: 0.55, y: 0.88, action: 'laugh', facing: 'left' },
+            { ref: c2.id, x: 0.80, y: 0.88, action: 'salute', facing: 'left' }
+          ],
+          lines: [
+            { by: c3.id, text: 'হা হা হা! আমাকে ধরা এত সহজ না!' },
+            { by: c2.id, text: 'চিন্তা করিস না, আসল বুদ্ধি এখন কাজে লাগাবো!' }
+          ],
+          fx: 'sweat', sfx: 'vine_boom'
+        },
+        {
+          id: 's3', dur: 5.5, bg: setIds[2] || setIds[0] || 'roof',
+          meme_top: 'শেষের শিক্ষা',
+          meme_bottom: 'পরের পর্বের জন্য ফলো দিন ❤️',
+          actors: [
+            { ref: c1.id, x: 0.38, y: 0.88, action: 'dance', facing: 'right' },
+            { ref: c2.id, x: 0.65, y: 0.88, action: 'wave', facing: 'left' }
+          ],
+          lines: [
+            { by: c1.id, text: 'যাক বাবা, এবার দারুণ একটা শিক্ষা হলো!' },
+            { by: c2.id, text: 'ভিডিও ভালো লাগলে লাইক ও সাবস্ক্রাইব করে রাখুন!' }
+          ],
+          fx: 'sparkles', sfx: 'boing'
+        }
+      ]
+    };
+
+    BT.store.projects.unshift(ep);
+    saveStore();
+    BT.editorEp = JSON.parse(JSON.stringify(ep));
+    BT.edSceneIdx = 0;
+    BT.playTime = 0;
+    BT.playing = false;
+    BT.autoVoice = !!document.getElementById('btEpAutoVoice')?.checked;
+    BT_showView('editor');
+    toast('🎬 কার্টুন পর্ব তৈরি! ▶ প্লে বাটন চাপুন');
+  };
+
+  function copyAndOpenAI(promptText, ai) {
+    try { navigator.clipboard.writeText(promptText); } catch {}
+    toast(`📋 প্রম্পট কপি হয়েছে! ${ai === 'gemini' ? 'Gemini' : 'Claude'}-এ পেস্ট করে উত্তর কপি করে আনুন`);
+    const url = ai === 'gemini' ? 'https://gemini.google.com/app' : 'https://claude.ai/new';
+    window.open(url, '_blank');
+  }
+
+  window.BT_sendSetupToAI = function (ai) {
+    const idea = (document.getElementById('btAiSetupIdea')?.value || '').trim() || BT.wizDraft?.name || 'বাংলা কার্টুন সিরিজ';
+    const prompt = `তুমি Barakah Toon (বারাকাহ টুন) সিরিজ ডিরেক্টর। নিচের আইডিয়া থেকে শুধু বিশুদ্ধ JSON দাও (কোনো ব্যাখ্যা ছাড়া):
+আইডিয়া: ${idea}
+JSON ফরম্যাট:
+{"barakahtoon_setup":1,"channel":{"name":"চ্যানেলের নাম"},"cast":[{"id":"c1","name":"নাম","role":"ভূমিকা","body":"boy|girl|man|woman|old_man","outfit":"shirt|panjabi|hoodie|police","shirtColor":"#2563EB","skin":"#C68642"}],"sets":[{"id":"mess","name":"সেটের নাম"}]}`;
+    copyAndOpenAI(prompt, ai);
+  };
+
+  window.BT_sendStoryToAI = function (ai) {
+    const ser = activeSeries();
+    const idea = (document.getElementById('btEpIdea')?.value || '').trim() || ser.name;
+    const castNames = ser.cast.map((c) => `${c.id} (${c.name})`).join(', ');
+    const setIds = ser.sets.map((s) => `${s.id} (${s.name})`).join(', ');
+    const prompt = `তুমি Barakah Toon (বারাকাহ টুন) স্টোরি ও ভিডিও ডিরেক্টর। নিচের গল্পের জন্য বিশুদ্ধ JSON দাও:
+চ্যানেল: ${ser.channelName} | মাপ: ${BT.epAspect} | গল্প: ${idea}
+চরিত্র: ${castNames}
+সেট: ${setIds}
+JSON ফরম্যাট:
+{"toon":"2.0","title":"পর্বের নাম","size":"${BT.epAspect}","lesson":"শিক্ষা","scenes":[{"id":"s1","bg":"${ser.sets[0]?.id || 'mess'}","dur":6,"meme_top":"উপরের মজার লেখা","meme_bottom":"নিচের লেখা","actors":[{"ref":"${ser.cast[0]?.id || 'ulta'}","x":0.35,"action":"phone"}],"lines":[{"by":"${ser.cast[0]?.id || 'ulta'}","text":"বিশুদ্ধ বাংলা সংলাপ"}],"fx":"eye_pop","sfx":"ring"}]}`;
+    copyAndOpenAI(prompt, ai);
+  };
+
+  window.BT_copySkillPrompt = function () {
+    const skill = `# Barakah Toon (বারাকাহ টুন) AI Director Skill
+সবসময় বিশুদ্ধ JSON আউটপুট দাও।
+১) সিরিজ সেটআপের জন্য: {"barakahtoon_setup":1,"channel":{"name":"..."},"cast":[...],"sets":[...]}
+২) কার্টুন ভিডিওর জন্য: {"toon":"2.0","title":"...","size":"4:5|9:16|16:9","lesson":"...","scenes":[{"id":"s1","bg":"mess|bank|teastall|thana|classroom|roof|village_home","dur":6,"meme_top":"...","meme_bottom":"...","actors":[{"ref":"ulta","x":0.35,"action":"idle|walk|wave|phone|laugh|dance|fall|salute|facepalm"}],"lines":[{"by":"ulta","text":"..."}],"fx":"eye_pop|sweat|sparkles|blush","sfx":"ring|ding|vine_boom|boing"}]}`;
+    try { navigator.clipboard.writeText(skill); } catch {}
+    toast('✓ Barakah Toon AI Skill কপি হয়েছে!');
+  };
+
+  // ==================== JSON IMPORT MODAL ====================
+  window.BT_openJsonModal = function () {
+    document.getElementById('btJsonInput').value = '';
+    document.getElementById('btJsonModal').classList.add('open');
+  };
+  window.BT_closeJsonModal = function () {
+    document.getElementById('btJsonModal').classList.remove('open');
+  };
+  window.BT_pasteClipboardToJson = async function () {
+    try {
+      const txt = await navigator.clipboard.readText();
+      document.getElementById('btJsonInput').value = txt;
+      toast('✓ পেস্ট হয়েছে!');
+    } catch { toast('ম্যানুয়ালি বক্সে চাপ দিয়ে Paste করুন'); }
+  };
+
+  window.BT_importJsonText = function () {
+    const raw = (document.getElementById('btJsonInput')?.value || '').trim();
+    if (!raw) return toast('আগে JSON পেস্ট করুন');
+    const m = raw.match(/\{[\s\S]*\}/);
+    if (!m) return toast('সঠিক JSON পাওয়া যায়নি');
+    let obj;
+    try { obj = JSON.parse(m[0]); } catch { return toast('JSON ফরম্যাটে ভুল আছে'); }
+
+    const ser = (BT.view === 'series' && BT.wizDraft) ? BT.wizDraft : activeSeries();
+
+    // Case 1: Series Setup JSON (banglatoon_setup or barakahtoon_setup)
+    if (obj.barakahtoon_setup || obj.banglatoon_setup) {
+      if (obj.channel?.name) ser.channelName = obj.channel.name;
+      if (Array.isArray(obj.cast) && obj.cast.length) {
+        ser.cast = obj.cast.map((c, i) => ({
+          id: c.id || ('c' + i), code: makeCode('BT'), name: c.name || ('চরিত্র ' + (i + 1)),
+          role: c.role || c.kind || 'চরিত্র', body: ['boy', 'girl', 'man', 'woman', 'old_man'].includes(c.body) ? c.body : 'boy',
+          build: 'normal', skin: c.skin || SKINS[i % SKINS.length], hair: c.hair || 'short', hairColor: '#1A1614',
+          glasses: c.look?.glasses || 'none', beard: false, outfit: c.outfit || 'shirt',
+          shirtColor: c.shirtColor || OUTFIT_COLORS[i % OUTFIT_COLORS.length], pantsColor: '#1E293B',
+          props: [], mood: 'happy', habits: [], skills: [], dialect: 'শুদ্ধ', pitch: 1, rate: 1
+        }));
+      }
+      if (Array.isArray(obj.sets) && obj.sets.length) {
+        ser.sets = obj.sets.map((s) => {
+          const match = window.BT_READY_SETS.find((r) => r.id === s.id) || window.BT_READY_SETS[0];
+          return Object.assign(JSON.parse(JSON.stringify(match)), { id: s.id || match.id, name: s.name || match.name });
+        });
+      }
+      if (BT.view !== 'series') saveStore();
+      BT_closeJsonModal();
+      if (BT.view === 'series') BT_wizardGo(3); else renderHome();
+      return toast(`✓ ${ser.cast.length} চরিত্র ও ${ser.sets.length} সেট যুক্ত হয়েছে!`);
+    }
+
+    // Case 2: Story Preview JSON (banglatoon-story / barakahtoon-story)
+    const story = obj['banglatoon-story'] || obj['barakahtoon-story'];
+    if (story && Array.isArray(story.scenes)) {
+      BT.pendingStory = story;
+      BT_closeJsonModal();
+      renderStoryPreview(story);
+      return BT_showView('story');
+    }
+
+    // Case 3: Full Video JSON (toon 2.0 or scenes array)
+    if (Array.isArray(obj.scenes) && obj.scenes.length) {
+      const ep = {
+        id: 'ep_' + Date.now(),
+        title: obj.title || 'নতুন কার্টুন পর্ব',
+        channel: ser.channelName,
+        aspect: obj.size || BT.epAspect || '4:5',
+        artStyle: ser.artStyle || 'chubby',
+        themeColor: ser.themeColor || '#EA6A32',
+        lesson: obj.lesson || '',
+        scenes: obj.scenes.map((s, idx) => ({
+          id: s.id || ('s' + (idx + 1)),
+          bg: s.bg || s.place || 'mess',
+          dur: Number(s.dur) || 6,
+          meme_top: s.meme_top || '',
+          meme_bottom: s.meme_bottom || '',
+          call: s.call ? { topRef: s.call.with || 'habul', topBg: s.call.bg || 'hideout', botRef: (s.actors?.[0]?.ref || ser.cast[0]?.id || 'ulta'), botBg: s.bg || 'mess' } : null,
+          actors: (Array.isArray(s.actors) && s.actors.length)
+            ? s.actors.map((a, ai) => ({
+                ref: a.ref || ser.cast[ai % ser.cast.length]?.id || 'ulta',
+                x: typeof a.x === 'number' ? (Math.abs(a.x) > 1 ? Math.min(0.85, Math.max(0.15, 0.5 + a.x / 900)) : a.x) : (0.3 + ai * 0.35),
+                y: 0.88,
+                action: a.action || (Array.isArray(a.timeline) && a.timeline[0]?.action) || 'idle',
+                facing: ai % 2 === 0 ? 'right' : 'left'
+              }))
+            : [{ ref: ser.cast[0]?.id || 'ulta', x: 0.5, y: 0.88, action: 'idle', facing: 'right' }],
+          lines: (Array.isArray(s.lines) ? s.lines : []).map((l) => typeof l === 'string' ? { by: ser.cast[0]?.id || 'ulta', text: l } : { by: l.by || ser.cast[0]?.id || 'ulta', text: l.text || l.say || '' }),
+          fx: Array.isArray(s.fx) ? (s.fx[0]?.fx || '') : (s.fx || ''),
+          sfx: Array.isArray(s.sfx) ? (s.sfx[0]?.sound || '') : (s.sfx || '')
+        }))
+      };
+      BT.store.projects.unshift(ep);
+      saveStore();
+      BT.editorEp = JSON.parse(JSON.stringify(ep));
+      BT.edSceneIdx = 0;
+      BT.playTime = 0;
+      BT.playing = false;
+      BT_closeJsonModal();
+      BT_showView('editor');
+      return toast('🎬 JSON থেকে পুরো কার্টুন তৈরি হয়ে গেছে!');
+    }
+    toast('এই JSON-এ scenes পাওয়া যায়নি');
+  };
+
+  function renderStoryPreview(story) {
+    const box = document.getElementById('btStoryPreviewBody');
+    box.innerHTML = `<div class="bt-card"><h3 style="font-size:17px;font-weight:800;margin:0 0 4px;">${story.title || 'গল্প'}</h3><p style="font-size:12px;color:var(--bt-muted);margin:0;">${story.logline || ''}</p></div>`
+      + (story.scenes || []).map((s, i) => `<div class="bt-card">
+          <div style="font-size:13px;font-weight:800;color:var(--bt-primary);margin-bottom:4px;">${i + 1}. ${s.place || 'দৃশ্য'}</div>
+          <p style="font-size:12px;margin:0 0 6px;">${s.what || ''}</p>
+          <div style="background:var(--bt-bg);padding:8px;border-radius:10px;font-size:12px;">${(s.lines || []).join('<br>')}</div>
+        </div>`).join('');
+  }
+
+  window.BT_buildVideoFromStory = function () {
+    const st = BT.pendingStory;
+    if (!st) return;
+    const ser = activeSeries();
+    const ep = {
+      id: 'ep_' + Date.now(), title: st.title || 'নতুন পর্ব', channel: ser.channelName, aspect: BT.epAspect, artStyle: ser.artStyle, themeColor: ser.themeColor, lesson: st.lesson || '',
+      scenes: (st.scenes || []).map((s, i) => ({
+        id: 's' + (i + 1), bg: s.place || 'mess', dur: 6.5, meme_top: (s.what || '').slice(0, 44), meme_bottom: '',
+        actors: (s.who || [ser.cast[0]?.name]).slice(0, 3).map((nm, ai) => {
+          const found = ser.cast.find((c) => c.name === nm || c.id === nm) || ser.cast[ai % ser.cast.length];
+          return { ref: found.id, x: 0.28 + ai * 0.24, y: 0.88, action: ai === 0 ? 'phone' : 'idle', facing: ai === 0 ? 'right' : 'left' };
+        }),
+        lines: (s.lines || []).map((ln) => {
+          const parts = String(ln).split(':');
+          const sp = parts.length > 1 ? parts[0].trim() : '';
+          const txt = parts.length > 1 ? parts.slice(1).join(':').trim() : String(ln);
+          const found = ser.cast.find((c) => c.name === sp) || ser.cast[0];
+          return { by: found.id, text: txt };
+        }),
+        fx: s.feel === 'funny' ? 'eye_pop' : (s.feel === 'tense' ? 'sweat' : 'sparkles'),
+        sfx: i === 0 ? 'ring' : 'ding'
+      }))
+    };
+    BT.store.projects.unshift(ep);
+    saveStore();
+    BT.editorEp = ep;
+    BT.edSceneIdx = 0;
+    BT.playTime = 0;
+    BT.playing = false;
+    BT_showView('editor');
+    toast('🎬 গল্প থেকে ভিডিও তৈরি হয়েছে!');
+  };
+
+  window.BT_sendVideoPromptFromStory = function (ai) {
+    if (!BT.pendingStory) return;
+    const prompt = `নিচের গল্প থেকে Barakah Toon ভিডিও JSON ("toon":"2.0") বানাও:\n${JSON.stringify(BT.pendingStory)}`;
+    copyAndOpenAI(prompt, ai);
+  };
+
+  // ==================== 6-TAB MOBILE CARTOON EDITOR ====================
+  function totalEpDuration() {
+    if (!BT.editorEp) return 1;
+    return Math.max(1, BT.editorEp.scenes.reduce((a, s) => a + (Number(s.dur) || 5), 0));
+  }
+
+  function getSceneAtTime(t) {
+    let acc = 0;
+    const scs = BT.editorEp.scenes;
+    for (let i = 0; i < scs.length; i++) {
+      const d = Number(scs[i].dur) || 5;
+      if (t < acc + d || i === scs.length - 1) return { idx: i, scene: scs[i], localT: Math.max(0, t - acc), dur: d };
+      acc += d;
+    }
+    return { idx: 0, scene: scs[0], localT: 0, dur: 5 };
+  }
+
+  function renderEditorUI() {
+    if (!BT.editorEp) return;
+    const cv = document.getElementById('btEdCanvas');
+    const asp = BT.editorEp.aspect || '4:5';
+    if (asp === '16:9') { cv.width = 640; cv.height = 360; }
+    else if (asp === '9:16') { cv.width = 405; cv.height = 720; }
+    else if (asp === '1:1') { cv.width = 540; cv.height = 540; }
+    else { cv.width = 540; cv.height = 675; }
+
+    document.getElementById('btEdTitle').textContent = BT.editorEp.title || 'কার্টুন পর্ব';
+    document.getElementById('btEdPlayBtn').textContent = BT.playing ? '❚❚' : '▶';
+    renderSceneStrip();
+    BT_switchEdTab(BT.edTab);
+  }
+
+  function renderSceneStrip() {
+    const strip = document.getElementById('btEdSceneStrip');
+    if (!strip || !BT.editorEp) return;
+    const ser = activeSeries();
+    strip.innerHTML = BT.editorEp.scenes.map((s, i) => `
+      <div class="bt-scene-thumb ${i === BT.edSceneIdx ? 'active' : ''}" onclick="BT_jumpToScene(${i})">
+        <canvas id="btThumb_${i}" width="120" height="80" style="width:100%;height:50px;display:block;"></canvas>
+        <div style="font-size:10px;font-weight:800;padding:2px 4px;text-align:center;">স${i + 1} (${s.dur || 5}s)</div>
+      </div>
+    `).join('') + `<button type="button" onclick="BT_addEditorScene()" style="flex-shrink:0;width:62px;border-radius:10px;border:1.5px dashed var(--bt-primary);background:var(--bt-card-alt);color:var(--bt-primary);font-size:20px;font-weight:800;cursor:pointer;">+</button>`;
+    setTimeout(() => {
+      BT.editorEp.scenes.forEach((s, i) => {
+        const cv = document.getElementById('btThumb_' + i);
+        if (!cv) return;
+        const st = ser.sets.find((x) => x.id === s.bg) || window.BT_READY_SETS.find((x) => x.id === s.bg) || window.BT_READY_SETS[0];
+        window.BT_drawBackground(cv.getContext('2d'), cv.width, cv.height, st, 0);
+      });
+    }, 20);
+  }
+
+  window.BT_jumpToScene = function (idx) {
+    let acc = 0;
+    for (let i = 0; i < idx; i++) acc += Number(BT.editorEp.scenes[i].dur) || 5;
+    BT.edSceneIdx = idx;
+    BT.playTime = acc;
+    BT.lastSpokenKey = '';
+    renderSceneStrip();
+    BT_switchEdTab(BT.edTab);
+  };
+
+  window.BT_addEditorScene = function () {
+    const ser = activeSeries();
+    BT.editorEp.scenes.push({
+      id: 's' + (BT.editorEp.scenes.length + 1), bg: ser.sets[0]?.id || 'mess', dur: 5,
+      meme_top: '', meme_bottom: '',
+      actors: [{ ref: ser.cast[0]?.id || 'ulta', x: 0.5, y: 0.88, action: 'idle', facing: 'right' }],
+      lines: [{ by: ser.cast[0]?.id || 'ulta', text: 'নতুন সিনের সংলাপ এখানে লিখুন' }],
+      fx: '', sfx: 'ding'
+    });
+    BT_jumpToScene(BT.editorEp.scenes.length - 1);
+    toast('+ নতুন সিন যোগ হয়েছে');
+  };
+
+  window.BT_togglePlay = function () {
+    BT.playing = !BT.playing;
+    document.getElementById('btEdPlayBtn').textContent = BT.playing ? '❚❚' : '▶';
+    if (!BT.playing) {
+      cancelSpeech();
+    } else {
+      if (BT.playTime >= totalEpDuration() - 0.1) BT.playTime = 0;
+      BT.lastSpokenKey = '';
+      if (BT.voiceAudioUrl) {
+        BT.voiceAudioEl.currentTime = BT.playTime;
+        BT.voiceAudioEl.play().catch(() => {});
+      }
+      if (BT.musicAudioUrl) {
+        BT.musicAudioEl.loop = true;
+        BT.musicAudioEl.play().catch(() => {});
+      }
+    }
+  };
+
+  window.BT_scrubTo = function (val) {
+    BT.playTime = (Number(val) / 1000) * totalEpDuration();
+    BT.edSceneIdx = getSceneAtTime(BT.playTime).idx;
+    BT.lastSpokenKey = '';
+    if (BT.voiceAudioUrl && BT.playing) BT.voiceAudioEl.currentTime = BT.playTime;
+  };
+
+  window.BT_stopAndLeaveEditor = function () {
+    BT.playing = false;
+    cancelSpeech();
+    BT_showView('home');
+  };
+
+  window.BT_switchEdTab = function (tab) {
+    BT.edTab = tab;
+    const order = ['scenes', 'voice', 'bg', 'text', 'music', 'actors'];
+    document.querySelectorAll('#btEdTabs .bt-tab-btn').forEach((b, i) => b.classList.toggle('active', order[i] === tab));
+    const panel = document.getElementById('btEdTabPanel');
+    const sc = BT.editorEp?.scenes[BT.edSceneIdx];
+    if (!sc || !panel) return;
+    const ser = activeSeries();
+
+    if (tab === 'scenes') {
+      panel.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <strong style="font-size:13px;">সিন ${BT.edSceneIdx + 1} — সময় ও সংলাপ</strong>
+          <input type="number" min="2" max="20" value="${sc.dur || 5}" onchange="BT_updateSceneField('dur', Number(this.value))" class="bt-input" style="width:74px;padding:5px 8px;font-size:12px;" />
+        </div>
+        ${(sc.lines || []).map((ln, li) => `
+          <div style="margin-bottom:8px;background:var(--bt-bg);padding:8px;border-radius:10px;border:1px solid var(--bt-border);">
+            <div style="display:flex;gap:6px;margin-bottom:5px;">
+              <select class="bt-select" style="padding:5px;font-size:12px;" onchange="BT_updateLine(${li},'by',this.value)">
+                ${ser.cast.map((c) => `<option value="${c.id}" ${ln.by === c.id ? 'selected' : ''}>${c.name}</option>`).join('')}
+              </select>
+              <button type="button" class="bt-icon-btn" onclick="BT_delLine(${li})">🗑️</button>
+            </div>
+            <input class="bt-input" style="padding:7px;font-size:12px;" value="${String(ln.text || '').replace(/"/g, '&quot;')}" oninput="BT_updateLine(${li},'text',this.value)" />
+          </div>
+        `).join('')}
+        <button type="button" class="bt-btn-soft" onclick="BT_addLine()">+ নতুন সংলাপ যোগ করুন</button>`;
+    } else if (tab === 'voice') {
+      panel.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <span style="font-size:13px;font-weight:700;">🔊 অটো বাংলা ভয়েস (ফ্রি)</span>
+          <input type="checkbox" ${BT.autoVoice ? 'checked' : ''} onchange="BT_setAutoVoice(this.checked)" style="width:20px;height:20px;accent-color:var(--bt-primary);" />
+        </div>
+        <div class="bt-grid-2" style="margin-bottom:8px;">
+          <button type="button" id="btMicBtn" class="bt-btn-primary" style="font-size:12px;" onclick="BT_toggleMicRecord()">🔴 নিজের ভয়েস রেকর্ড</button>
+          <label class="bt-btn-soft" style="font-size:12px;cursor:pointer;">📁 MP3/WAV আপলোড<input type="file" accept="audio/*" style="display:none;" onchange="BT_uploadVoiceFile(this)" /></label>
+        </div>
+        <div style="font-size:11px;color:var(--bt-muted);">${BT.voiceAudioUrl ? '✓ আসল ভয়েস অডিও যুক্ত আছে (রোবটিক ভয়েস বন্ধ থাকবে!)' : 'নিজের গলায় রেকর্ড বা Gemini রিয়েলিস্টিক অডিও দিলে রোবটিক ভয়েস একা বন্ধ হয়ে যাবে।'}</div>`;
+    } else if (tab === 'bg') {
+      const allSets = [...ser.sets, ...window.BT_READY_SETS.filter((r) => !ser.sets.some((x) => x.id === r.id))];
+      panel.innerHTML = `
+        <label class="bt-label">সিনের ব্যাকগ্রাউন্ড বদলান</label>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          ${allSets.map((s) => `<button type="button" class="bt-chip ${sc.bg === s.id ? 'selected' : ''}" onclick="BT_updateSceneField('bg','${s.id}')">${s.name}</button>`).join('')}
+        </div>
+        <label class="bt-btn-soft" style="cursor:pointer;">🖼️ নিজের গ্যালারি থেকে ছবি বসান<input type="file" accept="image/*" style="display:none;" onchange="BT_uploadSceneBgImg(this)" /></label>`;
+    } else if (tab === 'text') {
+      panel.innerHTML = `
+        <div style="margin-bottom:8px;"><label class="bt-label">উপরের বোল্ড লেখা (Meme Top)</label><input class="bt-input" value="${String(sc.meme_top || '').replace(/"/g, '&quot;')}" oninput="BT_updateSceneField('meme_top',this.value)" /></div>
+        <div style="margin-bottom:8px;"><label class="bt-label">নিচের বোল্ড লেখা (Meme Bottom)</label><input class="bt-input" value="${String(sc.meme_bottom || '').replace(/"/g, '&quot;')}" oninput="BT_updateSceneField('meme_bottom',this.value)" /></div>
+        <div><label class="bt-label">কমিক ইফেক্ট (FX)</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">${[['', 'নেই'], ['eye_pop', '😳 Eye Pop'], ['sweat', '💦 ঘাম'], ['sparkles', '✨ চমক'], ['blush', '😊 লজ্জা']].map(([id, lb]) => `<button type="button" class="bt-chip ${sc.fx === id ? 'selected' : ''}" onclick="BT_updateSceneField('fx','${id}')">${lb}</button>`).join('')}</div>
+        </div>`;
+    } else if (tab === 'music') {
+      panel.innerHTML = `
+        <label class="bt-label">ব্যাকগ্রাউন্ড মিউজিক (MP3/WAV)</label>
+        <label class="bt-btn-soft" style="cursor:pointer;margin-bottom:8px;">🎵 মিউজিক ফাইল বাছুন<input type="file" accept="audio/*" style="display:none;" onchange="BT_uploadMusicFile(this)" /></label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${[['ring', '📞 রিংটোন'], ['ding', '🔔 ডিং'], ['vine_boom', '💥 বুম'], ['boing', '🎈 বয়িং']].map(([id, lb]) => `<button type="button" class="bt-chip ${sc.sfx === id ? 'selected' : ''}" onclick="BT_updateSceneField('sfx','${id}');window.BT_playSfx('${id}')">${lb}</button>`).join('')}
+        </div>`;
+    } else if (tab === 'actors') {
+      const actions = [['idle', 'দাঁড়ানো'], ['walk', 'হাঁটা'], ['wave', 'হাত নাড়া'], ['phone', 'ফোন'], ['laugh', 'হাসি'], ['dance', 'নাচ'], ['salute', 'স্যালুট'], ['facepalm', 'কপালে হাত'], ['fall', 'পড়ে যাওয়া']];
+      panel.innerHTML = (sc.actors || []).map((a, ai) => {
+        const ch = ser.cast.find((c) => c.id === a.ref) || ser.cast[0];
+        return `<div style="background:var(--bt-bg);padding:8px;border-radius:10px;border:1px solid var(--bt-border);margin-bottom:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <strong style="font-size:12px;">${ch?.name || a.ref}</strong>
+            <select class="bt-select" style="width:125px;padding:4px 6px;font-size:11px;" onchange="BT_updateActor(${ai},'action',this.value)">
+              ${actions.map(([id, lb]) => `<option value="${id}" ${a.action === id ? 'selected' : ''}>${lb}</option>`).join('')}
+            </select>
+          </div>
+          <div style="font-size:10px;color:var(--bt-muted);">ক্যানভাসে আঙুল দিয়ে টেনে অবস্থান বদলাতে পারবেন</div>
+        </div>`;
+      }).join('') + `<button type="button" class="bt-btn-soft" onclick="BT_addActorToScene()">+ এই সিনে আরেকজন চরিত্র দিন</button>`;
+    }
+  };
+
+  window.BT_updateSceneField = function (k, v) {
+    const sc = BT.editorEp?.scenes[BT.edSceneIdx];
+    if (!sc) return;
+    sc[k] = v;
+    if (k === 'bg' || k === 'dur') renderSceneStrip();
+    if (k === 'bg' || k === 'fx' || k === 'sfx') BT_switchEdTab(BT.edTab);
+  };
+  window.BT_updateLine = function (li, k, v) {
+    const sc = BT.editorEp?.scenes[BT.edSceneIdx];
+    if (sc && sc.lines[li]) sc.lines[li][k] = v;
+  };
+  window.BT_addLine = function () {
+    const sc = BT.editorEp?.scenes[BT.edSceneIdx];
+    if (!sc) return;
+    sc.lines = sc.lines || [];
+    sc.lines.push({ by: activeSeries().cast[0]?.id || 'ulta', text: 'নতুন সংলাপ' });
+    BT_switchEdTab('scenes');
+  };
+  window.BT_delLine = function (li) {
+    const sc = BT.editorEp?.scenes[BT.edSceneIdx];
+    if (sc) { sc.lines.splice(li, 1); BT_switchEdTab('scenes'); }
+  };
+  window.BT_updateActor = function (ai, k, v) {
+    const sc = BT.editorEp?.scenes[BT.edSceneIdx];
+    if (sc && sc.actors[ai]) sc.actors[ai][k] = v;
+  };
+  window.BT_addActorToScene = function () {
+    const sc = BT.editorEp?.scenes[BT.edSceneIdx];
+    const ser = activeSeries();
+    if (!sc) return;
+    const next = ser.cast[sc.actors.length % ser.cast.length];
+    sc.actors.push({ ref: next.id, x: 0.5, y: 0.88, action: 'idle', facing: 'left' });
+    BT_switchEdTab('actors');
+  };
+  window.BT_setAutoVoice = function (on) {
+    BT.autoVoice = !!on;
+    if (!on) cancelSpeech();
+  };
+  window.BT_uploadVoiceFile = function (inp) {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    if (BT.voiceAudioUrl) URL.revokeObjectURL(BT.voiceAudioUrl);
+    BT.voiceAudioUrl = URL.createObjectURL(f);
+    BT.voiceAudioEl.src = BT.voiceAudioUrl;
+    BT_switchEdTab('voice');
+    toast('✓ আসল ভয়েস যুক্ত হয়েছে — রোবটিক ভয়েস বন্ধ!');
+  };
+  window.BT_uploadMusicFile = function (inp) {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    if (BT.musicAudioUrl) URL.revokeObjectURL(BT.musicAudioUrl);
+    BT.musicAudioUrl = URL.createObjectURL(f);
+    BT.musicAudioEl.src = BT.musicAudioUrl;
+    BT.musicAudioEl.volume = 0.25;
+    toast('🎵 ব্যাকগ্রাউন্ড মিউজিক যুক্ত হয়েছে!');
+  };
+  window.BT_uploadSceneBgImg = function (inp) {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    const img = new Image();
+    img.onload = () => {
+      BT.customBgImages[BT.edSceneIdx] = img;
+      toast('🖼️ কাস্টম ব্যাকগ্রাউন্ড ছবি বসেছে!');
+    };
+    img.src = URL.createObjectURL(f);
+  };
+  window.BT_toggleMicRecord = async function () {
+    const btn = document.getElementById('btMicBtn');
+    if (BT.mediaRecorder && BT.mediaRecorder.state === 'recording') {
+      BT.mediaRecorder.stop();
+      if (btn) btn.textContent = '🔴 নিজের ভয়েস রেকর্ড';
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      BT.micChunks = [];
+      BT.mediaRecorder = new MediaRecorder(stream);
+      BT.mediaRecorder.ondataavailable = (e) => { if (e.data.size) BT.micChunks.push(e.data); };
+      BT.mediaRecorder.onstop = () => {
+        stream.getTracks().forEach((tr) => tr.stop());
+        const blob = new Blob(BT.micChunks, { type: 'audio/webm' });
+        if (BT.voiceAudioUrl) URL.revokeObjectURL(BT.voiceAudioUrl);
+        BT.voiceAudioUrl = URL.createObjectURL(blob);
+        BT.voiceAudioEl.src = BT.voiceAudioUrl;
+        BT_switchEdTab('voice');
+        toast('✓ ভয়েস রেকর্ড সম্পন্ন!');
+      };
+      BT.mediaRecorder.start();
+      if (btn) btn.textContent = '⏹ রেকর্ড থামান';
+    } catch { toast('মাইক্রোফোন পারমিশন দিন'); }
+  };
+
+  // ==================== DRAG CHARACTER ON EDITOR CANVAS ====================
+  function bindCanvasDrag() {
+    const cv = document.getElementById('btEdCanvas');
+    if (!cv || cv.dataset.btDrag) return;
+    cv.dataset.btDrag = '1';
+    const getPos = (e) => {
+      const r = cv.getBoundingClientRect();
+      const pt = e.touches ? e.touches[0] : e;
+      return { nx: (pt.clientX - r.left) / r.width, ny: (pt.clientY - r.top) / r.height };
+    };
+    const onDown = (e) => {
+      const sc = BT.editorEp?.scenes[BT.edSceneIdx];
+      if (!sc || !sc.actors) return;
+      const { nx } = getPos(e);
+      let best = -1, dist = 0.16;
+      sc.actors.forEach((a, i) => {
+        const d = Math.abs((a.x || 0.5) - nx);
+        if (d < dist) { dist = d; best = i; }
+      });
+      BT.draggingActorIdx = best;
+    };
+    const onMove = (e) => {
+      if (BT.draggingActorIdx < 0) return;
+      const sc = BT.editorEp?.scenes[BT.edSceneIdx];
+      if (!sc || !sc.actors[BT.draggingActorIdx]) return;
+      const { nx } = getPos(e);
+      sc.actors[BT.draggingActorIdx].x = Math.min(0.9, Math.max(0.1, nx));
+    };
+    const onUp = () => { BT.draggingActorIdx = -1; };
+    cv.addEventListener('mousedown', onDown);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
+    cv.addEventListener('touchstart', onDown, { passive: true });
+    cv.addEventListener('touchmove', onMove, { passive: true });
+    cv.addEventListener('touchend', onUp);
+  }
+
+  // ==================== MAIN ANIMATION LOOP ====================
+  function drawEditorFrame(nowSec) {
+    const cv = document.getElementById('btEdCanvas');
+    if (!cv || !BT.editorEp) return;
+    const ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const ser = activeSeries();
+    const { idx, scene, localT, dur } = getSceneAtTime(BT.playTime);
+
+    if (idx !== BT.edSceneIdx) {
+      BT.edSceneIdx = idx;
+      document.querySelectorAll('#btEdSceneStrip .bt-scene-thumb').forEach((el, i) => el.classList.toggle('active', i === idx));
+    }
+
+    // Current dialogue line based on localT
+    const lines = scene.lines || [];
+    const lineIdx = lines.length ? Math.min(lines.length - 1, Math.floor((localT / Math.max(0.5, dur)) * lines.length)) : -1;
+    const activeLine = lineIdx >= 0 ? lines[lineIdx] : null;
+
+    // Trigger Auto-Voice ONLY when playing & no custom voiceAudioUrl
+    if (BT.playing && activeLine) {
+      const key = `${idx}_${lineIdx}`;
+      if (BT.lastSpokenKey !== key) {
+        BT.lastSpokenKey = key;
+        if (lineIdx === 0 && scene.sfx) window.BT_playSfx(scene.sfx);
+        if (BT.autoVoice && !BT.voiceAudioUrl && 'speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const ch = ser.cast.find((c) => c.id === activeLine.by) || ser.cast[0];
+            const u = new SpeechSynthesisUtterance(activeLine.text);
+            u.lang = 'bn-BD';
+            u.pitch = Number(ch?.pitch) || 1;
+            u.rate = Number(ch?.rate) || 1;
+            window.speechSynthesis.speak(u);
+          } catch {}
+        }
+      }
+    }
+
+    // 1. INTRO SUNBURST SCENE
+    if (scene.type === 'intro') {
+      ctx.fillStyle = BT.editorEp.themeColor || '#EA6A32';
+      ctx.fillRect(0, 0, W, H);
+      ctx.save();
+      ctx.translate(W / 2, H / 2);
+      ctx.rotate(nowSec * 0.25);
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      for (let i = 0; i < 12; i++) {
+        ctx.rotate(Math.PI / 6);
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-28, -H); ctx.lineTo(28, -H); ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+      const ch = ser.cast.find((c) => c.id === scene.actors?.[0]?.ref) || ser.cast[0];
+      if (ch) window.BT_drawCharacter(ctx, ch, { x: W / 2, y: H * 0.82, scale: Math.min(W, H) / 300, t: nowSec, action: 'wave', speaking: BT.playing, artStyle: BT.editorEp.artStyle });
+      // Intro Title
+      ctx.textAlign = 'center';
+      ctx.font = `900 ${Math.round(W * 0.08)}px sans-serif`;
+      ctx.lineWidth = 6; ctx.strokeStyle = '#1E1B18'; ctx.fillStyle = '#FFFFFF';
+      ctx.strokeText(scene.title || ser.channelName, W / 2, H * 0.19);
+      ctx.fillText(scene.title || ser.channelName, W / 2, H * 0.19);
+      ctx.font = `800 ${Math.round(W * 0.052)}px sans-serif`;
+      ctx.fillStyle = '#FEF08A';
+      ctx.strokeText(scene.subtitle || BT.editorEp.title, W / 2, H * 0.28);
+      ctx.fillText(scene.subtitle || BT.editorEp.title, W / 2, H * 0.28);
+      ctx.textAlign = 'left';
+    }
+    // 2. SPLIT-SCREEN PHONE CALL SCENE
+    else if (scene.call) {
+      const half = Math.round(H / 2);
+      const topSet = ser.sets.find((s) => s.id === scene.call.topBg) || window.BT_READY_SETS.find((s) => s.id === scene.call.topBg) || window.BT_READY_SETS[3];
+      const botSet = ser.sets.find((s) => s.id === scene.call.botBg) || window.BT_READY_SETS.find((s) => s.id === scene.call.botBg) || window.BT_READY_SETS[0];
+      const topCh = ser.cast.find((c) => c.id === scene.call.topRef) || ser.cast[2] || ser.cast[0];
+      const botCh = ser.cast.find((c) => c.id === scene.call.botRef) || ser.cast[0];
+
+      // Top half
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, half); ctx.clip();
+      window.BT_drawBackground(ctx, W, half, topSet, nowSec);
+      window.BT_drawCharacter(ctx, topCh, { x: W * 0.5, y: half * 0.94, scale: Math.min(W, half) / 210, t: nowSec, action: 'phone', speaking: BT.playing && activeLine?.by === topCh.id, artStyle: BT.editorEp.artStyle });
+      ctx.restore();
+
+      // Bottom half
+      ctx.save(); ctx.translate(0, half); ctx.beginPath(); ctx.rect(0, 0, W, H - half); ctx.clip();
+      window.BT_drawBackground(ctx, W, H - half, botSet, nowSec);
+      window.BT_drawCharacter(ctx, botCh, { x: W * 0.5, y: (H - half) * 0.94, scale: Math.min(W, half) / 210, t: nowSec, action: 'phone', speaking: BT.playing && activeLine?.by === botCh.id, fx: scene.fx, artStyle: BT.editorEp.artStyle });
+      ctx.restore();
+
+      // Divider + green call icon
+      ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, half - 3, W, 6);
+      ctx.fillStyle = '#16A34A'; ctx.beginPath(); ctx.arc(W / 2, half, 20, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FFFFFF'; ctx.font = 'bold 18px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('📞', W / 2, half + 6); ctx.textAlign = 'left';
+    }
+    // 3. STANDARD CARTOON SCENE
+    else {
+      if (BT.customBgImages[idx]) {
+        ctx.drawImage(BT.customBgImages[idx], 0, 0, W, H);
+      } else {
+        const st = ser.sets.find((s) => s.id === scene.bg) || window.BT_READY_SETS.find((s) => s.id === scene.bg) || window.BT_READY_SETS[0];
+        window.BT_drawBackground(ctx, W, H, st, nowSec);
+      }
+      const scScale = Math.min(W, H) / 340;
+      (scene.actors || []).forEach((a) => {
+        const ch = ser.cast.find((c) => c.id === a.ref) || ser.cast[0];
+        if (!ch) return;
+        const speaking = BT.playing && activeLine && activeLine.by === ch.id;
+        window.BT_drawCharacter(ctx, ch, {
+          x: (a.x || 0.5) * W, y: (a.y || 0.88) * H, scale: scScale, t: nowSec,
+          action: a.action || 'idle', facing: a.facing || 'right',
+          speaking, fx: scene.fx, artStyle: BT.editorEp.artStyle
+        });
+      });
+    }
+
+    // Meme Top & Bottom Captions
+    ctx.textAlign = 'center';
+    if (scene.meme_top) {
+      ctx.font = `900 ${Math.round(W * 0.056)}px sans-serif`;
+      ctx.lineWidth = 5; ctx.strokeStyle = '#0F172A'; ctx.fillStyle = '#FFFFFF';
+      ctx.strokeText(scene.meme_top.slice(0, 44), W / 2, H * 0.1);
+      ctx.fillText(scene.meme_top.slice(0, 44), W / 2, H * 0.1);
+    }
+    if (scene.meme_bottom && localT > dur * 0.35) {
+      ctx.font = `900 ${Math.round(W * 0.058)}px sans-serif`;
+      ctx.lineWidth = 5; ctx.strokeStyle = '#0F172A'; ctx.fillStyle = '#FEF08A';
+      ctx.strokeText(scene.meme_bottom.slice(0, 40), W / 2, H * 0.94);
+      ctx.fillText(scene.meme_bottom.slice(0, 40), W / 2, H * 0.94);
+    }
+
+    // Speech Dialogue Card
+    if (activeLine && scene.type !== 'intro') {
+      const spCh = ser.cast.find((c) => c.id === activeLine.by);
+      const bx = W * 0.08, bw = W * 0.84, bh = 62, by = H * 0.72;
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.strokeStyle = '#0D6E48';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 12); ctx.fill(); ctx.stroke();
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0D6E48';
+      ctx.font = `800 ${Math.round(W * 0.032)}px sans-serif`;
+      ctx.fillText('● ' + (spCh?.name || activeLine.by || 'সংলাপ'), bx + 12, by + 20);
+      ctx.fillStyle = '#111827';
+      ctx.font = `700 ${Math.round(W * 0.036)}px sans-serif`;
+      ctx.fillText(String(activeLine.text || '').slice(0, 52), bx + 12, by + 44);
+    }
+    ctx.textAlign = 'left';
+
+    // Update scrub bar & time
+    const tot = totalEpDuration();
+    const scEl = document.getElementById('btEdScrub');
+    if (scEl) scEl.value = Math.round((BT.playTime / tot) * 1000);
+    const tEl = document.getElementById('btEdTimeLabel');
+    if (tEl) tEl.textContent = `${fmtTime(BT.playTime)}/${fmtTime(tot)}`;
+  }
+
+  function startRaf() {
+    if (BT.rafId) return;
+    BT.lastFrameTs = performance.now();
+    const loop = (ts) => {
+      const dt = Math.min(0.1, (ts - BT.lastFrameTs) / 1000);
+      BT.lastFrameTs = ts;
+      const nowSec = ts / 1000;
+
+      if (BT.view === 'char' && BT.charDraft) {
+        const cv = document.getElementById('btCharCanvas');
+        if (cv) {
+          const ctx = cv.getContext('2d');
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          window.BT_drawCharacter(ctx, BT.charDraft, {
+            x: cv.width / 2, y: cv.height - 28, scale: 1.45, t: nowSec,
+            action: BT.charPose === 'talk' ? 'idle' : BT.charPose,
+            speaking: BT.charPose === 'talk',
+            artStyle: activeSeries()?.artStyle || 'chubby'
+          });
+        }
+      } else if (BT.view === 'editor' && BT.editorEp) {
+        bindCanvasDrag();
+        if (BT.playing) {
+          BT.playTime += dt;
+          if (BT.playTime >= totalEpDuration()) {
+            BT.playTime = 0;
+            BT.playing = false;
+            cancelSpeech();
+            const btn = document.getElementById('btEdPlayBtn');
+            if (btn) btn.textContent = '▶';
+          }
+        }
+        drawEditorFrame(nowSec);
+      }
+      BT.rafId = requestAnimationFrame(loop);
+    };
+    BT.rafId = requestAnimationFrame(loop);
+  }
+
+  // ==================== EXPORT & YOUTUBE/FB SEO PACK ====================
+  window.BT_openExportModal = function () {
+    if (!BT.editorEp) return;
+    BT.playing = false;
+    cancelSpeech();
+    const ep = BT.editorEp;
+    let acc = 0;
+    const chapters = ep.scenes.map((s, i) => {
+      const line = `${fmtTime(acc)} — সিন ${i + 1}: ${s.meme_top || s.subtitle || s.bg}`;
+      acc += Number(s.dur) || 5;
+      return line;
+    }).join('\n');
+    const seo = `🎬 টাইটেল:\n${ep.title} | ${ep.channel} | বাংলা কার্টুন\n\n📝 ডেসক্রিপশন:\n${ep.lesson || 'মজার ও শিক্ষণীয় বাংলা কার্টুন গল্প!'}\n\n${chapters}\n\n#বাংলাকার্টুন #BarakahToon #বারাকাহটুন #BanglaCartoon #কমেডি`;
+    document.getElementById('btSeoBox').textContent = seo;
+    document.getElementById('btExportModal').classList.add('open');
+  };
+
+  window.BT_closeExportModal = function () {
+    document.getElementById('btExportModal').classList.remove('open');
+  };
+
+  window.BT_copySeoPack = function () {
+    const txt = document.getElementById('btSeoBox')?.textContent || '';
+    try { navigator.clipboard.writeText(txt); } catch {}
+    toast('✓ টাইটেল + ডেসক্রিপশন + হ্যাশট্যাগ কপি হয়েছে!');
+  };
+
+  window.BT_exportVideo = function () {
+    const cv = document.getElementById('btEdCanvas');
+    if (!cv || !cv.captureStream) return toast('এই ব্রাউজারে সরাসরি এক্সপোর্ট সাপোর্ট নেই');
+    const btn = document.getElementById('btBtnStartExport');
+    const progWrap = document.getElementById('btExportProgressWrap');
+    const progBar = document.getElementById('btExportProgressBar');
+    const st = document.getElementById('btExportStatus');
+    progWrap.classList.remove('bt-hidden');
+    btn.disabled = true;
+    st.textContent = 'ভিডিও রেন্ডার হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন';
+
+    const stream = cv.captureStream(30);
+    const chunks = [];
+    const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+    const rec = new MediaRecorder(stream, { mimeType: mime });
+    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+    rec.onstop = () => {
+      const blob = new Blob(chunks, { type: 'video/webm' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `BarakahToon_${Date.now()}.webm`;
+      a.click();
+      btn.disabled = false;
+      progBar.style.width = '100%';
+      st.textContent = '✓ ভিডিও তৈরি ও ডাউনলোড হয়ে গেছে!';
+      toast('✓ বারাকাহ টুন ভিডিও সেভ হয়েছে!');
+    };
+
+    BT.playTime = 0;
+    BT.playing = true;
+    const tot = totalEpDuration();
+    rec.start();
+    const timer = setInterval(() => {
+      const pct = Math.min(100, Math.round((BT.playTime / tot) * 100));
+      progBar.style.width = pct + '%';
+      if (!BT.playing || BT.playTime >= tot - 0.08) {
+        clearInterval(timer);
+        if (rec.state === 'recording') rec.stop();
+      }
+    }, 150);
+  };
+})();
+
+</script>
 </body>
 </html>
