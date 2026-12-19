@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v4.3.0</title>
+  <title>Barakah Motion v4.3.2</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -478,7 +478,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v4.3.0</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v4.3.2</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -500,7 +500,7 @@
         <div class="flex flex-wrap items-center justify-center gap-3 text-[11px] text-[#B9D3D1] pt-1">
           <span>✅ One-Time Payment (Lifetime)</span>
           <span>✅ ২৪ ঘণ্টায় Gmail-এ Access</span>
-          <span>✅ ২টা PC + ২টা Android ফোন</span>
+          <span>✅ ১টি ডিভাইস (PC অথবা Android ফোন)</span>
         </div>
       </section>
 
@@ -519,11 +519,11 @@
         <div class="grid sm:grid-cols-2 gap-3 text-sm">
           <div class="rounded-2xl bg-black/25 border border-[#1FA79A]/30 p-3.5 space-y-1">
             <div class="font-bold text-white">✅ After Effects Extension / Pro JSON</div>
-            <div class="text-xs text-[#B9D3D1]">২টা PC · আলাদা দাম <span class="line-through text-red-300">৳১,৪৫০</span></div>
+            <div class="text-xs text-[#B9D3D1]">১টি ডিভাইস · আলাদা দাম <span class="line-through text-red-300">৳১,৪৫০</span></div>
           </div>
           <div class="rounded-2xl bg-black/25 border border-[#1FA79A]/30 p-3.5 space-y-1">
             <div class="font-bold text-white">✅ Windows / Mac Web App + Render</div>
-            <div class="text-xs text-[#B9D3D1]">২টা PC · আলাদা দাম <span class="line-through text-red-300">৳১,২৫০</span></div>
+            <div class="text-xs text-[#B9D3D1]">১টি ডিভাইস · আলাদা দাম <span class="line-through text-red-300">৳১,২৫০</span></div>
           </div>
           <div class="rounded-2xl bg-black/25 border border-[#1FA79A]/30 p-3.5 space-y-1">
             <div class="font-bold text-white">✅ Android ফোন অ্যাপ (Installable PWA)</div>
@@ -792,18 +792,6 @@
         </div>
         <div id="authErrorBox" class="hidden rounded-xl bg-red-950/70 border border-red-400/50 px-3 py-2 text-[11px] text-red-200"></div>
         <div id="authSuccessBox" class="hidden rounded-xl bg-emerald-950/70 border border-emerald-400/50 px-3 py-2 text-[11px] text-emerald-200"></div>
-
-        <!-- 2-Step Gmail OTP Verification Box (Blocks stolen password logins from other devices) -->
-        <div id="otpVerifyBox" class="hidden space-y-2.5 rounded-xl bg-black/40 border border-[#FECF43]/50 p-3">
-          <div class="text-[11px] font-bold text-[#FECF43]">🔒 ২-ধাপে Gmail ভেরিফিকেশন (নতুন ডিভাইস লক)</div>
-          <p class="text-[10px] text-[#B9D3D1] leading-relaxed">আপনার Gmail ইনবক্সে ৬ সংখ্যার ভেরিফিকেশন কোড পাঠানো হয়েছে। পাসওয়ার্ড জানলেও এই কোড ছাড়া অন্য কেউ আপনার অ্যাকাউন্টে ঢুকতে পারবে না।</p>
-          <input id="inpLoginOtp" type="text" inputmode="numeric" maxlength="8" placeholder="Gmail-এ আসা ৬ সংখ্যার কোড দিন..." class="w-full rounded-xl bg-black/50 border border-[#FECF43]/60 px-3 py-2.5 text-center text-sm tracking-[0.25em] font-mono font-bold text-[#FECF43] focus:outline-none" />
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btnVerifyOtpCode" class="py-2 rounded-xl gold-btn text-xs font-extrabold">✓ কোড যাচাই করুন</button>
-            <button type="button" id="btnResendOtpCode" class="py-2 rounded-xl bg-white/10 border border-white/20 text-[11px] text-white font-bold">↻ আবার কোড পাঠান</button>
-          </div>
-        </div>
-
         <button id="btnSubmitTeamLogin" type="submit" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">
           ✓ লগইন ও ভেরিফাই করুন
         </button>
@@ -847,7 +835,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v4.3.0</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v4.3.2</button>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
           </div>
@@ -6730,7 +6718,7 @@ ${plot}
       ["Claude-এর Free account দিয়ে কয়টা ভিডিও করা যাবে?", "নির্দিষ্ট করে বলা যায় না। ভিডিওতে বেশি Details থাকলে বা ভিডিও ১ মিনিটের বেশি হলে লিমিট তাড়াতাড়ি শেষ হবে।"],
       ["After Effects না জানলে কি ব্যবহার করতে পারবো?", "হ্যাঁ। After Effects ছাড়াই Windows / Mac এবং Android ফোন অ্যাপ দিয়ে সরাসরি ভিডিও বানানো, এডিট ও এক্সপোর্ট করা যায়।"],
       ["কোন কোন Computer ও ফোনে চলবে?", "Windows আর Mac — দুটোতেই চলে। আর মোবাইল অ্যাপ চলে Android-এ (সরাসরি Install App)।"],
-      ["কয়টা Computer / ফোনে চালানো যাবে?", "এক License-এ ২টা PC আর ২টা Android ফোন। নতুন ডিভাইসে নিতে চাইলে পুরনোটা থেকে License সরিয়ে নিলেই হবে।"],
+      ["কয়টা Computer / ফোনে চালানো যাবে?", "একটি পেইড অ্যাকাউন্ট শুধু ১টি ডিভাইসে (১টি PC অথবা ১টি Android ফোন) চালানো যাবে। নিরাপত্তার জন্য প্রথমবার লগইন করলেই ডিভাইসটি লক হয়ে যায়।"],
       ["English ভিডিও হবে?", "হ্যাঁ। বাংলা, English, বাংলা + English — তিনভাবেই ভিডিও হয়।"],
       ["নিজের Voice বা নিজের ভিডিও দিয়ে কাজ করা যাবে?", "হ্যাঁ। নিজের রেকর্ড করা Voice বা AI Voice ফাইল দিলে Scene কথার সাথে বসে যাবে—এছাড়া নিজের রেকর্ড করা ভিডিও (.mp4) আপলোড করে তার ওপর মোশন গ্রাফিক্স ও সাবটাইটেল বসানো যাবে।"],
       ["AI Voice বানানো যাবে?", "ভালো Output-এর জন্য Cartesia বা ElevenLabs-এর মতো Tools দিয়ে Voice বানিয়ে অ্যাপে যোগ করে নিতে পারবেন।"],
@@ -6874,7 +6862,10 @@ ${plot}
     document.getElementById('tabAuthTeam')?.addEventListener('click', () => openAuthModal('team', null));
     document.getElementById('tabAuthKey')?.addEventListener('click', () => openAuthModal('key', null));
 
-    // Live Supabase Auth Verification + 2-Step Gmail OTP + Strict 1-Device Lock (v4.2.0)
+    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v4.3.2)
+    // Team Members (in team_members table): 1 Phone + 1 Computer allowed
+    // Paid Buyers / Customers: Strictly 1 Device ONLY (1 Phone OR 1 Computer)
+    // Owner Admin (asadullahfahim27@gmail.com): Exempted for multi-device testing
     function _bmGetDeviceId() {
       let id = localStorage.getItem('bm_device_lock_id_v420');
       if (!id) {
@@ -6884,46 +6875,46 @@ ${plot}
       return id;
     }
 
-    let _bmPendingOtpAuth = null;
-
-    async function _bmBindDeviceAndUnlock(email, accessToken) {
-      const devId = _bmGetDeviceId();
-      try {
-        await fetch(`${BM_SUPABASE_URL}/auth/v1/user`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': BM_SUPABASE_KEY,
-            'Authorization': `Bearer ${accessToken}`
-          },
-          body: JSON.stringify({ data: { bm_bound_device_id: devId, bm_bound_at: new Date().toISOString() } })
-        });
-      } catch {}
-      localStorage.setItem('bm_verified_session_v288', JSON.stringify({ email, token: accessToken, deviceId: devId, at: Date.now() }));
-      const passEl = document.getElementById('inpLoginPass');
-      const otpEl = document.getElementById('inpLoginOtp');
-      const otpBox = document.getElementById('otpVerifyBox');
-      if (passEl) passEl.value = '';
-      if (otpEl) otpEl.value = '';
-      if (otpBox) otpBox.classList.add('hidden');
-      _bmPendingOtpAuth = null;
-      unlockBarakahApp(email.split('@')[0]);
+    function _bmGetDeviceType() {
+      const ua = navigator.userAgent || '';
+      return /Android|iPhone|iPad|iPod|Mobile|webOS|BlackBerry|IEMobile|Opera Mini/i.test(ua) ? 'mobile' : 'desktop';
     }
 
-    async function _bmSendEmailOtp(email) {
-      const res = await fetch(`${BM_SUPABASE_URL}/auth/v1/otp`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': BM_SUPABASE_KEY
-        },
-        body: JSON.stringify({ email, create_user: false })
-      });
-      const out = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(out.msg || out.error_description || 'Gmail-এ ভেরিফিকেশন কোড পাঠানো যায়নি। একটু পরে আবার চেষ্টা করুন।');
+    function _bmGetDeviceLabel() {
+      const ua = navigator.userAgent || '';
+      if (/Android/i.test(ua)) return 'Android Phone';
+      if (/iPhone|iPad/i.test(ua)) return 'iPhone/iPad';
+      if (/Windows/i.test(ua)) return 'Windows PC';
+      if (/Mac/i.test(ua)) return 'Mac';
+      return _bmGetDeviceType() === 'mobile' ? 'Mobile Phone' : 'Computer';
+    }
+
+    async function _bmBindDeviceAndUnlock(email, accessToken, metaPatch, isTeamMember) {
+      const devId = _bmGetDeviceId();
+      if (metaPatch && Object.keys(metaPatch).length > 0) {
+        try {
+          await fetch(`${BM_SUPABASE_URL}/auth/v1/user`, {
+            method: 'PUT',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': BM_SUPABASE_KEY,
+              'Authorization': `Bearer ${accessToken}`
+            },
+            body: JSON.stringify({ data: metaPatch })
+          });
+        } catch {}
       }
-      return true;
+      localStorage.setItem('bm_verified_session_v288', JSON.stringify({
+        email,
+        token: accessToken,
+        deviceId: devId,
+        deviceType: _bmGetDeviceType(),
+        isTeamMember: !!isTeamMember,
+        at: Date.now()
+      }));
+      const passEl = document.getElementById('inpLoginPass');
+      if (passEl) passEl.value = '';
+      unlockBarakahApp(email.split('@')[0]);
     }
 
     document.getElementById('teamLoginForm')?.addEventListener('submit', async (e) => {
@@ -6932,12 +6923,11 @@ ${plot}
       const password = document.getElementById('inpLoginPass').value;
       const errBox = document.getElementById('authErrorBox');
       const okBox = document.getElementById('authSuccessBox');
-      const otpBox = document.getElementById('otpVerifyBox');
       const btn = document.getElementById('btnSubmitTeamLogin');
       errBox.classList.add('hidden');
       if (okBox) okBox.classList.add('hidden');
       btn.disabled = true;
-      btn.textContent = 'নিরাপত্তা যাচাই হচ্ছে...';
+      btn.textContent = 'ডিভাইস ও অ্যাকাউন্ট যাচাই হচ্ছে...';
 
       try {
         const res = await fetch(`${BM_SUPABASE_URL}/auth/v1/token?grant_type=password`, {
@@ -6952,7 +6942,9 @@ ${plot}
         if (!res.ok || !data.access_token) {
           throw new Error(data.error_description || data.msg || 'ইমেইল বা পাসওয়ার্ড ভুল হয়েছে।');
         }
-        // Verify active status in team_members table
+
+        // Check team_members table to distinguish Team Member (1 Phone + 1 PC) vs Paid Buyer (1 Device Only)
+        let isTeamMember = false;
         const tmRes = await fetch(`${BM_SUPABASE_URL}/rest/v1/team_members?email=eq.${encodeURIComponent(email)}&select=email,active,role`, {
           headers: {
             'apikey': BM_SUPABASE_KEY,
@@ -6961,120 +6953,131 @@ ${plot}
         });
         if (tmRes.ok) {
           const rows = await tmRes.json();
-          if (Array.isArray(rows) && rows.length > 0 && rows[0].active === false) {
-            throw new Error('আপনার টিম এক্সেস বর্তমানে বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।');
+          if (Array.isArray(rows) && rows.length > 0) {
+            if (rows[0].active === false) {
+              throw new Error('আপনার অ্যাকাউন্ট এক্সেস বর্তমানে বন্ধ আছে। অ্যাডমিনের সাথে যোগাযোগ করুন।');
+            }
+            const roleVal = String(rows[0].role || 'team').trim().toLowerCase();
+            if (!['buyer', 'customer', 'paid', 'client', 'single'].includes(roleVal)) {
+              isTeamMember = true;
+            }
           }
         }
 
-        // Strict 1-Device Lock Check
+        const isOwnerAdmin = (email === 'asadullahfahim27@gmail.com');
         const myDevId = _bmGetDeviceId();
-        const boundDevId = data.user && data.user.user_metadata ? data.user.user_metadata.bm_bound_device_id : null;
-        if (boundDevId && boundDevId === myDevId) {
-          // Same trusted device — unlock cleanly
-          await _bmBindDeviceAndUnlock(email, data.access_token);
-          return;
+        const myDevType = _bmGetDeviceType(); // 'mobile' or 'desktop'
+        const myDevLabel = _bmGetDeviceLabel();
+        const meta = (data.user && data.user.user_metadata) ? data.user.user_metadata : {};
+        if (meta.bm_account_type === 'team') isTeamMember = true;
+        if (meta.bm_account_type === 'buyer') isTeamMember = false;
+
+        let metaPatch = null;
+
+        if (!isOwnerAdmin) {
+          if (isTeamMember) {
+            // TEAM MEMBER POLICY: 1 Phone (mobile) + 1 Computer (desktop)
+            let boundMobileId = meta.bm_bound_mobile_id || null;
+            let boundMobileLabel = meta.bm_bound_mobile_label || 'অন্য একটি ফোন';
+            let boundDesktopId = meta.bm_bound_desktop_id || null;
+            let boundDesktopLabel = meta.bm_bound_desktop_label || 'অন্য একটি কম্পিউটার';
+
+            // Backwards compatibility with v4.3.2 single bm_bound_device_id
+            if (meta.bm_bound_device_id && !boundMobileId && !boundDesktopId) {
+              const oldLbl = meta.bm_bound_device_label || '';
+              if (/Android|iPhone|iPad|Mobile|Phone/i.test(oldLbl)) {
+                boundMobileId = meta.bm_bound_device_id;
+                boundMobileLabel = oldLbl || 'অন্য একটি ফোন';
+              } else {
+                boundDesktopId = meta.bm_bound_device_id;
+                boundDesktopLabel = oldLbl || 'অন্য একটি কম্পিউটার';
+              }
+            }
+
+            if (myDevType === 'mobile') {
+              if (boundMobileId && boundMobileId !== myDevId) {
+                throw new Error(`🔒 টিম অ্যাকাউন্টে সর্বোচ্চ ১টি ফোন ও ১টি কম্পিউটার চালানো যায়। আপনার ফোনের স্লটটি ইতিমধ্যে অন্য ফোনে (${boundMobileLabel}) লক করা আছে!`);
+              }
+              if (!boundMobileId) {
+                metaPatch = {
+                  bm_account_type: 'team',
+                  bm_bound_mobile_id: myDevId,
+                  bm_bound_mobile_label: myDevLabel,
+                  bm_bound_mobile_at: new Date().toISOString()
+                };
+              }
+            } else {
+              if (boundDesktopId && boundDesktopId !== myDevId) {
+                throw new Error(`🔒 টিম অ্যাকাউন্টে সর্বোচ্চ ১টি ফোন ও ১টি কম্পিউটার চালানো যায়। আপনার কম্পিউটারের স্লটটি ইতিমধ্যে অন্য পিসিতে (${boundDesktopLabel}) লক করা আছে!`);
+              }
+              if (!boundDesktopId) {
+                metaPatch = {
+                  bm_account_type: 'team',
+                  bm_bound_desktop_id: myDevId,
+                  bm_bound_desktop_label: myDevLabel,
+                  bm_bound_desktop_at: new Date().toISOString()
+                };
+              }
+            }
+          } else {
+            // PAID BUYER / CUSTOMER POLICY: STRICTLY 1 DEVICE ONLY (1 Phone OR 1 Computer)
+            const boundDevId = meta.bm_bound_device_id || meta.bm_bound_mobile_id || meta.bm_bound_desktop_id || null;
+            const lockedOn = meta.bm_bound_device_label || meta.bm_bound_mobile_label || meta.bm_bound_desktop_label || 'অন্য একটি ডিভাইস';
+            if (boundDevId && boundDevId !== myDevId) {
+              throw new Error(`🔒 ক্রেতা অ্যাকাউন্ট শুধু ১টি ডিভাইসে চালানো যায়। এই অ্যাকাউন্টটি ইতিমধ্যে অন্য একটি ডিভাইসে (${lockedOn}) লক করা আছে! অন্য কোনো ফোন বা কম্পিউটার থেকে ঢোকা যাবে না।`);
+            }
+            if (!boundDevId) {
+              metaPatch = {
+                bm_account_type: 'buyer',
+                bm_bound_device_id: myDevId,
+                bm_bound_device_label: myDevLabel,
+                bm_bound_at: new Date().toISOString()
+              };
+            }
+          }
         }
 
-        // NEW OR DIFFERENT DEVICE -> Require Real Gmail OTP Verification!
-        _bmPendingOtpAuth = { email, accessToken: data.access_token };
-        await _bmSendEmailOtp(email);
-        if (otpBox) otpBox.classList.remove('hidden');
-        if (okBox) {
-          okBox.textContent = `✓ পাসওয়ার্ড সঠিক। নিরাপত্তার জন্য ${email}-এ ৬ সংখ্যার কোড পাঠানো হয়েছে — নিচে কোড দিন।`;
-          okBox.classList.remove('hidden');
-        }
-        btn.classList.add('hidden');
-        document.getElementById('inpLoginOtp')?.focus();
+        await _bmBindDeviceAndUnlock(email, data.access_token, metaPatch, isTeamMember || isOwnerAdmin);
       } catch (err) {
-        errBox.textContent = '✕ লগইন হয়নি: ' + (err.message || 'আবার চেষ্টা করুন।');
+        errBox.textContent = '✕ ' + (err.message || 'লগইন হয়নি, আবার চেষ্টা করুন।');
         errBox.classList.remove('hidden');
       } finally {
         btn.disabled = false;
-        btn.textContent = '✓ লগইন ও ভেরিফাই করুন';
+        btn.textContent = '✓ লগইন করে অ্যাপ খুলুন';
       }
     });
 
-    document.getElementById('btnVerifyOtpCode')?.addEventListener('click', async () => {
-      const errBox = document.getElementById('authErrorBox');
-      const okBox = document.getElementById('authSuccessBox');
-      const verifyBtn = document.getElementById('btnVerifyOtpCode');
-      const otpCode = (document.getElementById('inpLoginOtp')?.value || '').trim();
-      errBox.classList.add('hidden');
-      if (!_bmPendingOtpAuth) {
-        errBox.textContent = '✕ আগে Gmail ও পাসওয়ার্ড দিয়ে লগইন চাপুন।';
-        errBox.classList.remove('hidden');
-        return;
-      }
-      if (otpCode.length < 6) {
-        errBox.textContent = '✕ Gmail-এ আসা সঠিক ৬ সংখ্যার কোড দিন।';
-        errBox.classList.remove('hidden');
-        return;
-      }
-      verifyBtn.disabled = true;
-      verifyBtn.textContent = 'কোড যাচাই হচ্ছে...';
-      try {
-        const vRes = await fetch(`${BM_SUPABASE_URL}/auth/v1/verify`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': BM_SUPABASE_KEY
-          },
-          body: JSON.stringify({ email: _bmPendingOtpAuth.email, token: otpCode, type: 'email' })
-        });
-        const vData = await vRes.json().catch(() => ({}));
-        if (!vRes.ok || !vData.access_token) {
-          throw new Error(vData.msg || vData.error_description || 'কোড ভুল বা মেয়াদ শেষ হয়েছে। আবার চেষ্টা করুন।');
-        }
-        if (okBox) {
-          okBox.textContent = '✓ Gmail ভেরিফিকেশন সফল! আপনার ডিভাইসটি লক করা হচ্ছে...';
-          okBox.classList.remove('hidden');
-        }
-        await _bmBindDeviceAndUnlock(_bmPendingOtpAuth.email, vData.access_token);
-        document.getElementById('btnSubmitTeamLogin')?.classList.remove('hidden');
-      } catch (err) {
-        errBox.textContent = '✕ ' + (err.message || 'কোড মেলেনি।');
-        errBox.classList.remove('hidden');
-      } finally {
-        verifyBtn.disabled = false;
-        verifyBtn.textContent = '✓ কোড যাচাই করুন';
-      }
-    });
-
-    document.getElementById('btnResendOtpCode')?.addEventListener('click', async () => {
-      const errBox = document.getElementById('authErrorBox');
-      const okBox = document.getElementById('authSuccessBox');
-      if (!_bmPendingOtpAuth) return;
-      try {
-        await _bmSendEmailOtp(_bmPendingOtpAuth.email);
-        errBox.classList.add('hidden');
-        if (okBox) {
-          okBox.textContent = `✓ ${_bmPendingOtpAuth.email}-এ নতুন ভেরিফিকেশন কোড পাঠানো হয়েছে!`;
-          okBox.classList.remove('hidden');
-        }
-      } catch (err) {
-        errBox.textContent = '✕ ' + (err.message || 'কোড পাঠানো যায়নি।');
-        errBox.classList.remove('hidden');
-      }
-    });
-
-    // Background 1-Device Session Guard: if another device verified via OTP, auto-logout this device
+    // Background Role-Based Device Session Guard on Boot
     (async function _bmCheckDeviceBindingOnBoot() {
       try {
         const raw = localStorage.getItem('bm_verified_session_v288');
         if (!raw) return;
         const sess = JSON.parse(raw);
-        if (!sess || !sess.token) return;
+        if (!sess || !sess.token || sess.email === 'asadullahfahim27@gmail.com') return;
         const myDevId = _bmGetDeviceId();
+        const myDevType = _bmGetDeviceType();
         const uRes = await fetch(`${BM_SUPABASE_URL}/auth/v1/user`, {
           headers: { 'apikey': BM_SUPABASE_KEY, 'Authorization': `Bearer ${sess.token}` }
         });
         if (!uRes.ok) return;
         const uData = await uRes.json();
-        const bound = uData && uData.user_metadata ? uData.user_metadata.bm_bound_device_id : null;
-        if (bound && bound !== myDevId) {
-          localStorage.removeItem('bm_verified_session_v288');
-          alert('🔒 নিরাপত্তার সতর্কতা: আপনার অ্যাকাউন্টে অন্য একটি ডিভাইস থেকে Gmail OTP দিয়ে লগইন করা হয়েছে। তাই এই ডিভাইসটি লগআউট করা হলো।');
-          location.reload();
+        const meta = (uData && uData.user_metadata) ? uData.user_metadata : {};
+        const isTeam = !!sess.isTeamMember || meta.bm_account_type === 'team';
+
+        if (isTeam) {
+          const expected = myDevType === 'mobile' ? meta.bm_bound_mobile_id : meta.bm_bound_desktop_id;
+          if (expected && expected !== myDevId) {
+            localStorage.removeItem('bm_verified_session_v288');
+            alert('🔒 নিরাপত্তার সতর্কতা: আপনার টিম অ্যাকাউন্টের এই স্লটটি অন্য ডিভাইসে লক করা আছে। তাই এখান থেকে লগআউট করা হলো।');
+            location.reload();
+          }
+        } else {
+          const bound = meta.bm_bound_device_id || meta.bm_bound_mobile_id || meta.bm_bound_desktop_id || null;
+          if (bound && bound !== myDevId) {
+            localStorage.removeItem('bm_verified_session_v288');
+            alert('🔒 নিরাপত্তার সতর্কতা: এই ক্রেতা অ্যাকাউন্টটি অন্য একটি ডিভাইসে লক করা আছে। তাই এখান থেকে লগআউট করা হলো।');
+            location.reload();
+          }
         }
       } catch {}
     })();
@@ -7137,7 +7140,7 @@ ${plot}
         return '✅ হ্যাঁ! Barakah Motion-এ ১ লক্ষ+ ২ডি ও ৩ডি ফুল-বডি কার্টুন চরিত্র এবং অটোমেটিক কার্টুন লিপ-সিংক বিল্ট-ইন যুক্ত আছে—কোনো আলাদা সফটওয়্যার লাগবে না।';
       }
       if (/মোবাইল|ফোন|android|pc|কম্পিউটার|mac|windows|ল্যাপটপ/.test(ql)) {
-        return '📱 এক License-এ <strong>২টা PC (Windows/Mac) + ২টা Android ফোন</strong>-এ চালাতে পারবেন। ফোনে সরাসরি Install করেই ভিডিও এডিট ও MP4 Export করা যায়।';
+        return '📱 একটি পেইড অ্যাকাউন্ট শুধু <strong>১টি ডিভাইসে (১টি PC অথবা ১টি Android ফোন)</strong> চালানো যাবে। প্রথমবার লগইন করলেই সেই ডিভাইসে সিকিউরিটি লক হয়ে যায়।';
       }
       if (/claude|ক্লড|ফ্রি|free|pro|gemini|জেমিনি/.test(ql)) {
         return '🤖 হ্যাঁ, Claude-এর Free একাউন্ট এবং Gemini—দুটোতেই কাজ চলে। নিয়মিত বড় ভিডিও বানালে Claude Pro সুবিধাজনক।';
@@ -11341,7 +11344,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '4.3.0';
+  const CURRENT_APP_VERSION = '4.3.2';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
