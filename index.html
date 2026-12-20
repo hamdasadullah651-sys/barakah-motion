@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v5.3.3</title>
+  <title>Barakah Motion v5.4.0</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -540,7 +540,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v5.3.3</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v5.4.0</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -897,7 +897,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.3.3</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.4.0</button>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
           </div>
@@ -1956,105 +1956,132 @@
           <button type="button" data-vs-tab="clone" class="vs-tab-btn py-2 px-1 rounded-xl text-[10px] font-bold text-[var(--muted)] truncate">🧬 ক্লোন</button>
         </div>
 
-        <!-- TAB 0: 100% FREE NATURAL BENGALI NEURAL VOICEOVER (NO API KEY NEEDED!) -->
+        <!-- TAB 0: GEMINI 3.8 FREE PRO NATURAL BENGALI VOICE STUDIO (ZERO SERVER NEEDED!) -->
         <div id="vsTabFree" class="hidden card rounded-2xl p-3 space-y-2.5 border-emerald-400/45 bg-[#042A2B]/85">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="text-xs font-extrabold text-emerald-300">🆓 ১০০% ফ্রি ন্যাচারাল বাংলা ভয়েস (No API Key)</div>
-              <div class="text-[10px] text-[var(--muted)]">রোবটিক নয় — বাংলাদেশি ন্যাচারাল নারী ও পুরুষ ভয়েস, আনলিমিটেড ফ্রি MP3!</div>
+              <div class="text-xs font-extrabold text-emerald-300">✨ Gemini 3.8 ফ্রি প্রো বাংলা ভয়েস স্টুডিও</div>
+              <div class="text-[10px] text-[var(--muted)]">কোনো সার্ভার লাগবে না — আসল মানুষের মতো অভিনয়, হাসি, দীর্ঘশ্বাস ও সব ক্যারেক্টার!</div>
             </div>
-            <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold shrink-0">FREE</span>
+            <span class="px-2 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold shrink-0">GEMINI FREE</span>
           </div>
 
-          <!-- Free Worker Server URL (Pre-Connected Automatically!) -->
-          <details class="rounded-xl bg-black/30 border border-emerald-400/25 px-2.5 py-1.5">
-            <summary class="text-[10px] font-bold text-emerald-300 cursor-pointer flex items-center justify-between">
-              <span>✅ Barakah ফ্রি ভয়েস সার্ভার অটো-কানেক্টেড (কোনো API Key লাগবে না)</span>
-              <span class="text-[9px] text-[var(--muted)]">⚙️ সেটিংস</span>
-            </summary>
-            <div class="mt-2 space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] text-[#FECF43]">সার্ভার লিংক:</span>
-                <button id="vsBtnTestFreeWorker" type="button" class="px-2 py-0.5 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-[10px] font-bold text-emerald-200">🔍 কানেকশন টেস্ট</button>
-              </div>
-              <input id="vsFreeWorkerUrl" type="url" value="https://little-shape-cd87.hamdasadullah651.workers.dev" placeholder="https://little-shape-cd87.hamdasadullah651.workers.dev" class="w-full rounded-xl bg-black/45 border border-white/15 px-2.5 py-1.5 text-[11px] text-white font-mono focus:outline-none focus:border-emerald-400" />
-              <div id="vsFreeWorkerStatus" class="text-[10px] text-emerald-300">✅ সার্ভার অটো সেট করা আছে — সরাসরি নিচে স্ক্রিপ্ট লিখে ভয়েস বানাও!</div>
+          <!-- Gemini Free API Key (Auto-Shared with Image Studio!) -->
+          <div class="rounded-xl bg-black/35 border border-emerald-400/30 p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold text-[#FECF43]">🔑 Google Gemini ফ্রি API Key (একবার দিলেই সেভ থাকবে):</span>
+              <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold shrink-0">ফ্রি Key আনুন</a>
             </div>
-          </details>
+            <div class="flex gap-1.5 items-center">
+              <input id="vsFreeGeminiKey" type="password" placeholder="AIzaSy... (ইমেজ স্টুডিওতে দিলে অটো চলে আসবে)" class="flex-1 rounded-xl bg-black/45 border border-white/20 px-2.5 py-1.5 text-[11px] text-white font-mono focus:outline-none focus:border-emerald-400" />
+              <button id="vsBtnShowFreeGemKey" type="button" class="px-2.5 py-1.5 rounded-xl bg-black/40 border border-white/15 text-xs">👁️</button>
+            </div>
+            <div id="vsFreeKeyStatus" class="text-[10px] text-emerald-300">💡 Google AI Studio থেকে ফ্রি Key বসালেই সাথে সাথে প্রো বাংলা ভয়েস চলবে!</div>
+          </div>
 
-          <!-- 1-Tap Free Character & Mood Presets (Kids/Cartoon, Horror, Viral Reels, Islamic, Story!) -->
+          <!-- 1-Tap Free Character & Mood Presets (ALL Archetypes Included!) -->
           <div class="space-y-1.5">
             <div class="text-[10px] text-[#FECF43] font-bold">🎭 ১-ক্লিকে ভয়েস স্টাইল ও ক্যারেক্টার বাছুন (ফ্রি):</div>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[10px] font-bold">
-              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-100 truncate" data-fp-v="bn-BD-NabanitaNeural" data-fp-r="+8%" data-fp-p="+2Hz">🎬 ভাইরাল রিলস</button>
-              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="bn-BD-NabanitaNeural" data-fp-r="+10%" data-fp-p="+28Hz">🧸 ছোট বাচ্চা/কার্টুন</button>
-              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="bn-BD-PradeepNeural" data-fp-r="-18%" data-fp-p="-22Hz">👻 ভূতের / হরর</button>
-              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="bn-BD-PradeepNeural" data-fp-r="-12%" data-fp-p="-6Hz">🌙 ইসলামিক / আবেগী</button>
-              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="bn-BD-PradeepNeural" data-fp-r="-6%" data-fp-p="-4Hz">🎙️ প্রো গল্পকার</button>
-              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="bn-IN-TanishaaNeural" data-fp-r="-14%" data-fp-p="-14Hz">👵 দাদী/নানী গল্প</button>
-              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="bn-IN-BashkarNeural" data-fp-r="+8%" data-fp-p="+12Hz">👦 তরুণ বন্ধু</button>
-              <button type="button" id="vsBtnFreeAutoTag" class="py-1.5 px-2 rounded-xl bg-[#FECF43] text-[#03262C] font-extrabold truncate">⚡ অটো ন্যাচারাল ট্যাগ</button>
+              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-100 truncate" data-fp-v="Puck" data-fp-s="energetic, charismatic, natural Bangladeshi Bengali viral reels presenter, lively engaging tone, clear Dhaka pronunciation" data-fp-pace="fast">🎬 ভাইরাল রিলস</button>
+              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Leda" data-fp-s="cute, cheerful, innocent 7-year-old Bangladeshi child storytelling voice, playful cartoon energy, sweet natural Bengali accent" data-fp-pace="lively">🧸 ছোট বাচ্চা/কার্টুন</button>
+              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Algenib" data-fp-s="eerie, suspenseful, deep hushed Bangladeshi Bengali horror storyteller, slow dramatic chilling tension, atmospheric narration" data-fp-pace="slow">👻 ভূতের / হরর</button>
+              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Sulafat" data-fp-s="warm, calm, deeply emotional and heartfelt Bangladeshi Bengali Islamic storyteller, gentle respectful soothing tone" data-fp-pace="calm">🌙 ইসলামিক / আবেগী</button>
+              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Charon" data-fp-s="rich, cinematic, professional Bangladeshi Bengali audiobook and documentary narrator, smooth natural rhythm" data-fp-pace="normal">🎙️ প্রো গল্পকার</button>
+              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Vindemiatrix" data-fp-s="affectionate, gentle, warm elderly Bangladeshi grandmother telling a folk bedtime story to grandchildren, soft nostalgic tone" data-fp-pace="slow">👵 দাদী/নানী গল্প</button>
+              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Achird" data-fp-s="friendly, confident, relatable young Bangladeshi creator explaining clearly in natural conversational Dhaka Bengali" data-fp-pace="normal">👦 তরুণ বন্ধু</button>
+              <button type="button" class="vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Kore" data-fp-s="crisp, authoritative, professional Bangladeshi Bengali TV news anchor, clear broadcast articulation" data-fp-pace="normal">📰 নিউজ অ্যাঙ্কর</button>
             </div>
           </div>
 
-          <!-- Voice + Speed + Pitch -->
+          <!-- Voice Picker + Model + Speed/Tone -->
           <div class="space-y-2">
             <div>
-              <div class="text-[10px] text-[var(--muted)] mb-1 font-semibold">বাংলা ন্যাচারাল ভয়েস:</div>
+              <div class="text-[10px] text-[var(--muted)] mb-1 font-semibold">বাংলা ন্যাচারাল স্টুডিও ভয়েস (নারী ও পুরুষ):</div>
               <select id="vsFreeVoice" class="w-full rounded-xl bg-black/45 border border-white/15 px-2.5 py-2 text-[11px] text-white">
-                <option value="bn-BD-NabanitaNeural">🇧🇩 নবনীতা (বাংলাদেশ · নারী · মিষ্টি ও স্পষ্ট)</option>
-                <option value="bn-BD-PradeepNeural">🇧🇩 প্রদীপ (বাংলাদেশ · পুরুষ · ভারী ও প্রফেশনাল)</option>
-                <option value="bn-IN-TanishaaNeural">🎙️ তানিশা (বাংলা · নারী · গল্প ও রিলস)</option>
-                <option value="bn-IN-BashkarNeural">🎙️ ভাস্কর (বাংলা · পুরুষ · নিউজ ও টিউটোরিয়াল)</option>
+                <optgroup label="👩 নারী, কিউট বাচ্চা ও কোমল ভয়েস">
+                  <option value="Leda">🧸 Leda (কিউট বাচ্চা · কার্টুন · মিষ্টি তরুণী)</option>
+                  <option value="Sulafat">🌙 Sulafat (উষ্ণ · আবেগী · ইসলামিক ও হৃদয়স্পর্শী)</option>
+                  <option value="Zephyr">✨ Zephyr (উজ্জ্বল · স্পষ্ট · আধুনিক রিলস)</option>
+                  <option value="Kore">📰 Kore (প্রফেশনাল · নিউজ ও টিউটোরিয়াল)</option>
+                  <option value="Vindemiatrix">👵 Vindemiatrix (দাদী-নানী · মমতাময়ী গল্প)</option>
+                  <option value="Aoede">🌸 Aoede (সাবলীল · ন্যাচারাল কথোপকথন)</option>
+                  <option value="Achernar">💫 Achernar (নরম · মায়াবী ও শান্ত)</option>
+                  <option value="Laomedeia">🎉 Laomedeia (চটপটে · হাসিখুশি কার্টুন)</option>
+                  <option value="Despina">🎙️ Despina (মসৃণ · ডকুমেন্টারি নারী)</option>
+                </optgroup>
+                <optgroup label="👨 পুরুষ, গল্পকার, রিলস ও হরর ভয়েস">
+                  <option value="Puck" selected>🎬 Puck (প্রাণবন্ত · ভাইরাল রিলস ও শর্টস)</option>
+                  <option value="Charon">🎙️ Charon (প্রো গল্পকার · ডকুমেন্টারি ও অডিওবুক)</option>
+                  <option value="Algenib">👻 Algenib (গভীর · ভূতের গল্প ও হরর সাসপেন্স)</option>
+                  <option value="Achird">👦 Achird (তরুণ বন্ধু · টেক টিউটোরিয়াল)</option>
+                  <option value="Fenrir">🔥 Fenrir (এনার্জেটিক · অ্যাকশন ও মোটিভেশন)</option>
+                  <option value="Orus">🏛️ Orus (গম্ভীর · প্রফেশনাল ও নিউজ)</option>
+                  <option value="Sadaltager">📖 Sadaltager (জ্ঞানী · ইসলামিক ও শিক্ষামূলক)</option>
+                  <option value="Gacrux">🧔 Gacrux (মুরুব্বী · অভিজ্ঞ ও ভারী কণ্ঠ)</option>
+                  <option value="Enceladus">🌫️ Enceladus (ফিসফিসে · রহস্যময় ও থ্রিলার)</option>
+                  <option value="Iapetus">✅ Iapetus (স্পষ্ট · ক্লিন ন্যাচারাল পুরুষ)</option>
+                </optgroup>
               </select>
             </div>
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <div class="text-[10px] text-[var(--muted)] mb-1 font-semibold">কথার গতি (Speed):</div>
-                <select id="vsFreeRate" class="w-full rounded-xl bg-black/45 border border-white/15 px-2 py-1.5 text-[11px] text-white">
-                  <option value="-18%">খুব ধীরে (ভৌতিক/সাসপেন্স)</option>
-                  <option value="-14%">ধীরে (দাদী/গল্প)</option>
-                  <option value="-12%">শান্ত (ইসলামিক/ইমোশনাল)</option>
-                  <option value="-6%">ন্যাচারাল গল্প (-৬%)</option>
-                  <option value="+0%" selected>স্বাভাবিক (১.০x)</option>
-                  <option value="+8%">রিলস প্রাণবন্ত (+৮%)</option>
-                  <option value="+10%">কার্টুন/চটপটে (+১০%)</option>
-                  <option value="+20%">দ্রুত (+২০%)</option>
+                <select id="vsFreePace" class="w-full rounded-xl bg-black/45 border border-white/15 px-2 py-1.5 text-[11px] text-white">
+                  <option value="slow">ধীরে (হরর/দাদী/আবেগী)</option>
+                  <option value="calm">শান্ত (ইসলামিক/গল্প)</option>
+                  <option value="normal" selected>স্বাভাবিক (ন্যাচারাল)</option>
+                  <option value="lively">চটপটে (বাচ্চা/কার্টুন)</option>
+                  <option value="fast">দ্রুত (ভাইরাল রিলস)</option>
                 </select>
               </div>
               <div>
-                <div class="text-[10px] text-[var(--muted)] mb-1 font-semibold">কণ্ঠের সুর (Pitch):</div>
-                <select id="vsFreePitch" class="w-full rounded-xl bg-black/45 border border-white/15 px-2 py-1.5 text-[11px] text-white">
-                  <option value="-22Hz">ভৌতিক গভীর (-22Hz)</option>
-                  <option value="-14Hz">মুরুব্বী/ভারী (-14Hz)</option>
-                  <option value="-6Hz">গম্ভীর (-6Hz)</option>
-                  <option value="-4Hz">প্রো ন্যাচারাল (-4Hz)</option>
-                  <option value="+0Hz" selected>স্বাভাবিক (0Hz)</option>
-                  <option value="+2Hz">স্পষ্ট রিলস (+2Hz)</option>
-                  <option value="+12Hz">তরুণ/কিশোর (+12Hz)</option>
-                  <option value="+28Hz">কিউট বাচ্চা/কার্টুন (+28Hz)</option>
+                <div class="text-[10px] text-[var(--muted)] mb-1 font-semibold">Gemini মডেল (ফ্রি):</div>
+                <select id="vsFreeModel" class="w-full rounded-xl bg-black/45 border border-white/15 px-2 py-1.5 text-[11px] text-white">
+                  <option value="gemini-3.8-flash-tts" selected>✨ 3.8 Flash TTS (সেরা অভিনয়)</option>
+                  <option value="gemini-3.8-flash-lite-tts">⚡ 3.8 Flash-Lite (সুপার ফাস্ট)</option>
                 </select>
               </div>
+            </div>
+            <div>
+              <div class="text-[10px] text-[var(--muted)] mb-1 font-semibold">🎭 অভিনয়ের ধরন (নিজে ইচ্ছামতো লিখতে পারো — এটা ভয়েসে পড়বে না):</div>
+              <input id="vsFreeStyle" type="text" value="energetic, charismatic, natural Bangladeshi Bengali viral reels presenter, lively engaging tone, clear Dhaka pronunciation" placeholder="যেমন: কান্নাজড়িত কণ্ঠে, ফিসফিস করে, বা আনন্দের সাথে..." class="w-full rounded-xl bg-black/45 border border-white/15 px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+
+          <!-- 1-Tap Native Vocal Event Tags (Actually Performed by Gemini 3.8!) -->
+          <div class="rounded-xl bg-black/30 border border-[#FECF43]/30 p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold text-[#FECF43]">🏷️ আসল ইমোশন ট্যাগ (ক্লিক করলেই স্ক্রিপ্টে বসবে)</span>
+              <button type="button" id="vsBtnFreeAutoTag" class="px-2 py-1 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold shrink-0">⚡ অটো ন্যাচারাল ট্যাগ</button>
+            </div>
+            <div class="flex flex-wrap gap-1" id="vsFreeTagPills">
+              <button type="button" data-ftag="[হাসি]" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px]">😄 [হাসি]</button>
+              <button type="button" data-ftag="[দীর্ঘশ্বাস]" class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[10px]">😔 [দীর্ঘশ্বাস]</button>
+              <button type="button" data-ftag="[চমকে ওঠা]" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px]">😱 [চমকে ওঠা]</button>
+              <button type="button" data-ftag="[থামো]" class="px-2 py-0.5 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-200 text-[10px]">⏸️ [থামো]</button>
+              <button type="button" data-ftag="[শ্বাস]" class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px]">😮‍💨 [শ্বাস]</button>
+              <button type="button" data-ftag="[কাশি]" class="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[10px]">🤧 [কাশি]</button>
             </div>
           </div>
 
           <!-- Bengali Script Input -->
           <div>
             <div class="flex items-center justify-between mb-1 gap-2">
-              <span class="text-[10px] text-[var(--muted)] font-semibold">বাংলা স্ক্রিপ্ট (কোথায় থামবে অটো পজ নিবে · [থামো] লিখলেও থামবে):</span>
+              <span class="text-[10px] text-[var(--muted)] font-semibold">বাংলা স্ক্রিপ্ট (ট্যাগ সহ বা ট্যাগ ছাড়া দুটোই চলবে):</span>
               <span id="vsFreeCharCount" class="text-[10px] font-mono text-emerald-300 shrink-0">০ অক্ষর</span>
             </div>
-            <textarea id="vsFreeScript" rows="5" placeholder="এখানে তোমার বাংলা স্ক্রিপ্ট পেস্ট করে '⚡ অটো ন্যাচারাল ট্যাগ' চাপো — যেখানে থামা দরকার অটো পজ বসে যাবে!" class="w-full rounded-xl bg-black/45 border border-white/15 p-2.5 text-xs text-white focus:outline-none focus:border-emerald-400"></textarea>
+            <textarea id="vsFreeScript" rows="5" placeholder="এখানে তোমার বাংলা স্ক্রিপ্ট পেস্ট করো... চাইলে উপরের [হাসি], [দীর্ঘশ্বাস], [চমকে ওঠা], [থামো] ট্যাগ বা '⚡ অটো ন্যাচারাল ট্যাগ' ব্যবহার করো!" class="w-full rounded-xl bg-black/45 border border-white/15 p-2.5 text-xs text-white focus:outline-none focus:border-emerald-400"></textarea>
           </div>
 
-          <button id="vsBtnGenFree" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-[#03262C] font-extrabold text-xs shadow-lg">🎙️ ১০০% ফ্রি ন্যাচারাল বাংলা ভয়েস তৈরি করুন</button>
+          <button id="vsBtnGenFree" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-300 text-[#03262C] font-extrabold text-xs shadow-lg">🎙️ Gemini ফ্রি প্রো বাংলা ভয়েস তৈরি করুন</button>
           <div id="vsFreeStatus" class="text-[11px] text-center text-[var(--muted)] min-h-[16px]"></div>
 
           <!-- Output Player + Download + Attach to Video -->
           <div id="vsFreeOutputWrap" class="hidden rounded-xl bg-black/40 border border-emerald-400/35 p-2.5 space-y-2">
             <audio id="vsFreeAudio" controls class="w-full h-10"></audio>
             <div class="grid grid-cols-2 gap-1.5">
-              <button id="vsBtnDlFree" type="button" class="py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-extrabold">⬇️ MP3 ডাউনলোড</button>
+              <button id="vsBtnDlFree" type="button" class="py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-extrabold">⬇️ WAV ডাউনলোড</button>
               <button id="vsBtnAttachFree" type="button" class="py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold">🎬 ভিডিওতে যুক্ত করুন</button>
             </div>
           </div>
@@ -4941,7 +4968,7 @@ ${plot}
       return { ink: '#FFFFFF', accent: '#A855F7', cardBg: '#111827', cardBorder: 'rgba(168,85,247,0.4)', isDark: true };
     }
 
-    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v5.3.3 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
+    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v5.4.0 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
     function _bmRenderLightExplainerMode(c, w, h, t, localT, pop, scene, index, totalScenes) {
       const isPort = h > w;
       // 1. Soft Luminous Glassmorphic Backdrop + Glowing Pastel Corner Orbs
@@ -7651,7 +7678,7 @@ ${plot}
     document.getElementById('tabAuthTeam')?.addEventListener('click', () => openAuthModal('team', null));
     document.getElementById('tabAuthKey')?.addEventListener('click', () => openAuthModal('key', null));
 
-    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v5.3.3)
+    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v5.4.0)
     // Team Members (in team_members table): 1 Phone + 1 Computer allowed
     // Paid Buyers / Customers: Strictly 1 Device ONLY (1 Phone OR 1 Computer)
     // Owner Admin (asadullahfahim27@gmail.com): Exempted for multi-device testing
@@ -7771,7 +7798,7 @@ ${plot}
             let boundDesktopId = meta.bm_bound_desktop_id || null;
             let boundDesktopLabel = meta.bm_bound_desktop_label || 'অন্য একটি কম্পিউটার';
 
-            // Backwards compatibility with v5.3.3 single bm_bound_device_id
+            // Backwards compatibility with v5.4.0 single bm_bound_device_id
             if (meta.bm_bound_device_id && !boundMobileId && !boundDesktopId) {
               const oldLbl = meta.bm_bound_device_label || '';
               if (/Android|iPhone|iPad|Mobile|Phone/i.test(oldLbl)) {
@@ -12151,7 +12178,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '5.3.3';
+  const CURRENT_APP_VERSION = '5.4.0';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -12644,7 +12671,7 @@ JSON ফরম্যাট:
   }, 600);
 })();
 
-    // ==================== v5.3.3 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
+    // ==================== v5.4.0 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
     window.bmAutoMatchVoiceSrt = function bmAutoMatchVoiceSrt(silent = false) {
       if (!window.state || !state.project || !Array.isArray(state.project.scenes) || !state.project.scenes.length) {
         if (!silent && typeof showToast === 'function') showToast('আগে একটি প্রোজেক্ট বা JSON খুলুন!');
@@ -12703,7 +12730,7 @@ JSON ফরম্যাট:
     document.getElementById('btnAutoMatchTop')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
     document.getElementById('btnAutoMatchSrt')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
 
-    // ==================== v5.3.3 STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ====================
+    // ==================== v5.4.0 STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ====================
     (function initStandaloneVoiceStudio() {
       const inpKey = document.getElementById('vsElevenApiKey');
       const btnShowKey = document.getElementById('vsBtnShowKey');
@@ -12777,16 +12804,15 @@ JSON ফরম্যাট:
         });
       }
 
-      // === 100% FREE NATURAL BENGALI VOICE ENGINE (Cloudflare Worker Bridge) ===
+      // === GEMINI 3.8 FREE PRO NATURAL BENGALI VOICE ENGINE (DIRECT v1beta REST — ZERO SERVER!) ===
       (function initFreeBanglaVoiceEngine() {
-        const DEFAULT_FREE_WORKER = 'https://little-shape-cd87.hamdasadullah651.workers.dev';
-    try { const _oldW = localStorage.getItem('bm_free_voice_worker') || ''; if (_oldW.includes('lucky-unit-d2d0')) localStorage.setItem('bm_free_voice_worker', DEFAULT_FREE_WORKER); } catch(e) {}
-        const urlInput = document.getElementById('vsFreeWorkerUrl');
-        const urlStatus = document.getElementById('vsFreeWorkerStatus');
-        const btnTest = document.getElementById('vsBtnTestFreeWorker');
+        const keyInput = document.getElementById('vsFreeGeminiKey');
+        const btnShowKey = document.getElementById('vsBtnShowFreeGemKey');
+        const keyStatus = document.getElementById('vsFreeKeyStatus');
         const selVoiceFree = document.getElementById('vsFreeVoice');
-        const selRate = document.getElementById('vsFreeRate');
-        const selPitch = document.getElementById('vsFreePitch');
+        const selPace = document.getElementById('vsFreePace');
+        const selModel = document.getElementById('vsFreeModel');
+        const inpStyle = document.getElementById('vsFreeStyle');
         const txtFree = document.getElementById('vsFreeScript');
         const charLbl = document.getElementById('vsFreeCharCount');
         const btnGen = document.getElementById('vsBtnGenFree');
@@ -12797,74 +12823,146 @@ JSON ফরম্যাট:
         const btnAttach = document.getElementById('vsBtnAttachFree');
         let lastFreeBlobUrl = '';
 
-        const savedUrl = (localStorage.getItem('bm_free_tts_worker_url') || '').trim() || DEFAULT_FREE_WORKER;
-        if (urlInput && savedUrl) urlInput.value = savedUrl;
+        // Auto-share Gemini API key with Image Studio (bm_gemini_api_key)
+        function syncGeminiKeyFromStorage() {
+          try {
+            const k = (localStorage.getItem('bm_gemini_api_key') || '').trim();
+            if (keyInput && k && !keyInput.value) keyInput.value = k;
+            if (keyStatus && k) {
+              keyStatus.textContent = '✅ তোমার Google Gemini ফ্রি API Key সেভ করা আছে — সরাসরি ভয়েস বানাও!';
+            }
+          } catch {}
+        }
+        syncGeminiKeyFromStorage();
 
-        urlInput?.addEventListener('input', () => {
-          localStorage.setItem('bm_free_tts_worker_url', urlInput.value.trim());
+        keyInput?.addEventListener('input', () => {
+          const val = keyInput.value.trim();
+          try { localStorage.setItem('bm_gemini_api_key', val); } catch {}
+          const imgKeyEl = document.getElementById('isGeminiKey');
+          if (imgKeyEl) imgKeyEl.value = val;
+          if (keyStatus) {
+            keyStatus.textContent = val
+              ? '✅ Gemini API Key সেভ হয়েছে (ইমেজ ও ভয়েস দুটোতেই কাজ করবে)!'
+              : '💡 Google AI Studio থেকে ফ্রি Key বসালেই সাথে সাথে প্রো বাংলা ভয়েস চলবে!';
+          }
+        });
+
+        btnShowKey?.addEventListener('click', () => {
+          if (!keyInput) return;
+          keyInput.type = keyInput.type === 'password' ? 'text' : 'password';
         });
 
         txtFree?.addEventListener('input', () => {
           if (charLbl) charLbl.textContent = `${txtFree.value.length} অক্ষর`;
         });
 
-        // 1-Tap Free Character/Mood Preset Buttons
+        // 1-Tap Character/Mood Preset Buttons
         document.querySelectorAll('.vs-free-preset').forEach(btn => {
           btn.addEventListener('click', () => {
-            if (selVoiceFree) selVoiceFree.value = btn.dataset.fpV || 'bn-BD-NabanitaNeural';
-            if (selRate) selRate.value = btn.dataset.fpR || '+0%';
-            if (selPitch) selPitch.value = btn.dataset.fpP || '+0Hz';
+            if (selVoiceFree && btn.dataset.fpV) selVoiceFree.value = btn.dataset.fpV;
+            if (inpStyle && btn.dataset.fpS) inpStyle.value = btn.dataset.fpS;
+            if (selPace && btn.dataset.fpPace) selPace.value = btn.dataset.fpPace;
             document.querySelectorAll('.vs-free-preset').forEach(b => {
               const active = b === btn;
               b.className = active
                 ? 'vs-free-preset py-1.5 px-2 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-100 truncate'
                 : 'vs-free-preset py-1.5 px-2 rounded-xl bg-black/40 border border-white/15 text-white truncate';
             });
-            if (statusEl) statusEl.textContent = `✅ স্টাইল সেট হয়েছে: ${btn.textContent.trim()}`;
+            if (statusEl) statusEl.textContent = `✅ ক্যারেক্টার ও অভিনয়ের ধরন সেট হয়েছে: ${btn.textContent.trim()}`;
           });
         });
 
-        // Auto Natural Pause & Emotion Tagger (where to pause, breathe & emphasize naturally!)
+        // 1-Tap Vocal Event Tag Pills (Insert at Cursor)
+        document.querySelectorAll('#vsFreeTagPills [data-ftag]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!txtFree) return;
+            const tag = btn.dataset.ftag || '';
+            const start = txtFree.selectionStart ?? txtFree.value.length;
+            const end = txtFree.selectionEnd ?? txtFree.value.length;
+            const before = txtFree.value.slice(0, start);
+            const after = txtFree.value.slice(end);
+            const insert = (before && !before.endsWith(' ') ? ' ' : '') + tag + (after && !after.startsWith(' ') ? ' ' : ' ');
+            txtFree.value = before + insert + after;
+            const pos = before.length + insert.length;
+            txtFree.focus();
+            try { txtFree.setSelectionRange(pos, pos); } catch {}
+            if (charLbl) charLbl.textContent = `${txtFree.value.length} অক্ষর`;
+          });
+        });
+
+        // Auto Natural Tag Inserter (Bengali dramatic cues -> native Gemini 3.8 vocal events!)
         document.getElementById('vsBtnFreeAutoTag')?.addEventListener('click', () => {
           if (!txtFree) return;
           let s = txtFree.value.trim();
           if (!s) {
-            if (statusEl) statusEl.textContent = '⚠️ আগে বাংলা স্ক্রিপ্ট লেখো, তারপর অটো ন্যাচারাল ট্যাগ চাপো।';
+            if (statusEl) statusEl.textContent = '⚠️ আগে বাংলা স্ক্রিপ্ট লেখো বা পেস্ট করো, তারপর অটো ন্যাচারাল ট্যাগ চাপো।';
             return;
           }
-          // Avoid double-tagging
-          s = s.replace(/\s*\[(থামো|ছোট বিরতি|দীর্ঘশ্বাস|ভয়|রহস্য)\]\s*/g, ' ').replace(/\s+/g, ' ').trim();
-          // Add natural breathing pauses on dramatic transitions, questions & Bengali clauses
-          s = s.replace(/(কিন্তু|হঠাৎ|তখনই|তারপর|আসলে|অবশেষে|শোনো|ভাবুন তো|জানেন কি)/g, '[থামো] $1');
-          s = s.replace(/([।?!])\s+/g, '$1 [ছোট বিরতি] ');
-          s = s.replace(/\s+/g, ' ').trim();
+          s = s.replace(/\s*\[(থামো|ছোট বিরতি|বিরতি|দীর্ঘশ্বাস|চমকে ওঠা|হাসি|শ্বাস|কাশি)\]\s*/g, ' ').replace(/\s+/g, ' ').trim();
+          s = s.replace(/(হঠাৎ|তখনই|অবাক হয়ে|চমকে)/g, '[চমকে ওঠা] $1');
+          s = s.replace(/(হাহা|মজার কথা|খুশি হয়ে)/g, '[হাসি] $1');
+          s = s.replace(/(আফসোস|দুঃখের কথা|কষ্ট পেয়ে|হায়)/g, '[দীর্ঘশ্বাস] $1');
+          s = s.replace(/(কিন্তু|তারপর|আসলে|অবশেষে|শোনো|ভাবুন তো|জানেন কি)/g, '[থামো] $1');
+          s = s.replace(/([।?!])\s+/g, '$1 [থামো] ');
+          s = s.replace(/(\[থামো\]\s*){2,}/g, '[থামো] ').replace(/\s+/g, ' ').trim();
           txtFree.value = s;
           if (charLbl) charLbl.textContent = `${s.length} অক্ষর`;
-          if (statusEl) statusEl.textContent = '✨ অটো ন্যাচারাল পজ ও থামার ট্যাগ বসে গেছে! এখন ভয়েস তৈরি চাপো।';
+          if (statusEl) statusEl.textContent = '✨ অটো ন্যাচারাল ট্যাগ ([থামো], [চমকে ওঠা], [হাসি], [দীর্ঘশ্বাস]) বসে গেছে!';
         });
 
-        btnTest?.addEventListener('click', async () => {
-          const ep = (urlInput?.value || '').trim().replace(/\/+$/, '');
-          if (!ep) {
-            if (urlStatus) urlStatus.textContent = '⚠️ আগে তোমার Cloudflare Worker লিংকটি পেস্ট করো।';
-            return;
-          }
-          localStorage.setItem('bm_free_tts_worker_url', ep);
-          if (urlStatus) urlStatus.textContent = '⏳ সার্ভার কানেকশন চেক করা হচ্ছে...';
-          try {
-            const r = await fetch(ep, { method: 'GET' });
-            const d = await r.json();
-            if (d && d.ok) {
-              if (urlStatus) urlStatus.textContent = '✅ সার্ভার ১০০% চালু আছে! এখন যত খুশি ফ্রি বাংলা ভয়েস বানাও।';
-            } else {
-              if (urlStatus) urlStatus.textContent = '⚠️ সার্ভার থেকে সঠিক উত্তর আসেনি — লিংকটা আবার চেক করো।';
-            }
-          } catch (e) {
-            if (urlStatus) urlStatus.textContent = '❌ কানেক্ট হয়নি — লিংকটা https:// দিয়ে শুরু হয়েছে কিনা দেখো।';
-          }
-        });
+        // Convert Bengali tags -> Gemini 3.8 official inline vocal event tags & extra style cues
+        function prepareGeminiTranscript(rawText, baseStyle, pace) {
+          let text = String(rawText || '').trim();
+          const extraStyles = [];
 
-        function splitBanglaChunks(text, maxLen = 1100) {
+          // Map Bengali momentary vocal events to Gemini 3.8 native angle-bracket tags
+          const tagMap = [
+            [/\[(হাসি|হাসিমুখে|হেসে|খিলখিল হাসি|laugh)\]/gi, '<laugh>'],
+            [/\[(দীর্ঘশ্বাস|আফসোস|sigh)\]/gi, '<sigh>'],
+            [/\[(চমকে ওঠা|চমকে দিয়ে|ভয়|আতঙ্ক|gasp)\]/gi, '<gasp>'],
+            [/\[(কাশি|cough)\]/gi, '<cough>'],
+            [/\[(শ্বাস|লম্বা শ্বাস|breath)\]/gi, '<breath>'],
+            [/\[(থামো|ছোট বিরতি|বিরতি|বিরতি\s*[০-৯0-9]+\s*সে\.?|short pause|pause)\]/gi, '<short pause>']
+          ];
+          for (const [rx, rep] of tagMap) {
+            text = text.replace(rx, ' ' + rep + ' ');
+          }
+
+          // Extract any sustained emotion bracket tags (e.g. [ফিসফিস করে], [আবেগঘন কণ্ঠে]) into style instead of speaking them!
+          const styleTagMap = {
+            'ফিসফিস করে': 'whispered softly',
+            'আবেগঘন কণ্ঠে': 'deeply emotional and heartfelt',
+            'উত্তেজিত হয়ে': 'excited and energetic',
+            'গম্ভীর কণ্ঠে': 'serious and deep-voiced',
+            'রহস্য': 'mysterious and suspenseful',
+            'কান্নাজড়িত': 'tearful and emotional'
+          };
+          text = text.replace(/\[([^\]]{2,35})\]/g, (_, inner) => {
+            const clean = inner.trim();
+            if (styleTagMap[clean]) extraStyles.push(styleTagMap[clean]);
+            else extraStyles.push(clean);
+            return ' ';
+          });
+
+          text = text.replace(/\s+/g, ' ').trim();
+
+          const paceMap = {
+            slow: 'slow deliberate dramatic pace',
+            calm: 'calm gentle unhurried pace',
+            normal: 'natural conversational pace',
+            lively: 'lively upbeat cheerful pace',
+            fast: 'energetic fast-paced viral delivery'
+          };
+          const styleParts = [
+            (baseStyle || 'natural Bangladeshi Bengali studio narrator').trim(),
+            paceMap[pace] || '',
+            ...Array.from(new Set(extraStyles))
+          ].filter(Boolean);
+
+          return { transcript: text, style: styleParts.join(', ') };
+        }
+
+        function splitBanglaChunks(text, maxLen = 780) {
           const cleaned = String(text || '').replace(/\s+/g, ' ').trim();
           if (cleaned.length <= maxLen) return [cleaned];
           const sentences = cleaned.split(/(?<=[।?!.])\s+/);
@@ -12873,7 +12971,14 @@ JSON ফরম্যাট:
           for (const s of sentences) {
             if ((cur + ' ' + s).trim().length > maxLen) {
               if (cur) chunks.push(cur.trim());
-              cur = s;
+              if (s.length > maxLen) {
+                for (let k = 0; k < s.length; k += maxLen) {
+                  chunks.push(s.slice(k, k + maxLen).trim());
+                }
+                cur = '';
+              } else {
+                cur = s;
+              }
             } else {
               cur = (cur + ' ' + s).trim();
             }
@@ -12882,48 +12987,188 @@ JSON ফরম্যাট:
           return chunks.length ? chunks : [cleaned.slice(0, maxLen)];
         }
 
+        function base64ToUint8(b64) {
+          const bin = atob(b64);
+          const out = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+          return out;
+        }
+
+        function stripWavHeaderIfPresent(bytes) {
+          if (bytes.length > 44 && bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46) {
+            // Find 'data' subchunk safely
+            for (let i = 12; i < Math.min(bytes.length - 8, 256); i++) {
+              if (bytes[i] === 0x64 && bytes[i+1] === 0x61 && bytes[i+2] === 0x74 && bytes[i+3] === 0x61) {
+                return bytes.slice(i + 8);
+              }
+            }
+            return bytes.slice(44);
+          }
+          return bytes;
+        }
+
+        function wrapPcmAsWav(pcmChunks, sampleRate = 24000) {
+          const totalPcmLen = pcmChunks.reduce((sum, c) => sum + c.length, 0);
+          const wav = new Uint8Array(44 + totalPcmLen);
+          const view = new DataView(wav.buffer);
+          const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) wav[off + i] = s.charCodeAt(i); };
+          writeStr(0, 'RIFF');
+          view.setUint32(4, 36 + totalPcmLen, true);
+          writeStr(8, 'WAVE');
+          writeStr(12, 'fmt ');
+          view.setUint32(16, 16, true);       // PCM fmt chunk size
+          view.setUint16(20, 1, true);        // Linear PCM
+          view.setUint16(22, 1, true);        // Mono
+          view.setUint32(24, sampleRate, true);
+          view.setUint32(28, sampleRate * 2, true); // ByteRate (16-bit mono)
+          view.setUint16(32, 2, true);        // BlockAlign
+          view.setUint16(34, 16, true);       // BitsPerSample
+          writeStr(36, 'data');
+          view.setUint32(40, totalPcmLen, true);
+          let offset = 44;
+          for (const c of pcmChunks) {
+            wav.set(c, offset);
+            offset += c.length;
+          }
+          return new Blob([wav], { type: 'audio/wav' });
+        }
+
+        function extractAudioBase64(data) {
+          // Official Interactions API v1beta response: steps[].content[].data where type==='audio'
+          const steps = Array.isArray(data?.steps) ? data.steps : [];
+          for (let i = steps.length - 1; i >= 0; i--) {
+            const st = steps[i];
+            const contents = Array.isArray(st?.content) ? st.content : [];
+            for (let j = contents.length - 1; j >= 0; j--) {
+              if (contents[j]?.type === 'audio' && contents[j]?.data) {
+                return contents[j].data;
+              }
+            }
+          }
+          if (data?.output_audio?.data) return data.output_audio.data;
+          // Fallback if outputs[] array is used
+          const outputs = Array.isArray(data?.outputs) ? data.outputs : [];
+          for (let i = outputs.length - 1; i >= 0; i--) {
+            if (outputs[i]?.type === 'audio' && outputs[i]?.data) return outputs[i].data;
+          }
+          return '';
+        }
+
+        async function callGeminiTtsChunk(apiKey, model, voice, transcript, style, onWaitStatus) {
+          const payload = {
+            model: model,
+            input: [{
+              type: 'user_input',
+              content: [{
+                type: 'text',
+                text: transcript,
+                annotations: [{
+                  type: 'speech_metadata',
+                  style: style
+                }]
+              }]
+            }],
+            response_format: {
+              type: 'audio',
+              mime_type: 'audio/l16',
+              sample_rate: 24000
+            },
+            generation_config: {
+              speech_config: [{ voice: voice }]
+            }
+          };
+
+          for (let attempt = 0; attempt < 3; attempt++) {
+            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+              method: 'POST',
+              headers: {
+                'x-goog-api-key': apiKey,
+                'Content-Type': 'application/json'
+              },
+              body: JSON.stringify(payload)
+            });
+
+            if (res.status === 429 && attempt < 2) {
+              const waitSec = 22;
+              for (let s = waitSec; s > 0; s--) {
+                if (onWaitStatus) onWaitStatus(`⏳ ফ্রি লিমিট — ${s} সেকেন্ড পর অটো পরের অংশ তৈরি হবে...`);
+                await new Promise(r => setTimeout(r, 1000));
+              }
+              continue;
+            }
+
+            if (!res.ok) {
+              let errMsg = `HTTP ${res.status}`;
+              try {
+                const j = await res.json();
+                errMsg = j?.error?.message || j?.message || errMsg;
+              } catch {
+                const t = await res.text().catch(() => '');
+                if (t) errMsg = t.slice(0, 180);
+              }
+              if (res.status === 400 || res.status === 401 || res.status === 403) {
+                throw new Error('API Key সঠিক নয় বা অনুমতি নেই: ' + errMsg);
+              }
+              throw new Error(errMsg);
+            }
+
+            const data = await res.json();
+            const b64 = extractAudioBase64(data);
+            if (!b64) throw new Error('Gemini থেকে অডিও ডেটা পাওয়া যায়নি। আবার চেষ্টা করো।');
+            return stripWavHeaderIfPresent(base64ToUint8(b64));
+          }
+          throw new Error('ফ্রি লিমিট শেষ — ১ মিনিট পর আবার চেষ্টা করো।');
+        }
+
         btnGen?.addEventListener('click', async () => {
-          const ep = (urlInput?.value || '').trim().replace(/\/+$/, '');
-          const text = (txtFree?.value || '').trim();
-          if (!ep) {
-            if (statusEl) statusEl.textContent = '⚠️ উপরে তোমার ফ্রি Cloudflare Worker লিংকটি একবার বসিয়ে দাও।';
-            urlInput?.focus();
+          syncGeminiKeyFromStorage();
+          const apiKey = (keyInput?.value || localStorage.getItem('bm_gemini_api_key') || '').trim();
+          const rawText = (txtFree?.value || '').trim();
+
+          if (!apiKey) {
+            if (statusEl) statusEl.textContent = '⚠️ উপরে তোমার ফ্রি Google Gemini API Key একবার বসাও ("ফ্রি Key আনুন" বাটনে চাপলেই পাবে)।';
+            keyInput?.focus();
             return;
           }
-          if (!text) {
+          if (!rawText) {
             if (statusEl) statusEl.textContent = '⚠️ আগে বাংলা স্ক্রিপ্ট লেখো বা পেস্ট করো।';
             txtFree?.focus();
             return;
           }
-          localStorage.setItem('bm_free_tts_worker_url', ep);
+
+          try { localStorage.setItem('bm_gemini_api_key', apiKey); } catch {}
+          const model = selModel?.value || 'gemini-3.8-flash-tts';
+          const voice = selVoiceFree?.value || 'Puck';
+          const pace = selPace?.value || 'normal';
+          const baseStyle = (inpStyle?.value || '').trim();
+
           btnGen.disabled = true;
-          btnGen.textContent = '⏳ ন্যাচারাল বাংলা ভয়েস তৈরি হচ্ছে...';
-          if (statusEl) statusEl.textContent = '⏳ বারাকাহ ফ্রি ভয়েস সার্ভার থেকে অডিও আসছে...';
+          btnGen.textContent = '⏳ Gemini প্রো বাংলা ভয়েস তৈরি হচ্ছে...';
+          if (statusEl) statusEl.textContent = '✨ Google Gemini 3.8 স্টুডিও ভয়েস তৈরি করছে...';
 
           try {
-            const chunks = splitBanglaChunks(text, 1100);
-            const parts = [];
+            const { transcript, style } = prepareGeminiTranscript(rawText, baseStyle, pace);
+            const chunks = splitBanglaChunks(transcript, 780);
+            const pcmParts = [];
+
             for (let i = 0; i < chunks.length; i++) {
-              if (chunks.length > 1 && statusEl) {
-                statusEl.textContent = `⏳ অংশ ${i + 1}/${chunks.length} তৈরি হচ্ছে...`;
+              if (statusEl) {
+                statusEl.textContent = chunks.length > 1
+                  ? `✨ অংশ ${i + 1}/${chunks.length} তৈরি হচ্ছে (Gemini 3.8 প্রো)...`
+                  : '✨ Gemini 3.8 স্টুডিও বাংলা ভয়েস তৈরি হচ্ছে...';
               }
-              const res = await fetch(ep, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  text: chunks[i],
-                  voice: selVoiceFree?.value || 'bn-BD-NabanitaNeural',
-                  rate: selRate?.value || '+0%',
-                  pitch: selPitch?.value || '+0Hz'
-                })
+              const pcm = await callGeminiTtsChunk(apiKey, model, voice, chunks[i], style, (msg) => {
+                if (statusEl) statusEl.textContent = msg;
               });
-              if (!res.ok) {
-                const errTxt = await res.text().catch(() => '');
-                throw new Error(errTxt || `HTTP ${res.status}`);
+              pcmParts.push(pcm);
+              // Gentle pause between chunks to respect free tier RPM smoothly
+              if (i < chunks.length - 1) {
+                if (statusEl) statusEl.textContent = `✅ অংশ ${i + 1}/${chunks.length} শেষ! পরের অংশ প্রস্তুত হচ্ছে...`;
+                await new Promise(r => setTimeout(r, 1500));
               }
-              parts.push(await res.arrayBuffer());
             }
-            const blob = new Blob(parts, { type: 'audio/mpeg' });
+
+            const blob = wrapPcmAsWav(pcmParts, 24000);
             if (lastFreeBlobUrl) { try { URL.revokeObjectURL(lastFreeBlobUrl); } catch {} }
             lastFreeBlobUrl = URL.createObjectURL(blob);
             if (audioEl) {
@@ -12931,12 +13176,12 @@ JSON ফরম্যাট:
               audioEl.load();
             }
             outWrap?.classList.remove('hidden');
-            if (statusEl) statusEl.textContent = '✅ ১০০% ফ্রি ন্যাচারাল বাংলা ভয়েস রেডি! নিচে প্লে করে শোনো।';
+            if (statusEl) statusEl.textContent = '✅ Gemini প্রো বাংলা ভয়েস রেডি! নিচে প্লে করে শোনো।';
           } catch (err) {
-            if (statusEl) statusEl.textContent = '❌ ভয়েস তৈরি হয়নি: ' + (err.message || 'সার্ভার লিংক চেক করো');
+            if (statusEl) statusEl.textContent = '❌ ভয়েস তৈরি হয়নি: ' + (err.message || 'আবার চেষ্টা করো');
           } finally {
             btnGen.disabled = false;
-            btnGen.textContent = '🎙️ ১০০% ফ্রি ন্যাচারাল বাংলা ভয়েস তৈরি করুন';
+            btnGen.textContent = '🎙️ Gemini ফ্রি প্রো বাংলা ভয়েস তৈরি করুন';
           }
         });
 
@@ -12944,7 +13189,7 @@ JSON ফরম্যাট:
           if (!lastFreeBlobUrl) return;
           const a = document.createElement('a');
           a.href = lastFreeBlobUrl;
-          a.download = `barakah-free-bangla-voice-${Date.now()}.mp3`;
+          a.download = `barakah-gemini-bangla-voice-${Date.now()}.wav`;
           a.click();
         });
 
@@ -12957,7 +13202,7 @@ JSON ফরম্যাট:
               window.voiceAudioEl.load();
             }
             if (typeof window.bmOpenStudio === 'function') window.bmOpenStudio('editor');
-            if (typeof window.showToast === 'function') window.showToast('✅ ফ্রি বাংলা ভয়েস ভিডিওতে যুক্ত হয়েছে!');
+            if (typeof window.showToast === 'function') window.showToast('✅ Gemini ফ্রি বাংলা ভয়েস ভিডিওতে যুক্ত হয়েছে!');
           } catch (e) {}
         });
       })();
@@ -13498,7 +13743,7 @@ JSON ফরম্যাট:
       });
     })();
 
-    // ==================== v5.3.3 STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ====================
+    // ==================== v5.4.0 STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ====================
     (function initStandaloneImageStudio() {
       const inpGemini = document.getElementById('isKeyGemini');
       const inpOpenai = document.getElementById('isKeyOpenai');
