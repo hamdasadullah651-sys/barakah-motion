@@ -2,14 +2,14 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#03262C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v5.2.1</title>
+  <title>Barakah Motion v5.2.3</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -33,25 +33,82 @@
       --muted: #4C6B6E;
     }
     * { box-sizing: border-box; }
+    html {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+      -webkit-text-size-adjust: 100%;
+      scrollbar-gutter: stable;
+    }
     body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+      overscroll-behavior-x: none;
+      touch-action: pan-y;
       font-family: 'Hind Siliguri', 'Poppins', sans-serif;
       background: #02191D;
       color: var(--text);
       margin: 0;
-      display: flex;
-      justify-content: center;
+      padding: 0;
       min-height: 100vh;
+    }
+    #salesLandingPage, #teamAccessPage {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+    #appGateShell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      overflow-x: clip;
     }
     .app-shell {
       width: 100%;
-      max-width: 430px;
+      max-width: 480px;
+      min-width: 0;
+      margin: 0 auto;
       min-height: 100vh;
       background: var(--bg);
       position: relative;
       display: flex;
       flex-direction: column;
       box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
-      overflow-x: hidden;
+      overflow-x: clip;
+      touch-action: pan-y;
+    }
+    .bm-bottom-nav {
+      max-width: 480px;
+    }
+    @media (min-width: 768px) {
+      html {
+        overflow-y: scroll;
+      }
+      #appGateShell, .app-shell, .bm-bottom-nav {
+        max-width: 920px;
+      }
+      .app-shell {
+        border-left: 1px solid rgba(31, 167, 154, 0.22);
+        border-right: 1px solid rgba(31, 167, 154, 0.22);
+      }
+    }
+    input[type="range"] {
+      touch-action: pan-x;
+    }
+    .app-shell main, .app-shell section, .app-shell .card {
+      max-width: 100%;
+      min-width: 0;
+    }
+    .no-scrollbar {
+      max-width: 100%;
+      min-width: 0;
+      touch-action: pan-x pan-y;
+      -webkit-overflow-scrolling: touch;
+    }
+    input, textarea, select {
+      touch-action: manipulation;
     }
     .card {
       background: var(--card);
@@ -76,6 +133,11 @@
       var _s = JSON.parse(localStorage.getItem('bm_verified_session_v288') || 'null');
       if (_s && _s.email) document.documentElement.classList.add('bm-authed');
     } catch (e) {}
+    // Prevent accidental mobile pinch-zoom / double-tap zoom
+    document.addEventListener('gesturestart', function(e) { e.preventDefault(); }, { passive: false });
+    document.addEventListener('touchmove', function(e) {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
   </script>
 <style>
 /* ==================== BARAKAH TOON (বারাকাহ টুন) FULL STUDIO STYLES ==================== */
@@ -478,7 +540,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v5.2.1</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v5.2.3</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -835,7 +897,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.2.1</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.2.3</button>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
           </div>
@@ -1431,17 +1493,17 @@
         <div id="sceneChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
 
         <!-- Live Video Preview Canvas (INDEPENDENT VIDEO LOOK — NOT APP SHELL COLOR!) -->
-        <div class="relative rounded-2xl overflow-hidden border border-[var(--border)] bg-black">
-          <canvas id="videoCanvas" width="960" height="540" class="w-full h-auto block"></canvas>
+        <div class="relative rounded-2xl overflow-hidden border border-[var(--border)] bg-black flex items-center justify-center">
+          <canvas id="videoCanvas" width="960" height="540" class="w-full max-h-[54vh] h-auto object-contain block mx-auto"></canvas>
           <div class="absolute top-2 right-2 flex items-center gap-1">
             <button id="btnSafeZone" type="button" class="text-[10px] px-2 py-0.5 rounded bg-black/65 text-white border border-white/20">Safe zone</button>
             <button id="btnGrid" type="button" class="text-[10px] px-2 py-0.5 rounded bg-black/65 text-white border border-white/20">মাপ</button>
           </div>
-          <div class="absolute bottom-2 left-2 flex items-center gap-1.5 flex-wrap">
-            <button id="btnEditMode" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-black/80 text-[#FECF43] border border-[#FECF43]">✏️ Edit চালু</button>
-            <button id="btnQuickLooks" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#042429]/90 text-[#5EEAD4] border border-[#1FA79A]">🎨 ৪৩০+ লুক</button>
-            <button id="btnAutoMatchTop" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FECF43] text-[#03262C] border border-[#FECF43]">⚡ অটো ম্যাচ</button>
-          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 w-full">
+          <button id="btnEditMode" type="button" class="text-[11px] font-bold py-2 px-1.5 rounded-xl bg-black/80 text-[#FECF43] border border-[#FECF43] truncate">✏️ Edit চালু</button>
+          <button id="btnQuickLooks" type="button" class="text-[11px] font-bold py-2 px-1.5 rounded-xl bg-[#042429]/90 text-[#5EEAD4] border border-[#1FA79A] truncate">🎨 ৪৩০+ লুক</button>
+          <button id="btnAutoMatchTop" type="button" class="text-[11px] font-bold py-2 px-1.5 rounded-xl bg-[#FECF43] text-[#03262C] border border-[#FECF43] truncate">⚡ অটো ম্যাচ</button>
         </div>
 
         <!-- Playback Controls -->
@@ -1542,7 +1604,7 @@
               <button type="button" data-pe-lcat="paper" class="pe-lcat-btn shrink-0 px-2.5 py-1 rounded-lg bg-black/35 text-[#B9D3D1]">📜 Paper / Sticker</button>
               <button type="button" data-pe-lcat="neon" class="pe-lcat-btn shrink-0 px-2.5 py-1 rounded-lg bg-black/35 text-[#B9D3D1]">🔥 Neon / Bold</button>
             </div>
-            <div id="peProLooksGrid" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-64 overflow-y-auto pr-0.5"></div>
+            <div id="peProLooksGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-64 overflow-y-auto pr-0.5"></div>
             <button type="button" id="btnPeMoreLooks" class="hidden w-full py-1.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-bold text-[#FECF43]">আরও প্রিমিয়াম Look দেখুন ↓</button>
           </div>
 
@@ -2121,7 +2183,7 @@
     </main>
 
     <!-- BOTTOM 5-TAB NAVIGATION (Exact Barakah Motion Layout) -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--border)] px-2 pt-1.5 pb-2">
+    <nav class="bm-bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-30 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--border)] px-2 pt-1.5 pb-2">
       <div class="grid grid-cols-5 items-end text-center text-[10px]">
         <button type="button" data-nav="home" class="nav-btn tab-active flex flex-col items-center gap-0.5 py-1">
           <span class="text-base">🏠</span><span>হোম</span>
@@ -4774,7 +4836,7 @@ ${plot}
       return { ink: '#FFFFFF', accent: '#A855F7', cardBg: '#111827', cardBorder: 'rgba(168,85,247,0.4)', isDark: true };
     }
 
-    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v5.2.1 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
+    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v5.2.3 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
     function _bmRenderLightExplainerMode(c, w, h, t, localT, pop, scene, index, totalScenes) {
       const isPort = h > w;
       // 1. Soft Luminous Glassmorphic Backdrop + Glowing Pastel Corner Orbs
@@ -7484,7 +7546,7 @@ ${plot}
     document.getElementById('tabAuthTeam')?.addEventListener('click', () => openAuthModal('team', null));
     document.getElementById('tabAuthKey')?.addEventListener('click', () => openAuthModal('key', null));
 
-    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v5.2.1)
+    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v5.2.3)
     // Team Members (in team_members table): 1 Phone + 1 Computer allowed
     // Paid Buyers / Customers: Strictly 1 Device ONLY (1 Phone OR 1 Computer)
     // Owner Admin (asadullahfahim27@gmail.com): Exempted for multi-device testing
@@ -7604,7 +7666,7 @@ ${plot}
             let boundDesktopId = meta.bm_bound_desktop_id || null;
             let boundDesktopLabel = meta.bm_bound_desktop_label || 'অন্য একটি কম্পিউটার';
 
-            // Backwards compatibility with v5.2.1 single bm_bound_device_id
+            // Backwards compatibility with v5.2.3 single bm_bound_device_id
             if (meta.bm_bound_device_id && !boundMobileId && !boundDesktopId) {
               const oldLbl = meta.bm_bound_device_label || '';
               if (/Android|iPhone|iPad|Mobile|Phone/i.test(oldLbl)) {
@@ -11984,7 +12046,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '5.2.1';
+  const CURRENT_APP_VERSION = '5.2.3';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -12477,7 +12539,7 @@ JSON ফরম্যাট:
   }, 600);
 })();
 
-    // ==================== v5.2.1 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
+    // ==================== v5.2.3 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
     window.bmAutoMatchVoiceSrt = function bmAutoMatchVoiceSrt(silent = false) {
       if (!window.state || !state.project || !Array.isArray(state.project.scenes) || !state.project.scenes.length) {
         if (!silent && typeof showToast === 'function') showToast('আগে একটি প্রোজেক্ট বা JSON খুলুন!');
@@ -12536,7 +12598,7 @@ JSON ফরম্যাট:
     document.getElementById('btnAutoMatchTop')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
     document.getElementById('btnAutoMatchSrt')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
 
-    // ==================== v5.2.1 STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ====================
+    // ==================== v5.2.3 STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ====================
     (function initStandaloneVoiceStudio() {
       const inpKey = document.getElementById('vsElevenApiKey');
       const btnShowKey = document.getElementById('vsBtnShowKey');
@@ -13143,7 +13205,7 @@ JSON ফরম্যাট:
       });
     })();
 
-    // ==================== v5.2.1 STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ====================
+    // ==================== v5.2.3 STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ====================
     (function initStandaloneImageStudio() {
       const inpGemini = document.getElementById('isKeyGemini');
       const inpOpenai = document.getElementById('isKeyOpenai');
