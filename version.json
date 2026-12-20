@@ -1,5 +1,5 @@
 {
-  "version": "4.3.2",
-  "updatedAt": "2026-12-19",
-  "notes": "Team Members: 1 Phone + 1 Computer | Paid Buyers: Strictly 1 Device Lock (Zero OTP)"
+  "version": "4.6.0",
+  "updatedAt": "2026-12-20",
+  "notes": "Robotic Browser TTS Voice turned OFF by default (100% SFX + Text Animations + Your Own Voice) + Built-in ElevenLabs Realistic Bengali Voice Studio (API Key) with Auto-Sync!"
 }
