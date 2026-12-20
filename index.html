@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v4.7.0</title>
+  <title>Barakah Motion v5.0.1</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -478,7 +478,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v4.7.0</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v5.0.1</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -835,7 +835,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v4.7.0</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.0.1</button>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
           </div>
@@ -884,6 +884,20 @@
             <div class="shrink-0 px-3 py-2 rounded-xl bg-white text-[#0D6E48] text-xs font-extrabold shadow">খুলুন ›</div>
           </div>
         </button>
+        <!-- STANDALONE FLAGSHIP STUDIOS: VOICE STUDIO (ELEVENLABS) + IMAGE STUDIO (GEMINI & CHATGPT) -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="window.bmOpenStudio && window.bmOpenStudio('voicestudio')" class="text-left rounded-2xl p-3 border border-[#60A5FA]/55 bg-gradient-to-br from-[#1E3A8A] via-[#312E81] to-[#4C1D95] shadow-lg active:scale-[0.98] transition">
+            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-200 text-[9px] font-extrabold mb-1">🎙️ আলাদা স্টুডিও · ৩০ মি.</div>
+            <div class="text-sm font-extrabold text-white leading-tight">ভয়েস স্টুডিও</div>
+            <div class="text-[10px] text-sky-100/85 mt-1 leading-snug">ভয়েস ওভার · ডিজাইন · ক্লোন + অটো ভাইরাল ট্যাগ</div>
+          </button>
+          <button type="button" onclick="window.bmOpenStudio && window.bmOpenStudio('imagestudio')" class="text-left rounded-2xl p-3 border border-fuchsia-400/55 bg-gradient-to-br from-[#581C87] via-[#7E22CE] to-[#BE185D] shadow-lg active:scale-[0.98] transition">
+            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-300/20 border border-amber-300/40 text-amber-200 text-[9px] font-extrabold mb-1">🎨 Gemini + ChatGPT</div>
+            <div class="text-sm font-extrabold text-white leading-tight">ইমেজ স্টুডিও</div>
+            <div class="text-[10px] text-fuchsia-100/85 mt-1 leading-snug">HD ছবি · ভাইরাল থাম্বনেইল · নিজের ছবি এডিট</div>
+          </button>
+        </div>
+
         <!-- 2x3 Quick Actions Grid -->
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" data-open="paste" class="card rounded-2xl p-3 text-left border-[#FECF43]/40 hover:border-[#FECF43] transition">
@@ -1185,7 +1199,7 @@
             </div>
 
             <!-- Direct Shortcut to ElevenLabs Realistic Voice & Team Voice Clone Studio -->
-            <button id="btnOpenElevenFromCreate" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#1D4ED8]/45 to-[#7C3AED]/45 border border-[#60A5FA]/60 text-[#E0F2FE] font-extrabold text-[11px] flex items-center justify-between shadow">
+            <button id="btnOpenElevenFromCreate" type="button" onclick="window.bmOpenStudio && window.bmOpenStudio('voicestudio')" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#1D4ED8]/45 to-[#7C3AED]/45 border border-[#60A5FA]/60 text-[#E0F2FE] font-extrabold text-[11px] flex items-center justify-between shadow">
               <span>🎙️ ElevenLabs রিয়েলিস্টিক ভয়েস ও 🧬 ভয়েস ক্লোন স্টুডিও</span>
               <span class="text-[#FECF43]">খুলুন →</span>
             </button>
@@ -1677,85 +1691,7 @@
             <button id="btnEditorPickSrt" type="button" class="py-1.5 rounded-xl bg-black/25 border border-[var(--border)] text-[11px] font-semibold">📄 SRT ফাইল দিন</button>
           </div>
 
-          <!-- ElevenLabs Realistic Voice Generator (Direct API Key Integration — v4.7.0) -->
-          <div class="pt-1.5 border-t border-white/10 space-y-2">
-            <button id="btnToggleElevenBox" type="button" class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-[#1D4ED8]/35 to-[#7C3AED]/35 border border-[#60A5FA]/50 text-[#E0F2FE] font-extrabold text-[11px] flex items-center justify-between">
-              <span>🎙️ ElevenLabs রিয়েলিস্টিক AI ভয়েস বানান (API Key দিয়ে)</span>
-              <span id="lblElevenToggle" class="text-[10px] text-[#93C5FD]">খুলুন ▾</span>
-            </button>
-            <div id="elevenLabsBox" class="hidden rounded-xl bg-black/35 border border-[#60A5FA]/35 p-2.5 space-y-2">
-              <div class="text-[10px] text-[#BAE6FD] leading-relaxed">
-                একদম মানুষের মতো ন্যাচারাল বাংলাদেশি বাংলা ভয়েস বানাতে আপনার <strong>ElevenLabs API Key</strong> দিন (শুধু আপনার ফোনে সেভ থাকবে)। রোবটিক ভয়েস বন্ধ রাখা হয়েছে।
-              </div>
-              <div class="flex gap-1.5 items-center">
-                <input id="inpElevenApiKey" type="password" placeholder="ElevenLabs API Key (sk_...)" class="flex-1 rounded-lg bg-black/45 border border-white/15 px-2.5 py-1.5 text-[11px] text-white font-mono focus:outline-none focus:border-[#60A5FA]" />
-                <button id="btnShowElevenKey" type="button" class="px-2 py-1.5 rounded-lg bg-white/10 text-[11px]">👁️</button>
-              </div>
-              <div class="grid grid-cols-2 gap-1.5">
-                <select id="selElevenVoice" class="rounded-lg bg-black/45 border border-white/15 px-2 py-1.5 text-[10px] text-white">
-                  <option value="pNInz6obpgDQGcFmaJgB">Adam (পুরুষ — ভাইরাল রিলস)</option>
-                  <option value="ErXwobaYiN019PkySvjV">Antoni (পুরুষ — ন্যাচারাল গল্প)</option>
-                  <option value="TxGEqnHWrfWFTfGW9XjX">Josh (পুরুষ — এনার্জেটিক টিউটোরিয়াল)</option>
-                  <option value="N2lVS1w4EtoT3dr4eOWO">Callum (পুরুষ — গম্ভীর/হরর)</option>
-                  <option value="21m00Tcm4TlvDq8ikWAM">Rachel (নারী — ক্লিয়ার বাংলা)</option>
-                  <option value="EXAVITQu4vr4xnSDxMaL">Sarah (নারী — সফট ও আবেগঘন)</option>
-                  <option value="custom">কাস্টম Voice ID (নিজের ক্লোন)</option>
-                </select>
-                <select id="selElevenStyle" class="rounded-lg bg-black/45 border border-white/15 px-2 py-1.5 text-[10px] text-white">
-                  <option value="viral">🔥 ভাইরাল এনার্জেটিক</option>
-                  <option value="tutorial">🎙️ ন্যাচারাল টিউটোরিয়াল</option>
-                  <option value="story">📖 আবেগঘন গল্প</option>
-                </select>
-              </div>
-              <input id="inpElevenCustomVoiceId" type="text" placeholder="নিজের ElevenLabs Voice ID বসান..." class="hidden w-full rounded-lg bg-black/45 border border-[#60A5FA]/40 px-2.5 py-1.5 text-[11px] text-white font-mono" />
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] text-[var(--muted)]">ভয়েস স্ক্রিপ্ট (বাংলা):</span>
-                <button id="btnPullElevenScript" type="button" class="text-[10px] text-[#FECF43] font-bold underline">🔄 সিন থেকে লেখা আনুন</button>
-              </div>
-              <textarea id="txtElevenScript" rows="3" placeholder="এখানে বাংলা স্ক্রিপ্ট লিখুন বা 'সিন থেকে লেখা আনুন' চাপুন..." class="w-full rounded-lg bg-black/45 border border-white/15 p-2 text-[11px] text-white focus:outline-none focus:border-[#60A5FA]"></textarea>
-              <div class="flex gap-1.5">
-                <button id="btnGenerateElevenVoice" type="button" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white font-extrabold text-[11px] shadow-md">✨ রিয়েলিস্টিক ভয়েস বানান</button>
-                <button id="btnDownloadElevenVoice" type="button" class="hidden px-3 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-bold text-[11px]">⬇️ MP3</button>
-              </div>
-              <div id="elevenStatusMsg" class="text-[10px] text-[#93C5FD] hidden"></div>
-
-              <!-- TEAM & STUDENT PRO VOICE CLONING (v4.7.0 — Consent Locked, No Celebrities) -->
-              <div class="pt-2 border-t border-white/15 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-extrabold text-[#FECF43]">🧬 প্রো ভয়েস ক্লোন (শুধু টিম ও স্টুডেন্ট)</span>
-                  <span id="cloneRoleBadge" class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">টিম আনলকড</span>
-                </div>
-                <div id="cloneLockedNotice" class="hidden rounded-lg bg-amber-500/15 border border-amber-400/40 p-2 text-[10px] text-amber-200">
-                  🔒 প্রো ভয়েস ক্লোন শুধুমাত্র <strong>বারাকাহ টিম ও স্টুডেন্ট</strong> অ্যাকাউন্টের জন্য চালু আছে।
-                </div>
-                <div id="cloneTeamControls" class="space-y-2">
-                  <div class="text-[10px] text-[#CBD5E1] leading-relaxed">
-                    নিজের ৩০ সেকেন্ড–২ মিনিটের পরিষ্কার বাংলা ভয়েস (MP3/WAV/M4A বা সরাসরি রেকর্ড) দিয়ে নিজের প্রফেশনাল কণ্ঠ ক্লোন করুন। জনপ্রিয় আর্টিস্ট/সেলিব্রিটি কণ্ঠ ক্লোন করা বন্ধ রাখা হয়েছে।
-                  </div>
-                  <input id="inpCloneVoiceName" type="text" placeholder="ভয়েসের নাম (যেমন: আমার ভয়েস - আসাদুল্লাহ)" class="w-full rounded-lg bg-black/45 border border-white/15 px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:border-[#FECF43]" />
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <label class="flex items-center justify-center gap-1 py-2 rounded-lg border border-dashed border-[#FECF43]/60 bg-[#FECF43]/10 text-[#FECF43] text-[10px] font-bold cursor-pointer">
-                      📤 ভয়েস স্যাম্পল দিন
-                      <input id="inpCloneAudioFile" type="file" accept="audio/*" multiple class="hidden" />
-                    </label>
-                    <button id="btnRecordCloneSample" type="button" class="py-2 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-bold">🎤 ৩০ সেকেন্ড রেকর্ড</button>
-                  </div>
-                  <div id="cloneSampleStatus" class="text-[10px] text-[var(--muted)]">কোনো স্যাম্পল অডিও এখনো যুক্ত হয়নি।</div>
-                  <label class="flex items-center gap-1.5 text-[10px] text-[#CBD5E1]">
-                    <input id="chkCloneNoiseRemove" type="checkbox" checked class="accent-[#1FA79A]" />
-                    <span>ব্যাকগ্রাউন্ড নয়েজ অটো রিমুভ করুন (ক্লিয়ার স্টুডিও সাউন্ড)</span>
-                  </label>
-                  <label class="flex items-start gap-1.5 text-[10px] text-[#E2F1EF] bg-black/30 p-2 rounded-lg border border-white/10">
-                    <input id="chkCloneConsent" type="checkbox" class="mt-0.5 accent-[#FECF43]" />
-                    <span>আমি নিশ্চিত করছি এটি <strong>আমার নিজের অথবা টিম/স্টুডেন্টের অনুমতিপ্রাপ্ত কণ্ঠ</strong> (কোনো সেলিব্রিটি বা আর্টিস্টের কণ্ঠ নয়)।</span>
-                  </label>
-                  <button id="btnRunVoiceClone" type="button" class="w-full py-2 rounded-xl gold-btn text-[11px] font-extrabold">🧬 আমার ভয়েস ক্লোন করুন (ElevenLabs)</button>
-                  <div id="cloneStatusMsg" class="text-[10px] text-[#FECF43] hidden"></div>
-                  <div id="clonedVoicesList" class="hidden space-y-1 pt-1"></div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <button type="button" onclick="window.bmOpenStudio && window.bmOpenStudio('voicestudio')" class="w-full py-1.5 rounded-xl bg-gradient-to-r from-[#1D4ED8]/30 to-[#7C3AED]/30 border border-[#60A5FA]/40 text-[#E0F2FE] text-[10px] font-bold">🎙️ আলাদা ভয়েস স্টুডিও খুলুন (ভয়েস ওভার · ডিজাইন · ক্লোন) →</button>
         </div>
 
         <!-- Editor Bottom Tools & Live Look Switcher -->
@@ -1926,6 +1862,258 @@
           <div class="border-t border-[var(--border)] pt-2.5 grid grid-cols-2 gap-2">
             <button id="btnSwitchAccount" type="button" class="py-2 rounded-xl card border border-[#FECF43]/40 text-[#FECF43] font-bold text-[11px]">🔐 অন্য অ্যাকাউন্টে লগইন</button>
             <button id="btnLogoutSettings" type="button" class="py-2 rounded-xl bg-red-600/25 border border-red-400/50 text-red-200 font-bold text-[11px]">🚪 লগআউট করুন</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 8: STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ==================== -->
+      <section id="viewVoiceStudio" class="hidden space-y-3">
+        <!-- Header Bar -->
+        <div class="rounded-2xl p-3 border border-[#60A5FA]/50 bg-gradient-to-r from-[#1E3A8A]/80 via-[#312E81]/80 to-[#4C1D95]/80 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="window.bmOpenStudio && window.bmOpenStudio('home')" class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/20 text-[11px] font-bold text-white">← হোম</button>
+            <div class="text-center flex-1">
+              <div class="text-sm font-extrabold text-white">🎙️ Barakah Voice Studio</div>
+              <div class="text-[10px] text-sky-200">ভয়েস ওভার · ভয়েস ডিজাইন · ভয়েস ক্লোন (৩০ মিনিট)</div>
+            </div>
+            <span id="vsQuotaBadge" class="px-2 py-1 rounded-lg bg-black/40 border border-[#FECF43]/40 text-[#FECF43] text-[10px] font-extrabold">০/৩০</span>
+          </div>
+          <!-- Persistent ElevenLabs API Key Row -->
+          <div class="flex gap-1.5 items-center pt-1">
+            <input id="vsElevenApiKey" type="password" placeholder="ElevenLabs API Key দিন (sk_...) — ফোনে সেভ থাকবে" class="flex-1 rounded-xl bg-black/45 border border-white/20 px-2.5 py-2 text-[11px] text-white font-mono focus:outline-none focus:border-[#FECF43]" />
+            <button id="vsBtnShowKey" type="button" class="px-2.5 py-2 rounded-xl bg-black/35 border border-white/15 text-xs">👁️</button>
+            <a href="https://elevenlabs.io/api" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold">Key আনুন</a>
+          </div>
+        </div>
+
+        <!-- 3 ElevenLabs Studio Sub-Tabs -->
+        <div class="grid grid-cols-3 gap-1.5 bg-black/30 p-1 rounded-2xl border border-white/10">
+          <button type="button" data-vs-tab="voiceover" class="vs-tab-btn py-2 rounded-xl text-[11px] font-extrabold bg-[#FECF43] text-[#03262C]">🗣️ ভয়েস ওভার</button>
+          <button type="button" data-vs-tab="design" class="vs-tab-btn py-2 rounded-xl text-[11px] font-bold text-[var(--muted)]">✨ ভয়েস ডিজাইন</button>
+          <button type="button" data-vs-tab="clone" class="vs-tab-btn py-2 rounded-xl text-[11px] font-bold text-[var(--muted)]">🧬 ভয়েস ক্লোন</button>
+        </div>
+
+        <!-- TAB 1: VOICEOVER (WITH AUTO VIRAL TAGS + 30 MIN LONG-FORM ENGINE) -->
+        <div id="vsTabVoiceover" class="card rounded-2xl p-3 space-y-2.5 border-[#60A5FA]/35">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <div class="text-[10px] text-[var(--muted)] mb-1 font-semibold">ভয়েস বাছুন (রেডি / ডিজাইন / ক্লোন):</div>
+              <select id="vsSelVoice" class="w-full rounded-xl bg-black/45 border border-white/15 px-2 py-2 text-[11px] text-white">
+                <option value="pNInz6obpgDQGcFmaJgB">Adam (পুরুষ — ভাইরাল রিলস)</option>
+                <option value="ErXwobaYiN019PkySvjV">Antoni (পুরুষ — ন্যাচারাল গল্প)</option>
+                <option value="TxGEqnHWrfWFTfGW9XjX">Josh (পুরুষ — টিউটোরিয়াল)</option>
+                <option value="N2lVS1w4EtoT3dr4eOWO">Callum (পুরুষ — গম্ভীর/হরর)</option>
+                <option value="21m00Tcm4TlvDq8ikWAM">Rachel (নারী — ক্লিয়ার বাংলা)</option>
+                <option value="EXAVITQu4vr4xnSDxMaL">Sarah (নারী — সফট ও আবেগঘন)</option>
+                <option value="custom">কাস্টম Voice ID বসান...</option>
+              </select>
+            </div>
+            <div>
+              <div class="text-[10px] text-[var(--muted)] mb-1 font-semibold">কথার ধরন (Emotion):</div>
+              <select id="vsSelEmotion" class="w-full rounded-xl bg-black/45 border border-white/15 px-2 py-2 text-[11px] text-white">
+                <option value="viral">🔥 ভাইরাল এনার্জেটিক</option>
+                <option value="tutorial">🎙️ ন্যাচারাল টিউটোরিয়াল</option>
+                <option value="story">📖 আবেগঘন গল্প</option>
+                <option value="cartoon">👧 মিষ্টি কার্টুন/বাচ্চা</option>
+                <option value="horror">👻 হরর সাসপেন্স</option>
+              </select>
+            </div>
+          </div>
+          <input id="vsCustomVoiceId" type="text" placeholder="নিজের ElevenLabs Voice ID বসান..." class="hidden w-full rounded-xl bg-black/45 border border-[#60A5FA]/50 px-2.5 py-2 text-[11px] text-white font-mono" />
+
+          <!-- Auto Viral Tag Bar -->
+          <div class="rounded-xl bg-black/30 border border-[#FECF43]/30 p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-extrabold text-[#FECF43]">🏷️ ভাইরাল ইমোশন ট্যাগ (কোথায় কীভাবে বলবে)</span>
+              <div class="flex gap-1">
+                <button id="vsBtnPullProject" type="button" class="px-2 py-1 rounded-lg bg-white/10 text-[10px] font-bold text-white">🔄 প্রজেক্ট থেকে</button>
+                <button id="vsBtnAutoTag" type="button" class="px-2 py-1 rounded-lg gold-btn text-[10px] font-extrabold">⚡ অটো ট্যাগ</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1" id="vsTagPills">
+              <button type="button" data-vtag="[চমকে দিয়ে]" class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px]">[চমকে দিয়ে]</button>
+              <button type="button" data-vtag="[আবেগঘন কণ্ঠে]" class="px-2 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[10px]">[আবেগঘন কণ্ঠে]</button>
+              <button type="button" data-vtag="[ফিসফিস করে]" class="px-2 py-0.5 rounded-full bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[10px]">[ফিসফিস করে]</button>
+              <button type="button" data-vtag="[উত্তেজিত হয়ে]" class="px-2 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px]">[উত্তেজিত হয়ে]</button>
+              <button type="button" data-vtag="[হাসিমুখে]" class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px]">[হাসিমুখে]</button>
+              <button type="button" data-vtag="[গম্ভীর কণ্ঠে]" class="px-2 py-0.5 rounded-full bg-slate-500/30 border border-slate-400/40 text-slate-200 text-[10px]">[গম্ভীর কণ্ঠে]</button>
+              <button type="button" data-vtag="[বিরতি ১ সে.]" class="px-2 py-0.5 rounded-full bg-teal-500/20 border border-teal-400/40 text-teal-200 text-[10px]">[বিরতি ১ সে.]</button>
+            </div>
+          </div>
+
+          <textarea id="vsScriptBox" rows="6" placeholder="আপনার বাংলা স্ক্রিপ্ট লিখুন (৩০ মিনিট পর্যন্ত লম্বা স্ক্রিপ্ট দেওয়া যাবে)... এরপর '⚡ অটো ট্যাগ' চাপলে কোথায় কীভাবে বলবে অটো ট্যাগ বসে যাবে!" class="w-full rounded-xl bg-black/45 border border-white/15 p-2.5 text-xs text-white leading-relaxed focus:outline-none focus:border-[#FECF43]"></textarea>
+
+          <div class="flex items-center justify-between text-[10px] text-[var(--muted)]">
+            <span id="vsScriptStats">অক্ষর: ০ · আনুমানিক সময়: ০.০ মিনিট (সর্বোচ্চ ৩০ মিনিট)</span>
+            <button id="vsBtnResetQuota" type="button" class="text-[#FECF43] underline hidden">কাউন্ট রিসেট</button>
+          </div>
+
+          <button id="vsBtnGenerate" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#7C3AED] text-white font-extrabold text-xs shadow-lg">✨ রিয়েলিস্টিক ভয়েস ওভার তৈরি করুন (৩০ মি. সাপোর্ট)</button>
+          <div id="vsGenProgress" class="hidden rounded-xl bg-sky-500/15 border border-sky-400/40 p-2 text-[11px] text-sky-200"></div>
+
+          <!-- Output Player & Direct Actions (Attach to Video + Download + Cloud Share) -->
+          <div id="vsResultCard" class="hidden rounded-2xl bg-emerald-950/50 border border-emerald-400/50 p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-emerald-300">✅ রিয়েলিস্টিক ভয়েস রেডি!</span>
+              <span id="vsResultMeta" class="text-[10px] text-emerald-200">MP3</span>
+            </div>
+            <audio id="vsAudioPreview" controls class="w-full h-9"></audio>
+            <div class="grid grid-cols-1 gap-1.5">
+              <button id="vsBtnAttachVideo" type="button" class="w-full py-2 rounded-xl gold-btn text-xs font-extrabold">🎬 সরাসরি ভিডিওতে লাগান (অটো সিংক + এডিটর)</button>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="vsBtnDownloadMp3" type="button" class="py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-100 text-[11px] font-bold">⬇️ MP3 ডাউনলোড</button>
+                <button id="vsBtnShareCloud" type="button" class="py-2 rounded-xl bg-sky-500/25 border border-sky-400/50 text-sky-100 text-[11px] font-bold">☁️ Claude/Gemini শেয়ার</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: VOICE DESIGN (CUTE KIDS, CARTOON CHARACTERS & CUSTOM VOICES) -->
+        <div id="vsTabDesign" class="hidden card rounded-2xl p-3 space-y-2.5 border-fuchsia-400/35">
+          <div class="text-xs font-extrabold text-[#FECF43]">✨ ElevenLabs ভয়েস ডিজাইন (নিজের হাতে যেকোনো ইউনিক ভয়েস বানান)</div>
+          <div class="text-[10px] text-[var(--muted)]">ছোট বাচ্চা, মিষ্টি মেয়ে/ছেলে, কার্টুন ক্যারেক্টার, দাদিমা বা হরর—যেকোনো ইউনিক কণ্ঠ ডিজাইন করে ৩০ মিনিটের ভয়েসওভার বানান!</div>
+
+          <div class="grid grid-cols-2 gap-1.5" id="vsDesignPresets">
+            <button type="button" data-dp-name="মিষ্টি ছোট মেয়ে (কার্টুন)" data-dp-desc="A sweet, cheerful 6-year-old Bangladeshi little girl voice with warm playful energy, innocent cute high-pitched tone, crystal clear studio audio for 2D cartoon animations" class="py-2 px-2 rounded-xl bg-pink-500/20 border border-pink-400/40 text-pink-100 text-[10px] font-bold text-left">👧 ছোট মিষ্টি মেয়ে (কার্টুন)</button>
+            <button type="button" data-dp-name="মিষ্টি ছোট ছেলে (কার্টুন)" data-dp-desc="An expressive, energetic 7-year-old Bangladeshi little boy voice with adorable playful excitement, bright clear tone, studio quality for 2D cartoon stories" class="py-2 px-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-100 text-[10px] font-bold text-left">👦 ছোট মিষ্টি ছেলে (কার্টুন)</button>
+            <button type="button" data-dp-name="কিউট কার্টুন ক্যারেক্টার" data-dp-desc="A bubbly, adorable animated mascot cartoon character voice, lively expressive pitch and playful charm, studio microphone quality for viral 2D animation" class="py-2 px-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-100 text-[10px] font-bold text-left">🧸 কিউট কার্টুন ক্যারেক্টার</button>
+            <button type="button" data-dp-name="আদরের দাদিমা (গল্পকার)" data-dp-desc="A warm, loving elderly Bangladeshi grandmother storyteller voice, soft emotional cadence, gentle comforting tone for family and folk tales" class="py-2 px-2 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-100 text-[10px] font-bold text-left">👵 আদরের দাদিমা (গল্প)</button>
+            <button type="button" data-dp-name="ভাইরাল টেক রিলস হোস্ট" data-dp-desc="A confident, crisp young Bangladeshi male AI and tech creator voice, fast engaging rhythm, energetic viral social media reel delivery" class="py-2 px-2 rounded-xl bg-indigo-500/20 border border-indigo-400/40 text-indigo-100 text-[10px] font-bold text-left">🔥 ভাইরাল টেক রিলস</button>
+            <button type="button" data-dp-name="ভৌতিক হরর ন্যারেটর" data-dp-desc="A deep, suspenseful low-pitched Bangladeshi male horror storyteller voice, slow eerie atmosphere, dramatic cinematic pauses" class="py-2 px-2 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-100 text-[10px] font-bold text-left">👻 ভৌতিক হরর কণ্ঠ</button>
+          </div>
+
+          <input id="vsDesignName" type="text" placeholder="নতুন ভয়েসের নাম (যেমন: মীনা কার্টুন ভয়েস)" class="w-full rounded-xl bg-black/45 border border-white/15 px-2.5 py-2 text-[11px] text-white" />
+          <textarea id="vsDesignPrompt" rows="3" placeholder="কেমন কণ্ঠ চান লিখুন (বয়স, ছেলে/মেয়ে, মিষ্টি/গম্ভীর, কার্টুন/আবেগঘন — ইংরেজি বা বাংলায়)..." class="w-full rounded-xl bg-black/45 border border-white/15 p-2 text-[11px] text-white"></textarea>
+          <textarea id="vsDesignSampleText" rows="2" placeholder="টেস্ট সংলাপ (কমপক্ষে ১০০ অক্ষর)..." class="w-full rounded-xl bg-black/45 border border-white/15 p-2 text-[11px] text-white">আসসালামু আলাইকুম বন্ধুরা! আজকে আমরা দারুণ একটা মজার গল্প শুনবো, যেটা শুনলে তোমাদের মন ভরে যাবে এবং অনেক নতুন কিছু শিখতে পারবে!</textarea>
+
+          <button id="vsBtnDesignPreview" type="button" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">✨ ৩টি ইউনিক ভয়েস প্রিভিউ বানান (ElevenLabs)</button>
+          <div id="vsDesignStatus" class="hidden text-[10px] text-sky-200"></div>
+          <div id="vsDesignPreviewList" class="space-y-2"></div>
+          <div id="vsSavedDesignedList" class="hidden space-y-1 pt-1 border-t border-white/10"></div>
+        </div>
+
+        <!-- TAB 3: VOICE CLONE (TEAM & STUDENT EXCLUSIVE — NO CELEBRITIES) -->
+        <div id="vsTabClone" class="hidden card rounded-2xl p-3 space-y-2.5 border-emerald-400/35">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-[#FECF43]">🧬 প্রো ভয়েস ক্লোন (শুধু টিম ও স্টুডেন্ট)</span>
+            <span id="vsCloneBadge" class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">টিম আনলকড</span>
+          </div>
+          <div id="vsCloneLockedNotice" class="hidden rounded-xl bg-amber-500/15 border border-amber-400/40 p-2.5 text-[11px] text-amber-200">
+            🔒 প্রো ভয়েস ক্লোন শুধুমাত্র <strong>বারাকাহ টিম ও স্টুডেন্ট</strong> অ্যাকাউন্টের জন্য চালু আছে।
+          </div>
+          <div id="vsCloneControls" class="space-y-2.5">
+            <div class="text-[10px] text-[#CBD5E1] leading-relaxed">
+              নিজের ৩০ সেকেন্ড–২ মিনিটের পরিষ্কার বাংলা অডিও দিয়ে প্রফেশনাল কণ্ঠ ক্লোন করুন এবং সেই কণ্ঠে ৩০ মিনিট পর্যন্ত ভয়েসওভার বানান। জনপ্রিয় আর্টিস্ট/সেলিব্রিটি কণ্ঠ ক্লোন করা বন্ধ আছে।
+            </div>
+            <input id="vsCloneName" type="text" placeholder="ভয়েসের নাম (যেমন: আমার ভয়েস - আসাদুল্লাহ)" class="w-full rounded-xl bg-black/45 border border-white/15 px-2.5 py-2 text-[11px] text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center justify-center gap-1 py-2.5 rounded-xl border border-dashed border-[#FECF43]/60 bg-[#FECF43]/10 text-[#FECF43] text-[11px] font-bold cursor-pointer">
+                📤 অডিও স্যাম্পল দিন
+                <input id="vsCloneFile" type="file" accept="audio/*" multiple class="hidden" />
+              </label>
+              <button id="vsBtnRecordClone" type="button" class="py-2.5 rounded-xl bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[11px] font-bold">🎤 ৩০ সেকেন্ড রেকর্ড</button>
+            </div>
+            <div id="vsCloneSampleInfo" class="text-[10px] text-[var(--muted)]">কোনো স্যাম্পল অডিও এখনো যুক্ত হয়নি।</div>
+            <label class="flex items-center gap-1.5 text-[10px] text-[#CBD5E1]">
+              <input id="vsChkCloneNoise" type="checkbox" checked class="accent-[#1FA79A]" />
+              <span>ব্যাকগ্রাউন্ড নয়েজ অটো রিমুভ করুন (স্টুডিও কোয়ালিটি)</span>
+            </label>
+            <label class="flex items-start gap-1.5 text-[10px] text-[#E2F1EF] bg-black/30 p-2 rounded-xl border border-white/10">
+              <input id="vsChkCloneConsent" type="checkbox" class="mt-0.5 accent-[#FECF43]" />
+              <span>আমি নিশ্চিত করছি এটি <strong>আমার নিজের অথবা টিম/স্টুডেন্টের অনুমতিপ্রাপ্ত কণ্ঠ</strong> (কোনো সেলিব্রিটি বা আর্টিস্টের কণ্ঠ নয়)।</span>
+            </label>
+            <button id="vsBtnRunClone" type="button" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">🧬 আমার ভয়েস ক্লোন করুন (ElevenLabs)</button>
+            <div id="vsCloneStatus" class="hidden text-[10px] text-[#FECF43]"></div>
+            <div id="vsSavedClonedList" class="hidden space-y-1 pt-1 border-t border-white/10"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 9: STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ==================== -->
+      <section id="viewImageStudio" class="hidden space-y-3">
+        <!-- Header -->
+        <div class="rounded-2xl p-3 border border-fuchsia-400/50 bg-gradient-to-r from-[#581C87]/85 via-[#7E22CE]/85 to-[#BE185D]/85 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" onclick="window.bmOpenStudio && window.bmOpenStudio('home')" class="px-2.5 py-1 rounded-lg bg-black/35 border border-white/20 text-[11px] font-bold text-white">← হোম</button>
+            <div class="text-center flex-1">
+              <div class="text-sm font-extrabold text-white">🎨 Barakah Image Studio</div>
+              <div class="text-[10px] text-fuchsia-100">Gemini ও ChatGPT API দিয়ে প্রফেশনাল ছবি ও থাম্বনেইল</div>
+            </div>
+            <span class="px-2 py-1 rounded-lg bg-black/35 text-[#FECF43] text-[10px] font-extrabold">HD AI</span>
+          </div>
+
+          <!-- Provider Switcher -->
+          <div class="grid grid-cols-2 gap-1.5 bg-black/30 p-1 rounded-xl">
+            <button type="button" data-is-prov="gemini" class="is-prov-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#FECF43] text-[#03262C]">🔵 Gemini API</button>
+            <button type="button" data-is-prov="openai" class="is-prov-btn py-1.5 rounded-lg text-[11px] font-bold text-white/80">🟢 ChatGPT API</button>
+          </div>
+
+          <!-- Gemini API Key Row -->
+          <div id="isGeminiKeyRow" class="flex gap-1.5 items-center">
+            <input id="isKeyGemini" type="password" placeholder="Google Gemini API Key দিন (AIza...) — ফোনে সেভ থাকবে" class="flex-1 rounded-xl bg-black/45 border border-white/20 px-2.5 py-2 text-[11px] text-white font-mono" />
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-white text-[#1E3A8A] text-[10px] font-extrabold">Key আনুন</a>
+          </div>
+          <!-- ChatGPT / OpenAI API Key Row -->
+          <div id="isOpenaiKeyRow" class="hidden flex gap-1.5 items-center">
+            <input id="isKeyOpenai" type="password" placeholder="OpenAI / ChatGPT API Key দিন (sk-...) — ফোনে সেভ থাকবে" class="flex-1 rounded-xl bg-black/45 border border-white/20 px-2.5 py-2 text-[11px] text-white font-mono" />
+            <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-emerald-400 text-[#03262C] text-[10px] font-extrabold">Key আনুন</a>
+          </div>
+        </div>
+
+        <!-- Main Image Creation Card -->
+        <div class="card rounded-2xl p-3 space-y-2.5 border-fuchsia-400/35">
+          <!-- Optional Reference Photo Upload (User's Own Photo / Product) -->
+          <div class="rounded-xl bg-black/30 border border-white/15 p-2.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-[#FECF43]">📸 নিজের ছবি বা রেফারেন্স ফটো (ঐচ্ছিক)</span>
+              <button id="isBtnClearRef" type="button" class="hidden text-[10px] text-rose-300 underline font-bold">✕ সরান</button>
+            </div>
+            <label class="flex items-center justify-center gap-1.5 py-2 rounded-xl border border-dashed border-fuchsia-400/60 bg-fuchsia-500/10 text-fuchsia-100 text-[11px] font-bold cursor-pointer">
+              📤 নিজের ছবি / প্রোডাক্ট ছবি দিন (থাম্বনেইল বা এডিটের জন্য)
+              <input id="isRefPhotoInput" type="file" accept="image/*" class="hidden" />
+            </label>
+            <div id="isRefPreviewWrap" class="hidden flex items-center gap-2">
+              <img id="isRefPreviewImg" class="w-14 h-14 rounded-lg object-cover border border-[#FECF43]/60" />
+              <span class="text-[10px] text-emerald-300 font-semibold">✓ রেফারেন্স ছবি যুক্ত হয়েছে — নিচে লিখুন ছবির ভেতর কী কী থাকবে!</span>
+            </div>
+          </div>
+
+          <!-- Viral Style Presets -->
+          <div class="space-y-1">
+            <div class="text-[10px] text-[var(--muted)] font-semibold">স্টাইল ও সাইজ বাছুন:</div>
+            <div class="flex flex-wrap gap-1.5" id="isStylePills">
+              <button type="button" data-is-style="Ultra high quality viral YouTube thumbnail, dramatic studio rim lighting, sharp facial details, bold colorful bokeh background, 8k photorealistic" data-is-ar="16:9" class="px-2 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">🔥 YouTube থাম্বনেইল</button>
+              <button type="button" data-is-style="Vertical 9:16 modern viral reels cinematic poster, luminous glassmorphic lighting, ultra crisp 8k" data-is-ar="9:16" class="px-2 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 text-[10px] font-bold">📱 রিলস পোস্টার</button>
+              <button type="button" data-is-style="2D flat vector Bangladeshi cartoon animation scene, warm expressive characters, clean bold outlines, vibrant colors" data-is-ar="16:9" class="px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-bold">🎭 ২ডি কার্টুন সিন</button>
+              <button type="button" data-is-style="3D Pixar Disney style cute character portrait, soft global illumination, adorable big expressive eyes, ultra detailed render" data-is-ar="1:1" class="px-2 py-1 rounded-lg bg-pink-500/20 border border-pink-400/40 text-pink-200 text-[10px] font-bold">✨ 3D পিক্সার</button>
+              <button type="button" data-is-style="Luxury commercial product photography ad, clean studio reflections, golden hour rim light, ultra sharp commercial banner" data-is-ar="1:1" class="px-2 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200 text-[10px] font-bold">🛍️ প্রোডাক্ট অ্যাড</button>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 pt-1">
+              <button type="button" data-ar-pick="16:9" class="is-ar-btn py-1 rounded-lg gold-btn text-[10px] font-extrabold">16:9 (YT)</button>
+              <button type="button" data-ar-pick="9:16" class="is-ar-btn py-1 rounded-lg bg-black/35 border border-white/15 text-[10px] text-[var(--muted)]">9:16 (রিলস)</button>
+              <button type="button" data-ar-pick="1:1" class="is-ar-btn py-1 rounded-lg bg-black/35 border border-white/15 text-[10px] text-[var(--muted)]">1:1 (পোস্ট)</button>
+              <button type="button" data-ar-pick="4:5" class="is-ar-btn py-1 rounded-lg bg-black/35 border border-white/15 text-[10px] text-[var(--muted)]">4:5 (FB)</button>
+            </div>
+          </div>
+
+          <textarea id="isPrompt" rows="4" placeholder="ছবিতে কী কী থাকবে বিস্তারিত লিখুন (বাংলা বা ইংরেজিতে)... যেমন: আমার ছবিটাকে আধুনিক AI টেক স্টুডিওতে বসিয়ে হাতে ল্যাপটপ, পেছনে নীল নিওন লাইট দিয়ে ভাইরাল YouTube থাম্বনেইল বানিয়ে দাও" class="w-full rounded-xl bg-black/45 border border-white/15 p-2.5 text-xs text-white focus:outline-none focus:border-[#FECF43]"></textarea>
+
+          <button id="isBtnGenerate" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#9333EA] to-[#EC4899] text-white font-extrabold text-xs shadow-lg">✨ প্রফেশনাল HD ছবি তৈরি করুন</button>
+          <div id="isStatusMsg" class="hidden rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/40 p-2 text-[11px] text-fuchsia-100"></div>
+
+          <!-- Generated Image Output Card -->
+          <div id="isResultBox" class="hidden space-y-2 pt-1">
+            <img id="isOutputImg" class="w-full rounded-2xl border border-[#FECF43]/60 shadow-xl bg-black/40" />
+            <div class="grid grid-cols-2 gap-2">
+              <button id="isBtnDownloadImg" type="button" class="py-2 rounded-xl gold-btn text-[11px] font-extrabold">⬇️ HD ছবি ডাউনলোড</button>
+              <button id="isBtnUseInVideo" type="button" class="py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-100 text-[11px] font-bold">🎬 ভিডিওতে যুক্ত করুন</button>
+            </div>
+          </div>
+
+          <!-- Recent Generated Gallery -->
+          <div id="isHistoryWrap" class="hidden space-y-1.5 pt-2 border-t border-white/10">
+            <div class="text-[10px] font-bold text-[#FECF43]">🖼️ তৈরি করা ছবির গ্যালারি:</div>
+            <div id="isHistoryGrid" class="grid grid-cols-3 gap-1.5"></div>
           </div>
         </div>
       </section>
@@ -2184,7 +2372,7 @@
 
     function openView(name) {
       state.view = name;
-      ['Home', 'Create', 'Editor', 'Looks', 'Stock', 'Export', 'Settings'].forEach((v) => {
+      ['Home', 'Create', 'Editor', 'Looks', 'Stock', 'Export', 'Settings', 'VoiceStudio', 'ImageStudio'].forEach((v) => {
         const el = document.getElementById('view' + v);
         if (el) el.classList.toggle('hidden', v.toLowerCase() !== name);
       });
@@ -2200,13 +2388,16 @@
         looks: 'Look + থিম · স্বাধীন ভিডিও স্টাইল',
         stock: 'Stock · ১০,০৮০+ BG ও ৩,৮৪০+ চরিত্র',
         export: 'Export · আসল ভিডিও রেন্ডার',
-        settings: 'সেটিংস · Claude Skill ও লাইসেন্স'
+        settings: 'সেটিংস · Claude Skill ও লাইসেন্স',
+        voicestudio: '🎙️ ভয়েস স্টুডিও · ElevenLabs প্রো (৩০ মি.)',
+        imagestudio: '🎨 ইমেজ স্টুডিও · Gemini ও ChatGPT AI'
       };
       document.getElementById('screenBreadcrumb').textContent = titles[name] || '';
       if (name === 'editor') syncEditorUI();
       if (name === 'stock') renderStock();
       saveWorkspaceState();
     }
+    window.bmOpenStudio = (name) => setView(name);
 
     function totalDur() {
       return (state.project?.scenes || []).reduce((a, s) => a + Math.max(0.5, Number(s.dur || s.duration) || 4), 0);
@@ -4582,7 +4773,7 @@ ${plot}
       return { ink: '#FFFFFF', accent: '#A855F7', cardBg: '#111827', cardBorder: 'rgba(168,85,247,0.4)', isDark: true };
     }
 
-    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v4.7.0 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
+    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v5.0.1 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
     function _bmRenderLightExplainerMode(c, w, h, t, localT, pop, scene, index, totalScenes) {
       const isPort = h > w;
       // 1. Soft Luminous Glassmorphic Backdrop + Glowing Pastel Corner Orbs
@@ -7291,7 +7482,7 @@ ${plot}
     document.getElementById('tabAuthTeam')?.addEventListener('click', () => openAuthModal('team', null));
     document.getElementById('tabAuthKey')?.addEventListener('click', () => openAuthModal('key', null));
 
-    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v4.7.0)
+    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v5.0.1)
     // Team Members (in team_members table): 1 Phone + 1 Computer allowed
     // Paid Buyers / Customers: Strictly 1 Device ONLY (1 Phone OR 1 Computer)
     // Owner Admin (asadullahfahim27@gmail.com): Exempted for multi-device testing
@@ -7411,7 +7602,7 @@ ${plot}
             let boundDesktopId = meta.bm_bound_desktop_id || null;
             let boundDesktopLabel = meta.bm_bound_desktop_label || 'অন্য একটি কম্পিউটার';
 
-            // Backwards compatibility with v4.7.0 single bm_bound_device_id
+            // Backwards compatibility with v5.0.1 single bm_bound_device_id
             if (meta.bm_bound_device_id && !boundMobileId && !boundDesktopId) {
               const oldLbl = meta.bm_bound_device_label || '';
               if (/Android|iPhone|iPad|Mobile|Phone/i.test(oldLbl)) {
@@ -11791,7 +11982,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '4.7.0';
+  const CURRENT_APP_VERSION = '5.0.1';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -12284,7 +12475,7 @@ JSON ফরম্যাট:
   }, 600);
 })();
 
-    // ==================== v4.7.0 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
+    // ==================== v5.0.1 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
     window.bmAutoMatchVoiceSrt = function bmAutoMatchVoiceSrt(silent = false) {
       if (!window.state || !state.project || !Array.isArray(state.project.scenes) || !state.project.scenes.length) {
         if (!silent && typeof showToast === 'function') showToast('আগে একটি প্রোজেক্ট বা JSON খুলুন!');
@@ -12343,216 +12534,511 @@ JSON ফরম্যাট:
     document.getElementById('btnAutoMatchTop')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
     document.getElementById('btnAutoMatchSrt')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
 
-    // ==================== v4.7.0 ELEVENLABS REALISTIC VOICE STUDIO ====================
-    (function initElevenLabsVoiceStudio() {
-      const box = document.getElementById('elevenLabsBox');
-      const btnToggle = document.getElementById('btnToggleElevenBox');
-      const lblToggle = document.getElementById('lblElevenToggle');
-      const inpKey = document.getElementById('inpElevenApiKey');
-      const btnShow = document.getElementById('btnShowElevenKey');
-      const selVoice = document.getElementById('selElevenVoice');
-      const inpCustomId = document.getElementById('inpElevenCustomVoiceId');
-      const selStyle = document.getElementById('selElevenStyle');
-      const txtScript = document.getElementById('txtElevenScript');
-      const btnPull = document.getElementById('btnPullElevenScript');
-      const btnGen = document.getElementById('btnGenerateElevenVoice');
-      const btnDl = document.getElementById('btnDownloadElevenVoice');
-      const statusEl = document.getElementById('elevenStatusMsg');
-      if (!box || !btnToggle || !btnGen) return;
+    // ==================== v5.0.1 STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ====================
+    (function initStandaloneVoiceStudio() {
+      const inpKey = document.getElementById('vsElevenApiKey');
+      const btnShowKey = document.getElementById('vsBtnShowKey');
+      const quotaBadge = document.getElementById('vsQuotaBadge');
+      const btnResetQuota = document.getElementById('vsBtnResetQuota');
+      const selVoice = document.getElementById('vsSelVoice');
+      const selEmotion = document.getElementById('vsSelEmotion');
+      const inpCustomId = document.getElementById('vsCustomVoiceId');
+      const txtScript = document.getElementById('vsScriptBox');
+      const statsEl = document.getElementById('vsScriptStats');
+      const btnAutoTag = document.getElementById('vsBtnAutoTag');
+      const btnPullProj = document.getElementById('vsBtnPullProject');
+      const btnGen = document.getElementById('vsBtnGenerate');
+      const progEl = document.getElementById('vsGenProgress');
+      const resCard = document.getElementById('vsResultCard');
+      const resMeta = document.getElementById('vsResultMeta');
+      const audPreview = document.getElementById('vsAudioPreview');
+      const btnAttach = document.getElementById('vsBtnAttachVideo');
+      const btnDl = document.getElementById('vsBtnDownloadMp3');
+      const btnShare = document.getElementById('vsBtnShareCloud');
+      if (!inpKey || !btnGen) return;
 
-      let lastElevenBlobUrl = null;
+      let latestVoiceBlob = null;
+      let latestVoiceUrl = null;
+      let latestVoiceFile = null;
+      const MAX_VOICES_QUOTA = 30;
 
+      // Load saved ElevenLabs API Key
       try {
-        const savedKey = localStorage.getItem('bm_elevenlabs_api_key') || '';
-        if (savedKey && inpKey) inpKey.value = savedKey;
+        const k = localStorage.getItem('bm_elevenlabs_api_key') || '';
+        if (k) inpKey.value = k;
       } catch {}
-
-      function pullProjectScript() {
-        if (!window.state || !state.project || !Array.isArray(state.project.scenes)) return '';
-        const txt = state.project.scenes
-          .map(s => String(s.say || s.voiceText || s.sub || s.title || '').replace(/[\[\]]/g, '').trim())
-          .filter(Boolean)
-          .join('। ');
-        if (txtScript && txt) txtScript.value = txt;
-        return txt;
-      }
-
-      btnToggle.addEventListener('click', () => {
-        const hidden = box.classList.toggle('hidden');
-        if (lblToggle) lblToggle.textContent = hidden ? 'খুলুন ▾' : 'বন্ধ করুন ▴';
-        if (!hidden && txtScript && !txtScript.value.trim()) pullProjectScript();
+      inpKey.addEventListener('change', () => {
+        try { localStorage.setItem('bm_elevenlabs_api_key', inpKey.value.trim()); } catch {}
       });
-
-      btnShow?.addEventListener('click', () => {
-        if (!inpKey) return;
+      btnShowKey?.addEventListener('click', () => {
         inpKey.type = inpKey.type === 'password' ? 'text' : 'password';
       });
 
-      inpKey?.addEventListener('change', () => {
-        try { localStorage.setItem('bm_elevenlabs_api_key', inpKey.value.trim()); } catch {}
+      // Quota tracker (30 long voices up to 30 min each)
+      function getQuotaCount() {
+        try { return Math.max(0, Number(localStorage.getItem('bm_vs_quota_count') || 0)); } catch { return 0; }
+      }
+      function setQuotaCount(n) {
+        try { localStorage.setItem('bm_vs_quota_count', String(n)); } catch {}
+        if (quotaBadge) quotaBadge.textContent = `${n}/${MAX_VOICES_QUOTA}`;
+        if (btnResetQuota) btnResetQuota.classList.toggle('hidden', n === 0);
+      }
+      setQuotaCount(getQuotaCount());
+      btnResetQuota?.addEventListener('click', () => {
+        setQuotaCount(0);
+        if (typeof showToast === 'function') showToast('✓ ভয়েস কাউন্ট রিসেট হয়েছে (০/৩০)!');
       });
+
+      // 3 Sub-tabs switcher
+      const tabMap = {
+        voiceover: document.getElementById('vsTabVoiceover'),
+        design: document.getElementById('vsTabDesign'),
+        clone: document.getElementById('vsTabClone')
+      };
+      function openVsTab(name) {
+        Object.keys(tabMap).forEach(k => tabMap[k]?.classList.toggle('hidden', k !== name));
+        document.querySelectorAll('.vs-tab-btn').forEach(b => {
+          const on = b.dataset.vsTab === name;
+          b.className = on
+            ? 'vs-tab-btn py-2 rounded-xl text-[11px] font-extrabold bg-[#FECF43] text-[#03262C]'
+            : 'vs-tab-btn py-2 rounded-xl text-[11px] font-bold text-[var(--muted)]';
+        });
+      }
+      document.querySelectorAll('.vs-tab-btn').forEach(b => b.addEventListener('click', () => openVsTab(b.dataset.vsTab)));
+
+      // Sync saved Designed & Cloned voices into #vsSelVoice dropdown
+      function refreshAllSavedVoices() {
+        let designed = [], cloned = [];
+        try { designed = JSON.parse(localStorage.getItem('bm_eleven_designed_voices') || '[]'); } catch {}
+        try { cloned = JSON.parse(localStorage.getItem('bm_eleven_cloned_voices') || '[]'); } catch {}
+        if (!Array.isArray(designed)) designed = [];
+        if (!Array.isArray(cloned)) cloned = [];
+
+        if (selVoice) {
+          Array.from(selVoice.querySelectorAll('option[data-custom-saved="1"]')).forEach(o => o.remove());
+          const customOpt = selVoice.querySelector('option[value="custom"]');
+          designed.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            opt.textContent = `✨ [ডিজাইন] ${item.name}`;
+            opt.setAttribute('data-custom-saved', '1');
+            if (customOpt) selVoice.insertBefore(opt, customOpt);
+            else selVoice.appendChild(opt);
+          });
+          cloned.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            opt.textContent = `🧬 [ক্লোন] ${item.name}`;
+            opt.setAttribute('data-custom-saved', '1');
+            if (customOpt) selVoice.insertBefore(opt, customOpt);
+            else selVoice.appendChild(opt);
+          });
+        }
+
+        // Render Saved Designed Voices list
+        const desListEl = document.getElementById('vsSavedDesignedList');
+        if (desListEl) {
+          if (!designed.length) { desListEl.classList.add('hidden'); desListEl.innerHTML = ''; }
+          else {
+            desListEl.classList.remove('hidden');
+            desListEl.innerHTML = '<div class="text-[10px] font-bold text-fuchsia-300">সেভ করা ডিজাইন ভয়েস:</div>' +
+              designed.map(v => `<div class="flex items-center justify-between gap-1.5 rounded-lg bg-black/35 border border-fuchsia-400/25 px-2 py-1 text-[10px]"><button type="button" data-pick-vs="${v.id}" class="text-left flex-1 text-white font-semibold truncate">✨ ${v.name}</button><button type="button" data-del-des="${v.id}" class="text-rose-300 font-bold px-1">✕</button></div>`).join('');
+            desListEl.querySelectorAll('[data-pick-vs]').forEach(b => b.addEventListener('click', () => {
+              selVoice.value = b.dataset.pickVs;
+              inpCustomId?.classList.add('hidden');
+              openVsTab('voiceover');
+              if (typeof showToast === 'function') showToast('✓ ডিজাইন ভয়েস সিলেক্ট হয়েছে — এখন ৩০ মিনিট পর্যন্ত ভয়েসওভার বানান!');
+            }));
+            desListEl.querySelectorAll('[data-del-des]').forEach(b => b.addEventListener('click', () => {
+              const next = designed.filter(x => x.id !== b.dataset.delDes);
+              try { localStorage.setItem('bm_eleven_designed_voices', JSON.stringify(next)); } catch {}
+              refreshAllSavedVoices();
+            }));
+          }
+        }
+
+        // Render Saved Cloned Voices list
+        const clListEl = document.getElementById('vsSavedClonedList');
+        if (clListEl) {
+          if (!cloned.length) { clListEl.classList.add('hidden'); clListEl.innerHTML = ''; }
+          else {
+            clListEl.classList.remove('hidden');
+            clListEl.innerHTML = '<div class="text-[10px] font-bold text-emerald-300">সেভ করা টিম ক্লোন ভয়েস:</div>' +
+              cloned.map(v => `<div class="flex items-center justify-between gap-1.5 rounded-lg bg-black/35 border border-emerald-400/25 px-2 py-1 text-[10px]"><button type="button" data-pick-cl="${v.id}" class="text-left flex-1 text-white font-semibold truncate">🧬 ${v.name}</button><button type="button" data-del-cl="${v.id}" class="text-rose-300 font-bold px-1">✕</button></div>`).join('');
+            clListEl.querySelectorAll('[data-pick-cl]').forEach(b => b.addEventListener('click', () => {
+              selVoice.value = b.dataset.pickCl;
+              inpCustomId?.classList.add('hidden');
+              openVsTab('voiceover');
+              if (typeof showToast === 'function') showToast('✓ ক্লোন ভয়েস সিলেক্ট হয়েছে — এখন ভয়েসওভার বানান!');
+            }));
+            clListEl.querySelectorAll('[data-del-cl]').forEach(b => b.addEventListener('click', () => {
+              const next = cloned.filter(x => x.id !== b.dataset.delCl);
+              try { localStorage.setItem('bm_eleven_cloned_voices', JSON.stringify(next)); } catch {}
+              refreshAllSavedVoices();
+            }));
+          }
+        }
+      }
+      refreshAllSavedVoices();
 
       selVoice?.addEventListener('change', () => {
-        if (inpCustomId) inpCustomId.classList.toggle('hidden', selVoice.value !== 'custom');
+        inpCustomId?.classList.toggle('hidden', selVoice.value !== 'custom');
       });
 
-      btnPull?.addEventListener('click', () => {
-        const t = pullProjectScript();
-        if (typeof showToast === 'function') showToast(t ? '✓ সিন থেকে বাংলা স্ক্রিপ্ট আনা হয়েছে!' : 'আগে একটি প্রোজেক্ট খুলুন।');
+      // Live script character & duration estimator (~950 Bengali chars/min)
+      function updateScriptStats() {
+        const raw = (txtScript?.value || '').replace(/\[[^\]]+\]/g, '').trim();
+        const chars = raw.length;
+        const estMin = (chars / 950).toFixed(1);
+        if (statsEl) statsEl.textContent = `অক্ষর: ${chars.toLocaleString()} · আনুমানিক সময়: ${estMin} মিনিট (সর্বোচ্চ ৩০ মিনিট)`;
+      }
+      txtScript?.addEventListener('input', updateScriptStats);
+
+      // Pull from current Barakah Motion project scenes
+      btnPullProj?.addEventListener('click', () => {
+        if (!window.state || !state.project || !Array.isArray(state.project.scenes)) {
+          if (typeof showToast === 'function') showToast('আগে একটি প্রজেক্ট খুলুন বা এখানে স্ক্রিপ্ট লিখুন।');
+          return;
+        }
+        const txt = state.project.scenes
+          .map(s => String(s.say || s.voiceText || s.sub || s.title || '').replace(/[\[\]]/g, '').trim())
+          .filter(Boolean)
+          .join('।\n');
+        if (txtScript && txt) {
+          txtScript.value = txt;
+          updateScriptStats();
+          if (typeof showToast === 'function') showToast('✓ প্রজেক্ট থেকে বাংলা স্ক্রিপ্ট আনা হয়েছে!');
+        }
       });
 
-      btnDl?.addEventListener('click', () => {
-        if (!lastElevenBlobUrl) return;
-        const a = document.createElement('a');
-        a.href = lastElevenBlobUrl;
-        a.download = 'barakah-motion-realistic-voice.mp3';
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+      // Clickable viral tag pills insert at cursor
+      document.querySelectorAll('#vsTagPills [data-vtag]').forEach(b => {
+        b.addEventListener('click', () => {
+          if (!txtScript) return;
+          const tag = b.dataset.vtag + ' ';
+          const s = txtScript.selectionStart ?? txtScript.value.length;
+          const e = txtScript.selectionEnd ?? txtScript.value.length;
+          txtScript.value = txtScript.value.slice(0, s) + tag + txtScript.value.slice(e);
+          txtScript.focus();
+          txtScript.selectionStart = txtScript.selectionEnd = s + tag.length;
+          updateScriptStats();
+        });
       });
+
+      // ⚡ AUTO VIRAL TAG ENGINE (Smart Bengali Emotion Tagger)
+      btnAutoTag?.addEventListener('click', () => {
+        const raw = (txtScript?.value || '').replace(/\[[^\]]+\]\s*/g, '').trim();
+        if (!raw) {
+          if (typeof showToast === 'function') showToast('আগে বাংলা স্ক্রিপ্ট লিখুন, তারপর অটো ট্যাগ চাপুন!');
+          return;
+        }
+        const sentences = raw.split(/(?<=[।!?\n])/).map(s => s.trim()).filter(Boolean);
+        const tagged = sentences.map((line, i) => {
+          if (i === 0) return `[চমকে দিয়ে] ${line}`;
+          if (/ভয়|রাত|অন্ধকার|ভূত|অদ্ভুত|রহস্য|সাবধান|চমক|জানেন কি|অবাক/.test(line)) return `[ফিসফিস করে] ${line}`;
+          if (/কান্না|দুঃখ|মা|বাবা|কষ্ট|ভালোবাসা|অশ্রু|হৃদয়|মনে পড়ে/.test(line)) return `[আবেগঘন কণ্ঠে] ${line}`;
+          if (/হাসি|মজা|দারুণ|অসাধারণ|সুন্দর|চমৎকার|খুশি/.test(line)) return `[হাসিমুখে] ${line}`;
+          if (/সাবস্ক্রাইব|ফলো|লাইক|শেয়ার|এখনই|দ্রুত|ভিডিওটি|শুরু করি/.test(line)) return `[উত্তেজিত হয়ে] ${line}`;
+          if (i === sentences.length - 1) return `[বিরতি ১ সে.] [আবেগঘন কণ্ঠে] ${line}`;
+          if (i % 3 === 0) return `[বিরতি ১ সে.] ${line}`;
+          return `[গম্ভীর কণ্ঠে] ${line}`;
+        }).join('\n');
+        txtScript.value = tagged;
+        updateScriptStats();
+        if (typeof showToast === 'function') showToast('⚡ ভাইরাল ইমোশন ট্যাগ অটোমেটিক বসে গেছে!');
+      });
+
+      // Smart 30-Min Multi-Chunk Voiceover Generator (parses [tags] -> adjusts voice_settings per chunk!)
+      function splitIntoSmartChunks(rawText, maxChars = 2000) {
+        const lines = rawText.split(/\n+/).map(l => l.trim()).filter(Boolean);
+        const chunks = [];
+        let curText = '';
+        let curTag = '';
+        function pushCur() {
+          const clean = curText.replace(/\[[^\]]+\]/g, '').replace(/\s+/g, ' ').trim();
+          if (clean) chunks.push({ text: clean, tag: curTag });
+          curText = '';
+        }
+        lines.forEach(line => {
+          const m = line.match(/\[([^\]]+)\]/);
+          const tag = m ? m[1] : curTag;
+          const cleanLine = line.replace(/\[বিরতি[^\]]*\]/g, ' ... ').replace(/\[[^\]]+\]/g, '').trim();
+          if (!cleanLine) return;
+          if ((curText.length + cleanLine.length > maxChars) || (tag && curTag && tag !== curTag && curText.length > 180)) {
+            pushCur();
+          }
+          curTag = tag || curTag;
+          curText += (curText ? ' ' : '') + cleanLine;
+        });
+        pushCur();
+        return chunks;
+      }
+
+      function settingsForTag(tag, baseMode) {
+        const t = String(tag || '');
+        if (/চমকে|উত্তেজিত/.test(t)) return { stability: 0.35, similarity_boost: 0.82, style: 0.58, use_speaker_boost: true };
+        if (/আবেগঘন/.test(t)) return { stability: 0.44, similarity_boost: 0.84, style: 0.48, use_speaker_boost: true };
+        if (/ফিসফিস|ভৌতিক/.test(t)) return { stability: 0.62, similarity_boost: 0.80, style: 0.32, use_speaker_boost: true };
+        if (/হাসিমুখে/.test(t)) return { stability: 0.40, similarity_boost: 0.80, style: 0.52, use_speaker_boost: true };
+        if (/গম্ভীর/.test(t)) return { stability: 0.60, similarity_boost: 0.82, style: 0.25, use_speaker_boost: true };
+        if (baseMode === 'cartoon') return { stability: 0.36, similarity_boost: 0.80, style: 0.60, use_speaker_boost: true };
+        if (baseMode === 'horror') return { stability: 0.58, similarity_boost: 0.82, style: 0.35, use_speaker_boost: true };
+        if (baseMode === 'story') return { stability: 0.46, similarity_boost: 0.82, style: 0.40, use_speaker_boost: true };
+        if (baseMode === 'tutorial') return { stability: 0.54, similarity_boost: 0.78, style: 0.25, use_speaker_boost: true };
+        return { stability: 0.42, similarity_boost: 0.80, style: 0.45, use_speaker_boost: true };
+      }
 
       btnGen.addEventListener('click', async () => {
-        const apiKey = (inpKey?.value || '').trim();
+        const apiKey = (inpKey.value || '').trim();
         if (!apiKey) {
-          if (statusEl) {
-            statusEl.textContent = '⚠️ আগে আপনার ElevenLabs API Key (sk_...) দিন।';
-            statusEl.classList.remove('hidden');
-          }
-          inpKey?.focus();
+          if (progEl) { progEl.textContent = '⚠️ উপরে আগে আপনার ElevenLabs API Key (sk_...) দিন।'; progEl.classList.remove('hidden'); }
+          inpKey.focus();
           return;
         }
         try { localStorage.setItem('bm_elevenlabs_api_key', apiKey); } catch {}
 
-        let text = (txtScript?.value || '').trim();
-        if (!text) text = pullProjectScript();
-        if (!text) {
-          if (statusEl) {
-            statusEl.textContent = '⚠️ ভয়েস বানানোর জন্য বাংলা স্ক্রিপ্ট লিখুন।';
-            statusEl.classList.remove('hidden');
-          }
+        const used = getQuotaCount();
+        if (used >= MAX_VOICES_QUOTA) {
+          if (progEl) { progEl.textContent = '⏸️ সেশনের ৩০টি ভয়েস পূর্ণ হয়েছে। আবার বানাতে উপরে "কাউন্ট রিসেট" চাপুন।'; progEl.classList.remove('hidden'); }
+          if (btnResetQuota) btnResetQuota.classList.remove('hidden');
           return;
         }
 
-        const voiceId = selVoice?.value === 'custom'
-          ? (inpCustomId?.value || '').trim()
-          : (selVoice?.value || 'pNInz6obpgDQGcFmaJgB');
+        const rawScript = (txtScript?.value || '').trim();
+        if (!rawScript) {
+          if (progEl) { progEl.textContent = '⚠️ আগে বাংলা স্ক্রিপ্ট লিখুন।'; progEl.classList.remove('hidden'); }
+          return;
+        }
+        const voiceId = selVoice?.value === 'custom' ? (inpCustomId?.value || '').trim() : (selVoice?.value || 'pNInz6obpgDQGcFmaJgB');
         if (!voiceId) {
-          if (statusEl) {
-            statusEl.textContent = '⚠️ কাস্টম ElevenLabs Voice ID দিন।';
-            statusEl.classList.remove('hidden');
-          }
+          if (progEl) { progEl.textContent = '⚠️ কাস্টম Voice ID দিন।'; progEl.classList.remove('hidden'); }
           return;
         }
 
-        const styleMode = selStyle?.value || 'viral';
-        const voiceSettings = styleMode === 'viral'
-          ? { stability: 0.42, similarity_boost: 0.80, style: 0.45, use_speaker_boost: true }
-          : styleMode === 'story'
-            ? { stability: 0.48, similarity_boost: 0.82, style: 0.35, use_speaker_boost: true }
-            : { stability: 0.56, similarity_boost: 0.78, style: 0.22, use_speaker_boost: true };
+        const chunks = splitIntoSmartChunks(rawScript, 2000);
+        if (!chunks.length) return;
+        const baseMode = selEmotion?.value || 'viral';
 
         btnGen.disabled = true;
         const origLabel = btnGen.textContent;
         btnGen.textContent = '⏳ রিয়েলিস্টিক ভয়েস তৈরি হচ্ছে...';
-        if (statusEl) {
-          statusEl.textContent = '🎙️ ElevenLabs Multilingual v2 দিয়ে ন্যাচারাল বাংলা ভয়েস তৈরি হচ্ছে...';
-          statusEl.classList.remove('hidden');
+        if (progEl) {
+          progEl.textContent = `🎙️ মোট ${chunks.length}টি অংশে রিয়েলিস্টিক বাংলা ভয়েস তৈরি হচ্ছে (৩০ মি. ইঞ্জিন)...`;
+          progEl.classList.remove('hidden');
         }
 
         try {
-          const resp = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`, {
-            method: 'POST',
-            headers: {
-              'xi-api-key': apiKey,
-              'Content-Type': 'application/json',
-              'Accept': 'audio/mpeg'
-            },
-            body: JSON.stringify({
-              text,
-              model_id: 'eleven_multilingual_v2',
-              voice_settings: voiceSettings
-            })
-          });
-
-          if (!resp.ok) {
-            let errDetail = '';
-            try {
-              const j = await resp.json();
-              errDetail = j?.detail?.message || j?.detail?.status || JSON.stringify(j);
-            } catch {
-              errDetail = `HTTP ${resp.status}`;
+          const buffers = [];
+          for (let i = 0; i < chunks.length; i++) {
+            if (progEl) progEl.textContent = `⏳ খণ্ড ${i + 1}/${chunks.length} তৈরি হচ্ছে${chunks[i].tag ? ' (' + chunks[i].tag + ')' : ''}...`;
+            const resp = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`, {
+              method: 'POST',
+              headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json', 'Accept': 'audio/mpeg' },
+              body: JSON.stringify({
+                text: chunks[i].text,
+                model_id: 'eleven_multilingual_v2',
+                voice_settings: settingsForTag(chunks[i].tag, baseMode)
+              })
+            });
+            if (!resp.ok) {
+              let detail = `HTTP ${resp.status}`;
+              try { const j = await resp.json(); detail = j?.detail?.message || j?.detail?.status || detail; } catch {}
+              throw new Error(detail);
             }
-            throw new Error(errDetail || `HTTP ${resp.status}`);
+            buffers.push(await resp.arrayBuffer());
           }
 
-          const blob = await resp.blob();
-          const file = new File([blob], 'barakah-elevenlabs-voice.mp3', { type: 'audio/mpeg' });
-          if (lastElevenBlobUrl) { try { URL.revokeObjectURL(lastElevenBlobUrl); } catch {} }
-          lastElevenBlobUrl = URL.createObjectURL(blob);
+          latestVoiceBlob = new Blob(buffers, { type: 'audio/mpeg' });
+          latestVoiceFile = new File([latestVoiceBlob], 'barakah-voice-studio.mp3', { type: 'audio/mpeg' });
+          if (latestVoiceUrl) { try { URL.revokeObjectURL(latestVoiceUrl); } catch {} }
+          latestVoiceUrl = URL.createObjectURL(latestVoiceBlob);
 
-          // Bind directly to Barakah Motion audio player + Auto-Match scenes!
-          window._bmAutoVoiceEnabled = false;
-          if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
-          if (window.state) {
-            state.voiceFileObj = file;
-            if (state.voiceAudioUrl) { try { URL.revokeObjectURL(state.voiceAudioUrl); } catch {} }
-            state.voiceAudioUrl = URL.createObjectURL(file);
-            const aud = window.voiceAudioEl;
-            if (aud) {
-              aud.src = state.voiceAudioUrl;
-              aud.load();
-              if (typeof window.connectVoiceAnalyser === 'function') {
-                try { window.connectVoiceAnalyser(aud); } catch {}
-              }
-              aud.onloadedmetadata = () => {
-                if (typeof window.bmAutoMatchVoiceSrt === 'function') {
-                  window.bmAutoMatchVoiceSrt(true);
-                }
-                const ev = document.getElementById('editorVoiceStatus');
-                if (ev) {
-                  ev.textContent = `✓ ElevenLabs রিয়েলিস্টিক ভয়েস যুক্ত হয়েছে (${Math.round(aud.duration)}s) — সিন অটো সিংক সম্পন্ন!`;
-                  ev.classList.remove('hidden');
-                }
-                const wb = document.getElementById('voiceWaitBannerTitle');
-                if (wb) wb.textContent = '✅ ElevenLabs রিয়েলিস্টিক ভয়েস সিংক হয়েছে';
-              };
-            }
+          if (audPreview) {
+            audPreview.src = latestVoiceUrl;
+            audPreview.load();
           }
-          const vs = document.getElementById('voiceFileStatus');
-          if (vs) vs.textContent = '✓ ElevenLabs রিয়েলিস্টিক ভয়েস যুক্ত হয়েছে (লিপ-সিংক রেডি)';
-          if (btnDl) btnDl.classList.remove('hidden');
-          if (statusEl) {
-            statusEl.textContent = '✅ রিয়েলিস্টিক ভয়েস তৈরি ও ভিডিওতে অটো-সিংক হয়ে গেছে! এখন ▶ Play চাপুন।';
-            statusEl.classList.remove('hidden');
-          }
-          if (typeof showToast === 'function') showToast('🎙️ ElevenLabs রিয়েলিস্টিক ভয়েস তৈরি ও ভিডিওতে সিংক হয়েছে!');
+          if (resMeta) resMeta.textContent = `${Math.max(1, Math.round(latestVoiceBlob.size / 1024))} KB · ${chunks.length} খণ্ড`;
+          resCard?.classList.remove('hidden');
+          setQuotaCount(used + 1);
+          if (progEl) progEl.textContent = '✅ ভয়েসওভার তৈরি সম্পন্ন! নিচে শুনুন, ডাউনলোড করুন বা সরাসরি ভিডিওতে লাগান।';
+          if (typeof showToast === 'function') showToast('🎙️ রিয়েলিস্টিক ভয়েস তৈরি হয়ে গেছে!');
         } catch (err) {
-          const msg = String(err?.message || err || 'Unknown error');
-          if (statusEl) {
-            statusEl.textContent = `❌ ভয়েস তৈরি হয়নি: ${msg.slice(0, 140)} (API Key বা ক্রেডিট চেক করুন)`;
-            statusEl.classList.remove('hidden');
-          }
-          if (typeof showToast === 'function') showToast('ElevenLabs API Key বা ক্রেডিট চেক করুন!');
+          const msg = String(err?.message || err || 'Error');
+          if (progEl) progEl.textContent = `❌ ভয়েস তৈরি হয়নি: ${msg.slice(0, 150)} (API Key বা ElevenLabs ক্রেডিট চেক করুন)`;
         } finally {
           btnGen.disabled = false;
           btnGen.textContent = origLabel;
         }
       });
 
-      // Shortcut from Create -> Voice tab directly to Editor ElevenLabs Studio
-      document.getElementById('btnOpenElevenFromCreate')?.addEventListener('click', () => {
-        const navEd = document.querySelector('[data-nav="editor"]');
-        if (navEd) navEd.click();
-        else if (typeof showView === 'function') showView('editor');
-        setTimeout(() => {
-          box.classList.remove('hidden');
-          if (lblToggle) lblToggle.textContent = 'বন্ধ করুন ▴';
-          if (txtScript && !txtScript.value.trim()) pullProjectScript();
-          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 120);
+      // 1. Direct Attach to Video Editor + Auto-Sync
+      btnAttach?.addEventListener('click', () => {
+        if (!latestVoiceFile) return;
+        window._bmAutoVoiceEnabled = false;
+        if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch {} }
+        if (window.state) {
+          state.voiceFileObj = latestVoiceFile;
+          if (state.voiceAudioUrl) { try { URL.revokeObjectURL(state.voiceAudioUrl); } catch {} }
+          state.voiceAudioUrl = URL.createObjectURL(latestVoiceFile);
+          const aud = window.voiceAudioEl;
+          if (aud) {
+            aud.src = state.voiceAudioUrl;
+            aud.load();
+            if (typeof window.connectVoiceAnalyser === 'function') { try { window.connectVoiceAnalyser(aud); } catch {} }
+            aud.onloadedmetadata = () => {
+              if (typeof window.bmAutoMatchVoiceSrt === 'function') window.bmAutoMatchVoiceSrt(true);
+              const ev = document.getElementById('editorVoiceStatus');
+              if (ev) { ev.textContent = `✓ ভয়েস স্টুডিও থেকে যুক্ত হয়েছে (${Math.round(aud.duration)}s) — অটো সিংক সম্পন্ন!`; ev.classList.remove('hidden'); }
+              const wb = document.getElementById('voiceWaitBannerTitle');
+              if (wb) wb.textContent = '✅ ভয়েস স্টুডিওর অডিও সিংক হয়েছে';
+            };
+          }
+        }
+        const vs = document.getElementById('voiceFileStatus');
+        if (vs) vs.textContent = '✓ ভয়েস স্টুডিওর MP3 যুক্ত হয়েছে (লিপ-সিংক রেডি)';
+        if (typeof window.bmOpenStudio === 'function') window.bmOpenStudio('editor');
+        if (typeof showToast === 'function') showToast('🎬 ভয়েস সরাসরি ভিডিও এডিটরে যুক্ত ও অটো-সিংক হয়েছে!');
       });
 
-      // ==================== v4.7.0 TEAM & STUDENT PRO VOICE CLONING ====================
+      // 2. Direct MP3 Download
+      btnDl?.addEventListener('click', () => {
+        if (!latestVoiceUrl) return;
+        const a = document.createElement('a');
+        a.href = latestVoiceUrl;
+        a.download = 'barakah-voice-studio.mp3';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      // 3. Share to Claude / Gemini (SRT / Cloud)
+      btnShare?.addEventListener('click', async () => {
+        if (!latestVoiceFile) return;
+        const promptTxt = 'এই বাংলা ভয়েসওভারের জন্য সঠিক টাইমস্ট্যাম্পসহ SRT সাবটাইটেল তৈরি করে দাও।';
+        try { await navigator.clipboard.writeText(promptTxt); } catch {}
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [latestVoiceFile] })) {
+          try {
+            await navigator.share({ title: 'Barakah Voice Studio MP3', text: promptTxt, files: [latestVoiceFile] });
+            return;
+          } catch {}
+        }
+        btnDl?.click();
+        if (typeof showToast === 'function') showToast('✓ MP3 ডাউনলোড ও প্রম্পট কপি হয়েছে — Claude/Gemini-তে দিন!');
+      });
+
+      // ==================== TAB 2: ELEVENLABS VOICE DESIGN (KIDS, CARTOON, CUSTOM) ====================
+      const inpDesName = document.getElementById('vsDesignName');
+      const txtDesPrompt = document.getElementById('vsDesignPrompt');
+      const txtDesSample = document.getElementById('vsDesignSampleText');
+      const btnDesPreview = document.getElementById('vsBtnDesignPreview');
+      const desStatus = document.getElementById('vsDesignStatus');
+      const desList = document.getElementById('vsDesignPreviewList');
+
+      document.querySelectorAll('#vsDesignPresets [data-dp-desc]').forEach(b => {
+        b.addEventListener('click', () => {
+          if (inpDesName) inpDesName.value = b.dataset.dpName || '';
+          if (txtDesPrompt) txtDesPrompt.value = b.dataset.dpDesc || '';
+          if (typeof showToast === 'function') showToast(`✓ "${b.dataset.dpName}" প্রিসেট লোড হয়েছে!`);
+        });
+      });
+
+      btnDesPreview?.addEventListener('click', async () => {
+        const apiKey = (inpKey.value || '').trim();
+        if (!apiKey) {
+          if (desStatus) { desStatus.textContent = '⚠️ উপরে আগে ElevenLabs API Key (sk_...) দিন।'; desStatus.classList.remove('hidden'); }
+          inpKey.focus();
+          return;
+        }
+        const vDesc = (txtDesPrompt?.value || '').trim();
+        let sampleTxt = (txtDesSample?.value || '').trim();
+        if (vDesc.length < 20) {
+          if (desStatus) { desStatus.textContent = '⚠️ ভয়েসের বিবরণ কমপক্ষে ২০ অক্ষর লিখুন বা উপরের প্রিসেট বাছুন।'; desStatus.classList.remove('hidden'); }
+          return;
+        }
+        if (sampleTxt.length < 100) {
+          sampleTxt = sampleTxt + ' আসসালামু আলাইকুম বন্ধুরা, আজ আমরা দারুণ একটা নতুন গল্প শুনবো যা তোমাদের অনেক ভালো লাগবে এবং নতুন কিছু শেখাবে!';
+        }
+        btnDesPreview.disabled = true;
+        const orig = btnDesPreview.textContent;
+        btnDesPreview.textContent = '⏳ ৩টি ইউনিক ভয়েস ডিজাইন হচ্ছে...';
+        if (desStatus) { desStatus.textContent = '✨ ElevenLabs Voice Design দিয়ে ৩টি আলাদা ইউনিক ভয়েস তৈরি হচ্ছে...'; desStatus.classList.remove('hidden'); }
+        if (desList) desList.innerHTML = '';
+
+        try {
+          let resp = await fetch('https://api.elevenlabs.io/v1/text-to-voice/design', {
+            method: 'POST',
+            headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
+            body: JSON.stringify({ voice_description: vDesc, text: sampleTxt })
+          });
+          if (resp.status === 404 || resp.status === 405) {
+            resp = await fetch('https://api.elevenlabs.io/v1/text-to-voice/create-previews', {
+              method: 'POST',
+              headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
+              body: JSON.stringify({ voice_description: vDesc, text: sampleTxt })
+            });
+          }
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !Array.isArray(data.previews) || !data.previews.length) {
+            throw new Error(data?.detail?.message || data?.detail?.status || `HTTP ${resp.status}`);
+          }
+          if (desStatus) desStatus.textContent = `✅ ${data.previews.length}টি ইউনিক ভয়েস রেডি! শুনে পছন্দেরটা সেভ করুন:`;
+          data.previews.forEach((p, idx) => {
+            const card = document.createElement('div');
+            card.className = 'rounded-xl bg-black/40 border border-fuchsia-400/35 p-2.5 space-y-2';
+            const srcUrl = `data:audio/mpeg;base64,${p.audio_base_64}`;
+            card.innerHTML = `
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-bold text-fuchsia-200">✨ ডিজাইন ভয়েস অপশন #${idx + 1}</span>
+                <button type="button" class="vs-save-design-btn px-2.5 py-1 rounded-lg gold-btn text-[10px] font-extrabold">💾 এই ভয়েস সেভ করুন</button>
+              </div>
+              <audio controls class="w-full h-8" src="${srcUrl}"></audio>
+            `;
+            card.querySelector('.vs-save-design-btn')?.addEventListener('click', async (ev) => {
+              const btn = ev.currentTarget;
+              const nm = (inpDesName?.value || '').trim() || `Barakah Design #${idx + 1}`;
+              btn.disabled = true;
+              btn.textContent = '⏳ সেভ হচ্ছে...';
+              try {
+                let sResp = await fetch('https://api.elevenlabs.io/v1/text-to-voice', {
+                  method: 'POST',
+                  headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ voice_name: nm, voice_description: vDesc, generated_voice_id: p.generated_voice_id })
+                });
+                if (sResp.status === 404 || sResp.status === 405) {
+                  sResp = await fetch('https://api.elevenlabs.io/v1/text-to-voice/create-voice-from-preview', {
+                    method: 'POST',
+                    headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ voice_name: nm, voice_description: vDesc, generated_voice_id: p.generated_voice_id })
+                  });
+                }
+                const sData = await sResp.json().catch(() => ({}));
+                if (!sResp.ok || !sData.voice_id) throw new Error(sData?.detail?.message || `HTTP ${sResp.status}`);
+                let arr = [];
+                try { arr = JSON.parse(localStorage.getItem('bm_eleven_designed_voices') || '[]'); } catch {}
+                if (!Array.isArray(arr)) arr = [];
+                arr.unshift({ id: sData.voice_id, name: nm, at: Date.now() });
+                try { localStorage.setItem('bm_eleven_designed_voices', JSON.stringify(arr.slice(0, 20))); } catch {}
+                refreshAllSavedVoices();
+                if (selVoice) selVoice.value = sData.voice_id;
+                openVsTab('voiceover');
+                if (typeof showToast === 'function') showToast(`✨ "${nm}" সেভ ও সিলেক্ট হয়েছে — এখন ৩০ মি. ভয়েসওভার বানান!`);
+              } catch (e) {
+                btn.disabled = false;
+                btn.textContent = '💾 আবার চেষ্টা করুন';
+                if (desStatus) desStatus.textContent = `❌ সেভ হয়নি: ${String(e?.message || e).slice(0, 120)}`;
+              }
+            });
+            desList?.appendChild(card);
+          });
+        } catch (err) {
+          if (desStatus) desStatus.textContent = `❌ ভয়েস ডিজাইন হয়নি: ${String(err?.message || err).slice(0, 150)}`;
+        } finally {
+          btnDesPreview.disabled = false;
+          btnDesPreview.textContent = orig;
+        }
+      });
+
+      // ==================== TAB 3: TEAM & STUDENT PRO VOICE CLONING ====================
       function _bmIsTeamOrOwner() {
         try {
           const s = JSON.parse(localStorage.getItem('bm_verified_session_v288') || '{}');
@@ -12560,209 +13046,348 @@ JSON ফরম্যাট:
           return !!s.isTeamMember;
         } catch { return false; }
       }
+      const cloneBadge = document.getElementById('vsCloneBadge');
+      const cloneLocked = document.getElementById('vsCloneLockedNotice');
+      const cloneControls = document.getElementById('vsCloneControls');
+      const inpClName = document.getElementById('vsCloneName');
+      const inpClFile = document.getElementById('vsCloneFile');
+      const btnRecCl = document.getElementById('vsBtnRecordClone');
+      const clSampleInfo = document.getElementById('vsCloneSampleInfo');
+      const chkClNoise = document.getElementById('vsChkCloneNoise');
+      const chkClConsent = document.getElementById('vsChkCloneConsent');
+      const btnRunCl = document.getElementById('vsBtnRunClone');
+      const clStatus = document.getElementById('vsCloneStatus');
+      let cloneFiles = [], clRec = null, clChunks = [];
 
-      const cloneBadge = document.getElementById('cloneRoleBadge');
-      const cloneLocked = document.getElementById('cloneLockedNotice');
-      const cloneControls = document.getElementById('cloneTeamControls');
-      const inpCloneName = document.getElementById('inpCloneVoiceName');
-      const inpCloneFiles = document.getElementById('inpCloneAudioFile');
-      const btnRecClone = document.getElementById('btnRecordCloneSample');
-      const cloneSampleStatus = document.getElementById('cloneSampleStatus');
-      const chkCloneNoise = document.getElementById('chkCloneNoiseRemove');
-      const chkCloneConsent = document.getElementById('chkCloneConsent');
-      const btnRunClone = document.getElementById('btnRunVoiceClone');
-      const cloneStatusEl = document.getElementById('cloneStatusMsg');
-      const clonedListEl = document.getElementById('clonedVoicesList');
-
-      let cloneSampleFiles = [];
-      let cloneMediaRec = null;
-      let cloneRecChunks = [];
-
-      function refreshCloneRoleGate() {
-        const allowed = _bmIsTeamOrOwner();
+      function refreshCloneGate() {
+        const ok = _bmIsTeamOrOwner();
         if (cloneBadge) {
-          cloneBadge.textContent = allowed ? 'টিম ও স্টুডেন্ট আনলকড' : 'শুধু টিম/স্টুডেন্ট';
-          cloneBadge.className = allowed
+          cloneBadge.textContent = ok ? 'টিম ও স্টুডেন্ট আনলকড' : 'শুধু টিম/স্টুডেন্ট';
+          cloneBadge.className = ok
             ? 'text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold'
             : 'text-[9px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold';
         }
-        if (cloneLocked) cloneLocked.classList.toggle('hidden', allowed);
-        if (cloneControls) cloneControls.classList.toggle('hidden', !allowed);
+        cloneLocked?.classList.toggle('hidden', ok);
+        cloneControls?.classList.toggle('hidden', !ok);
       }
-      refreshCloneRoleGate();
-      setInterval(refreshCloneRoleGate, 3500);
+      refreshCloneGate();
+      setInterval(refreshCloneGate, 3500);
 
-      function loadSavedClonedVoices() {
-        let list = [];
-        try { list = JSON.parse(localStorage.getItem('bm_eleven_cloned_voices') || '[]'); } catch { list = []; }
-        if (!Array.isArray(list)) list = [];
-        // Sync into #selElevenVoice dropdown
-        if (selVoice) {
-          Array.from(selVoice.querySelectorAll('option[data-cloned="1"]')).forEach(o => o.remove());
-          const customOpt = selVoice.querySelector('option[value="custom"]');
-          list.forEach(item => {
-            const opt = document.createElement('option');
-            opt.value = item.id;
-            opt.textContent = `🧬 [ক্লোন] ${item.name}`;
-            opt.setAttribute('data-cloned', '1');
-            if (customOpt) selVoice.insertBefore(opt, customOpt);
-            else selVoice.appendChild(opt);
-          });
-        }
-        if (clonedListEl) {
-          if (!list.length) {
-            clonedListEl.classList.add('hidden');
-            clonedListEl.innerHTML = '';
-          } else {
-            clonedListEl.classList.remove('hidden');
-            clonedListEl.innerHTML = '<div class="text-[10px] font-bold text-emerald-300">সেভ করা টিম ক্লোন ভয়েস:</div>' +
-              list.map(v => `
-                <div class="flex items-center justify-between gap-1.5 rounded-lg bg-black/35 border border-emerald-400/25 px-2 py-1 text-[10px]">
-                  <button type="button" data-use-clone="${v.id}" class="text-left flex-1 text-white font-semibold truncate">🧬 ${v.name}</button>
-                  <button type="button" data-del-clone="${v.id}" class="text-rose-300 font-bold px-1">✕</button>
-                </div>
-              `).join('');
-            clonedListEl.querySelectorAll('[data-use-clone]').forEach(b => {
-              b.addEventListener('click', () => {
-                const vid = b.getAttribute('data-use-clone');
-                if (selVoice && vid) {
-                  selVoice.value = vid;
-                  if (inpCustomId) inpCustomId.classList.add('hidden');
-                  if (typeof showToast === 'function') showToast('✓ ক্লোন ভয়েস সিলেক্ট হয়েছে — এখন "রিয়েলিস্টিক ভয়েস বানান" চাপুন!');
-                }
-              });
-            });
-            clonedListEl.querySelectorAll('[data-del-clone]').forEach(b => {
-              b.addEventListener('click', () => {
-                const vid = b.getAttribute('data-del-clone');
-                const next = list.filter(x => x.id !== vid);
-                try { localStorage.setItem('bm_eleven_cloned_voices', JSON.stringify(next)); } catch {}
-                loadSavedClonedVoices();
-              });
-            });
-          }
-        }
-      }
-      loadSavedClonedVoices();
-
-      inpCloneFiles?.addEventListener('change', (e) => {
-        const files = Array.from(e.target.files || []);
-        if (!files.length) return;
-        cloneSampleFiles = files.slice(0, 3);
-        if (cloneSampleStatus) {
-          cloneSampleStatus.textContent = `✓ ${cloneSampleFiles.length}টি অডিও স্যাম্পল রেডি: ${cloneSampleFiles.map(f => f.name).join(', ')}`;
-        }
+      inpClFile?.addEventListener('change', (e) => {
+        const fs = Array.from(e.target.files || []);
+        if (!fs.length) return;
+        cloneFiles = fs.slice(0, 3);
+        if (clSampleInfo) clSampleInfo.textContent = `✓ ${cloneFiles.length}টি অডিও রেডি: ${cloneFiles.map(f => f.name).join(', ')}`;
       });
 
-      btnRecClone?.addEventListener('click', async () => {
-        if (cloneMediaRec && cloneMediaRec.state === 'recording') {
-          cloneMediaRec.stop();
-          return;
-        }
+      btnRecCl?.addEventListener('click', async () => {
+        if (clRec && clRec.state === 'recording') { clRec.stop(); return; }
         try {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          cloneRecChunks = [];
-          cloneMediaRec = new MediaRecorder(stream);
-          cloneMediaRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) cloneRecChunks.push(ev.data); };
-          cloneMediaRec.onstop = () => {
+          clChunks = [];
+          clRec = new MediaRecorder(stream);
+          clRec.ondataavailable = (ev) => { if (ev.data?.size > 0) clChunks.push(ev.data); };
+          clRec.onstop = () => {
             stream.getTracks().forEach(t => t.stop());
-            const blob = new Blob(cloneRecChunks, { type: 'audio/webm' });
-            const f = new File([blob], 'team-voice-sample.webm', { type: 'audio/webm' });
-            cloneSampleFiles = [f];
-            if (btnRecClone) btnRecClone.textContent = '🎤 ৩০ সেকেন্ড রেকর্ড';
-            if (cloneSampleStatus) cloneSampleStatus.textContent = `✓ রেকর্ড সম্পন্ন (${Math.round(blob.size / 1024)} KB) — এখন "আমার ভয়েস ক্লোন করুন" চাপুন!`;
+            const b = new Blob(clChunks, { type: 'audio/webm' });
+            cloneFiles = [new File([b], 'team-voice-sample.webm', { type: 'audio/webm' })];
+            btnRecCl.textContent = '🎤 ৩০ সেকেন্ড রেকর্ড';
+            if (clSampleInfo) clSampleInfo.textContent = `✓ রেকর্ড সম্পন্ন (${Math.round(b.size / 1024)} KB) — এখন ক্লোন করুন!`;
           };
-          cloneMediaRec.start();
-          if (btnRecClone) btnRecClone.textContent = '⏹️ রেকর্ড থামান';
-          if (cloneSampleStatus) cloneSampleStatus.textContent = '🔴 রেকর্ড চলছে... অন্তত ৩০ সেকেন্ড স্বাভাবিক বাংলায় কথা বলুন।';
+          clRec.start();
+          btnRecCl.textContent = '⏹️ রেকর্ড থামান';
+          if (clSampleInfo) clSampleInfo.textContent = '🔴 রেকর্ড চলছে... অন্তত ৩০ সেকেন্ড স্বাভাবিক বাংলায় বলুন।';
         } catch {
           if (typeof showToast === 'function') showToast('মাইক্রোফোন পারমিশন দিন অথবা অডিও ফাইল আপলোড করুন।');
         }
       });
 
-      btnRunClone?.addEventListener('click', async () => {
-        if (!_bmIsTeamOrOwner()) {
-          if (cloneStatusEl) {
-            cloneStatusEl.textContent = '🔒 ভয়েস ক্লোন শুধু বারাকাহ টিম ও স্টুডেন্টদের জন্য চালু আছে।';
-            cloneStatusEl.classList.remove('hidden');
-          }
-          return;
-        }
-        const apiKey = (inpKey?.value || '').trim();
-        if (!apiKey) {
-          if (cloneStatusEl) {
-            cloneStatusEl.textContent = '⚠️ উপরে আগে আপনার ElevenLabs API Key (sk_...) দিন।';
-            cloneStatusEl.classList.remove('hidden');
-          }
-          inpKey?.focus();
-          return;
-        }
-        if (!chkCloneConsent?.checked) {
-          if (cloneStatusEl) {
-            cloneStatusEl.textContent = '⚠️ আগে নিজের/টিম কণ্ঠের অনুমতি চেকবক্সে টিক দিন।';
-            cloneStatusEl.classList.remove('hidden');
-          }
-          return;
-        }
-        if (!cloneSampleFiles.length) {
-          if (cloneStatusEl) {
-            cloneStatusEl.textContent = '⚠️ আগে ৩০ সেকেন্ড–২ মিনিটের একটি ভয়েস স্যাম্পল দিন বা রেকর্ড করুন।';
-            cloneStatusEl.classList.remove('hidden');
-          }
-          return;
-        }
-        const vName = (inpCloneName?.value || '').trim() || `Barakah Team Voice ${new Date().toLocaleDateString('bn-BD')}`;
-        btnRunClone.disabled = true;
-        const origTxt = btnRunClone.textContent;
-        btnRunClone.textContent = '⏳ ভয়েস ক্লোন হচ্ছে...';
-        if (cloneStatusEl) {
-          cloneStatusEl.textContent = '🧬 ElevenLabs-এ আপনার প্রফেশনাল ভয়েস ক্লোন তৈরি হচ্ছে...';
-          cloneStatusEl.classList.remove('hidden');
-        }
+      btnRunCl?.addEventListener('click', async () => {
+        if (!_bmIsTeamOrOwner()) return;
+        const apiKey = (inpKey.value || '').trim();
+        if (!apiKey) { if (clStatus) { clStatus.textContent = '⚠️ উপরে আগে ElevenLabs API Key দিন।'; clStatus.classList.remove('hidden'); } inpKey.focus(); return; }
+        if (!chkClConsent?.checked) { if (clStatus) { clStatus.textContent = '⚠️ আগে নিজের/টিম কণ্ঠের অনুমতি চেকবক্সে টিক দিন।'; clStatus.classList.remove('hidden'); } return; }
+        if (!cloneFiles.length) { if (clStatus) { clStatus.textContent = '⚠️ আগে অডিও স্যাম্পল দিন বা ৩০ সেকেন্ড রেকর্ড করুন।'; clStatus.classList.remove('hidden'); } return; }
+
+        const vName = (inpClName?.value || '').trim() || `Barakah Team ${new Date().toLocaleDateString('bn-BD')}`;
+        btnRunCl.disabled = true;
+        const orig = btnRunCl.textContent;
+        btnRunCl.textContent = '⏳ ভয়েস ক্লোন হচ্ছে...';
+        if (clStatus) { clStatus.textContent = '🧬 ElevenLabs-এ প্রফেশনাল ভয়েস ক্লোন তৈরি হচ্ছে...'; clStatus.classList.remove('hidden'); }
         try {
           const fd = new FormData();
           fd.append('name', vName);
           fd.append('description', 'Barakah Motion authorized team/student voice clone');
-          fd.append('remove_background_noise', chkCloneNoise?.checked ? 'true' : 'false');
-          cloneSampleFiles.forEach(f => fd.append('files', f, f.name));
-
-          const resp = await fetch('https://api.elevenlabs.io/v1/voices/add', {
-            method: 'POST',
-            headers: { 'xi-api-key': apiKey },
-            body: fd
-          });
+          fd.append('remove_background_noise', chkClNoise?.checked ? 'true' : 'false');
+          cloneFiles.forEach(f => fd.append('files', f, f.name));
+          const resp = await fetch('https://api.elevenlabs.io/v1/voices/add', { method: 'POST', headers: { 'xi-api-key': apiKey }, body: fd });
           const data = await resp.json().catch(() => ({}));
-          if (!resp.ok || !data.voice_id) {
-            const msg = data?.detail?.message || data?.detail?.status || `HTTP ${resp.status}`;
-            throw new Error(msg);
-          }
-
-          let saved = [];
-          try { saved = JSON.parse(localStorage.getItem('bm_eleven_cloned_voices') || '[]'); } catch { saved = []; }
-          if (!Array.isArray(saved)) saved = [];
-          saved.unshift({ id: data.voice_id, name: vName, at: Date.now() });
-          try { localStorage.setItem('bm_eleven_cloned_voices', JSON.stringify(saved.slice(0, 15))); } catch {}
-          loadSavedClonedVoices();
+          if (!resp.ok || !data.voice_id) throw new Error(data?.detail?.message || data?.detail?.status || `HTTP ${resp.status}`);
+          let arr = [];
+          try { arr = JSON.parse(localStorage.getItem('bm_eleven_cloned_voices') || '[]'); } catch {}
+          if (!Array.isArray(arr)) arr = [];
+          arr.unshift({ id: data.voice_id, name: vName, at: Date.now() });
+          try { localStorage.setItem('bm_eleven_cloned_voices', JSON.stringify(arr.slice(0, 20))); } catch {}
+          refreshAllSavedVoices();
           if (selVoice) selVoice.value = data.voice_id;
-          if (inpCustomId) inpCustomId.classList.add('hidden');
-
-          if (cloneStatusEl) {
-            cloneStatusEl.textContent = `✅ "${vName}" সফলভাবে ক্লোন ও সিলেক্ট হয়েছে! এখন উপরে "✨ রিয়েলিস্টিক ভয়েস বানান" চাপুন।`;
-            cloneStatusEl.classList.remove('hidden');
-          }
-          if (typeof showToast === 'function') showToast(`🧬 "${vName}" ভয়েস ক্লোন সম্পন্ন!`);
+          openVsTab('voiceover');
+          if (typeof showToast === 'function') showToast(`🧬 "${vName}" ক্লোন ও সিলেক্ট হয়েছে — এখন ৩০ মি. ভয়েসওভার বানান!`);
         } catch (err) {
-          const m = String(err?.message || err || 'Unknown error');
-          if (cloneStatusEl) {
-            cloneStatusEl.textContent = `❌ ক্লোন হয়নি: ${m.slice(0, 150)} (নোট: ElevenLabs ভয়েস ক্লোনিংয়ের জন্য Starter/পেইড প্ল্যান লাগে)`;
-            cloneStatusEl.classList.remove('hidden');
-          }
+          if (clStatus) clStatus.textContent = `❌ ক্লোন হয়নি: ${String(err?.message || err).slice(0, 150)} (ElevenLabs Starter/পেইড প্ল্যান লাগে)`;
         } finally {
-          btnRunClone.disabled = false;
-          btnRunClone.textContent = origTxt;
+          btnRunCl.disabled = false;
+          btnRunCl.textContent = orig;
         }
       });
     })();
+
+    // ==================== v5.0.1 STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ====================
+    (function initStandaloneImageStudio() {
+      const inpGemini = document.getElementById('isKeyGemini');
+      const inpOpenai = document.getElementById('isKeyOpenai');
+      const rowGemini = document.getElementById('isGeminiKeyRow');
+      const rowOpenai = document.getElementById('isOpenaiKeyRow');
+      const refInput = document.getElementById('isRefPhotoInput');
+      const refWrap = document.getElementById('isRefPreviewWrap');
+      const refImg = document.getElementById('isRefPreviewImg');
+      const btnClearRef = document.getElementById('isBtnClearRef');
+      const txtPrompt = document.getElementById('isPrompt');
+      const btnGen = document.getElementById('isBtnGenerate');
+      const statusEl = document.getElementById('isStatusMsg');
+      const resBox = document.getElementById('isResultBox');
+      const outImg = document.getElementById('isOutputImg');
+      const btnDl = document.getElementById('isBtnDownloadImg');
+      const btnUseVid = document.getElementById('isBtnUseInVideo');
+      const histWrap = document.getElementById('isHistoryWrap');
+      const histGrid = document.getElementById('isHistoryGrid');
+      if (!btnGen || !txtPrompt) return;
+
+      let activeProvider = 'gemini';
+      let activeAr = '16:9';
+      let activeStyleSuffix = '';
+      let refFile = null;
+      let refBase64 = null;
+      let refMime = 'image/jpeg';
+      let currentOutDataUrl = null;
+      const historyUrls = [];
+
+      try {
+        if (inpGemini) inpGemini.value = localStorage.getItem('bm_gemini_api_key') || '';
+        if (inpOpenai) inpOpenai.value = localStorage.getItem('bm_openai_api_key') || '';
+      } catch {}
+      inpGemini?.addEventListener('change', () => { try { localStorage.setItem('bm_gemini_api_key', inpGemini.value.trim()); } catch {} });
+      inpOpenai?.addEventListener('change', () => { try { localStorage.setItem('bm_openai_api_key', inpOpenai.value.trim()); } catch {} });
+
+      document.querySelectorAll('.is-prov-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          activeProvider = b.dataset.isProv;
+          document.querySelectorAll('.is-prov-btn').forEach(x => {
+            const on = x.dataset.isProv === activeProvider;
+            x.className = on ? 'is-prov-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#FECF43] text-[#03262C]' : 'is-prov-btn py-1.5 rounded-lg text-[11px] font-bold text-white/80';
+          });
+          rowGemini?.classList.toggle('hidden', activeProvider !== 'gemini');
+          rowOpenai?.classList.toggle('hidden', activeProvider !== 'openai');
+        });
+      });
+
+      function setArUI(ar) {
+        activeAr = ar;
+        document.querySelectorAll('.is-ar-btn').forEach(x => {
+          const on = x.dataset.arPick === ar;
+          x.className = on ? 'is-ar-btn py-1 rounded-lg gold-btn text-[10px] font-extrabold' : 'is-ar-btn py-1 rounded-lg bg-black/35 border border-white/15 text-[10px] text-[var(--muted)]';
+        });
+      }
+      document.querySelectorAll('.is-ar-btn').forEach(b => b.addEventListener('click', () => setArUI(b.dataset.arPick)));
+      document.querySelectorAll('#isStylePills [data-is-style]').forEach(b => {
+        b.addEventListener('click', () => {
+          activeStyleSuffix = b.dataset.isStyle || '';
+          if (b.dataset.isAr) setArUI(b.dataset.isAr);
+          if (typeof showToast === 'function') showToast(`✓ ${b.textContent.trim()} স্টাইল সিলেক্ট হয়েছে!`);
+        });
+      });
+
+      refInput?.addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        refFile = f;
+        refMime = f.type || 'image/jpeg';
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          refBase64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : '';
+          if (refImg) refImg.src = dataUrl;
+          refWrap?.classList.remove('hidden');
+          btnClearRef?.classList.remove('hidden');
+        };
+        reader.readAsDataURL(f);
+      });
+      btnClearRef?.addEventListener('click', () => {
+        refFile = null; refBase64 = null;
+        if (refInput) refInput.value = '';
+        refWrap?.classList.add('hidden');
+        btnClearRef?.classList.add('hidden');
+      });
+
+      function showResultImage(dataUrl) {
+        currentOutDataUrl = dataUrl;
+        if (outImg) outImg.src = dataUrl;
+        resBox?.classList.remove('hidden');
+        historyUrls.unshift(dataUrl);
+        if (historyUrls.length > 9) historyUrls.pop();
+        if (histWrap && histGrid) {
+          histWrap.classList.remove('hidden');
+          histGrid.innerHTML = historyUrls.map((u, idx) => `<button type="button" data-hidx="${idx}" class="rounded-lg overflow-hidden border border-white/15 aspect-square"><img src="${u}" class="w-full h-full object-cover" /></button>`).join('');
+          histGrid.querySelectorAll('[data-hidx]').forEach(b => b.addEventListener('click', () => {
+            const u = historyUrls[Number(b.dataset.hidx)];
+            if (u && outImg) { currentOutDataUrl = u; outImg.src = u; }
+          }));
+        }
+      }
+
+      btnGen.addEventListener('click', async () => {
+        const userPrompt = (txtPrompt.value || '').trim();
+        if (!userPrompt) {
+          if (statusEl) { statusEl.textContent = '⚠️ ছবিতে কী থাকবে তা লিখুন।'; statusEl.classList.remove('hidden'); }
+          return;
+        }
+        const fullPrompt = `${userPrompt}. Aspect ratio: ${activeAr}. ${activeStyleSuffix || 'Ultra crisp high quality professional visual, clean composition, studio lighting'}`.trim();
+
+        btnGen.disabled = true;
+        const orig = btnGen.textContent;
+        btnGen.textContent = '⏳ HD ছবি তৈরি হচ্ছে...';
+        if (statusEl) {
+          statusEl.textContent = activeProvider === 'gemini' ? '🔵 Google Gemini দিয়ে প্রফেশনাল HD ছবি তৈরি হচ্ছে...' : '🟢 ChatGPT (OpenAI) দিয়ে প্রফেশনাল HD ছবি তৈরি হচ্ছে...';
+          statusEl.classList.remove('hidden');
+        }
+
+        try {
+          if (activeProvider === 'gemini') {
+            const key = (inpGemini?.value || '').trim();
+            if (!key) throw new Error('আগে Google Gemini API Key (AIza...) দিন।');
+            try { localStorage.setItem('bm_gemini_api_key', key); } catch {}
+
+            const parts = [{ text: fullPrompt }];
+            if (refBase64) parts.push({ inline_data: { mime_type: refMime, data: refBase64 } });
+
+            let imgDataUrl = null;
+            const geminiModels = ['gemini-3.1-flash-image', 'gemini-3-pro-image', 'gemini-2.5-flash-image', 'gemini-2.5-flash-image-preview'];
+            let lastErr = '';
+            for (const mdl of geminiModels) {
+              try {
+                const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${mdl}:generateContent?key=${encodeURIComponent(key)}`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    contents: [{ parts }],
+                    generationConfig: {
+                      responseModalities: ['TEXT', 'IMAGE'],
+                      imageConfig: { aspectRatio: activeAr }
+                    }
+                  })
+                });
+                const j = await r.json().catch(() => ({}));
+                if (!r.ok) { lastErr = j?.error?.message || `HTTP ${r.status}`; continue; }
+                const cParts = j?.candidates?.[0]?.content?.parts || [];
+                const imgPart = cParts.find(p => p.inlineData?.data || p.inline_data?.data);
+                if (imgPart) {
+                  const idata = imgPart.inlineData || imgPart.inline_data;
+                  imgDataUrl = `data:${idata.mimeType || idata.mime_type || 'image/png'};base64,${idata.data}`;
+                  break;
+                }
+              } catch (e) { lastErr = String(e?.message || e); }
+            }
+            // Fallback to Imagen 3 if text-only
+            if (!imgDataUrl && !refBase64) {
+              const r3 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(key)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ instances: [{ prompt: fullPrompt }], parameters: { sampleCount: 1, aspectRatio: activeAr } })
+              });
+              const j3 = await r3.json().catch(() => ({}));
+              const b64 = j3?.predictions?.[0]?.bytesBase64Encoded;
+              if (b64) imgDataUrl = `data:image/png;base64,${b64}`;
+              else if (!lastErr) lastErr = j3?.error?.message || `HTTP ${r3.status}`;
+            }
+            if (!imgDataUrl) throw new Error(lastErr || 'Gemini ছবি রিটার্ন করেনি (API Key বা কোটা চেক করুন)');
+            showResultImage(imgDataUrl);
+            if (statusEl) statusEl.textContent = '✅ Gemini HD ছবি তৈরি হয়ে গেছে!';
+          } else {
+            const key = (inpOpenai?.value || '').trim();
+            if (!key) throw new Error('আগে OpenAI / ChatGPT API Key (sk-...) দিন।');
+            try { localStorage.setItem('bm_openai_api_key', key); } catch {}
+
+            const sizeMap = { '16:9': '1536x1024', '9:16': '1024x1536', '1:1': '1024x1024', '4:5': '1024x1536' };
+            let r;
+            if (refFile) {
+              const fd = new FormData();
+              fd.append('model', 'gpt-image-1');
+              fd.append('prompt', fullPrompt);
+              fd.append('size', sizeMap[activeAr] || '1024x1024');
+              fd.append('image', refFile, refFile.name);
+              r = await fetch('https://api.openai.com/v1/images/edits', { method: 'POST', headers: { 'Authorization': `Bearer ${key}` }, body: fd });
+            } else {
+              r = await fetch('https://api.openai.com/v1/images/generations', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ model: 'gpt-image-1', prompt: fullPrompt, size: sizeMap[activeAr] || '1024x1024' })
+              });
+            }
+            let j = await r.json().catch(() => ({}));
+            if (!r.ok && !refFile) {
+              // Fallback to dall-e-3
+              const dSize = activeAr === '16:9' ? '1792x1024' : activeAr === '9:16' ? '1024x1792' : '1024x1024';
+              r = await fetch('https://api.openai.com/v1/images/generations', {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${key}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ model: 'dall-e-3', prompt: fullPrompt, size: dSize, response_format: 'b64_json' })
+              });
+              j = await r.json().catch(() => ({}));
+            }
+            if (!r.ok) throw new Error(j?.error?.message || `HTTP ${r.status}`);
+            const item = j?.data?.[0];
+            const dataUrl = item?.b64_json ? `data:image/png;base64,${item.b64_json}` : (item?.url || '');
+            if (!dataUrl) throw new Error('OpenAI ছবি রিটার্ন করেনি।');
+            showResultImage(dataUrl);
+            if (statusEl) statusEl.textContent = '✅ ChatGPT HD ছবি তৈরি হয়ে গেছে!';
+          }
+          if (typeof showToast === 'function') showToast('🎨 প্রফেশনাল HD ছবি তৈরি সম্পন্ন!');
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `❌ ছবি তৈরি হয়নি: ${String(err?.message || err).slice(0, 160)}`;
+        } finally {
+          btnGen.disabled = false;
+          btnGen.textContent = orig;
+        }
+      });
+
+      btnDl?.addEventListener('click', () => {
+        if (!currentOutDataUrl) return;
+        const a = document.createElement('a');
+        a.href = currentOutDataUrl;
+        a.download = `barakah-image-${Date.now()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      btnUseVid?.addEventListener('click', () => {
+        if (!currentOutDataUrl || !window.state) return;
+        try {
+          const imgObj = new Image();
+          imgObj.crossOrigin = 'anonymous';
+          imgObj.onload = () => {
+            if (!Array.isArray(state.imgFiles)) state.imgFiles = [];
+            state.imgFiles.unshift({ name: 'barakah-ai-image.png', url: currentOutDataUrl, img: imgObj });
+            if (state.project?.scenes?.[0]) {
+              state.project.scenes[0].customBgImg = imgObj;
+            }
+            if (typeof window.bmOpenStudio === 'function') window.bmOpenStudio('editor');
+            if (typeof showToast === 'function') showToast('🎬 ছবিটি সরাসরি ভিডিও এডিটরে যুক্ত হয়েছে!');
+          };
+          imgObj.src = currentOutDataUrl;
+        } catch {}
+      });
+    })();
+
     document.getElementById('btnQuickLooks')?.addEventListener('click', () => {
       const drawer = document.getElementById('bmProEditDrawer');
       if (drawer) drawer.classList.remove('hidden');
