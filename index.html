@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v5.3.2</title>
+  <title>Barakah Motion v5.3.3</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -540,7 +540,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v5.3.2</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v5.3.3</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -897,7 +897,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.3.2</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.3.3</button>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
           </div>
@@ -1977,7 +1977,7 @@
                 <span class="text-[10px] text-[#FECF43]">সার্ভার লিংক:</span>
                 <button id="vsBtnTestFreeWorker" type="button" class="px-2 py-0.5 rounded-lg bg-emerald-600/30 border border-emerald-400/40 text-[10px] font-bold text-emerald-200">🔍 কানেকশন টেস্ট</button>
               </div>
-              <input id="vsFreeWorkerUrl" type="url" value="https://lucky-unit-d2d0.hamdasadullah651.workers.dev" placeholder="https://lucky-unit-d2d0.hamdasadullah651.workers.dev" class="w-full rounded-xl bg-black/45 border border-white/15 px-2.5 py-1.5 text-[11px] text-white font-mono focus:outline-none focus:border-emerald-400" />
+              <input id="vsFreeWorkerUrl" type="url" value="https://little-shape-cd87.hamdasadullah651.workers.dev" placeholder="https://little-shape-cd87.hamdasadullah651.workers.dev" class="w-full rounded-xl bg-black/45 border border-white/15 px-2.5 py-1.5 text-[11px] text-white font-mono focus:outline-none focus:border-emerald-400" />
               <div id="vsFreeWorkerStatus" class="text-[10px] text-emerald-300">✅ সার্ভার অটো সেট করা আছে — সরাসরি নিচে স্ক্রিপ্ট লিখে ভয়েস বানাও!</div>
             </div>
           </details>
@@ -4941,7 +4941,7 @@ ${plot}
       return { ink: '#FFFFFF', accent: '#A855F7', cardBg: '#111827', cardBorder: 'rgba(168,85,247,0.4)', isDark: true };
     }
 
-    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v5.3.2 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
+    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v5.3.3 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
     function _bmRenderLightExplainerMode(c, w, h, t, localT, pop, scene, index, totalScenes) {
       const isPort = h > w;
       // 1. Soft Luminous Glassmorphic Backdrop + Glowing Pastel Corner Orbs
@@ -7651,7 +7651,7 @@ ${plot}
     document.getElementById('tabAuthTeam')?.addEventListener('click', () => openAuthModal('team', null));
     document.getElementById('tabAuthKey')?.addEventListener('click', () => openAuthModal('key', null));
 
-    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v5.3.2)
+    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v5.3.3)
     // Team Members (in team_members table): 1 Phone + 1 Computer allowed
     // Paid Buyers / Customers: Strictly 1 Device ONLY (1 Phone OR 1 Computer)
     // Owner Admin (asadullahfahim27@gmail.com): Exempted for multi-device testing
@@ -7771,7 +7771,7 @@ ${plot}
             let boundDesktopId = meta.bm_bound_desktop_id || null;
             let boundDesktopLabel = meta.bm_bound_desktop_label || 'অন্য একটি কম্পিউটার';
 
-            // Backwards compatibility with v5.3.2 single bm_bound_device_id
+            // Backwards compatibility with v5.3.3 single bm_bound_device_id
             if (meta.bm_bound_device_id && !boundMobileId && !boundDesktopId) {
               const oldLbl = meta.bm_bound_device_label || '';
               if (/Android|iPhone|iPad|Mobile|Phone/i.test(oldLbl)) {
@@ -12151,7 +12151,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '5.3.2';
+  const CURRENT_APP_VERSION = '5.3.3';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -12644,7 +12644,7 @@ JSON ফরম্যাট:
   }, 600);
 })();
 
-    // ==================== v5.3.2 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
+    // ==================== v5.3.3 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
     window.bmAutoMatchVoiceSrt = function bmAutoMatchVoiceSrt(silent = false) {
       if (!window.state || !state.project || !Array.isArray(state.project.scenes) || !state.project.scenes.length) {
         if (!silent && typeof showToast === 'function') showToast('আগে একটি প্রোজেক্ট বা JSON খুলুন!');
@@ -12703,7 +12703,7 @@ JSON ফরম্যাট:
     document.getElementById('btnAutoMatchTop')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
     document.getElementById('btnAutoMatchSrt')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
 
-    // ==================== v5.3.2 STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ====================
+    // ==================== v5.3.3 STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ====================
     (function initStandaloneVoiceStudio() {
       const inpKey = document.getElementById('vsElevenApiKey');
       const btnShowKey = document.getElementById('vsBtnShowKey');
@@ -12779,7 +12779,8 @@ JSON ফরম্যাট:
 
       // === 100% FREE NATURAL BENGALI VOICE ENGINE (Cloudflare Worker Bridge) ===
       (function initFreeBanglaVoiceEngine() {
-        const DEFAULT_FREE_WORKER = 'https://lucky-unit-d2d0.hamdasadullah651.workers.dev';
+        const DEFAULT_FREE_WORKER = 'https://little-shape-cd87.hamdasadullah651.workers.dev';
+    try { const _oldW = localStorage.getItem('bm_free_voice_worker') || ''; if (_oldW.includes('lucky-unit-d2d0')) localStorage.setItem('bm_free_voice_worker', DEFAULT_FREE_WORKER); } catch(e) {}
         const urlInput = document.getElementById('vsFreeWorkerUrl');
         const urlStatus = document.getElementById('vsFreeWorkerStatus');
         const btnTest = document.getElementById('vsBtnTestFreeWorker');
@@ -13497,7 +13498,7 @@ JSON ফরম্যাট:
       });
     })();
 
-    // ==================== v5.3.2 STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ====================
+    // ==================== v5.3.3 STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ====================
     (function initStandaloneImageStudio() {
       const inpGemini = document.getElementById('isKeyGemini');
       const inpOpenai = document.getElementById('isKeyOpenai');
