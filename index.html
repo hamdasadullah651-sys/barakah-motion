@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v5.0.1</title>
+  <title>Barakah Motion v5.1.1</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -478,7 +478,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v5.0.1</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v5.1.1</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -835,7 +835,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.0.1</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.1.1</button>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
           </div>
@@ -2042,14 +2042,20 @@
             <span class="px-2 py-1 rounded-lg bg-black/35 text-[#FECF43] text-[10px] font-extrabold">HD AI</span>
           </div>
 
-          <!-- Provider Switcher -->
-          <div class="grid grid-cols-2 gap-1.5 bg-black/30 p-1 rounded-xl">
-            <button type="button" data-is-prov="gemini" class="is-prov-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#FECF43] text-[#03262C]">🔵 Gemini API</button>
-            <button type="button" data-is-prov="openai" class="is-prov-btn py-1.5 rounded-lg text-[11px] font-bold text-white/80">🟢 ChatGPT API</button>
+          <!-- Provider Switcher (Free No-Key Default + Gemini API + ChatGPT API) -->
+          <div class="grid grid-cols-3 gap-1 bg-black/30 p-1 rounded-xl">
+            <button type="button" data-is-prov="free" class="is-prov-btn py-1.5 rounded-lg text-[10px] font-extrabold bg-[#FECF43] text-[#03262C]">🆓 ফ্রি AI (Key ছাড়া)</button>
+            <button type="button" data-is-prov="gemini" class="is-prov-btn py-1.5 rounded-lg text-[10px] font-bold text-white/80">🔵 Gemini API</button>
+            <button type="button" data-is-prov="openai" class="is-prov-btn py-1.5 rounded-lg text-[10px] font-bold text-white/80">🟢 ChatGPT API</button>
+          </div>
+
+          <!-- Free Mode Info Banner -->
+          <div id="isFreeInfoRow" class="rounded-xl bg-emerald-500/20 border border-emerald-400/45 px-2.5 py-1.5 text-[10px] text-emerald-100">
+            ✅ <strong>১০০% ফ্রি মোড চালু!</strong> কোনো API Key বা ক্রেডিট ছাড়াই আনলিমিটেড HD ছবি বানান। আর নিজের ছবি এডিট করতে নিচে <strong>🚀 ফ্রি Gemini/ChatGPT অ্যাপে পাঠান</strong> বাটন ব্যবহার করুন!
           </div>
 
           <!-- Gemini API Key Row -->
-          <div id="isGeminiKeyRow" class="flex gap-1.5 items-center">
+          <div id="isGeminiKeyRow" class="hidden flex gap-1.5 items-center">
             <input id="isKeyGemini" type="password" placeholder="Google Gemini API Key দিন (AIza...) — ফোনে সেভ থাকবে" class="flex-1 rounded-xl bg-black/45 border border-white/20 px-2.5 py-2 text-[11px] text-white font-mono" />
             <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-xl bg-white text-[#1E3A8A] text-[10px] font-extrabold">Key আনুন</a>
           </div>
@@ -2099,6 +2105,7 @@
           <textarea id="isPrompt" rows="4" placeholder="ছবিতে কী কী থাকবে বিস্তারিত লিখুন (বাংলা বা ইংরেজিতে)... যেমন: আমার ছবিটাকে আধুনিক AI টেক স্টুডিওতে বসিয়ে হাতে ল্যাপটপ, পেছনে নীল নিওন লাইট দিয়ে ভাইরাল YouTube থাম্বনেইল বানিয়ে দাও" class="w-full rounded-xl bg-black/45 border border-white/15 p-2.5 text-xs text-white focus:outline-none focus:border-[#FECF43]"></textarea>
 
           <button id="isBtnGenerate" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-[#9333EA] to-[#EC4899] text-white font-extrabold text-xs shadow-lg">✨ প্রফেশনাল HD ছবি তৈরি করুন</button>
+          <button id="isBtnFreeAppShare" type="button" class="w-full py-2 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-100 font-bold text-[11px]">🚀 ফ্রি Gemini / ChatGPT অ্যাপে পাঠান (নিজের ছবি + প্রম্পট ক্রেডিট ছাড়াই)</button>
           <div id="isStatusMsg" class="hidden rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/40 p-2 text-[11px] text-fuchsia-100"></div>
 
           <!-- Generated Image Output Card -->
@@ -2397,7 +2404,7 @@
       if (name === 'stock') renderStock();
       saveWorkspaceState();
     }
-    window.bmOpenStudio = (name) => setView(name);
+    window.bmOpenStudio = (name) => { openView(name); try { document.querySelector('main')?.scrollTo({ top: 0, behavior: 'smooth' }); window.scrollTo({ top: 0, behavior: 'smooth' }); } catch {} };
 
     function totalDur() {
       return (state.project?.scenes || []).reduce((a, s) => a + Math.max(0.5, Number(s.dur || s.duration) || 4), 0);
@@ -4773,7 +4780,7 @@ ${plot}
       return { ink: '#FFFFFF', accent: '#A855F7', cardBg: '#111827', cardBorder: 'rgba(168,85,247,0.4)', isDark: true };
     }
 
-    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v5.0.1 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
+    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v5.1.1 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
     function _bmRenderLightExplainerMode(c, w, h, t, localT, pop, scene, index, totalScenes) {
       const isPort = h > w;
       // 1. Soft Luminous Glassmorphic Backdrop + Glowing Pastel Corner Orbs
@@ -7482,7 +7489,7 @@ ${plot}
     document.getElementById('tabAuthTeam')?.addEventListener('click', () => openAuthModal('team', null));
     document.getElementById('tabAuthKey')?.addEventListener('click', () => openAuthModal('key', null));
 
-    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v5.0.1)
+    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v5.1.1)
     // Team Members (in team_members table): 1 Phone + 1 Computer allowed
     // Paid Buyers / Customers: Strictly 1 Device ONLY (1 Phone OR 1 Computer)
     // Owner Admin (asadullahfahim27@gmail.com): Exempted for multi-device testing
@@ -7602,7 +7609,7 @@ ${plot}
             let boundDesktopId = meta.bm_bound_desktop_id || null;
             let boundDesktopLabel = meta.bm_bound_desktop_label || 'অন্য একটি কম্পিউটার';
 
-            // Backwards compatibility with v5.0.1 single bm_bound_device_id
+            // Backwards compatibility with v5.1.1 single bm_bound_device_id
             if (meta.bm_bound_device_id && !boundMobileId && !boundDesktopId) {
               const oldLbl = meta.bm_bound_device_label || '';
               if (/Android|iPhone|iPad|Mobile|Phone/i.test(oldLbl)) {
@@ -7844,7 +7851,7 @@ ${plot}
         if (spEl && typeof saved.chkScenePlan === 'boolean') spEl.checked = saved.chkScenePlan;
         const vcEl = document.getElementById('chkVoice');
         if (vcEl && typeof saved.chkVoice === 'boolean') vcEl.checked = saved.chkVoice;
-        if (saved.view && ['home', 'create', 'editor', 'looks', 'stock', 'export', 'settings'].includes(saved.view)) {
+        if (saved.view && ['home', 'create', 'editor', 'looks', 'stock', 'export', 'settings', 'voicestudio', 'imagestudio'].includes(saved.view)) {
           openView(saved.view);
         }
         if (saved.aiReturnPending) {
@@ -11982,7 +11989,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '5.0.1';
+  const CURRENT_APP_VERSION = '5.1.1';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -12475,7 +12482,7 @@ JSON ফরম্যাট:
   }, 600);
 })();
 
-    // ==================== v5.0.1 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
+    // ==================== v5.1.1 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
     window.bmAutoMatchVoiceSrt = function bmAutoMatchVoiceSrt(silent = false) {
       if (!window.state || !state.project || !Array.isArray(state.project.scenes) || !state.project.scenes.length) {
         if (!silent && typeof showToast === 'function') showToast('আগে একটি প্রোজেক্ট বা JSON খুলুন!');
@@ -12534,7 +12541,7 @@ JSON ফরম্যাট:
     document.getElementById('btnAutoMatchTop')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
     document.getElementById('btnAutoMatchSrt')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
 
-    // ==================== v5.0.1 STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ====================
+    // ==================== v5.1.1 STANDALONE BARAKAH VOICE STUDIO (ELEVENLABS PRO — 30 MIN) ====================
     (function initStandaloneVoiceStudio() {
       const inpKey = document.getElementById('vsElevenApiKey');
       const btnShowKey = document.getElementById('vsBtnShowKey');
@@ -13141,12 +13148,14 @@ JSON ফরম্যাট:
       });
     })();
 
-    // ==================== v5.0.1 STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ====================
+    // ==================== v5.1.1 STANDALONE BARAKAH IMAGE STUDIO (GEMINI + CHATGPT API) ====================
     (function initStandaloneImageStudio() {
       const inpGemini = document.getElementById('isKeyGemini');
       const inpOpenai = document.getElementById('isKeyOpenai');
+      const rowFree = document.getElementById('isFreeInfoRow');
       const rowGemini = document.getElementById('isGeminiKeyRow');
       const rowOpenai = document.getElementById('isOpenaiKeyRow');
+      const btnFreeAppShare = document.getElementById('isBtnFreeAppShare');
       const refInput = document.getElementById('isRefPhotoInput');
       const refWrap = document.getElementById('isRefPreviewWrap');
       const refImg = document.getElementById('isRefPreviewImg');
@@ -13162,7 +13171,7 @@ JSON ফরম্যাট:
       const histGrid = document.getElementById('isHistoryGrid');
       if (!btnGen || !txtPrompt) return;
 
-      let activeProvider = 'gemini';
+      let activeProvider = 'free';
       let activeAr = '16:9';
       let activeStyleSuffix = '';
       let refFile = null;
@@ -13183,8 +13192,9 @@ JSON ফরম্যাট:
           activeProvider = b.dataset.isProv;
           document.querySelectorAll('.is-prov-btn').forEach(x => {
             const on = x.dataset.isProv === activeProvider;
-            x.className = on ? 'is-prov-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#FECF43] text-[#03262C]' : 'is-prov-btn py-1.5 rounded-lg text-[11px] font-bold text-white/80';
+            x.className = on ? 'is-prov-btn py-1.5 rounded-lg text-[10px] font-extrabold bg-[#FECF43] text-[#03262C]' : 'is-prov-btn py-1.5 rounded-lg text-[10px] font-bold text-white/80';
           });
+          rowFree?.classList.toggle('hidden', activeProvider !== 'free');
           rowGemini?.classList.toggle('hidden', activeProvider !== 'gemini');
           rowOpenai?.classList.toggle('hidden', activeProvider !== 'openai');
         });
@@ -13256,12 +13266,34 @@ JSON ফরম্যাট:
         const orig = btnGen.textContent;
         btnGen.textContent = '⏳ HD ছবি তৈরি হচ্ছে...';
         if (statusEl) {
-          statusEl.textContent = activeProvider === 'gemini' ? '🔵 Google Gemini দিয়ে প্রফেশনাল HD ছবি তৈরি হচ্ছে...' : '🟢 ChatGPT (OpenAI) দিয়ে প্রফেশনাল HD ছবি তৈরি হচ্ছে...';
+          statusEl.textContent = activeProvider === 'free'
+            ? '🆓 ফ্রি AI ইঞ্জিন দিয়ে HD ছবি তৈরি হচ্ছে (কোনো ক্রেডিট লাগবে না)...'
+            : (activeProvider === 'gemini' ? '🔵 Google Gemini দিয়ে প্রফেশনাল HD ছবি তৈরি হচ্ছে...' : '🟢 ChatGPT (OpenAI) দিয়ে প্রফেশনাল HD ছবি তৈরি হচ্ছে...');
           statusEl.classList.remove('hidden');
         }
 
         try {
-          if (activeProvider === 'gemini') {
+          if (activeProvider === 'free') {
+            const dimMap = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [1024, 1024], '4:5': [896, 1120] };
+            const [w, h] = dimMap[activeAr] || [1280, 720];
+            const seed = Math.floor(Math.random() * 9999999);
+            const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(fullPrompt)}?width=${w}&height=${h}&seed=${seed}&nologo=true&model=flux`;
+            const resp = await fetch(url);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status} — কয়েক সেকেন্ড পর আবার চেষ্টা করুন`);
+            const blob = await resp.blob();
+            const dataUrl = await new Promise((resolve, reject) => {
+              const rd = new FileReader();
+              rd.onload = () => resolve(String(rd.result || ''));
+              rd.onerror = reject;
+              rd.readAsDataURL(blob);
+            });
+            showResultImage(dataUrl);
+            if (statusEl) {
+              statusEl.textContent = refFile
+                ? '✅ ফ্রি HD ছবি তৈরি হয়েছে! (নিজের মুখ হুবহু বসাতে নিচের "🚀 ফ্রি Gemini / ChatGPT অ্যাপে পাঠান" বাটন চাপুন)'
+                : '✅ ১০০% ফ্রি HD ছবি তৈরি হয়ে গেছে!';
+            }
+          } else if (activeProvider === 'gemini') {
             const key = (inpGemini?.value || '').trim();
             if (!key) throw new Error('আগে Google Gemini API Key (AIza...) দিন।');
             try { localStorage.setItem('bm_gemini_api_key', key); } catch {}
@@ -13357,6 +13389,25 @@ JSON ফরম্যাট:
           btnGen.disabled = false;
           btnGen.textContent = orig;
         }
+      });
+
+      btnFreeAppShare?.addEventListener('click', async () => {
+        const userPrompt = (txtPrompt.value || '').trim();
+        if (!userPrompt) {
+          if (statusEl) { statusEl.textContent = '⚠️ আগে ভাইরাল ইমেজ প্রম্পট লিখুন।'; statusEl.classList.remove('hidden'); }
+          return;
+        }
+        const fullPrompt = `${userPrompt} (Aspect ratio: ${activeAr}${activeStyleSuffix ? ', ' + activeStyleSuffix : ''})`;
+        try { await navigator.clipboard.writeText(fullPrompt); } catch {}
+        if (refFile && navigator.share && navigator.canShare && navigator.canShare({ files: [refFile] })) {
+          try {
+            if (typeof showToast === 'function') showToast('✓ প্রম্পট কপি হয়েছে — শেয়ার মেনু থেকে Gemini বা ChatGPT বাছুন!');
+            await navigator.share({ title: 'Barakah Image Prompt', text: fullPrompt, files: [refFile] });
+            return;
+          } catch {}
+        }
+        if (typeof showToast === 'function') showToast('✓ ভাইরাল প্রম্পট কপি হয়েছে — ফ্রি Gemini বা ChatGPT অ্যাপে পেস্ট করুন!');
+        window.open('https://gemini.google.com/app', '_blank');
       });
 
       btnDl?.addEventListener('click', () => {

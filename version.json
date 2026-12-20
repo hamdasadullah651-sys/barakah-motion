@@ -1,5 +1,5 @@
 {
-  "version": "5.0.1",
+  "version": "5.1.1",
   "updatedAt": "2026-12-20",
-  "notes": "Verified 2026 Live APIs: Gemini 3.1 Flash Image + Gemini 3 Pro Image + ChatGPT gpt-image-1 (Reference Photo + Viral Prompt) + ElevenLabs Voiceover (30 Min + Auto Viral Tags), Voice Design (Kids/Cartoon), and Team Voice Clone!"
+  "notes": "Fixed Voice Studio & Image Studio click navigation (openView) + auto-scroll to top!"
 }
