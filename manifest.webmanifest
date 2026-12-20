@@ -1,7 +1,7 @@
 {
-  "name": "Barakah Motion",
+  "name": "Barakah Motion — AI 2D Video Studio",
   "short_name": "Barakah Motion",
-  "description": "Barakah Motion",
+  "description": "বাংলাদেশি এআই ২ডি মোশন গ্রাফিক্স, ভয়েস স্টুডিও ও ইমেজ স্টুডিও অ্যাপ — Barakah Motion",
   "lang": "bn",
   "dir": "ltr",
   "id": "./",
@@ -42,5 +42,11 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "categories": [
+    "video",
+    "productivity",
+    "multimedia"
+  ],
+  "prefer_related_applications": false
 }
