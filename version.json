@@ -1,5 +1,5 @@
 {
-  "version": "5.7.0",
+  "version": "5.8.0",
   "updatedAt": "2026-12-20",
-  "notes": "v5.7.0 FINAL — Separate Story/Tutorial & Bangladesh Miking/Audio Ads Studios (Real Echo DSP), Click-to-Preview Voices in Bengali, Full-Screen Script + Live Tag Highlight View, Extra Cute/Sweet Boy & Girl Voices, Duet/Multi-Char, Voice Design & Cloning"
+  "notes": "v5.8.0 BONUS — 5000-char Single-Call Quota Boost (Single & Duet ~6-7 min in 1 API call!), 3 Authentic DSP Modes (Village Horn Miking, Loud Natika Miking, Studio Waz Mahfil Reverb), Daily Quota Counter, Flash-Lite Auto-Fallback, Clean Tag View & Audio Clear Button"
 }
