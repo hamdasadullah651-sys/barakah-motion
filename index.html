@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v4.6.0</title>
+  <title>Barakah Motion v4.7.0</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -478,7 +478,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v4.6.0</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v4.7.0</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -835,7 +835,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v4.6.0</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v4.7.0</button>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
           </div>
@@ -1183,6 +1183,12 @@
                 <input id="chkNoiseReduce" type="checkbox" checked class="accent-[#1FA79A]" /> Noise কমান
               </label>
             </div>
+
+            <!-- Direct Shortcut to ElevenLabs Realistic Voice & Team Voice Clone Studio -->
+            <button id="btnOpenElevenFromCreate" type="button" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#1D4ED8]/45 to-[#7C3AED]/45 border border-[#60A5FA]/60 text-[#E0F2FE] font-extrabold text-[11px] flex items-center justify-between shadow">
+              <span>🎙️ ElevenLabs রিয়েলিস্টিক ভয়েস ও 🧬 ভয়েস ক্লোন স্টুডিও</span>
+              <span class="text-[#FECF43]">খুলুন →</span>
+            </button>
 
             <!-- GEMINI SRT SHARE SHEET BRIDGE (EXACT REFERENCE FLOW) -->
             <div class="rounded-xl p-2.5 bg-[#063239] border border-[#1FA79A]/50 space-y-2">
@@ -1671,7 +1677,7 @@
             <button id="btnEditorPickSrt" type="button" class="py-1.5 rounded-xl bg-black/25 border border-[var(--border)] text-[11px] font-semibold">📄 SRT ফাইল দিন</button>
           </div>
 
-          <!-- ElevenLabs Realistic Voice Generator (Direct API Key Integration — v4.6.0) -->
+          <!-- ElevenLabs Realistic Voice Generator (Direct API Key Integration — v4.7.0) -->
           <div class="pt-1.5 border-t border-white/10 space-y-2">
             <button id="btnToggleElevenBox" type="button" class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-[#1D4ED8]/35 to-[#7C3AED]/35 border border-[#60A5FA]/50 text-[#E0F2FE] font-extrabold text-[11px] flex items-center justify-between">
               <span>🎙️ ElevenLabs রিয়েলিস্টিক AI ভয়েস বানান (API Key দিয়ে)</span>
@@ -1712,6 +1718,42 @@
                 <button id="btnDownloadElevenVoice" type="button" class="hidden px-3 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 font-bold text-[11px]">⬇️ MP3</button>
               </div>
               <div id="elevenStatusMsg" class="text-[10px] text-[#93C5FD] hidden"></div>
+
+              <!-- TEAM & STUDENT PRO VOICE CLONING (v4.7.0 — Consent Locked, No Celebrities) -->
+              <div class="pt-2 border-t border-white/15 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-extrabold text-[#FECF43]">🧬 প্রো ভয়েস ক্লোন (শুধু টিম ও স্টুডেন্ট)</span>
+                  <span id="cloneRoleBadge" class="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">টিম আনলকড</span>
+                </div>
+                <div id="cloneLockedNotice" class="hidden rounded-lg bg-amber-500/15 border border-amber-400/40 p-2 text-[10px] text-amber-200">
+                  🔒 প্রো ভয়েস ক্লোন শুধুমাত্র <strong>বারাকাহ টিম ও স্টুডেন্ট</strong> অ্যাকাউন্টের জন্য চালু আছে।
+                </div>
+                <div id="cloneTeamControls" class="space-y-2">
+                  <div class="text-[10px] text-[#CBD5E1] leading-relaxed">
+                    নিজের ৩০ সেকেন্ড–২ মিনিটের পরিষ্কার বাংলা ভয়েস (MP3/WAV/M4A বা সরাসরি রেকর্ড) দিয়ে নিজের প্রফেশনাল কণ্ঠ ক্লোন করুন। জনপ্রিয় আর্টিস্ট/সেলিব্রিটি কণ্ঠ ক্লোন করা বন্ধ রাখা হয়েছে।
+                  </div>
+                  <input id="inpCloneVoiceName" type="text" placeholder="ভয়েসের নাম (যেমন: আমার ভয়েস - আসাদুল্লাহ)" class="w-full rounded-lg bg-black/45 border border-white/15 px-2.5 py-1.5 text-[11px] text-white focus:outline-none focus:border-[#FECF43]" />
+                  <div class="grid grid-cols-2 gap-1.5">
+                    <label class="flex items-center justify-center gap-1 py-2 rounded-lg border border-dashed border-[#FECF43]/60 bg-[#FECF43]/10 text-[#FECF43] text-[10px] font-bold cursor-pointer">
+                      📤 ভয়েস স্যাম্পল দিন
+                      <input id="inpCloneAudioFile" type="file" accept="audio/*" multiple class="hidden" />
+                    </label>
+                    <button id="btnRecordCloneSample" type="button" class="py-2 rounded-lg bg-rose-500/20 border border-rose-400/50 text-rose-200 text-[10px] font-bold">🎤 ৩০ সেকেন্ড রেকর্ড</button>
+                  </div>
+                  <div id="cloneSampleStatus" class="text-[10px] text-[var(--muted)]">কোনো স্যাম্পল অডিও এখনো যুক্ত হয়নি।</div>
+                  <label class="flex items-center gap-1.5 text-[10px] text-[#CBD5E1]">
+                    <input id="chkCloneNoiseRemove" type="checkbox" checked class="accent-[#1FA79A]" />
+                    <span>ব্যাকগ্রাউন্ড নয়েজ অটো রিমুভ করুন (ক্লিয়ার স্টুডিও সাউন্ড)</span>
+                  </label>
+                  <label class="flex items-start gap-1.5 text-[10px] text-[#E2F1EF] bg-black/30 p-2 rounded-lg border border-white/10">
+                    <input id="chkCloneConsent" type="checkbox" class="mt-0.5 accent-[#FECF43]" />
+                    <span>আমি নিশ্চিত করছি এটি <strong>আমার নিজের অথবা টিম/স্টুডেন্টের অনুমতিপ্রাপ্ত কণ্ঠ</strong> (কোনো সেলিব্রিটি বা আর্টিস্টের কণ্ঠ নয়)।</span>
+                  </label>
+                  <button id="btnRunVoiceClone" type="button" class="w-full py-2 rounded-xl gold-btn text-[11px] font-extrabold">🧬 আমার ভয়েস ক্লোন করুন (ElevenLabs)</button>
+                  <div id="cloneStatusMsg" class="text-[10px] text-[#FECF43] hidden"></div>
+                  <div id="clonedVoicesList" class="hidden space-y-1 pt-1"></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -4540,7 +4582,7 @@ ${plot}
       return { ink: '#FFFFFF', accent: '#A855F7', cardBg: '#111827', cardBorder: 'rgba(168,85,247,0.4)', isDark: true };
     }
 
-    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v4.6.0 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
+    // MODE 2: Viral 77K Bengali Tech/AI Motion Reel Engine (v4.7.0 — Glassmorphic UI Mockups + Electric Blue Headline Pill!)
     function _bmRenderLightExplainerMode(c, w, h, t, localT, pop, scene, index, totalScenes) {
       const isPort = h > w;
       // 1. Soft Luminous Glassmorphic Backdrop + Glowing Pastel Corner Orbs
@@ -7249,7 +7291,7 @@ ${plot}
     document.getElementById('tabAuthTeam')?.addEventListener('click', () => openAuthModal('team', null));
     document.getElementById('tabAuthKey')?.addEventListener('click', () => openAuthModal('key', null));
 
-    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v4.6.0)
+    // Live Supabase Auth Verification + Role-Based Device Lock (No OTP — v4.7.0)
     // Team Members (in team_members table): 1 Phone + 1 Computer allowed
     // Paid Buyers / Customers: Strictly 1 Device ONLY (1 Phone OR 1 Computer)
     // Owner Admin (asadullahfahim27@gmail.com): Exempted for multi-device testing
@@ -7369,7 +7411,7 @@ ${plot}
             let boundDesktopId = meta.bm_bound_desktop_id || null;
             let boundDesktopLabel = meta.bm_bound_desktop_label || 'অন্য একটি কম্পিউটার';
 
-            // Backwards compatibility with v4.6.0 single bm_bound_device_id
+            // Backwards compatibility with v4.7.0 single bm_bound_device_id
             if (meta.bm_bound_device_id && !boundMobileId && !boundDesktopId) {
               const oldLbl = meta.bm_bound_device_label || '';
               if (/Android|iPhone|iPad|Mobile|Phone/i.test(oldLbl)) {
@@ -11749,7 +11791,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '4.6.0';
+  const CURRENT_APP_VERSION = '4.7.0';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -12242,7 +12284,7 @@ JSON ফরম্যাট:
   }, 600);
 })();
 
-    // ==================== v4.6.0 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
+    // ==================== v4.7.0 AUTO-MATCH (VOICE + SRT + SCENES + LIP-SYNC) & QUICK LOOKS ====================
     window.bmAutoMatchVoiceSrt = function bmAutoMatchVoiceSrt(silent = false) {
       if (!window.state || !state.project || !Array.isArray(state.project.scenes) || !state.project.scenes.length) {
         if (!silent && typeof showToast === 'function') showToast('আগে একটি প্রোজেক্ট বা JSON খুলুন!');
@@ -12301,7 +12343,7 @@ JSON ফরম্যাট:
     document.getElementById('btnAutoMatchTop')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
     document.getElementById('btnAutoMatchSrt')?.addEventListener('click', () => window.bmAutoMatchVoiceSrt(false));
 
-    // ==================== v4.6.0 ELEVENLABS REALISTIC VOICE STUDIO ====================
+    // ==================== v4.7.0 ELEVENLABS REALISTIC VOICE STUDIO ====================
     (function initElevenLabsVoiceStudio() {
       const box = document.getElementById('elevenLabsBox');
       const btnToggle = document.getElementById('btnToggleElevenBox');
@@ -12494,6 +12536,230 @@ JSON ফরম্যাট:
         } finally {
           btnGen.disabled = false;
           btnGen.textContent = origLabel;
+        }
+      });
+
+      // Shortcut from Create -> Voice tab directly to Editor ElevenLabs Studio
+      document.getElementById('btnOpenElevenFromCreate')?.addEventListener('click', () => {
+        const navEd = document.querySelector('[data-nav="editor"]');
+        if (navEd) navEd.click();
+        else if (typeof showView === 'function') showView('editor');
+        setTimeout(() => {
+          box.classList.remove('hidden');
+          if (lblToggle) lblToggle.textContent = 'বন্ধ করুন ▴';
+          if (txtScript && !txtScript.value.trim()) pullProjectScript();
+          box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 120);
+      });
+
+      // ==================== v4.7.0 TEAM & STUDENT PRO VOICE CLONING ====================
+      function _bmIsTeamOrOwner() {
+        try {
+          const s = JSON.parse(localStorage.getItem('bm_verified_session_v288') || '{}');
+          if (String(s.email || '').toLowerCase() === 'asadullahfahim27@gmail.com') return true;
+          return !!s.isTeamMember;
+        } catch { return false; }
+      }
+
+      const cloneBadge = document.getElementById('cloneRoleBadge');
+      const cloneLocked = document.getElementById('cloneLockedNotice');
+      const cloneControls = document.getElementById('cloneTeamControls');
+      const inpCloneName = document.getElementById('inpCloneVoiceName');
+      const inpCloneFiles = document.getElementById('inpCloneAudioFile');
+      const btnRecClone = document.getElementById('btnRecordCloneSample');
+      const cloneSampleStatus = document.getElementById('cloneSampleStatus');
+      const chkCloneNoise = document.getElementById('chkCloneNoiseRemove');
+      const chkCloneConsent = document.getElementById('chkCloneConsent');
+      const btnRunClone = document.getElementById('btnRunVoiceClone');
+      const cloneStatusEl = document.getElementById('cloneStatusMsg');
+      const clonedListEl = document.getElementById('clonedVoicesList');
+
+      let cloneSampleFiles = [];
+      let cloneMediaRec = null;
+      let cloneRecChunks = [];
+
+      function refreshCloneRoleGate() {
+        const allowed = _bmIsTeamOrOwner();
+        if (cloneBadge) {
+          cloneBadge.textContent = allowed ? 'টিম ও স্টুডেন্ট আনলকড' : 'শুধু টিম/স্টুডেন্ট';
+          cloneBadge.className = allowed
+            ? 'text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold'
+            : 'text-[9px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold';
+        }
+        if (cloneLocked) cloneLocked.classList.toggle('hidden', allowed);
+        if (cloneControls) cloneControls.classList.toggle('hidden', !allowed);
+      }
+      refreshCloneRoleGate();
+      setInterval(refreshCloneRoleGate, 3500);
+
+      function loadSavedClonedVoices() {
+        let list = [];
+        try { list = JSON.parse(localStorage.getItem('bm_eleven_cloned_voices') || '[]'); } catch { list = []; }
+        if (!Array.isArray(list)) list = [];
+        // Sync into #selElevenVoice dropdown
+        if (selVoice) {
+          Array.from(selVoice.querySelectorAll('option[data-cloned="1"]')).forEach(o => o.remove());
+          const customOpt = selVoice.querySelector('option[value="custom"]');
+          list.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.id;
+            opt.textContent = `🧬 [ক্লোন] ${item.name}`;
+            opt.setAttribute('data-cloned', '1');
+            if (customOpt) selVoice.insertBefore(opt, customOpt);
+            else selVoice.appendChild(opt);
+          });
+        }
+        if (clonedListEl) {
+          if (!list.length) {
+            clonedListEl.classList.add('hidden');
+            clonedListEl.innerHTML = '';
+          } else {
+            clonedListEl.classList.remove('hidden');
+            clonedListEl.innerHTML = '<div class="text-[10px] font-bold text-emerald-300">সেভ করা টিম ক্লোন ভয়েস:</div>' +
+              list.map(v => `
+                <div class="flex items-center justify-between gap-1.5 rounded-lg bg-black/35 border border-emerald-400/25 px-2 py-1 text-[10px]">
+                  <button type="button" data-use-clone="${v.id}" class="text-left flex-1 text-white font-semibold truncate">🧬 ${v.name}</button>
+                  <button type="button" data-del-clone="${v.id}" class="text-rose-300 font-bold px-1">✕</button>
+                </div>
+              `).join('');
+            clonedListEl.querySelectorAll('[data-use-clone]').forEach(b => {
+              b.addEventListener('click', () => {
+                const vid = b.getAttribute('data-use-clone');
+                if (selVoice && vid) {
+                  selVoice.value = vid;
+                  if (inpCustomId) inpCustomId.classList.add('hidden');
+                  if (typeof showToast === 'function') showToast('✓ ক্লোন ভয়েস সিলেক্ট হয়েছে — এখন "রিয়েলিস্টিক ভয়েস বানান" চাপুন!');
+                }
+              });
+            });
+            clonedListEl.querySelectorAll('[data-del-clone]').forEach(b => {
+              b.addEventListener('click', () => {
+                const vid = b.getAttribute('data-del-clone');
+                const next = list.filter(x => x.id !== vid);
+                try { localStorage.setItem('bm_eleven_cloned_voices', JSON.stringify(next)); } catch {}
+                loadSavedClonedVoices();
+              });
+            });
+          }
+        }
+      }
+      loadSavedClonedVoices();
+
+      inpCloneFiles?.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        cloneSampleFiles = files.slice(0, 3);
+        if (cloneSampleStatus) {
+          cloneSampleStatus.textContent = `✓ ${cloneSampleFiles.length}টি অডিও স্যাম্পল রেডি: ${cloneSampleFiles.map(f => f.name).join(', ')}`;
+        }
+      });
+
+      btnRecClone?.addEventListener('click', async () => {
+        if (cloneMediaRec && cloneMediaRec.state === 'recording') {
+          cloneMediaRec.stop();
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          cloneRecChunks = [];
+          cloneMediaRec = new MediaRecorder(stream);
+          cloneMediaRec.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) cloneRecChunks.push(ev.data); };
+          cloneMediaRec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(cloneRecChunks, { type: 'audio/webm' });
+            const f = new File([blob], 'team-voice-sample.webm', { type: 'audio/webm' });
+            cloneSampleFiles = [f];
+            if (btnRecClone) btnRecClone.textContent = '🎤 ৩০ সেকেন্ড রেকর্ড';
+            if (cloneSampleStatus) cloneSampleStatus.textContent = `✓ রেকর্ড সম্পন্ন (${Math.round(blob.size / 1024)} KB) — এখন "আমার ভয়েস ক্লোন করুন" চাপুন!`;
+          };
+          cloneMediaRec.start();
+          if (btnRecClone) btnRecClone.textContent = '⏹️ রেকর্ড থামান';
+          if (cloneSampleStatus) cloneSampleStatus.textContent = '🔴 রেকর্ড চলছে... অন্তত ৩০ সেকেন্ড স্বাভাবিক বাংলায় কথা বলুন।';
+        } catch {
+          if (typeof showToast === 'function') showToast('মাইক্রোফোন পারমিশন দিন অথবা অডিও ফাইল আপলোড করুন।');
+        }
+      });
+
+      btnRunClone?.addEventListener('click', async () => {
+        if (!_bmIsTeamOrOwner()) {
+          if (cloneStatusEl) {
+            cloneStatusEl.textContent = '🔒 ভয়েস ক্লোন শুধু বারাকাহ টিম ও স্টুডেন্টদের জন্য চালু আছে।';
+            cloneStatusEl.classList.remove('hidden');
+          }
+          return;
+        }
+        const apiKey = (inpKey?.value || '').trim();
+        if (!apiKey) {
+          if (cloneStatusEl) {
+            cloneStatusEl.textContent = '⚠️ উপরে আগে আপনার ElevenLabs API Key (sk_...) দিন।';
+            cloneStatusEl.classList.remove('hidden');
+          }
+          inpKey?.focus();
+          return;
+        }
+        if (!chkCloneConsent?.checked) {
+          if (cloneStatusEl) {
+            cloneStatusEl.textContent = '⚠️ আগে নিজের/টিম কণ্ঠের অনুমতি চেকবক্সে টিক দিন।';
+            cloneStatusEl.classList.remove('hidden');
+          }
+          return;
+        }
+        if (!cloneSampleFiles.length) {
+          if (cloneStatusEl) {
+            cloneStatusEl.textContent = '⚠️ আগে ৩০ সেকেন্ড–২ মিনিটের একটি ভয়েস স্যাম্পল দিন বা রেকর্ড করুন।';
+            cloneStatusEl.classList.remove('hidden');
+          }
+          return;
+        }
+        const vName = (inpCloneName?.value || '').trim() || `Barakah Team Voice ${new Date().toLocaleDateString('bn-BD')}`;
+        btnRunClone.disabled = true;
+        const origTxt = btnRunClone.textContent;
+        btnRunClone.textContent = '⏳ ভয়েস ক্লোন হচ্ছে...';
+        if (cloneStatusEl) {
+          cloneStatusEl.textContent = '🧬 ElevenLabs-এ আপনার প্রফেশনাল ভয়েস ক্লোন তৈরি হচ্ছে...';
+          cloneStatusEl.classList.remove('hidden');
+        }
+        try {
+          const fd = new FormData();
+          fd.append('name', vName);
+          fd.append('description', 'Barakah Motion authorized team/student voice clone');
+          fd.append('remove_background_noise', chkCloneNoise?.checked ? 'true' : 'false');
+          cloneSampleFiles.forEach(f => fd.append('files', f, f.name));
+
+          const resp = await fetch('https://api.elevenlabs.io/v1/voices/add', {
+            method: 'POST',
+            headers: { 'xi-api-key': apiKey },
+            body: fd
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok || !data.voice_id) {
+            const msg = data?.detail?.message || data?.detail?.status || `HTTP ${resp.status}`;
+            throw new Error(msg);
+          }
+
+          let saved = [];
+          try { saved = JSON.parse(localStorage.getItem('bm_eleven_cloned_voices') || '[]'); } catch { saved = []; }
+          if (!Array.isArray(saved)) saved = [];
+          saved.unshift({ id: data.voice_id, name: vName, at: Date.now() });
+          try { localStorage.setItem('bm_eleven_cloned_voices', JSON.stringify(saved.slice(0, 15))); } catch {}
+          loadSavedClonedVoices();
+          if (selVoice) selVoice.value = data.voice_id;
+          if (inpCustomId) inpCustomId.classList.add('hidden');
+
+          if (cloneStatusEl) {
+            cloneStatusEl.textContent = `✅ "${vName}" সফলভাবে ক্লোন ও সিলেক্ট হয়েছে! এখন উপরে "✨ রিয়েলিস্টিক ভয়েস বানান" চাপুন।`;
+            cloneStatusEl.classList.remove('hidden');
+          }
+          if (typeof showToast === 'function') showToast(`🧬 "${vName}" ভয়েস ক্লোন সম্পন্ন!`);
+        } catch (err) {
+          const m = String(err?.message || err || 'Unknown error');
+          if (cloneStatusEl) {
+            cloneStatusEl.textContent = `❌ ক্লোন হয়নি: ${m.slice(0, 150)} (নোট: ElevenLabs ভয়েস ক্লোনিংয়ের জন্য Starter/পেইড প্ল্যান লাগে)`;
+            cloneStatusEl.classList.remove('hidden');
+          }
+        } finally {
+          btnRunClone.disabled = false;
+          btnRunClone.textContent = origTxt;
         }
       });
     })();
