@@ -1,5 +1,5 @@
 {
-  "version": "5.8.0",
-  "updatedAt": "2026-12-20",
-  "notes": "v5.8.0 BONUS — 5000-char Single-Call Quota Boost (Single & Duet ~6-7 min in 1 API call!), 3 Authentic DSP Modes (Village Horn Miking, Loud Natika Miking, Studio Waz Mahfil Reverb), Daily Quota Counter, Flash-Lite Auto-Fallback, Clean Tag View & Audio Clear Button"
+  "version": "5.9.1",
+  "updatedAt": "2026-12-21",
+  "notes": "v5.9.1 — Added 3 Team Members with photos & Gmail auto-fill (Ayatullah Al Khamenei, Mst. Nasrin Nahar, Aklima — 12 total members) + Smart Hardware Device Auth (zero block for Admins & Team Members, smooth same-phone re-login for Paid Users)."
 }
