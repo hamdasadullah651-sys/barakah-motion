@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v6.7.0</title>
+  <title>Barakah Motion v6.8.0</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -540,7 +540,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v6.7.0</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v6.8.0</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -898,7 +898,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v6.7.0</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v6.8.0</button>
               <span class="text-[9px] text-emerald-300/90 font-semibold truncate">· Dev: Robin Hossain</span>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
@@ -948,7 +948,7 @@
             <div class="shrink-0 px-3 py-2 rounded-xl bg-white text-[#0D6E48] text-xs font-extrabold shadow">খুলুন ›</div>
           </div>
         </button>
-        <!-- BARAKAH AI STUDIO + SMART VOICE WRITER LAUNCHERS (v6.7.0) -->
+        <!-- BARAKAH AI STUDIO + SMART VOICE WRITER LAUNCHERS (v6.8.0) -->
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="window.BM_openAiStudio && window.BM_openAiStudio()" class="text-left rounded-2xl p-3 border border-[#FECF43]/55 bg-gradient-to-br from-[#063840] via-[#084D56] to-[#04282E] shadow-lg active:scale-[0.98] transition space-y-1">
             <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FECF43]/20 border border-[#FECF43]/45 text-[#FECF43] text-[9px] font-extrabold">🤖 NEW • v6.2</div>
@@ -1889,6 +1889,22 @@
               <span id="exportDoneMeta" class="text-[10px] font-mono text-[#FECF43]"></span>
             </div>
             <button id="btnShareExportedVideo" type="button" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">📤 Share করুন (Facebook, WhatsApp, Reels...)</button>
+        <!-- UNIVERSAL SOCIAL MEDIA DIRECT SHARE BAR (v6.8.0: export) -->
+        <div class="rounded-2xl bg-black/40 border border-[#FECF43]/35 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <span class="text-[10px] font-extrabold text-[#FECF43]">🚀 মোশন গ্রাফিক্স ভিডিও সরাসরি পেজ/চ্যানেলে শেয়ার করুন:</span>
+            <button type="button" onclick="window.BM_openSocialLinksModal && window.BM_openSocialLinksModal()" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[9px] font-extrabold">🔗 আমার পেজ/চ্যানেল লিংক সেট</button>
+          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-1 text-[9px] font-extrabold">
+            <button type="button" onclick="window.BM_shareSocial('whatsapp','export')" class="py-1.5 px-1 rounded-lg bg-emerald-600/85 text-white hover:bg-emerald-500">💬 WhatsApp</button>
+            <button type="button" onclick="window.BM_shareSocial('messenger','export')" class="py-1.5 px-1 rounded-lg bg-blue-600/85 text-white hover:bg-blue-500">💬 Messenger</button>
+            <button type="button" onclick="window.BM_shareSocial('imo','export')" class="py-1.5 px-1 rounded-lg bg-sky-600/85 text-white hover:bg-sky-500">📞 IMO</button>
+            <button type="button" onclick="window.BM_shareSocial('facebook','export')" class="py-1.5 px-1 rounded-lg bg-[#1877F2] text-white hover:opacity-90">📘 Facebook</button>
+            <button type="button" onclick="window.BM_shareSocial('youtube','export')" class="py-1.5 px-1 rounded-lg bg-red-600 text-white hover:bg-red-500">▶️ YouTube</button>
+            <button type="button" onclick="window.BM_shareSocial('instagram','export')" class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-pink-600 to-amber-500 text-white hover:opacity-90">📸 Instagram</button>
+            <button type="button" onclick="window.BM_shareSocial('tiktok','export')" class="py-1.5 px-1 rounded-lg bg-zinc-900 border border-white/25 text-white hover:bg-zinc-800">🎵 TikTok</button>
+          </div>
+        </div>
             <button id="btnRedownloadVideo" type="button" class="w-full py-1.5 rounded-xl card border border-[var(--border)] text-[11px] font-bold">💾 আবার ডাউনলোড করুন</button>
           </div>
         </div>
@@ -12464,7 +12480,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '6.7.0';
+  const CURRENT_APP_VERSION = '6.8.0';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -15473,7 +15489,7 @@ JSON ফরম্যাট:
 </script>
 
 
-  <!-- ==================== PERSISTENT FLOATING SMART VOICE MIC PILL (v6.7.0) ==================== -->
+  <!-- ==================== PERSISTENT FLOATING SMART VOICE MIC PILL (v6.8.0) ==================== -->
   <div id="bmFloatMicWrap" class="hidden fixed bottom-20 right-3 z-[75] flex flex-col items-end gap-1.5">
     <div id="bmFloatMicStatus" class="hidden max-w-[240px] rounded-xl bg-[#042D34]/95 border border-sky-400/60 px-2.5 py-1.5 text-[10px] text-white shadow-xl backdrop-blur"></div>
     <div class="flex items-center gap-1.5">
@@ -15482,7 +15498,7 @@ JSON ফরম্যাট:
     </div>
   </div>
 
-  <!-- ==================== SMART VOICE WRITER MODAL (v6.7.0) ==================== -->
+  <!-- ==================== SMART VOICE WRITER MODAL (v6.8.0) ==================== -->
   <div id="bmVoiceWriterModal" class="hidden fixed inset-0 z-[92] bg-[#021A1F]/95 backdrop-blur-md overflow-y-auto p-3">
     <div class="max-w-[540px] mx-auto rounded-3xl bg-[#042D34] border-2 border-sky-400/60 shadow-2xl overflow-hidden flex flex-col">
       <!-- Header -->
@@ -15521,7 +15537,11 @@ JSON ফরম্যাট:
         <!-- Big 1-Tap Mic Button -->
         <div class="flex flex-col items-center justify-center py-2 space-y-2">
           <button type="button" id="vwBtnMainMic" class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-400 via-emerald-400 to-[#FECF43] text-[#03262C] shadow-2xl border-4 border-white/80 flex items-center justify-center text-3xl transition active:scale-95">🎙️</button>
-          <div id="vwMicStateText" class="text-xs font-extrabold text-sky-200">ট্যাপ করে কথা বলুন (টানা ৫–১০ মিনিট বলা যাবে)</div>
+          <div id="vwMicStateText" class="text-xs font-extrabold text-sky-200">ট্যাপ করে কথা বলুন (আনলিমিটেড সময় (১–২+ ঘণ্টা টানা ক্লাস/ভয়েস লেখা যাবে))</div>
+          <div class="flex items-center gap-2 flex-wrap justify-center">
+            <span id="vwLiveTimerBadge" class="px-2.5 py-0.5 rounded-full bg-black/50 border border-white/15 text-[10px] font-mono text-[#FECF43]">⏱️ 00:00:00 (আনলিমিটেড)</span>
+            <button type="button" id="vwBtnPcMiniPop" class="px-2.5 py-1 rounded-xl bg-[#FECF43]/20 border border-[#FECF43]/55 text-[#FECF43] text-[10px] font-extrabold">💻 পিসি মিনি উইন্ডো (অ্যাপের বাইরে ভয়েস)</button>
+          </div>
         </div>
 
         <!-- Live / Refined Textarea -->
@@ -15564,11 +15584,27 @@ JSON ফরম্যাট:
           <button type="button" id="vwBtnWhatsApp" class="py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold">💬 WhatsApp</button>
           <button type="button" id="vwBtnSendToVoice" class="py-2 rounded-xl bg-sky-500/25 border border-sky-400/50 text-sky-100 text-[11px] font-extrabold">🎙️ স্ক্রিপ্টে নাও</button>
         </div>
+        <!-- UNIVERSAL SOCIAL MEDIA DIRECT SHARE BAR (v6.8.0: voice) -->
+        <div class="rounded-2xl bg-black/40 border border-[#FECF43]/35 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <span class="text-[10px] font-extrabold text-[#FECF43]">🚀 ডাইরেক্ট শেয়ার ও পোস্ট (সব সোশ্যাল মিডিয়া):</span>
+            <button type="button" onclick="window.BM_openSocialLinksModal && window.BM_openSocialLinksModal()" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[9px] font-extrabold">🔗 আমার পেজ/চ্যানেল লিংক সেট</button>
+          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-1 text-[9px] font-extrabold">
+            <button type="button" onclick="window.BM_shareSocial('whatsapp','voice')" class="py-1.5 px-1 rounded-lg bg-emerald-600/85 text-white hover:bg-emerald-500">💬 WhatsApp</button>
+            <button type="button" onclick="window.BM_shareSocial('messenger','voice')" class="py-1.5 px-1 rounded-lg bg-blue-600/85 text-white hover:bg-blue-500">💬 Messenger</button>
+            <button type="button" onclick="window.BM_shareSocial('imo','voice')" class="py-1.5 px-1 rounded-lg bg-sky-600/85 text-white hover:bg-sky-500">📞 IMO</button>
+            <button type="button" onclick="window.BM_shareSocial('facebook','voice')" class="py-1.5 px-1 rounded-lg bg-[#1877F2] text-white hover:opacity-90">📘 Facebook</button>
+            <button type="button" onclick="window.BM_shareSocial('youtube','voice')" class="py-1.5 px-1 rounded-lg bg-red-600 text-white hover:bg-red-500">▶️ YouTube</button>
+            <button type="button" onclick="window.BM_shareSocial('instagram','voice')" class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-pink-600 to-amber-500 text-white hover:opacity-90">📸 Instagram</button>
+            <button type="button" onclick="window.BM_shareSocial('tiktok','voice')" class="py-1.5 px-1 rounded-lg bg-zinc-900 border border-white/25 text-white hover:bg-zinc-800">🎵 TikTok</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== BARAKAH AI STUDIO MODAL (CHAT + BATCH IMAGE + BATCH VIDEO AGENT, v6.7.0) ==================== -->
+  <!-- ==================== BARAKAH AI STUDIO MODAL (CHAT + BATCH IMAGE + BATCH VIDEO AGENT, v6.8.0) ==================== -->
   <div id="bmAiStudioModal" class="hidden fixed inset-0 z-[90] bg-[#021A1F]/95 backdrop-blur-md overflow-y-auto p-2.5 sm:p-4">
     <div class="max-w-[780px] mx-auto rounded-3xl bg-[#042D34] border-2 border-[#FECF43]/60 shadow-2xl overflow-hidden flex flex-col">
       <!-- Studio Top Bar -->
@@ -15589,7 +15625,7 @@ JSON ফরম্যাট:
       </div>
 
       <div class="p-3 sm:p-4 space-y-3">
-        <!-- ========== TOP BAR: 50-KEY + GMAIL VAULT & DIRECT LINKS (v6.7.0) ========== -->
+        <!-- ========== TOP BAR: 50-KEY + GMAIL VAULT & DIRECT LINKS (v6.8.0) ========== -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <!-- 1) IN-STUDIO 50-KEY + GMAIL VAULT -->
           <details id="aisVaultDetails" class="rounded-2xl bg-gradient-to-br from-[#063A32] to-[#03242B] border border-emerald-400/55 px-3 py-2">
@@ -15729,6 +15765,22 @@ JSON ফরম্যাট:
             <textarea id="aisChatInput" rows="2" placeholder="ছবি পাঠিয়ে বলুন কীভাবে সাজাবে বা থাম্বনেইল বানাবে..." class="flex-1 rounded-2xl bg-black/55 border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECF43]"></textarea>
             <button type="button" id="aisBtnChatSend" class="h-10 px-3.5 rounded-xl gold-btn text-xs font-extrabold shrink-0">পাঠান ➤</button>
           </div>
+        <!-- UNIVERSAL SOCIAL MEDIA DIRECT SHARE BAR (v6.8.0: chat) -->
+        <div class="rounded-2xl bg-black/40 border border-[#FECF43]/35 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <span class="text-[10px] font-extrabold text-[#FECF43]">🚀 চ্যাট / ক্যাপশন / ছবি সরাসরি শেয়ার করুন:</span>
+            <button type="button" onclick="window.BM_openSocialLinksModal && window.BM_openSocialLinksModal()" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[9px] font-extrabold">🔗 আমার পেজ/চ্যানেল লিংক সেট</button>
+          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-1 text-[9px] font-extrabold">
+            <button type="button" onclick="window.BM_shareSocial('whatsapp','chat')" class="py-1.5 px-1 rounded-lg bg-emerald-600/85 text-white hover:bg-emerald-500">💬 WhatsApp</button>
+            <button type="button" onclick="window.BM_shareSocial('messenger','chat')" class="py-1.5 px-1 rounded-lg bg-blue-600/85 text-white hover:bg-blue-500">💬 Messenger</button>
+            <button type="button" onclick="window.BM_shareSocial('imo','chat')" class="py-1.5 px-1 rounded-lg bg-sky-600/85 text-white hover:bg-sky-500">📞 IMO</button>
+            <button type="button" onclick="window.BM_shareSocial('facebook','chat')" class="py-1.5 px-1 rounded-lg bg-[#1877F2] text-white hover:opacity-90">📘 Facebook</button>
+            <button type="button" onclick="window.BM_shareSocial('youtube','chat')" class="py-1.5 px-1 rounded-lg bg-red-600 text-white hover:bg-red-500">▶️ YouTube</button>
+            <button type="button" onclick="window.BM_shareSocial('instagram','chat')" class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-pink-600 to-amber-500 text-white hover:opacity-90">📸 Instagram</button>
+            <button type="button" onclick="window.BM_shareSocial('tiktok','chat')" class="py-1.5 px-1 rounded-lg bg-zinc-900 border border-white/25 text-white hover:bg-zinc-800">🎵 TikTok</button>
+          </div>
+        </div>
         </div>
 
         <!-- ========== TAB 2: BARAKAH AI TASKS AGENT (MULTI-STEP AUTO SCRIPT -> IMAGES -> FREE HD VIDEO) ========== -->
@@ -15780,6 +15832,22 @@ JSON ফরম্যাট:
 
           <!-- Task Output Container (Script + Images + Auto Video + Download) -->
           <div id="aisTaskOutput" class="space-y-2.5"></div>
+        <!-- UNIVERSAL SOCIAL MEDIA DIRECT SHARE BAR (v6.8.0: tasks) -->
+        <div class="rounded-2xl bg-black/40 border border-[#FECF43]/35 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <span class="text-[10px] font-extrabold text-[#FECF43]">🚀 টাস্কের স্ক্রিপ্ট, ছবি ও ভিডিও সরাসরি শেয়ার করুন:</span>
+            <button type="button" onclick="window.BM_openSocialLinksModal && window.BM_openSocialLinksModal()" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[9px] font-extrabold">🔗 আমার পেজ/চ্যানেল লিংক সেট</button>
+          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-1 text-[9px] font-extrabold">
+            <button type="button" onclick="window.BM_shareSocial('whatsapp','tasks')" class="py-1.5 px-1 rounded-lg bg-emerald-600/85 text-white hover:bg-emerald-500">💬 WhatsApp</button>
+            <button type="button" onclick="window.BM_shareSocial('messenger','tasks')" class="py-1.5 px-1 rounded-lg bg-blue-600/85 text-white hover:bg-blue-500">💬 Messenger</button>
+            <button type="button" onclick="window.BM_shareSocial('imo','tasks')" class="py-1.5 px-1 rounded-lg bg-sky-600/85 text-white hover:bg-sky-500">📞 IMO</button>
+            <button type="button" onclick="window.BM_shareSocial('facebook','tasks')" class="py-1.5 px-1 rounded-lg bg-[#1877F2] text-white hover:opacity-90">📘 Facebook</button>
+            <button type="button" onclick="window.BM_shareSocial('youtube','tasks')" class="py-1.5 px-1 rounded-lg bg-red-600 text-white hover:bg-red-500">▶️ YouTube</button>
+            <button type="button" onclick="window.BM_shareSocial('instagram','tasks')" class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-pink-600 to-amber-500 text-white hover:opacity-90">📸 Instagram</button>
+            <button type="button" onclick="window.BM_shareSocial('tiktok','tasks')" class="py-1.5 px-1 rounded-lg bg-zinc-900 border border-white/25 text-white hover:bg-zinc-800">🎵 TikTok</button>
+          </div>
+        </div>
 
           <!-- Saved Tasks History -->
           <div class="rounded-2xl bg-black/35 border border-white/10 p-2.5 space-y-1.5">
@@ -15839,6 +15907,22 @@ JSON ফরম্যাট:
           <button type="button" id="aisBtnRunImgBatch" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">🚀 সিরিয়াল অনুযায়ী সব ছবি তৈরি করুন</button>
           <div id="aisImgStatus" class="text-[11px] text-emerald-300 min-h-[16px]"></div>
           <div id="aisImgGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        <!-- UNIVERSAL SOCIAL MEDIA DIRECT SHARE BAR (v6.8.0: image) -->
+        <div class="rounded-2xl bg-black/40 border border-[#FECF43]/35 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <span class="text-[10px] font-extrabold text-[#FECF43]">🚀 তৈরি করা ছবি/থাম্বনেইল সরাসরি শেয়ার করুন:</span>
+            <button type="button" onclick="window.BM_openSocialLinksModal && window.BM_openSocialLinksModal()" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[9px] font-extrabold">🔗 আমার পেজ/চ্যানেল লিংক সেট</button>
+          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-1 text-[9px] font-extrabold">
+            <button type="button" onclick="window.BM_shareSocial('whatsapp','image')" class="py-1.5 px-1 rounded-lg bg-emerald-600/85 text-white hover:bg-emerald-500">💬 WhatsApp</button>
+            <button type="button" onclick="window.BM_shareSocial('messenger','image')" class="py-1.5 px-1 rounded-lg bg-blue-600/85 text-white hover:bg-blue-500">💬 Messenger</button>
+            <button type="button" onclick="window.BM_shareSocial('imo','image')" class="py-1.5 px-1 rounded-lg bg-sky-600/85 text-white hover:bg-sky-500">📞 IMO</button>
+            <button type="button" onclick="window.BM_shareSocial('facebook','image')" class="py-1.5 px-1 rounded-lg bg-[#1877F2] text-white hover:opacity-90">📘 Facebook</button>
+            <button type="button" onclick="window.BM_shareSocial('youtube','image')" class="py-1.5 px-1 rounded-lg bg-red-600 text-white hover:bg-red-500">▶️ YouTube</button>
+            <button type="button" onclick="window.BM_shareSocial('instagram','image')" class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-pink-600 to-amber-500 text-white hover:opacity-90">📸 Instagram</button>
+            <button type="button" onclick="window.BM_shareSocial('tiktok','image')" class="py-1.5 px-1 rounded-lg bg-zinc-900 border border-white/25 text-white hover:bg-zinc-800">🎵 TikTok</button>
+          </div>
+        </div>
         </div>
 
         <!-- ========== TAB 3: VIDEO AGENT (TEXT→VIDEO + UNLIMITED 20-50+ IMAGE→VIDEO + FIRST/LAST FRAME) ========== -->
@@ -15960,6 +16044,22 @@ JSON ফরম্যাট:
           <button type="button" id="aisBtnRunVidBatch" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">🎬 ভিডিও তৈরি / ব্যাচ এজেন্ট চালু করুন (অটো-ডাউনলোড)</button>
           <div id="aisVidStatus" class="text-[11px] text-emerald-300 min-h-[16px]"></div>
           <div id="aisVidGallery" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <!-- UNIVERSAL SOCIAL MEDIA DIRECT SHARE BAR (v6.8.0: video) -->
+        <div class="rounded-2xl bg-black/40 border border-[#FECF43]/35 p-2 space-y-1.5">
+          <div class="flex items-center justify-between gap-1.5 flex-wrap">
+            <span class="text-[10px] font-extrabold text-[#FECF43]">🚀 ভিডিও সরাসরি Facebook / YouTube / TikTok-এ পোস্ট করুন:</span>
+            <button type="button" onclick="window.BM_openSocialLinksModal && window.BM_openSocialLinksModal()" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[9px] font-extrabold">🔗 আমার পেজ/চ্যানেল লিংক সেট</button>
+          </div>
+          <div class="grid grid-cols-4 sm:grid-cols-7 gap-1 text-[9px] font-extrabold">
+            <button type="button" onclick="window.BM_shareSocial('whatsapp','video')" class="py-1.5 px-1 rounded-lg bg-emerald-600/85 text-white hover:bg-emerald-500">💬 WhatsApp</button>
+            <button type="button" onclick="window.BM_shareSocial('messenger','video')" class="py-1.5 px-1 rounded-lg bg-blue-600/85 text-white hover:bg-blue-500">💬 Messenger</button>
+            <button type="button" onclick="window.BM_shareSocial('imo','video')" class="py-1.5 px-1 rounded-lg bg-sky-600/85 text-white hover:bg-sky-500">📞 IMO</button>
+            <button type="button" onclick="window.BM_shareSocial('facebook','video')" class="py-1.5 px-1 rounded-lg bg-[#1877F2] text-white hover:opacity-90">📘 Facebook</button>
+            <button type="button" onclick="window.BM_shareSocial('youtube','video')" class="py-1.5 px-1 rounded-lg bg-red-600 text-white hover:bg-red-500">▶️ YouTube</button>
+            <button type="button" onclick="window.BM_shareSocial('instagram','video')" class="py-1.5 px-1 rounded-lg bg-gradient-to-r from-pink-600 to-amber-500 text-white hover:opacity-90">📸 Instagram</button>
+            <button type="button" onclick="window.BM_shareSocial('tiktok','video')" class="py-1.5 px-1 rounded-lg bg-zinc-900 border border-white/25 text-white hover:bg-zinc-800">🎵 TikTok</button>
+          </div>
+        </div>
         </div>
       </div>
     </div>
@@ -16213,7 +16313,7 @@ JSON ফরম্যাট:
       e.target.value = '';
     });
 
-    /* ==================== 2. BARAKAH AI STUDIO v6.7.0 (50-KEY VAULT + UNLIMITED PHOTO CHAT + I2V + FIRST/LAST FRAME) ==================== */
+    /* ==================== 2. BARAKAH AI STUDIO v6.8.0 (50-KEY VAULT + UNLIMITED PHOTO CHAT + I2V + FIRST/LAST FRAME) ==================== */
     const aisModal = document.getElementById('bmAiStudioModal');
     const GEM_KEYS_STORAGE = 'bm_gemini_api_keys_v600';
     const GEM_LABELS_STORAGE = 'bm_gemini_key_labels_v620';
@@ -17386,7 +17486,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
   </script>
 
 
-  <!-- ==================== WHATSAPP CLASS & CONTACT DIAL HUB MODAL (v6.7.0) ==================== -->
+  <!-- ==================== WHATSAPP CLASS & CONTACT DIAL HUB MODAL (v6.8.0) ==================== -->
   <div id="bmWaClassHubModal" class="hidden fixed inset-0 z-[94] bg-[#021A1F]/95 backdrop-blur-md overflow-y-auto p-3">
     <div class="max-w-[580px] mx-auto rounded-3xl bg-[#042D34] border-2 border-emerald-400/60 shadow-2xl overflow-hidden flex flex-col">
       <!-- Header -->
@@ -17947,5 +18047,207 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
     _syncVoiceWriterDropdown();
   })();
   </script>
+
+  <!-- ==================== UNIVERSAL SOCIAL LINKS SETUP MODAL (v6.8.0) ==================== -->
+  <div id="bmSocialLinksModal" class="hidden fixed inset-0 z-[98] bg-[#021A1F]/95 backdrop-blur-md overflow-y-auto p-3">
+    <div class="max-w-[520px] mx-auto rounded-3xl bg-[#042D34] border-2 border-[#FECF43]/65 shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 bg-[#021E23] border-b border-[#FECF43]/30 flex items-center justify-between">
+        <div>
+          <div class="text-sm font-extrabold text-[#FECF43]">🔗 আমার সোশ্যাল মিডিয়া পেজ ও চ্যানেল লিংক</div>
+          <div class="text-[10px] text-emerald-200/80">লিংক বসালে সরাসরি আপনার পেজ/চ্যানেলে যাবে; ফাঁকা রাখলে সরাসরি মূল অ্যাপ/সাইট খুলবে</div>
+        </div>
+        <button type="button" id="bmSocCloseBtn" class="w-8 h-8 rounded-full bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-extrabold">✕</button>
+      </div>
+      <div class="p-4 space-y-2.5 text-xs">
+        <div>
+          <label class="text-[10px] font-bold text-blue-300 block mb-1">📘 আপনার Facebook পেজ / প্রোফাইল লিংক (ঐচ্ছিক):</label>
+          <input type="url" id="bmSocFacebook" placeholder="https://www.facebook.com/yourpage (ফাঁকা রাখলে Facebook খুলবে)" class="w-full rounded-xl bg-black/55 border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECF43]" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-red-300 block mb-1">▶️ আপনার YouTube চ্যানেল / Studio লিংক (ঐচ্ছিক):</label>
+          <input type="url" id="bmSocYoutube" placeholder="https://studio.youtube.com/channel/... (ফাঁকা রাখলে YouTube Studio)" class="w-full rounded-xl bg-black/55 border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECF43]" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-pink-300 block mb-1">📸 আপনার Instagram প্রোফাইল লিংক (ঐচ্ছিক):</label>
+          <input type="url" id="bmSocInstagram" placeholder="https://www.instagram.com/yourhandle" class="w-full rounded-xl bg-black/55 border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECF43]" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-white block mb-1">🎵 আপনার TikTok প্রোফাইল লিংক (ঐচ্ছিক):</label>
+          <input type="url" id="bmSocTiktok" placeholder="https://www.tiktok.com/@yourhandle (ফাঁকা রাখলে TikTok Upload)" class="w-full rounded-xl bg-black/55 border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECF43]" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-sky-300 block mb-1">💬 আপনার Messenger পেজ/চ্যাট লিংক (ঐচ্ছিক):</label>
+          <input type="url" id="bmSocMessenger" placeholder="https://m.me/yourpage (ফাঁকা রাখলে Messenger খুলবে)" class="w-full rounded-xl bg-black/55 border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECF43]" />
+        </div>
+        <div>
+          <label class="text-[10px] font-bold text-cyan-300 block mb-1">📞 IMO লিংক / গ্রুপ লিংক (ঐচ্ছিক):</label>
+          <input type="url" id="bmSocImo" placeholder="ফাঁকা রাখলে কপি হয়ে সরাসরি IMO খুলবে" class="w-full rounded-xl bg-black/55 border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECF43]" />
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" id="bmSocSaveBtn" class="flex-1 py-2.5 rounded-xl gold-btn text-xs font-extrabold">💾 সব লিংক সেভ করুন</button>
+          <button type="button" id="bmSocClearBtn" class="px-3 py-2.5 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-bold">রিসেট</button>
+        </div>
+        <div id="bmSocStatus" class="text-[11px] text-emerald-300 min-h-[16px]"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function initBarakahV680SocialHubAndLongVoice() {
+    const SOC_KEY = 'bm_user_social_links_v680';
+    const DEFAULTS = {
+      facebook: 'https://www.facebook.com/',
+      youtube: 'https://studio.youtube.com/',
+      instagram: 'https://www.instagram.com/',
+      tiktok: 'https://www.tiktok.com/upload',
+      messenger: 'https://www.messenger.com/',
+      imo: 'https://imo.im/'
+    };
+    function _getSocLinks() {
+      try { return JSON.parse(localStorage.getItem(SOC_KEY) || '{}') || {}; } catch { return {}; }
+    }
+    const modal = document.getElementById('bmSocialLinksModal');
+    window.BM_openSocialLinksModal = function() {
+      const s = _getSocLinks();
+      ['facebook', 'youtube', 'instagram', 'tiktok', 'messenger', 'imo'].forEach(k => {
+        const el = document.getElementById('bmSoc' + k[0].toUpperCase() + k.slice(1));
+        if (el) el.value = s[k] || '';
+      });
+      modal?.classList.remove('hidden');
+    };
+    document.getElementById('bmSocCloseBtn')?.addEventListener('click', () => modal?.classList.add('hidden'));
+    document.getElementById('bmSocSaveBtn')?.addEventListener('click', () => {
+      const obj = {};
+      ['facebook', 'youtube', 'instagram', 'tiktok', 'messenger', 'imo'].forEach(k => {
+        const el = document.getElementById('bmSoc' + k[0].toUpperCase() + k.slice(1));
+        const v = (el?.value || '').trim();
+        if (v) obj[k] = /^https?:\/\//i.test(v) ? v : ('https://' + v);
+      });
+      localStorage.setItem(SOC_KEY, JSON.stringify(obj));
+      const st = document.getElementById('bmSocStatus');
+      if (st) st.textContent = '✅ আপনার সব সোশ্যাল মিডিয়া লিংক সেভ হয়েছে! এখন যেকোনো বাটনে চাপলেই সরাসরি আপনার পেজ/চ্যানেলে যাবে।';
+      setTimeout(() => modal?.classList.add('hidden'), 1100);
+    });
+    document.getElementById('bmSocClearBtn')?.addEventListener('click', () => {
+      localStorage.removeItem(SOC_KEY);
+      ['facebook', 'youtube', 'instagram', 'tiktok', 'messenger', 'imo'].forEach(k => {
+        const el = document.getElementById('bmSoc' + k[0].toUpperCase() + k.slice(1));
+        if (el) el.value = '';
+      });
+      const st = document.getElementById('bmSocStatus');
+      if (st) st.textContent = '🔄 রিসেট হয়েছে — এখন সরাসরি মূল Facebook/YouTube/TikTok খুলবে।';
+    });
+
+    function _extractContextText(ctx) {
+      if (ctx === 'voice') return (document.getElementById('vwOutputText')?.value || '').trim();
+      if (ctx === 'chat') {
+        const msgs = document.getElementById('aisChatMessages')?.querySelectorAll('div > div');
+        if (msgs && msgs.length) return (msgs[msgs.length - 1].innerText || '').trim();
+        return (document.getElementById('aisChatInput')?.value || '').trim();
+      }
+      if (ctx === 'tasks') return (document.getElementById('aisTaskOutput')?.innerText || document.getElementById('aisTaskPrompt')?.value || '').trim();
+      if (ctx === 'image') return (document.getElementById('aisImgPrompts')?.value || '').trim();
+      if (ctx === 'video') return (document.getElementById('aisVidPrompts')?.value || '').trim();
+      if (ctx === 'export') return (document.getElementById('inpHeadline')?.value || document.getElementById('inpSub')?.value || 'Barakah Motion Video').trim();
+      return '';
+    }
+
+    window.BM_shareSocial = async function(platform, ctx) {
+      const text = _extractContextText(ctx);
+      if (text) {
+        try { await navigator.clipboard.writeText(text); } catch {}
+      }
+      const saved = _getSocLinks();
+      if (platform === 'whatsapp') {
+        const phone = (ctx === 'voice' ? (document.getElementById('vwTargetContact')?.value || '') : '').replace(/\D/g, '');
+        const url = phone ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank', 'noopener');
+        return;
+      }
+      const targetUrl = saved[platform] || DEFAULTS[platform] || 'https://www.facebook.com/';
+      if (typeof showToast === 'function') {
+        showToast(text ? `✅ লেখা কপি হয়েছে! ${platform.toUpperCase()}-এ গিয়ে Paste → Post করুন` : `🚀 ${platform.toUpperCase()} খুলছে...`);
+      }
+      window.open(targetUrl, '_blank', 'noopener');
+    };
+
+    // 1-2 Hour Continuous Voice Writer Timer + Wake Lock + Auto-Save + PC Always-on-Top Popout
+    let vwTimerIv = null;
+    let vwStartTs = 0;
+    let vwWakeLock = null;
+    const timerBadge = document.getElementById('vwLiveTimerBadge');
+    const mainMic = document.getElementById('vwBtnMainMic');
+    const vwOut = document.getElementById('vwOutputText');
+
+    // Restore autosaved draft if user had a long session
+    const savedDraft = localStorage.getItem('bm_vw_autosave_v680');
+    if (savedDraft && vwOut && !vwOut.value) vwOut.value = savedDraft;
+    vwOut?.addEventListener('input', () => {
+      try { localStorage.setItem('bm_vw_autosave_v680', vwOut.value); } catch {}
+    });
+
+    function fmtHMS(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    mainMic?.addEventListener('click', () => {
+      setTimeout(async () => {
+        const isRec = mainMic.textContent.includes('⏹');
+        if (isRec) {
+          vwStartTs = Date.now();
+          try { if (navigator.wakeLock) vwWakeLock = await navigator.wakeLock.request('screen'); } catch {}
+          clearInterval(vwTimerIv);
+          vwTimerIv = setInterval(() => {
+            const elapsed = Math.floor((Date.now() - vwStartTs) / 1000);
+            if (timerBadge) timerBadge.textContent = `🔴 ${fmtHMS(elapsed)} (আনলিমিটেড)`;
+            if (vwOut) { try { localStorage.setItem('bm_vw_autosave_v680', vwOut.value); } catch {} }
+            // Unlimited continuous recording with auto-save
+          }, 1000);
+        } else {
+          clearInterval(vwTimerIv);
+          try { vwWakeLock && vwWakeLock.release(); vwWakeLock = null; } catch {}
+        }
+      }, 150);
+    });
+
+    // PC Pop-Out Always-on-Top Mini Voice Window (Document PiP on Chrome PC + Popup Fallback)
+    document.getElementById('vwBtnPcMiniPop')?.addEventListener('click', async () => {
+      const miniHtml = `<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><title>Barakah Voice Mini</title>
+        <style>body{margin:0;padding:10px;background:#03262C;color:#fff;font-family:sans-serif;display:flex;flex-direction:column;gap:8px;height:100vh;box-sizing:border-box}
+        button{border:none;border-radius:10px;padding:8px 10px;font-weight:800;cursor:pointer}
+        .mic{background:linear-gradient(135deg,#38bdf8,#10b981,#FECF43);color:#03262C;font-size:14px}
+        .copy{background:#FECF43;color:#03262C;font-size:12px}
+        textarea{flex:1;width:100%;border-radius:10px;background:#01181C;color:#fff;border:1px solid #1FA79A;padding:8px;font-size:12px;resize:none;box-sizing:border-box}</style></head>
+        <body>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#FECF43;font-weight:800"><span>🎙️ বারাকাহ ভয়েস মিনি (আনলিমিটেড)</span><span id="tm">00:00</span></div>
+          <div style="display:flex;gap:6px"><button id="mBtn" class="mic" style="flex:1">🎙️ শুরু করুন</button><button id="cBtn" class="copy">📋 কপি</button></div>
+          <textarea id="txt" placeholder="অ্যাপের বাইরে Meet/Facebook/WhatsApp চালাতে চালাতেই এখানে কথা বলুন..."></textarea>
+          <script>
+            const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+            let on=false,r=null,fin='',t0=0,iv=null;
+            const mb=document.getElementById('mBtn'),tx=document.getElementById('txt'),tm=document.getElementById('tm');
+            function go(){if(!on||!SR)return;r=new SR();r.lang='bn-BD';r.continuous=true;r.interimResults=true;
+              r.onresult=e=>{let intr='';for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)fin+=e.results[i][0].transcript+' ';else intr+=e.results[i][0].transcript;}tx.value=(fin+intr).trim();};
+              r.onend=()=>{if(on)setTimeout(go,200);};r.start();}
+            mb.onclick=()=>{on=!on;if(on){fin=tx.value?tx.value+' ':'';t0=Date.now();mb.textContent='⏹️ থামান';iv=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);tm.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');},1000);go();}
+              else{mb.textContent='🎙️ শুরু করুন';clearInterval(iv);try{r&&r.stop();}catch{}}};
+            document.getElementById('cBtn').onclick=()=>{navigator.clipboard.writeText(tx.value);document.getElementById('cBtn').textContent='✅ কপি!';setTimeout(()=>document.getElementById('cBtn').textContent='📋 কপি',1500);};
+          <\/script></body></html>`;
+      try {
+        if ('documentPictureInPicture' in window) {
+          const pipWin = await window.documentPictureInPicture.requestWindow({ width: 340, height: 290 });
+          pipWin.document.open(); pipWin.document.write(miniHtml); pipWin.document.close();
+          return;
+        }
+      } catch {}
+      const pop = window.open('', 'BarakahVoiceMini', 'width=350,height=320,menubar=no,toolbar=no,location=no,status=no');
+      if (pop) { pop.document.open(); pop.document.write(miniHtml); pop.document.close(); }
+    });
+  })();
+  </script>
+
 </body>
 </html>
