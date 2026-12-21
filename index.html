@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v5.9.1</title>
+  <title>Barakah Motion v6.1.0</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -540,7 +540,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v5.9.1</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v6.1.0</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -897,7 +897,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v5.9.1</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v6.1.0</button>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
           </div>
@@ -1964,23 +1964,39 @@
               <div class="text-[10px] text-[var(--muted)]">গল্প ও টিউটোরিয়াল · মাইকিং/বিজ্ঞাপন · ডুয়েট · ডিজাইন · ক্লোন (১০–২০+ মি.)</div>
             </div>
             <div class="flex flex-col items-end gap-0.5 shrink-0">
-              <span class="px-2 py-0.5 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold">v5.8 BONUS</span>
+              <span class="px-2 py-0.5 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold">v6.1 MEGA</span>
               <span id="vsFreeDailyCounter" class="text-[9px] font-mono text-emerald-300">আজ: ০/১০</span>
             </div>
           </div>
 
-          <!-- Gemini API Key (Auto-Shared with Image Studio!) -->
-          <div class="rounded-xl bg-black/35 border border-emerald-400/30 p-2 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold text-[#FECF43]">🔑 Google Gemini API Key (একবার দিলেই সেভ থাকবে):</span>
-              <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold shrink-0">ফ্রি Key আনুন</a>
+          <!-- Gemini 50-Key Smart Auto-Rotation Vault (v6.0.0 — Shared with Image Studio!) -->
+          <div class="rounded-xl bg-black/35 border border-emerald-400/35 p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[10px] font-extrabold text-[#FECF43]">🔑 Gemini API Key ভল্ট (১ থেকে ৫০টি Key অটো-রোটেট):</span>
+              <div class="flex items-center gap-1.5">
+                <span id="vsKeyVaultBadge" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-[9px] font-extrabold">০/৫০ Key</span>
+                <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="px-2 py-0.5 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold shrink-0">ফ্রি Key আনুন</a>
+              </div>
             </div>
             <div class="flex gap-1.5 items-center">
-              <input id="vsFreeGeminiKey" type="password" placeholder="AIzaSy... (ইমেজ স্টুডিওতে দিলে অটো চলে আসবে)" class="flex-1 rounded-xl bg-black/45 border border-white/20 px-2.5 py-1.5 text-[11px] text-white font-mono focus:outline-none focus:border-emerald-400" />
-              <button id="vsBtnShowFreeGemKey" type="button" class="px-2.5 py-1.5 rounded-xl bg-black/40 border border-white/15 text-xs">👁️</button>
+              <input id="vsFreeGeminiKey" type="password" placeholder="AIzaSy... (একটি Key দিয়ে '+ যোগ' চাপুন, বা নিচে একসাথে ৫০টি পেস্ট করুন)" class="flex-1 rounded-xl bg-black/45 border border-white/20 px-2.5 py-1.5 text-[11px] text-white font-mono focus:outline-none focus:border-emerald-400" />
+              <button id="vsBtnAddSingleKey" type="button" class="px-2.5 py-1.5 rounded-xl bg-emerald-500 text-[#03262C] text-[10px] font-extrabold shrink-0">+ যোগ</button>
+              <button id="vsBtnShowFreeGemKey" type="button" class="px-2 py-1.5 rounded-xl bg-black/40 border border-white/15 text-xs shrink-0" title="দেখুন">👁️</button>
+              <button id="vsBtnToggleKeyVault" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#FECF43]/20 border border-[#FECF43]/50 text-[#FECF43] text-[10px] font-extrabold shrink-0">📋 ৫০ Key</button>
             </div>
-            <div id="vsFreeKeyStatus" class="text-[10px] text-emerald-300">💡 Google AI Studio থেকে ফ্রি Key বসালেই সাথে সাথে প্রো বাংলা ভয়েস চলবে!</div>
-            <div class="text-[9px] text-amber-200/90 leading-snug pt-0.5 border-t border-white/10">🎁 <b>বেশি কোটা টিপস:</b> আরও বেশি ভয়েস লাগলে Google AI Studio-তে আলাদা প্রজেক্ট/জিমেইল দিয়ে ফ্রি Key নিয়ে ব্যবহার করতে পারবে, অথবা তোমার টিম মেম্বাররা সবাই নিজেদের ফ্রি Key দিয়ে আলাদা আলাদা কোটা পাবে!</div>
+            <!-- Expandable 50-Key Bulk Paste & Live Rotation Manager -->
+            <div id="vsKeyVaultPanel" class="hidden space-y-2 pt-1.5 border-t border-white/10">
+              <div class="text-[10px] text-emerald-200 font-bold">📋 একসাথে ১ থেকে ৫০টি Gemini API Key পেস্ট করুন (প্রতি লাইনে ১টি বা কমা দিয়ে):</div>
+              <textarea id="vsKeyVaultBulk" rows="4" placeholder="AIzaSy... (Key 1)&#10;AIzaSy... (Key 2)&#10;AIzaSy... (Key 3)&#10;... সর্বোচ্চ ৫০টি Key একসাথে দিন!" class="w-full rounded-xl bg-black/55 border border-emerald-400/35 p-2 text-[10px] text-white font-mono focus:outline-none focus:border-[#FECF43]"></textarea>
+              <div class="flex gap-1.5 flex-wrap">
+                <button id="vsBtnSaveBulkKeys" type="button" class="flex-1 py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-[#FECF43] text-[#03262C] text-[10px] font-extrabold">💾 সব Key সেভ করুন (সর্বোচ্চ ৫০টি)</button>
+                <button id="vsBtnResetExhausted" type="button" class="py-1.5 px-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-bold">🔄 রিসেট</button>
+                <button id="vsBtnClearAllKeys" type="button" class="py-1.5 px-2.5 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 text-[10px] font-bold">🗑️ সব মুছুন</button>
+              </div>
+              <div id="vsKeyVaultList" class="max-h-36 overflow-y-auto space-y-1 pr-0.5"></div>
+            </div>
+            <div id="vsFreeKeyStatus" class="text-[10px] text-emerald-300">💡 ১টি Key শেষ হলে অটো ২য়, ৩য়... ৫০তম Key-তে চলে যাবে — কাজ কখনোই থামবে না!</div>
+            <div class="text-[9px] text-amber-200/90 leading-snug pt-0.5 border-t border-white/10">🎁 <b>নতুন Key বানাতে "No Cloud Projects" দেখালে:</b> <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener" class="underline text-[#FECF43] font-bold">Google Cloud-এ ১টা ফ্রি প্রজেক্ট</a> বানিয়ে AI Studio-তে Import করলেই Key তৈরি হবে!</div>
           </div>
 
           <!-- 5 Clean Sub-Mode Switcher (Story & Tutorials | Miking & Ads | Duet/Cast | Design | Clone) -->
@@ -2007,6 +2023,12 @@
                 <button type="button" class="vs-free-preset py-1.5 px-1.5 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Aoede" data-fp-s="relaxed, warm, intimate podcast chat" data-fp-pace="normal">🎙️ পডকাস্ট</button>
                 <button type="button" class="vs-free-preset py-1.5 px-1.5 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Algenib" data-fp-s="hushed, eerie, suspenseful horror" data-fp-pace="slow">👻 ভূতের / হরর</button>
                 <button type="button" class="vs-free-preset py-1.5 px-1.5 rounded-xl bg-black/40 border border-white/15 text-white truncate" data-fp-v="Vindemiatrix" data-fp-s="gentle, loving elderly grandmother" data-fp-pace="slow">👵 দাদী / নানী</button>
+              </div>
+              <div class="pt-1">
+                <div class="text-[10px] text-emerald-300 font-bold mb-1">🎯 গল্প, বাচ্চা ও রিলস মেগা স্টাইল লাইব্রেরি (২২টি প্রো বলার ধরন):</div>
+                <select id="vsStoryStylePicker" class="w-full rounded-xl bg-black/55 border border-emerald-400/40 px-2.5 py-2 text-[11px] text-emerald-100 font-semibold">
+                  <option value="">— যেকোনো ১টি বলার স্টাইল বাছুন (২২টি রেডি স্টাইল) —</option>
+                </select>
               </div>
             </div>
           </div>
@@ -2035,6 +2057,12 @@
                 <button type="button" class="vs-miking-preset py-1.5 px-2 rounded-xl bg-black/45 border border-white/15 text-white truncate" data-mk-v="Puck" data-mk-s="loud, festive, exciting grand opening miking" data-mk-pace="fast" data-mk-fx="natika_loud" data-mk-sample="সুখবর! সুখবর! সুখবর! [চমকে ওঠা] আমাদের এলাকায় এই প্রথম বিশাল মেগা শোরুমের শুভ উদ্বোধন হতে যাচ্ছে! [হাসি] উদ্বোধনী দিনে প্রতিটি পণ্যে থাকছে আকর্ষণীয় ছাড় ও বিশেষ উপহার—আজই চলে আসুন!">🏪 শোরুম উদ্বোধন</button>
                 <button type="button" class="vs-miking-preset py-1.5 px-2 rounded-xl bg-black/45 border border-white/15 text-white truncate" data-mk-v="Kore" data-mk-s="trustworthy, clear medical promo" data-mk-pace="normal" data-mk-fx="clean" data-mk-sample="সুস্থ থাকতে চান? [থামো] এখন ঘরে বসেই অভিজ্ঞ ডাক্তারের পরামর্শ নিন আমাদের ২৪ ঘণ্টা টেলিমেডিসিন সেবায়! [থামো] দেরি না করে আজই বুকিং দিন, আপনার সুস্থতাই আমাদের অঙ্গীকার।">💊 টেলিমেডিসিন/ক্লিনিক</button>
                 <button type="button" class="vs-miking-preset py-1.5 px-2 rounded-xl bg-black/45 border border-white/15 text-white truncate" data-mk-v="Orus" data-mk-s="loud, authoritative, urgent public notice" data-mk-pace="calm" data-mk-fx="village_horn" data-mk-sample="জরুরি ঘোষণা! [থামো] সম্মানিত এলাকাবাসীর অবগতির জন্য জানানো যাচ্ছে যে, আগামীকাল সকাল ৯টা থেকে দুপুর ১২টা পর্যন্ত জরুরি মেরামত কাজের জন্য বিদ্যুৎ সরবরাহ বন্ধ থাকবে। সাময়িক অসুবিধার জন্য আমরা আন্তরিকভাবে দুঃখিত।">📣 জরুরি ঘোষণা</button>
+              </div>
+              <div class="pt-1">
+                <div class="text-[10px] text-[#FECF43] font-bold mb-1">📢 ওয়াজ মাহফিল ও মাইকিং বিজ্ঞাপন মেগা স্টাইল (২৫টি টপ-সেলিং স্টাইল):</div>
+                <select id="vsMikingStylePicker" class="w-full rounded-xl bg-black/55 border border-amber-400/45 px-2.5 py-2 text-[11px] text-amber-100 font-semibold">
+                  <option value="">— ওয়াজ / মাইকিং / বিজ্ঞাপন স্টাইল বাছুন (২৫টি) —</option>
+                </select>
               </div>
               <div class="grid grid-cols-1 gap-1.5 pt-0.5">
                 <button type="button" id="vsBtnMikingDrama" class="w-full py-2 px-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 text-[#03262C] text-[10px] font-extrabold">🎭 উচ্চ আওয়াজের নাটিকা বিজ্ঞাপন (ডুয়েট + মাইকিং ইকো)</button>
@@ -2096,6 +2124,12 @@
                 <button type="button" class="vs-multi-cast-preset py-1.5 px-2 rounded-lg bg-black/45 border border-white/15 text-white truncate" data-cast="mom_son">👩‍👦 মা ও কিউট ছেলে</button>
                 <button type="button" class="vs-multi-cast-preset py-1.5 px-2 rounded-lg bg-black/45 border border-white/15 text-white truncate" data-cast="family_story">📖 গল্পকার + মা + ছেলে + বাবা</button>
                 <button type="button" class="vs-multi-cast-preset py-1.5 px-2 rounded-lg bg-black/45 border border-white/15 text-white truncate" data-cast="ad_drama">🎭 নাটিকা বিজ্ঞাপন দল</button>
+              </div>
+              <div class="pt-1">
+                <div class="text-[10px] text-[#FECF43] font-bold mb-1">🎬 নাটিকা ও ডুয়েট অডিও বিজ্ঞাপন স্টাইল (৩০টি বলার ধরন — ছেলে/মেয়ে আলাদা কণ্ঠ থাকবে):</div>
+                <select id="vsNatikaStylePicker" class="w-full rounded-xl bg-black/55 border border-amber-400/45 px-2.5 py-2 text-[11px] text-amber-100 font-semibold">
+                  <option value="">— নাটিকা বা অডিও বিজ্ঞাপনের বলার স্টাইল বাছুন (৩০টি) —</option>
+                </select>
               </div>
               <div id="vsMultiCharList" class="space-y-1.5 pt-1"></div>
               <div class="flex items-center justify-between gap-2 pt-0.5">
@@ -12384,7 +12418,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '5.9.1';
+  const CURRENT_APP_VERSION = '6.1.0';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -13162,27 +13196,173 @@ JSON ফরম্যাট:
 
         const CAST_PRESETS = {
           duet: [
-            { name: 'ছেলে', voice: 'Puck', style: 'attractive, sweet young Bangladeshi man' },
-            { name: 'মেয়ে', voice: 'Zephyr', style: 'sweet, charming young Bangladeshi woman' }
+            { name: 'ছেলে', voice: 'Puck', style: 'lively, expressive, natural conversational delivery' },
+            { name: 'মেয়ে', voice: 'Zephyr', style: 'warm, expressive, natural conversational delivery' }
           ],
           mom_son: [
-            { name: 'মা', voice: 'Sulafat', style: 'warm, affectionate Bangladeshi mother' },
-            { name: 'ছেলে', voice: 'Leda', style: 'cute, adorable 7-year-old boy' }
+            { name: 'মা', voice: 'Sulafat', style: 'soft, loving, deeply emotional storytelling tone' },
+            { name: 'বাচ্চা', voice: 'Leda', style: 'innocent, joyful, playful expressive delivery' }
           ],
           family_story: [
-            { name: 'গল্পকার', voice: 'Charon', style: 'warm, expressive storyteller' },
-            { name: 'মা', voice: 'Sulafat', style: 'tender, caring mother' },
-            { name: 'ছেলে', voice: 'Leda', style: 'cute, playful child' },
-            { name: 'বাবা', voice: 'Orus', style: 'calm, gentle father' }
+            { name: 'গল্পকার', voice: 'Charon', style: 'rich, engaging, warm narrative storytelling' },
+            { name: 'মা', voice: 'Sulafat', style: 'tender, caring, heartfelt emotional tone' },
+            { name: 'বাচ্চা', voice: 'Leda', style: 'curious, cheerful, lively playful tone' },
+            { name: 'বাবা', voice: 'Orus', style: 'calm, wise, reassuring firm tone' }
           ],
           ad_drama: [
-            { name: 'রহিম', voice: 'Puck', style: 'excited friendly shop customer' },
-            { name: 'করিম', voice: 'Achird', style: 'cheerful enthusiastic friend' },
-            { name: 'ঘোষক', voice: 'Fenrir', style: 'bold festive showroom announcer' }
+            { name: 'ক্রেতা', voice: 'Puck', style: 'curious, excited, upbeat promotional dialogue' },
+            { name: 'বিক্রেতা', voice: 'Zephyr', style: 'friendly, confident, persuasive commercial delivery' }
           ]
         };
 
-        let multiChars = CAST_PRESETS.family_story.map(c => ({ ...c }));
+        // Default to 2-speaker Duet (Male + Female) so 1-call Native Duet works out-of-the-box!
+        let multiChars = CAST_PRESETS.duet.map(c => ({ ...c }));
+
+        // ==================== v6.1.0 MEGA 77+ BANGLADESHI PRO STYLE LIBRARIES ====================
+        const BM_STORY_STYLES = [
+          ['🧸 কিউট বাচ্চার মিষ্টি গল্প', 'Leda', 'lively', 'adorable, joyful, innocent, playful storytelling'],
+          ['🎨 দুষ্টু-মিষ্টি কার্টুন ভয়েস', 'Laomedeia', 'lively', 'bubbly, animated, mischievous, energetic cartoon delivery'],
+          ['💖 মিষ্টি আবেগী গল্প বর্ণনা', 'Zephyr', 'normal', 'sweet, melodic, warm heartfelt narration'],
+          ['🎬 ভাইরাল রিলস / শর্টস হাই-এনার্জি হুক', 'Puck', 'fast', 'punchy, high-energy, gripping hook delivery'],
+          ['🌙 ইসলামিক রিমাইন্ডার (হৃদয়স্পর্শী)', 'Sulafat', 'calm', 'soft, spiritual, deeply reflective and peaceful'],
+          ['📖 ক্লাসিক অডিওবুক ও উপন্যাস', 'Charon', 'normal', 'rich, immersive, smooth literary storytelling'],
+          ['👻 ভয়ের ও রহস্যময় হরর গল্প', 'Algenib', 'slow', 'hushed, eerie, tense, spine-chilling suspense'],
+          ['👵 দাদী-নানীর রূপকথার আসর', 'Vindemiatrix', 'slow', 'gentle, nostalgic, loving bedtime storytelling'],
+          ['📺 সহজ বাংলা টিউটোরিয়াল / কোর্স', 'Achird', 'normal', 'clear, friendly, encouraging step-by-step teaching'],
+          ['🎙️ রিল্যাক্সড পডকাস্ট আড্ডা', 'Aoede', 'normal', 'casual, intimate, warm conversational chat'],
+          ['🔥 মোটিভেশনাল ও সফলতার স্পিচ', 'Fenrir', 'fast', 'bold, inspiring, powerful motivational delivery'],
+          ['🏛️ ঐতিহাসিক ও ডকুমেন্টারি বর্ণনা', 'Orus', 'calm', 'authoritative, deep, cinematic documentary narration'],
+          ['📰 ব্রেকিং নিউজ বুলেটিন স্টাইল', 'Kore', 'fast', 'crisp, urgent, formal news anchor delivery'],
+          ['💔 বিরহ ও কান্নাজড়িত আবেগী পাঠ', 'Sulafat', 'slow', 'tearful, melancholic, softly trembling emotional tone'],
+          ['😂 মজার কমেডি ও ফানি স্যাটায়ার', 'Puck', 'lively', 'witty, playful, humorous comedic timing'],
+          ['🛍️ প্রোডাক্ট রিভিউ ও আনবক্সিং', 'Achird', 'lively', 'enthusiastic, honest, engaging reviewer tone'],
+          ['🌿 প্রাকৃতিক ও স্বাস্থ্য সচেতনতা', 'Kore', 'calm', 'trustworthy, soothing, informative wellness tone'],
+          ['📜 কবিতা ও ছন্দময় আবৃত্তি', 'Charon', 'slow', 'poetic, rhythmic, resonant dramatic recitation'],
+          ['🕵️ ক্রাইম থ্রিলার ও গোয়েন্দা গল্প', 'Algenib', 'normal', 'sharp, mysterious, investigative thriller tone'],
+          ['🚀 টেক / এআই ফিউচার এক্সপ্লেইনার', 'Puck', 'normal', 'modern, crisp, smart tech presenter style'],
+          ['🎓 ছোট বাচ্চাদের ছড়া ও পড়াশোনা', 'Leda', 'lively', 'cheerful, rhythmic, sing-song educational tone'],
+          ['🌅 সকালের দোয়া ও শান্তিপূর্ণ বার্তা', 'Sulafat', 'slow', 'serene, comforting, gentle morning reflection']
+        ];
+
+        const BM_MIKING_STYLES = [
+          ['🕌 গ্রামের হর্ন ওয়াজ মাহফিল ঘোষণা', 'Sadaltager', 'calm', 'village_horn', 'booming, resonant, traditional outdoor mahfil announcement'],
+          ['🎙️ স্টুডিও ওয়াজ লেকচার ও বয়ান', 'Charon', 'slow', 'studio_waz', 'deep, solemn, heartfelt Islamic lecture delivery'],
+          ['🌙 তাফসিরুল কুরআন মাহফিল স্পেশাল', 'Sadaltager', 'calm', 'studio_waz', 'commanding, reverent, rhythmic religious gathering invite'],
+          ['🕌 মাদ্রাসা ও হেফজখানা ভর্তি মাইকিং', 'Orus', 'calm', 'village_horn', 'respectful, clear, booming educational announcement'],
+          ['🤲 মসজিদ ও এতিমখানা দান আহ্বান', 'Charon', 'slow', 'village_horn', 'humble, emotional, heartfelt charity appeal'],
+          ['☪️ রমজান, ঈদগাহ ও জুমার জরুরি ঘোষণা', 'Sadaltager', 'calm', 'village_horn', 'warm, loud, respectful community announcement'],
+          ['🗳️ নির্বাচনী প্রচারণা (উচ্চ আওয়াজ ও জোশ)', 'Fenrir', 'fast', 'natika_loud', 'loud, fiery, energetic political rally miking'],
+          ['🏪 নতুন শোরুম / দোকান গ্র্যান্ড ওপেনিং', 'Puck', 'fast', 'natika_loud', 'festive, exciting, high-energy grand opening promo'],
+          ['💥 মেগা ডিসকাউন্ট ও ধামাকা সেল মাইকিং', 'Fenrir', 'fast', 'natika_loud', 'urgent, booming, thrilling mega sale announcement'],
+          ['💊 ফার্মেসি, ক্লিনিক ও ডাক্তার চেম্বার', 'Kore', 'normal', 'clean', 'clear, reassuring, trustworthy healthcare announcement'],
+          ['🏥 ডায়াগনস্টিক সেন্টার ও ফ্রি মেডিকেল ক্যাম্প', 'Orus', 'normal', 'village_horn', 'informative, caring, clear medical camp miking'],
+          ['🎓 কোচিং সেন্টার, স্কুল ও কলেজ ভর্তি', 'Achird', 'normal', 'natika_loud', 'confident, encouraging, clear admission promo'],
+          ['👗 গার্মেন্টস, ফ্যাশন হাউজ ও ঈদ কালেকশন', 'Zephyr', 'lively', 'natika_loud', 'bright, stylish, celebratory fashion showroom promo'],
+          ['📱 মোবাইল, ল্যাপটপ ও ইলেকট্রনিক্স শোরুম', 'Puck', 'fast', 'natika_loud', 'punchy, modern, high-energy tech showroom ad'],
+          ['🛋️ ফার্নিচার ও হোম ডেকোর মেলা', 'Orus', 'normal', 'village_horn', 'proud, inviting, warm furniture showcase miking'],
+          ['🍛 বিরিয়ানি হাউজ, রেস্টুরেন্ট ও ক্যাটারিং', 'Puck', 'lively', 'natika_loud', 'mouth-watering, cheerful, lively food shop promo'],
+          ['🌾 কৃষি পণ্য, সার-বীজ ও মাছের খাবার', 'Sadaltager', 'normal', 'village_horn', 'down-to-earth, loud, trustworthy rural agri miking'],
+          ['🏍️ বাইক, গাড়ি ও ইজিবাইক শোরুম অফার', 'Fenrir', 'fast', 'natika_loud', 'bold, powerful, thrilling vehicle offer miking'],
+          ['📣 বিদ্যুৎ / গ্যাস / পানি জরুরি জনস্বার্থ নোটিশ', 'Orus', 'calm', 'village_horn', 'authoritative, serious, clear urgent public notice'],
+          ['🔎 হারানো বিজ্ঞপ্তি ও জরুরি খোঁজ', 'Charon', 'slow', 'village_horn', 'concerned, slow, crystal-clear missing notice miking'],
+          ['🩸 রক্তদান ও মানবিক সহায়তা আবেদন', 'Sulafat', 'calm', 'clean', 'urgent, compassionate, deeply human appeal'],
+          ['🎪 বৈশাখী / গ্রামীণ মেলা ও সাংস্কৃতিক অনুষ্ঠান', 'Puck', 'fast', 'village_horn', 'joyful, festive, booming fairground miking'],
+          ['✈️ হজ, উমরাহ ও ট্রাভেল এজেন্সি প্যাকেজ', 'Charon', 'calm', 'studio_waz', 'trustworthy, respectful, warm pilgrimage offer'],
+          ['🏢 রিয়েল এস্টেট, প্লট ও ফ্ল্যাট বুকিং', 'Orus', 'normal', 'clean', 'prestigious, confident, persuasive property ad'],
+          ['⚡ অনলাইন বিজনেস ও পেজ বুস্টিং বিজ্ঞাপন', 'Puck', 'fast', 'clean', 'sharp, fast-paced, viral digital marketing promo']
+        ];
+
+        // 30 Pure Delivery Styles for Duet / Natika / Audio Ads (NO boy/girl hardcoded in style!)
+        const BM_NATIKA_STYLES = [
+          ['😂 হাস্যরসাত্মক খুনসুটি ও মজার নাটিকা', 'playful, teasing, witty, cheerful comedic dialogue', 'clean'],
+          ['💔 আবেগঘন ফ্যামিলি ও জীবনের গল্প নাটিকা', 'deeply emotional, heartfelt, tender dramatic dialogue', 'clean'],
+          ['🛍️ দোকানদার ও ক্রেতার দরদাম বিজ্ঞাপন', 'lively, persuasive, upbeat bargaining commercial dialogue', 'natika_loud'],
+          ['💍 স্বামী-স্ত্রীর মজার শপিং নাটিকা', 'affectionate, witty, lively everyday family banter', 'clean'],
+          ['☕ দুই বন্ধুর আড্ডা ও ক্যারিয়ার পরামর্শ', 'relaxed, encouraging, warm conversational advice', 'clean'],
+          ['👩‍👦 মা-সন্তানের স্নেহময়ী কথোপকথন', 'loving, gentle, emotionally touching tender tone', 'clean'],
+          ['🌾 গ্রামের চায়ের দোকানের জমজমাট আড্ডা', 'animated, folksy, loud, lively rural tea-stall banter', 'village_horn'],
+          ['🩺 ডাক্তার ও রোগীর স্বাস্থ্য সচেতনতা নাটিকা', 'calm, caring, reassuring medical consultation tone', 'clean'],
+          ['🎓 শিক্ষক ও শিক্ষার্থীর অনুপ্রেরণামূলক সংলাপ', 'inspiring, respectful, encouraging educational tone', 'clean'],
+          ['💻 ফ্রিল্যান্সিং ও অনলাইন ইনকাম সাকসেস নাটিকা', 'curious, hopeful, motivating real-life success dialogue', 'clean'],
+          ['✈️ প্রবাসী ও পরিবারের আবেগী ফোনালাপ', 'nostalgic, longing, heartfelt emotional phone conversation', 'clean'],
+          ['🎉 বিয়েবাড়ি ও উৎসবের আনন্দঘন নাটিকা', 'festive, excited, joyful celebratory banter', 'natika_loud'],
+          ['🕵️ সাসপেন্স ও রহস্যময় থ্রিলার সংলাপ', 'tense, whispered, mysterious, suspenseful dramatic tone', 'clean'],
+          ['👻 ভূতের ও ভয়ঙ্কর হরর নাটিকা', 'frightened, eerie, trembling, spine-chilling horror dialogue', 'clean'],
+          ['📢 সামাজিক সচেতনতা ও শিক্ষামূলক নাটিকা', 'sincere, impactful, thought-provoking awareness drama', 'clean'],
+          ['🌙 রমজান ও ঈদ স্পেশাল ফ্যামিলি নাটিকা', 'warm, spiritual, joyful festive holiday drama', 'clean'],
+          ['📱 মোবাইল ও গ্যাজেট শোরুম রিভিউ ডুয়েট', 'energetic, impressed, modern tech promo conversation', 'clean'],
+          ['👗 ফ্যাশন, বুটিক ও শাড়ি-থ্রিপিস বিজ্ঞাপন নাটিকা', 'delighted, stylish, enthusiastic shopping ad dialogue', 'clean'],
+          ['✨ স্কিনকেয়ার ও বিউটি প্রোডাক্ট বিজ্ঞাপন', 'smooth, admiring, persuasive lifestyle ad conversation', 'clean'],
+          ['🍛 বিরিয়ানি, মিষ্টি ও ফুড শপ নাটিকা অ্যাড', 'hungry, excited, mouth-watering festive food ad', 'natika_loud'],
+          ['🕋 হজ-উমরাহ ও ট্যুর প্যাকেজ নাটিকা অ্যাড', 'respectful, joyful, trustworthy travel ad dialogue', 'clean'],
+          ['🏠 জমি, ফ্ল্যাট ও হাউজিং প্রজেক্ট নাটিকা', 'confident, ambitious, reassuring real-estate dialogue', 'clean'],
+          ['📚 কোচিং ও স্কিল ডেভেলপমেন্ট ভর্তি নাটিকা', 'ambitious, encouraging, persuasive admission ad', 'clean'],
+          ['🎙️ নিউজ রিপোর্টার ও অতিথির লাইভ ইন্টারভিউ', 'sharp, professional, engaging broadcast interview tone', 'clean'],
+          ['🎧 গভীর রাতের রিল্যাক্সড পডকাস্ট আড্ডা', 'soft, intimate, calm late-night podcast chat', 'clean'],
+          ['🧸 বাচ্চাদের কার্টুন ও রূপকথার মজার ডুয়েট', 'bubbly, animated, cheerful cartoon adventure dialogue', 'clean'],
+          ['📢 মেগা সেল মাইকিং নাটিকা (উচ্চ আওয়াজ)', 'loud, booming, high-energy street miking ad drama', 'natika_loud'],
+          ['🕌 ওয়াজ ও দ্বীনি শিক্ষার প্রশ্নোত্তর নাটিকা', 'humble, calm, respectful Islamic Q&A dialogue', 'studio_waz'],
+          ['🌾 কৃষি ও খামার সফলতার নাটিকা বিজ্ঞাপন', 'enthusiastic, proud, authentic rural commercial drama', 'village_horn'],
+          ['🔥 টানটান উত্তেজনার ঝগড়া ও মিটমাট নাটিকা', 'intense, dramatic, passionate escalating and resolving tone', 'clean']
+        ];
+
+        (function populateMegaStylePickers() {
+          const stPick = document.getElementById('vsStoryStylePicker');
+          if (stPick) {
+            BM_STORY_STYLES.forEach((item, idx) => {
+              const opt = document.createElement('option');
+              opt.value = String(idx);
+              opt.textContent = `${idx + 1}. ${item[0]}`;
+              stPick.appendChild(opt);
+            });
+            stPick.addEventListener('change', () => {
+              const item = BM_STORY_STYLES[Number(stPick.value)];
+              if (!item) return;
+              if (selVoiceFree) selVoiceFree.value = item[1];
+              if (selPace) selPace.value = item[2];
+              if (inpStyle) inpStyle.value = item[3];
+              if (statusEl) statusEl.textContent = `✅ স্টাইল সেট হয়েছে: ${item[0]}`;
+            });
+          }
+
+          const mkPick = document.getElementById('vsMikingStylePicker');
+          if (mkPick) {
+            BM_MIKING_STYLES.forEach((item, idx) => {
+              const opt = document.createElement('option');
+              opt.value = String(idx);
+              opt.textContent = `${idx + 1}. ${item[0]}`;
+              mkPick.appendChild(opt);
+            });
+            mkPick.addEventListener('change', () => {
+              const item = BM_MIKING_STYLES[Number(mkPick.value)];
+              if (!item) return;
+              if (selVoiceFree) selVoiceFree.value = item[1];
+              if (selPace) selPace.value = item[2];
+              if (selMikingAcoustic) selMikingAcoustic.value = item[3];
+              if (inpStyle) inpStyle.value = item[4];
+              if (statusEl) statusEl.textContent = `📢 মাইকিং স্টাইল সেট হয়েছে: ${item[0]}`;
+            });
+          }
+
+          const ntPick = document.getElementById('vsNatikaStylePicker');
+          if (ntPick) {
+            BM_NATIKA_STYLES.forEach((item, idx) => {
+              const opt = document.createElement('option');
+              opt.value = String(idx);
+              opt.textContent = `${idx + 1}. ${item[0]}`;
+              ntPick.appendChild(opt);
+            });
+            ntPick.addEventListener('change', () => {
+              const item = BM_NATIKA_STYLES[Number(ntPick.value)];
+              if (!item) return;
+              // Apply pure delivery style to all characters WITHOUT overwriting their Male/Female voices!
+              multiChars = multiChars.map(c => ({ ...c, style: item[1] }));
+              renderMultiChars();
+              if (selMikingAcoustic && item[2]) selMikingAcoustic.value = item[2];
+              if (statusEl) statusEl.textContent = `🎭 নাটিকা স্টাইল সেট হয়েছে: ${item[0]} (ছেলে ও মেয়ের কণ্ঠ আলাদা থাকবে!)`;
+            });
+          }
+        })();
 
         function renderMultiChars() {
           if (!multiCharList) return;
@@ -13641,19 +13821,84 @@ JSON ফরম্যাট:
         }
 
         function parseMultiCharacterLines(rawText, chars) {
-          const validChars = chars.filter(c => c && c.name && c.name.trim());
-          const defaultChar = validChars[0] || { name: 'গল্পকার', voice: 'Charon', style: 'warm storyteller' };
+          const validChars = (chars || []).filter(c => c && c.name && c.name.trim());
+          const defaultChar = validChars[0] || { name: 'ছেলে', voice: 'Puck', style: 'warm lively young man' };
+          const secondChar = validChars[1] || { name: 'মেয়ে', voice: 'Zephyr', style: 'sweet charming young woman' };
+
+          // Identify best male & female characters from cast for automatic English/Bengali label mapping
+          const maleRx = /^(male|man|boy|guy|he|him|hero|husband|father|dad|brother|uncle|speaker\s*1|sp1|voice\s*1|ছেলে|পুরুষ|ভাই|বাবা|দাদা|নানা|স্বামী|বন্ধু\s*১|বক্তা\s*১)$/i;
+          const femaleRx = /^(female|woman|girl|lady|she|her|heroine|wife|mother|mom|sister|aunt|speaker\s*2|sp2|voice\s*2|মেয়ে|মেয়ে|নারী|মহিলা|আপু|বোন|মা|দাদী|নানী|স্ত্রী|বান্ধবী|বক্তা\s*২)$/i;
+          const maleChar = validChars.find(c => maleRx.test(c.name.trim()) || /puck|charon|fenrir|orus|sadaltager|algenib|achird/i.test(c.voice || '')) || defaultChar;
+          const femaleChar = validChars.find(c => c !== maleChar && (femaleRx.test(c.name.trim()) || /zephyr|leda|aoede|kore|laomedeia|sulafat|vindemiatrix/i.test(c.voice || ''))) || secondChar;
+
           const charMap = new Map();
           validChars.forEach(c => charMap.set(c.name.trim().toLowerCase(), c));
+
+          function resolveChar(labelRaw) {
+            const lbl = String(labelRaw || '').trim();
+            if (!lbl) return null;
+            const low = lbl.toLowerCase();
+            if (charMap.has(low)) return charMap.get(low);
+            if (maleRx.test(low)) return maleChar;
+            if (femaleRx.test(low)) return femaleChar;
+            // Partial match (e.g. "Male 1", "Female Voice")
+            if (/^(male|man|boy|ছেলে|পুরুষ)/i.test(low)) return maleChar;
+            if (/^(female|woman|girl|মেয়ে|মেয়ে|নারী)/i.test(low)) return femaleChar;
+            return null;
+          }
+
           const turns = [];
-          for (const line of String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean)) {
-            const m = line.match(/^\[?([^:\[\]–—-]{1,22})\]?\s*[:：–—-]\s*(.+)$/);
-            if (m) {
-              const matched = charMap.get(m[1].trim().toLowerCase());
-              if (matched) { turns.push({ speaker: matched.name.trim(), voice: matched.voice, style: matched.style, text: m[2].trim() }); continue; }
+          let activeChar = defaultChar;
+          let pendingStyle = '';
+
+          const rawLines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+          for (const line of rawLines) {
+            // Case A: Standalone bracket header like "[Male - teasing]" or "[Female - thoughtful, emotional]" or "[ছেলে]"
+            const hdr = line.match(/^\[([^\]]{1,60})\]$/);
+            if (hdr) {
+              const inner = hdr[1].trim();
+              const parts = inner.split(/\s*[-–—:|]\s*/);
+              const matched = resolveChar(parts[0]);
+              if (matched) {
+                activeChar = matched;
+                pendingStyle = parts.slice(1).join(', ').trim();
+                continue;
+              }
+              // Otherwise it's a sound/emotion tag like [হাসি], attach to current/next turn
+              if (turns.length) { turns[turns.length - 1].text += ' ' + line; }
+              else { pendingStyle = (pendingStyle ? pendingStyle + ', ' : '') + inner; }
+              continue;
             }
-            if (turns.length && !m) turns[turns.length - 1].text += ' ' + line;
-            else turns.push({ speaker: defaultChar.name.trim(), voice: defaultChar.voice, style: defaultChar.style, text: line });
+
+            // Case B: Inline speaker prefix like "ছেলে: কথা..." or "Male - teasing: কথা..." or "[Female]: কথা..."
+            const inlineM = line.match(/^\[?([^:\[\]]{1,36})\]?\s*[:：]\s*(.+)$/);
+            if (inlineM) {
+              const spParts = inlineM[1].trim().split(/\s*[-–—|]\s*/);
+              const matched = resolveChar(spParts[0]);
+              if (matched) {
+                activeChar = matched;
+                const extraSt = spParts.slice(1).join(', ').trim();
+                const mergedStyle = [matched.style, extraSt].filter(Boolean).join(', ');
+                const prev = turns[turns.length - 1];
+                if (prev && prev.speaker === matched.name.trim() && !extraSt) {
+                  prev.text += ' ' + inlineM[2].trim();
+                } else {
+                  turns.push({ speaker: matched.name.trim(), voice: matched.voice, style: mergedStyle, text: inlineM[2].trim() });
+                }
+                pendingStyle = '';
+                continue;
+              }
+            }
+
+            // Case C: Dialogue line belonging to activeChar (from previous [Male - ...] header or continuation)
+            const mergedStyle = [activeChar.style, pendingStyle].filter(Boolean).join(', ');
+            const prev = turns[turns.length - 1];
+            if (prev && prev.speaker === activeChar.name.trim() && !pendingStyle) {
+              prev.text += ' ' + line;
+            } else {
+              turns.push({ speaker: activeChar.name.trim(), voice: activeChar.voice, style: mergedStyle, text: line });
+              pendingStyle = '';
+            }
           }
           return turns;
         }
@@ -13783,48 +14028,272 @@ JSON ফরম্যাট:
           return '';
         }
 
-        async function postGeminiInteraction(apiKey, payload, onWaitStatus) {
-          let activePayload = { ...payload };
-          let switchedToLite = false;
-          for (let attempt = 0; attempt < 4; attempt++) {
-            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
-              method: 'POST',
-              headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
-              body: JSON.stringify(activePayload)
-            });
-            if (res.status === 429) {
-              let errMsg = 'Rate limit exceeded';
-              try { const j = await res.json(); errMsg = j?.error?.message || j?.message || errMsg; } catch {}
-              const isDailyQuota = /per day|RPD|retry in \d+h/i.test(errMsg);
-              if (isDailyQuota && !switchedToLite && activePayload.model === 'gemini-3.8-flash-tts') {
-                switchedToLite = true;
-                activePayload = { ...activePayload, model: 'gemini-3.8-flash-lite-tts' };
-                if (onWaitStatus) onWaitStatus('⚡ Flash TTS দৈনিক লিমিট শেষ — অটো Flash-Lite মডেলে তৈরি হচ্ছে...');
-                continue;
-              }
-              if (isDailyQuota) {
-                throw new Error('আজকের ফ্রি লিমিট শেষ হয়েছে। Google AI Studio-তে নতুন ফ্রি Key অথবা কাল আবার চেষ্টা করো। (' + errMsg.slice(0, 90) + ')');
-              }
-              if (attempt < 2) {
-                for (let s = 18; s > 0; s--) { if (onWaitStatus) onWaitStatus(`⏳ মিনিট লিমিট — ${s} সেকেন্ড পর অটো চেষ্টা হবে...`); await new Promise(r => setTimeout(r, 1000)); }
-                continue;
-              }
-              throw new Error(errMsg);
+        // ==================== v6.0.0 50-KEY AUTO-ROTATION VAULT ====================
+        const BM_KEY_VAULT_STORAGE = 'bm_gemini_api_keys_v600';
+        const BM_KEY_EXHAUSTED_STORAGE = 'bm_gemini_keys_exhausted_v600';
+        const BM_MAX_API_KEYS = 50;
+
+        function _bmTodayStr() {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function _bmParseKeysFromText(raw) {
+          const tokens = String(raw || '').split(/[\s,;|]+/).map(s => s.trim()).filter(Boolean);
+          const out = [];
+          const seen = new Set();
+          for (const t of tokens) {
+            if (t.length >= 20 && !seen.has(t)) {
+              seen.add(t);
+              out.push(t);
+              if (out.length >= BM_MAX_API_KEYS) break;
             }
-            if (!res.ok) {
-              let errMsg = `HTTP ${res.status}`;
-              try { const j = await res.json(); errMsg = j?.error?.message || j?.message || errMsg; }
-              catch { const t = await res.text().catch(() => ''); if (t) errMsg = t.slice(0, 180); }
-              if (res.status === 400 || res.status === 401 || res.status === 403) throw new Error('API Key সঠিক নয় বা অনুমতি নেই: ' + errMsg);
-              throw new Error(errMsg);
-            }
-            const data = await res.json();
-            const b64 = extractAudioBase64(data);
-            if (!b64) throw new Error('Gemini থেকে অডিও ডেটা পাওয়া যায়নি।');
-            bumpDailyCount();
-            return stripWavHeaderIfPresent(base64ToUint8(b64));
           }
-          throw new Error('ফ্রি লিমিট শেষ — একটু পর আবার চেষ্টা করো।');
+          return out;
+        }
+
+        function getGeminiKeyPool() {
+          let pool = [];
+          try {
+            const raw = localStorage.getItem(BM_KEY_VAULT_STORAGE);
+            if (raw) {
+              const arr = JSON.parse(raw);
+              if (Array.isArray(arr)) pool = arr.filter(k => typeof k === 'string' && k.trim().length >= 20).map(k => k.trim());
+            }
+          } catch {}
+          // Merge single legacy key or input box key if not already in pool
+          const singleKeys = _bmParseKeysFromText((keyInput?.value || '') + '\n' + (localStorage.getItem('bm_gemini_api_key') || ''));
+          for (const sk of singleKeys) {
+            if (!pool.includes(sk) && pool.length < BM_MAX_API_KEYS) pool.unshift(sk);
+          }
+          return pool.slice(0, BM_MAX_API_KEYS);
+        }
+
+        function saveGeminiKeyPool(keys) {
+          const clean = [];
+          const seen = new Set();
+          for (const k of (keys || [])) {
+            const t = String(k || '').trim();
+            if (t.length >= 20 && !seen.has(t)) {
+              seen.add(t);
+              clean.push(t);
+              if (clean.length >= BM_MAX_API_KEYS) break;
+            }
+          }
+          try {
+            localStorage.setItem(BM_KEY_VAULT_STORAGE, JSON.stringify(clean));
+            if (clean[0]) localStorage.setItem('bm_gemini_api_key', clean[0]);
+            else localStorage.removeItem('bm_gemini_api_key');
+          } catch {}
+          renderGeminiKeyVaultUI();
+          return clean;
+        }
+
+        function getExhaustedKeysMap() {
+          try {
+            const raw = localStorage.getItem(BM_KEY_EXHAUSTED_STORAGE);
+            if (!raw) return {};
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.date === _bmTodayStr() && parsed.map) return parsed.map;
+          } catch {}
+          return {};
+        }
+
+        function markKeyExhausted(apiKey, reason = 'quota') {
+          const map = getExhaustedKeysMap();
+          map[apiKey] = { reason, at: Date.now() };
+          try {
+            localStorage.setItem(BM_KEY_EXHAUSTED_STORAGE, JSON.stringify({ date: _bmTodayStr(), map }));
+          } catch {}
+          renderGeminiKeyVaultUI();
+        }
+
+        function clearExhaustedKeys() {
+          try { localStorage.removeItem(BM_KEY_EXHAUSTED_STORAGE); } catch {}
+          renderGeminiKeyVaultUI();
+        }
+
+        function getActiveGeminiKeyOrder() {
+          const pool = getGeminiKeyPool();
+          const ex = getExhaustedKeysMap();
+          const fresh = pool.filter(k => !ex[k]);
+          const exhausted = pool.filter(k => !!ex[k]);
+          return { pool, fresh, exhausted };
+        }
+
+        function renderGeminiKeyVaultUI() {
+          const { pool, fresh, exhausted } = getActiveGeminiKeyOrder();
+          const badge = document.getElementById('vsKeyVaultBadge');
+          const listEl = document.getElementById('vsKeyVaultList');
+          const bulkEl = document.getElementById('vsKeyVaultBulk');
+          const statusMsg = document.getElementById('vsFreeKeyStatus');
+          const dailyCounter = document.getElementById('vsFreeDailyCounter');
+
+          if (badge) {
+            badge.textContent = `${fresh.length}/${pool.length} চালু (সর্বোচ্চ ৫০)`;
+          }
+          if (dailyCounter && pool.length > 0) {
+            const totalQuota = pool.length * 20;
+            const usedEst = exhausted.length * 20;
+            dailyCounter.textContent = `Key: ${fresh.length}/${pool.length} (~${Math.max(0, totalQuota - usedEst)} বাকি)`;
+          }
+          if (statusMsg) {
+            if (pool.length === 0) {
+              statusMsg.textContent = '💡 Google AI Studio থেকে ১ থেকে ৫০টি ফ্রি Key বসালেই প্রো বাংলা ভয়েস চলবে!';
+            } else if (fresh.length === 0) {
+              statusMsg.textContent = `⚠️ সব ${pool.length}টি Key-এর আজকের ফ্রি কোটা শেষ — আরও নতুন Key যোগ করুন বা কাল চেষ্টা করুন।`;
+            } else {
+              statusMsg.textContent = `✅ ${fresh.length}টি সক্রিয় Key প্রস্তুত (মোট ${pool.length}টি সেভ করা) — ১টি শেষ হলেই অটো পরের Key চলবে!`;
+            }
+          }
+          if (bulkEl && document.activeElement !== bulkEl) {
+            bulkEl.value = pool.join('\n');
+          }
+          if (listEl) {
+            if (!pool.length) {
+              listEl.innerHTML = '<div class="text-[9px] text-white/50 text-center py-1">এখনো কোনো Key সেভ করা হয়নি।</div>';
+            } else {
+              const exMap = getExhaustedKeysMap();
+              listEl.innerHTML = pool.map((k, idx) => {
+                const isEx = !!exMap[k];
+                const masked = k.slice(0, 8) + '••••' + k.slice(-4);
+                return `<div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-black/45 border ${isEx ? 'border-amber-400/35' : 'border-emerald-400/30'} text-[10px] font-mono">
+                  <span class="truncate text-white/90">#${idx + 1} ${masked}</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="text-[9px] font-sans font-bold ${isEx ? 'text-amber-300' : 'text-emerald-300'}">${isEx ? '⏳ আজ শেষ' : '✅ চালু'}</span>
+                    <button type="button" data-del-gem-key="${idx}" class="px-1.5 py-0.5 rounded bg-red-500/25 text-red-200 text-[9px] font-sans font-bold hover:bg-red-500/40">✕</button>
+                  </div>
+                </div>`;
+              }).join('');
+            }
+          }
+        }
+
+        // Wire up 50-Key Vault UI buttons
+        document.getElementById('vsBtnToggleKeyVault')?.addEventListener('click', () => {
+          document.getElementById('vsKeyVaultPanel')?.classList.toggle('hidden');
+          renderGeminiKeyVaultUI();
+        });
+        document.getElementById('vsBtnAddSingleKey')?.addEventListener('click', () => {
+          const val = (keyInput?.value || '').trim();
+          const parsed = _bmParseKeysFromText(val);
+          if (!parsed.length) {
+            if (statusEl) statusEl.textContent = '⚠️ সঠিক Gemini API Key (AIzaSy...) পেস্ট করুন।';
+            return;
+          }
+          const pool = getGeminiKeyPool();
+          const merged = [...pool];
+          let added = 0;
+          for (const k of parsed) {
+            if (!merged.includes(k) && merged.length < BM_MAX_API_KEYS) { merged.push(k); added++; }
+          }
+          saveGeminiKeyPool(merged);
+          if (keyInput) keyInput.value = merged[0] || '';
+          if (statusEl) statusEl.textContent = `✅ ${added > 0 ? added + 'টি নতুন Key যুক্ত হয়েছে' : 'Key ইতিমধ্যে সেভ আছে'} (মোট ${merged.length}/৫০টি Key)!`;
+        });
+        document.getElementById('vsBtnSaveBulkKeys')?.addEventListener('click', () => {
+          const bulkEl = document.getElementById('vsKeyVaultBulk');
+          const parsed = _bmParseKeysFromText(bulkEl?.value || '');
+          const saved = saveGeminiKeyPool(parsed);
+          if (keyInput) keyInput.value = saved[0] || '';
+          if (statusEl) statusEl.textContent = `✅ মোট ${saved.length}টি Gemini API Key সেভ হয়েছে (অটো-রোটেশন চালু)!`;
+        });
+        document.getElementById('vsBtnResetExhausted')?.addEventListener('click', () => {
+          clearExhaustedKeys();
+          if (statusEl) statusEl.textContent = '🔄 সব Key-এর স্ট্যাটাস রিসেট করা হয়েছে!';
+        });
+        document.getElementById('vsBtnClearAllKeys')?.addEventListener('click', () => {
+          saveGeminiKeyPool([]);
+          clearExhaustedKeys();
+          if (keyInput) keyInput.value = '';
+          if (statusEl) statusEl.textContent = '🗑️ সব API Key মুছে ফেলা হয়েছে।';
+        });
+        document.getElementById('vsKeyVaultList')?.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-del-gem-key]');
+          if (!btn) return;
+          const idx = Number(btn.dataset.delGemKey);
+          const pool = getGeminiKeyPool();
+          if (!Number.isNaN(idx) && idx >= 0 && idx < pool.length) {
+            pool.splice(idx, 1);
+            saveGeminiKeyPool(pool);
+            if (keyInput) keyInput.value = pool[0] || '';
+          }
+        });
+        setTimeout(renderGeminiKeyVaultUI, 150);
+
+        async function postGeminiInteraction(primaryKey, payload, onWaitStatus) {
+          const { pool, fresh } = getActiveGeminiKeyOrder();
+          const candidateKeys = [];
+          const seenK = new Set();
+          for (const k of [...fresh, ..._bmParseKeysFromText(primaryKey), ...pool]) {
+            if (k && !seenK.has(k)) { seenK.add(k); candidateKeys.push(k); }
+          }
+          if (!candidateKeys.length) {
+            throw new Error('কোনো Gemini API Key পাওয়া যায়নি। উপরে ১ থেকে ৫০টি Key যোগ করুন।');
+          }
+
+          let lastErr = 'আজকের ফ্রি লিমিট শেষ হয়েছে।';
+          for (let kIdx = 0; kIdx < candidateKeys.length; kIdx++) {
+            const activeKey = candidateKeys[kIdx];
+            const keyNum = Math.max(1, pool.indexOf(activeKey) + 1);
+            let activePayload = { ...payload };
+            let switchedToLite = false;
+
+            for (let attempt = 0; attempt < 3; attempt++) {
+              const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+                method: 'POST',
+                headers: { 'x-goog-api-key': activeKey, 'Content-Type': 'application/json' },
+                body: JSON.stringify(activePayload)
+              });
+              if (res.status === 429) {
+                let errMsg = 'Rate limit exceeded';
+                try { const j = await res.json(); errMsg = j?.error?.message || j?.message || errMsg; } catch {}
+                const isDailyQuota = /per day|RPD|retry in \d+h|quota/i.test(errMsg);
+                if (isDailyQuota && !switchedToLite && activePayload.model === 'gemini-3.8-flash-tts') {
+                  switchedToLite = true;
+                  activePayload = { ...activePayload, model: 'gemini-3.8-flash-lite-tts' };
+                  if (onWaitStatus) onWaitStatus(`⚡ Key #${keyNum} Flash শেষ — Flash-Lite মডেলে চেষ্টা হচ্ছে...`);
+                  continue;
+                }
+                if (isDailyQuota) {
+                  markKeyExhausted(activeKey, 'daily_quota');
+                  lastErr = errMsg;
+                  if (kIdx < candidateKeys.length - 1) {
+                    if (onWaitStatus) onWaitStatus(`🔄 Key #${keyNum} শেষ — অটো Key #${kIdx + 2}/${candidateKeys.length}-এ শিফট হচ্ছে...`);
+                    break; // jump immediately to next key in vault!
+                  }
+                  throw new Error(`সব ${candidateKeys.length}টি Key-এর আজকের ফ্রি লিমিট শেষ! "📋 ৫০ Key" বাটনে নতুন Key যোগ করুন বা কাল চেষ্টা করুন।`);
+                }
+                if (attempt < 1) {
+                  for (let s = 15; s > 0; s--) { if (onWaitStatus) onWaitStatus(`⏳ মিনিট লিমিট (Key #${keyNum}) — ${s} সেকেন্ড পর অটো চেষ্টা হবে...`); await new Promise(r => setTimeout(r, 1000)); }
+                  continue;
+                }
+                lastErr = errMsg;
+                break; // try next key if available
+              }
+              if (!res.ok) {
+                let errMsg = `HTTP ${res.status}`;
+                try { const j = await res.json(); errMsg = j?.error?.message || j?.message || errMsg; }
+                catch { const t = await res.text().catch(() => ''); if (t) errMsg = t.slice(0, 180); }
+                if (res.status === 400 || res.status === 401 || res.status === 403) {
+                  lastErr = 'API Key সঠিক নয় বা অনুমতি নেই: ' + errMsg;
+                  if (kIdx < candidateKeys.length - 1) {
+                    if (onWaitStatus) onWaitStatus(`⚠️ Key #${keyNum} কাজ করেনি — পরের Key চেষ্টা হচ্ছে...`);
+                    break;
+                  }
+                  throw new Error(lastErr);
+                }
+                throw new Error(errMsg);
+              }
+              const data = await res.json();
+              const b64 = extractAudioBase64(data);
+              if (!b64) throw new Error('Gemini থেকে অডিও ডেটা পাওয়া যায়নি।');
+              bumpDailyCount();
+              renderGeminiKeyVaultUI();
+              return stripWavHeaderIfPresent(base64ToUint8(b64));
+            }
+          }
+          throw new Error(lastErr);
         }
 
         async function callGeminiSingleChunk(apiKey, model, voice, transcript, style, onWaitStatus) {
@@ -13837,22 +14306,36 @@ JSON ফরম্যাট:
         }
 
         async function callGeminiNativeDuet(apiKey, model, speakersDef, turns, onWaitStatus) {
+          // Map Unicode Bengali/custom speaker labels to rock-solid ASCII IDs (Speaker_1, Speaker_2)
+          // so Gemini 3.8 multi-speaker TTS NEVER confuses speaker labels and ALWAYS switches Male/Female voices cleanly!
+          const idMap = new Map();
+          const asciiSpeakers = speakersDef.map((s, idx) => {
+            const asciiId = `Speaker_${idx + 1}`;
+            idMap.set(s.speaker, asciiId);
+            return { speaker: asciiId, voice: s.voice };
+          });
+          const asciiTurns = turns.map(t => ({
+            type: 'text',
+            text: t.transcript,
+            annotations: [{ type: 'speech_metadata', speaker: idMap.get(t.speaker) || 'Speaker_1', style: t.style }]
+          }));
           return postGeminiInteraction(apiKey, {
             model,
-            input: [{ type: 'user_input', content: turns.map(t => ({ type: 'text', text: t.transcript, annotations: [{ type: 'speech_metadata', speaker: t.speaker, style: t.style }] })) }],
+            input: [{ type: 'user_input', content: asciiTurns }],
             response_format: { type: 'audio', mime_type: 'audio/l16', sample_rate: 24000 },
-            generation_config: { speech_config: { speakers: speakersDef } }
+            generation_config: { speech_config: { speakers: asciiSpeakers } }
           }, onWaitStatus);
         }
 
         btnGen?.addEventListener('click', async () => {
           syncGeminiKeyFromStorage();
-          const apiKey = (keyInput?.value || localStorage.getItem('bm_gemini_api_key') || '').trim();
+          const pool = getGeminiKeyPool();
+          const apiKey = pool[0] || (keyInput?.value || localStorage.getItem('bm_gemini_api_key') || '').trim();
           const rawText = (txtFree?.value || '').trim();
-          if (!apiKey) { if (statusEl) statusEl.textContent = '⚠️ উপরে তোমার Google Gemini API Key একবার বসাও।'; keyInput?.focus(); return; }
+          if (!apiKey) { if (statusEl) statusEl.textContent = '⚠️ উপরে তোমার Google Gemini API Key (১ থেকে ৫০টি) বসাও।'; keyInput?.focus(); return; }
           if (!rawText) { if (statusEl) statusEl.textContent = '⚠️ আগে বাংলা স্ক্রিপ্ট লেখো বা পেস্ট করো।'; txtFree?.focus(); return; }
 
-          try { localStorage.setItem('bm_gemini_api_key', apiKey); } catch {}
+          if (!pool.includes(apiKey)) saveGeminiKeyPool([apiKey, ...pool]);
           const model = selModel?.value || 'gemini-3.8-flash-tts';
           const pace = selPace?.value || 'normal';
           const humanize = chkHumanize ? chkHumanize.checked : true;
@@ -13873,12 +14356,47 @@ JSON ফরম্যাট:
               const uniqueSpeakers = []; const seenSp = new Set();
               for (const t of preparedTurns) if (!seenSp.has(t.speaker)) { seenSp.add(t.speaker); uniqueSpeakers.push({ speaker: t.speaker, voice: t.voice }); }
               const totalLen = preparedTurns.reduce((s, t) => s + t.transcript.length, 0);
-              if (uniqueSpeakers.length === 2 && totalLen <= 6000) {
-                if (statusEl) statusEl.textContent = `🎭 ডুয়েট (${uniqueSpeakers.map(s => s.speaker).join(' + ')}) তৈরি হচ্ছে...`;
+
+              if (uniqueSpeakers.length === 2 && totalLen <= 6500) {
+                // 1 SINGLE API CALL for entire 2-speaker Duet (up to ~7 min)!
+                if (statusEl) statusEl.textContent = `🎭 ডুয়েট (${uniqueSpeakers.map(s => s.speaker).join(' + ')}) মাত্র ১ কলে তৈরি হচ্ছে...`;
                 pcmParts.push(await callGeminiNativeDuet(apiKey, model, uniqueSpeakers, preparedTurns, (msg) => { if (statusEl) statusEl.textContent = msg; }));
+              } else if (uniqueSpeakers.length === 2) {
+                // Long 2-speaker duet (>6000 chars): batch into large ~5500-char native duet calls instead of per-line calls!
+                const batches = []; let curBatch = []; let curLen = 0;
+                for (const t of preparedTurns) {
+                  if (curLen + t.transcript.length > 6200 && curBatch.length) { batches.push(curBatch); curBatch = []; curLen = 0; }
+                  curBatch.push(t); curLen += t.transcript.length;
+                }
+                if (curBatch.length) batches.push(curBatch);
+                for (let b = 0; b < batches.length; b++) {
+                  if (statusEl) statusEl.textContent = `🎭 লম্বা ডুয়েট অংশ ${b + 1}/${batches.length} তৈরি হচ্ছে...`;
+                  pcmParts.push(await callGeminiNativeDuet(apiKey, model, uniqueSpeakers, batches[b], (msg) => { if (statusEl) statusEl.textContent = msg; }));
+                  if (b < batches.length - 1) { pcmParts.push(makeSilencePcm(220, 24000)); await new Promise(r => setTimeout(r, 1200)); }
+                }
+              } else if (uniqueSpeakers.length === 1) {
+                // Single speaker in Duet tab: merge into 1 single call (never burn 10+ micro-calls!)
+                const mergedText = preparedTurns.map(t => t.transcript).join(' <short pause> ');
+                const sp = preparedTurns[0];
+                const chunks = splitBanglaChunks(mergedText, 6200);
+                for (let i = 0; i < chunks.length; i++) {
+                  if (statusEl) statusEl.textContent = chunks.length > 1 ? `✨ অংশ ${i + 1}/${chunks.length} তৈরি হচ্ছে...` : `✨ ভয়েস (${sp.speaker}) ১ কলে তৈরি হচ্ছে...`;
+                  pcmParts.push(await callGeminiSingleChunk(apiKey, model, sp.voice, chunks[i], sp.style, (msg) => { if (statusEl) statusEl.textContent = msg; }));
+                  if (i < chunks.length - 1) { pcmParts.push(makeSilencePcm(160, 24000)); await new Promise(r => setTimeout(r, 1200)); }
+                }
               } else {
+                // 3+ speakers: merge consecutive same-speaker turns cleanly
+                const mergedTurns = [];
+                for (const t of preparedTurns) {
+                  const prev = mergedTurns[mergedTurns.length - 1];
+                  if (prev && prev.speaker === t.speaker && (prev.transcript.length + t.transcript.length) < 4500) {
+                    prev.transcript += ' <short pause> ' + t.transcript;
+                  } else {
+                    mergedTurns.push({ ...t });
+                  }
+                }
                 const expanded = [];
-                for (const t of preparedTurns) for (const ch of splitBanglaChunks(t.transcript, 4500)) expanded.push({ speaker: t.speaker, voice: t.voice, style: t.style, transcript: ch });
+                for (const t of mergedTurns) for (const ch of splitBanglaChunks(t.transcript, 4500)) expanded.push({ speaker: t.speaker, voice: t.voice, style: t.style, transcript: ch });
                 for (let i = 0; i < expanded.length; i++) {
                   const item = expanded[i];
                   if (statusEl) statusEl.textContent = `🎭 সংলাপ ${i + 1}/${expanded.length} (${item.speaker}) তৈরি হচ্ছে...`;
@@ -13890,7 +14408,7 @@ JSON ফরম্যাট:
               const voice = selVoiceFree?.value || 'Leda';
               const baseStyle = (inpStyle?.value || '').trim();
               const { transcript, style } = prepareGeminiTranscript(rawText, baseStyle, pace, humanize);
-              const chunks = splitBanglaChunks(transcript, 5000);
+              const chunks = splitBanglaChunks(transcript, 6200);
               for (let i = 0; i < chunks.length; i++) {
                 if (statusEl) statusEl.textContent = chunks.length > 1 ? `✨ অংশ ${i + 1}/${chunks.length} তৈরি হচ্ছে...` : (voiceMode === 'miking' ? '📢 মাইকিং ভয়েস তৈরি হচ্ছে...' : '✨ আল্ট্রা-রিয়েল বাংলা ভয়েস তৈরি হচ্ছে...');
                 pcmParts.push(await callGeminiSingleChunk(apiKey, model, voice, chunks[i], style, (msg) => { if (statusEl) statusEl.textContent = msg; }));
