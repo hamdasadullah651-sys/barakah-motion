@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v6.1.0</title>
+  <title>Barakah Motion v6.4.0</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -540,7 +540,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v6.1.0</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v6.4.0</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -741,6 +741,7 @@
       <footer class="border-t border-[#1FA79A]/25 pt-5 pb-20 text-center text-xs text-[#B9D3D1] space-y-2">
         <div class="font-bold text-[#FECF43]">Barakah Motion · Barakah Digital Team</div>
         <div>বিকাশ / নগদ (আব্দুল্লাহ মাহমুদ): <strong>01932259299</strong> · রবিন হোসাইন: <strong>01835851597</strong> · আজাদ খান: <strong>01306561500</strong></div>
+        <div class="text-[11px] font-bold text-emerald-300">Developer: Robin Hossain</div>
         <div class="text-[11px] opacity-80">© ২০২৬ Barakah Motion — সর্বস্বত্ব সংরক্ষিত</div>
       </footer>
     </main>
@@ -897,7 +898,8 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v6.1.0</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v6.4.0</button>
+              <span class="text-[9px] text-emerald-300/90 font-semibold truncate">· Dev: Robin Hossain</span>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
           </div>
@@ -946,6 +948,28 @@
             <div class="shrink-0 px-3 py-2 rounded-xl bg-white text-[#0D6E48] text-xs font-extrabold shadow">খুলুন ›</div>
           </div>
         </button>
+        <!-- BARAKAH AI STUDIO + SMART VOICE WRITER LAUNCHERS (v6.4.0) -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="window.BM_openAiStudio && window.BM_openAiStudio()" class="text-left rounded-2xl p-3 border border-[#FECF43]/55 bg-gradient-to-br from-[#063840] via-[#084D56] to-[#04282E] shadow-lg active:scale-[0.98] transition space-y-1">
+            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FECF43]/20 border border-[#FECF43]/45 text-[#FECF43] text-[9px] font-extrabold">🤖 NEW • v6.2</div>
+            <div class="text-xs font-extrabold text-white leading-snug">Barakah AI Studio</div>
+            <div class="text-[10px] text-emerald-100/85 leading-tight">চ্যাট + ব্যাচ ছবি/থাম্বনেইল + ভিডিও এজেন্ট ও অটো-ডাউনলোড</div>
+          </button>
+          <button type="button" onclick="window.BM_openVoiceWriter && window.BM_openVoiceWriter()" class="text-left rounded-2xl p-3 border border-sky-400/55 bg-gradient-to-br from-[#0A2F4A] via-[#0E3F63] to-[#072136] shadow-lg active:scale-[0.98] transition space-y-1">
+            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-400/20 border border-sky-300/45 text-sky-200 text-[9px] font-extrabold">🎙️ স্মার্ট মাইক</div>
+            <div class="text-xs font-extrabold text-white leading-snug">Smart Voice Writer</div>
+            <div class="text-[10px] text-sky-100/85 leading-tight">মুখে বললেই AI দাঁড়ি-কমা ঠিক করে বাংলা/ইংরেজি লিখবে!</div>
+          </button>
+          <button type="button" onclick="window.BM_openWaClassHub && window.BM_openWaClassHub()" class="col-span-2 text-left rounded-2xl p-3 border border-emerald-400/60 bg-gradient-to-r from-[#053A2E] via-[#075240] to-[#042B22] shadow-lg active:scale-[0.98] transition flex items-center justify-between gap-2.5">
+            <div class="space-y-0.5">
+              <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-400/20 border border-emerald-300/45 text-emerald-200 text-[9px] font-extrabold">💬 NEW • v6.3 • ক্লাস ও ইনবক্স</div>
+              <div class="text-xs font-extrabold text-white leading-snug">WhatsApp ক্লাস লিংক ও কন্টাক্ট ডায়াল হাব</div>
+              <div class="text-[10px] text-emerald-100/85 leading-tight">অনলাইন ক্লাস লিংক সবার ইনবক্সে ১-ট্যাপ সিরিয়াল সেন্ড, কন্টাক্ট ডায়াল ও হিস্ট্রি</div>
+            </div>
+            <span class="px-2.5 py-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold shrink-0">খুলুন →</span>
+          </button>
+        </div>
+
         <!-- STANDALONE FLAGSHIP STUDIOS: VOICE STUDIO (ELEVENLABS) + IMAGE STUDIO (GEMINI & CHATGPT) -->
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="window.bmOpenStudio && window.bmOpenStudio('voicestudio')" class="text-left rounded-2xl p-3 border border-[#60A5FA]/55 bg-gradient-to-br from-[#1E3A8A] via-[#312E81] to-[#4C1D95] shadow-lg active:scale-[0.98] transition">
@@ -1964,7 +1988,7 @@
               <div class="text-[10px] text-[var(--muted)]">গল্প ও টিউটোরিয়াল · মাইকিং/বিজ্ঞাপন · ডুয়েট · ডিজাইন · ক্লোন (১০–২০+ মি.)</div>
             </div>
             <div class="flex flex-col items-end gap-0.5 shrink-0">
-              <span class="px-2 py-0.5 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold">v6.1 MEGA</span>
+              <span class="px-2 py-0.5 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold">v6.2 STUDIO</span>
               <span id="vsFreeDailyCounter" class="text-[9px] font-mono text-emerald-300">আজ: ০/১০</span>
             </div>
           </div>
@@ -1984,16 +2008,38 @@
               <button id="vsBtnShowFreeGemKey" type="button" class="px-2 py-1.5 rounded-xl bg-black/40 border border-white/15 text-xs shrink-0" title="দেখুন">👁️</button>
               <button id="vsBtnToggleKeyVault" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#FECF43]/20 border border-[#FECF43]/50 text-[#FECF43] text-[10px] font-extrabold shrink-0">📋 ৫০ Key</button>
             </div>
-            <!-- Expandable 50-Key Bulk Paste & Live Rotation Manager -->
-            <div id="vsKeyVaultPanel" class="hidden space-y-2 pt-1.5 border-t border-white/10">
-              <div class="text-[10px] text-emerald-200 font-bold">📋 একসাথে ১ থেকে ৫০টি Gemini API Key পেস্ট করুন (প্রতি লাইনে ১টি বা কমা দিয়ে):</div>
-              <textarea id="vsKeyVaultBulk" rows="4" placeholder="AIzaSy... (Key 1)&#10;AIzaSy... (Key 2)&#10;AIzaSy... (Key 3)&#10;... সর্বোচ্চ ৫০টি Key একসাথে দিন!" class="w-full rounded-xl bg-black/55 border border-emerald-400/35 p-2 text-[10px] text-white font-mono focus:outline-none focus:border-[#FECF43]"></textarea>
-              <div class="flex gap-1.5 flex-wrap">
-                <button id="vsBtnSaveBulkKeys" type="button" class="flex-1 py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-[#FECF43] text-[#03262C] text-[10px] font-extrabold">💾 সব Key সেভ করুন (সর্বোচ্চ ৫০টি)</button>
-                <button id="vsBtnResetExhausted" type="button" class="py-1.5 px-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-bold">🔄 রিসেট</button>
+            <!-- Expandable 50-Key Manager: Tab 1 (Separate Easy Slots #1-#50) + Tab 2 (Bulk Paste) -->
+            <div id="vsKeyVaultPanel" class="hidden space-y-2 pt-2 border-t border-white/15">
+              <div class="grid grid-cols-2 gap-1.5 bg-black/45 p-1 rounded-xl border border-white/10">
+                <button type="button" id="vsKeyTabSlots" class="py-1.5 px-2 rounded-lg text-[10px] font-extrabold bg-[#FECF43] text-[#03262C]">🔢 আলাদা আলাদা ঘর (১–৫০)</button>
+                <button type="button" id="vsKeyTabBulk" class="py-1.5 px-2 rounded-lg text-[10px] font-bold text-emerald-200 hover:bg-white/5">📋 একসাথে পেস্ট (সব জিমেইল)</button>
+              </div>
+
+              <!-- TAB 1: Separate Easy Slots (Gmail #1, #2, #3... up to 50) -->
+              <div id="vsKeyPaneSlots" class="space-y-2">
+                <div class="text-[10px] text-emerald-200 leading-snug">✨ প্রতিটি আলাদা ঘরে আলাদা জিমেইলের API Key বসান (পাশের <b>📋 পেস্ট</b> বাটনে চাপলেই বসবে):</div>
+                <div id="vsKeySlotsContainer" class="max-h-64 overflow-y-auto space-y-1.5 pr-0.5"></div>
+                <div class="flex gap-1.5 flex-wrap">
+                  <button id="vsBtnAddMoreSlots" type="button" class="py-1.5 px-2.5 rounded-xl bg-white/10 border border-[#FECF43]/40 text-[#FECF43] text-[10px] font-extrabold">➕ আরও ৫টি ঘর যোগ করুন</button>
+                  <button id="vsBtnSaveSlotKeys" type="button" class="flex-1 py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-[#FECF43] text-[#03262C] text-[10px] font-extrabold">💾 সব আলাদা ঘর সেভ করুন</button>
+                </div>
+              </div>
+
+              <!-- TAB 2: Bulk Paste All Together -->
+              <div id="vsKeyPaneBulk" class="hidden space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-[10px] text-emerald-200 font-bold">📋 নোটপ্যাড থেকে একসাথে ১–৫০টি Key পেস্ট করুন (প্রতি লাইনে ১টি):</div>
+                  <button id="vsBtnPasteBulkClip" type="button" class="px-2 py-1 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/50 text-[#FECF43] text-[9px] font-extrabold shrink-0">📋 ক্লিপবোর্ড পেস্ট</button>
+                </div>
+                <textarea id="vsKeyVaultBulk" rows="4" placeholder="AIzaSy... (Gmail 1)&#10;AIzaSy... (Gmail 2)&#10;AIzaSy... (Gmail 3)&#10;... সর্বোচ্চ ৫০টি Key একসাথে দিন!" class="w-full rounded-xl bg-black/55 border border-emerald-400/35 p-2 text-[10px] text-white font-mono focus:outline-none focus:border-[#FECF43]"></textarea>
+                <button id="vsBtnSaveBulkKeys" type="button" class="w-full py-1.5 px-2.5 rounded-xl bg-gradient-to-r from-emerald-400 to-[#FECF43] text-[#03262C] text-[10px] font-extrabold">💾 একসাথে সব Key সেভ করুন (সর্বোচ্চ ৫০টি)</button>
+              </div>
+
+              <div class="flex gap-1.5 flex-wrap pt-1 border-t border-white/10">
+                <button id="vsBtnResetExhausted" type="button" class="flex-1 py-1.5 px-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-bold">🔄 স্ট্যাটাস রিসেট</button>
                 <button id="vsBtnClearAllKeys" type="button" class="py-1.5 px-2.5 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 text-[10px] font-bold">🗑️ সব মুছুন</button>
               </div>
-              <div id="vsKeyVaultList" class="max-h-36 overflow-y-auto space-y-1 pr-0.5"></div>
+              <div id="vsKeyVaultList" class="hidden"></div>
             </div>
             <div id="vsFreeKeyStatus" class="text-[10px] text-emerald-300">💡 ১টি Key শেষ হলে অটো ২য়, ৩য়... ৫০তম Key-তে চলে যাবে — কাজ কখনোই থামবে না!</div>
             <div class="text-[9px] text-amber-200/90 leading-snug pt-0.5 border-t border-white/10">🎁 <b>নতুন Key বানাতে "No Cloud Projects" দেখালে:</b> <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener" class="underline text-[#FECF43] font-bold">Google Cloud-এ ১টা ফ্রি প্রজেক্ট</a> বানিয়ে AI Studio-তে Import করলেই Key তৈরি হবে!</div>
@@ -12418,7 +12464,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '6.1.0';
+  const CURRENT_APP_VERSION = '6.4.0';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -14038,12 +14084,26 @@ JSON ফরম্যাট:
           return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         }
 
+        function _bmSanitizeAsciiKey(s) {
+          return String(s || '').replace(/[^\x21-\x7E]/g, '').trim();
+        }
         function _bmParseKeysFromText(raw) {
-          const tokens = String(raw || '').split(/[\s,;|]+/).map(s => s.trim()).filter(Boolean);
+          const text = String(raw || '');
           const out = [];
           const seen = new Set();
+          // Priority 1: extract exact Gemini AIza... keys even if surrounded by Bengali text or emojis
+          const aizaMatches = text.match(/AIza[A-Za-z0-9_-]{25,}/g) || [];
+          for (const m of aizaMatches) {
+            if (!seen.has(m)) {
+              seen.add(m);
+              out.push(m);
+              if (out.length >= BM_MAX_API_KEYS) return out;
+            }
+          }
+          // Priority 2: fallback pure ASCII tokens (>= 20 chars)
+          const tokens = text.split(/[\s,;|]+/).map(_bmSanitizeAsciiKey).filter(Boolean);
           for (const t of tokens) {
-            if (t.length >= 20 && !seen.has(t)) {
+            if (t.length >= 20 && /^[A-Za-z0-9_\-\.]+$/.test(t) && !seen.has(t)) {
               seen.add(t);
               out.push(t);
               if (out.length >= BM_MAX_API_KEYS) break;
@@ -14149,22 +14209,46 @@ JSON ফরম্যাট:
           if (bulkEl && document.activeElement !== bulkEl) {
             bulkEl.value = pool.join('\n');
           }
-          if (listEl) {
-            if (!pool.length) {
-              listEl.innerHTML = '<div class="text-[9px] text-white/50 text-center py-1">এখনো কোনো Key সেভ করা হয়নি।</div>';
-            } else {
-              const exMap = getExhaustedKeysMap();
-              listEl.innerHTML = pool.map((k, idx) => {
-                const isEx = !!exMap[k];
-                const masked = k.slice(0, 8) + '••••' + k.slice(-4);
-                return `<div class="flex items-center justify-between gap-1.5 px-2 py-1 rounded-lg bg-black/45 border ${isEx ? 'border-amber-400/35' : 'border-emerald-400/30'} text-[10px] font-mono">
-                  <span class="truncate text-white/90">#${idx + 1} ${masked}</span>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <span class="text-[9px] font-sans font-bold ${isEx ? 'text-amber-300' : 'text-emerald-300'}">${isEx ? '⏳ আজ শেষ' : '✅ চালু'}</span>
-                    <button type="button" data-del-gem-key="${idx}" class="px-1.5 py-0.5 rounded bg-red-500/25 text-red-200 text-[9px] font-sans font-bold hover:bg-red-500/40">✕</button>
+          // Render Separate Easy Slots (#1 .. #50) with Gmail label + 1-tap Paste
+          const slotsWrap = document.getElementById('vsKeySlotsContainer');
+          if (slotsWrap) {
+            let labels = {};
+            try { labels = JSON.parse(localStorage.getItem('bm_gemini_key_labels_v620') || '{}') || {}; } catch {}
+            const exMap = getExhaustedKeysMap();
+            window._bmVisibleKeySlots = Math.min(BM_MAX_API_KEYS, Math.max(window._bmVisibleKeySlots || 5, pool.length + 1, 5));
+            const count = window._bmVisibleKeySlots;
+            const rows = [];
+            for (let i = 0; i < count; i++) {
+              const k = pool[i] || '';
+              const isEx = k ? !!exMap[k] : false;
+              const lbl = labels[k] || labels['slot_' + i] || '';
+              const statusTxt = !k ? '⚪ ফাঁকা' : (isEx ? '⏳ শেষ' : '✅ চালু');
+              const borderCls = !k ? 'border-white/15' : (isEx ? 'border-amber-400/45' : 'border-emerald-400/45');
+              rows.push(`<div class="p-1.5 rounded-xl bg-black/45 border ${borderCls} space-y-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <div class="flex items-center gap-1.5 flex-1 min-w-0">
+                    <span class="px-1.5 py-0.5 rounded-md bg-[#FECF43]/20 text-[#FECF43] text-[9px] font-extrabold shrink-0">Key #${i + 1}</span>
+                    <input type="text" data-slot-label="${i}" value="${String(lbl).replace(/"/g, '&quot;')}" placeholder="জিমেইল নাম (ঐচ্ছিক, যেমন: Gmail ${i + 1})" class="flex-1 min-w-0 bg-transparent text-[10px] text-white/90 placeholder-white/40 focus:outline-none border-b border-white/10 focus:border-[#FECF43]" />
                   </div>
-                </div>`;
-              }).join('');
+                  <span class="text-[9px] font-bold ${!k ? 'text-white/45' : (isEx ? 'text-amber-300' : 'text-emerald-300')} shrink-0">${statusTxt}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <input type="text" data-slot-key="${i}" value="${String(k).replace(/"/g, '&quot;')}" placeholder="এখানে AIzaSy... পেস্ট করুন" class="flex-1 min-w-0 rounded-lg bg-black/55 border border-white/15 px-2 py-1 text-[10px] text-white font-mono focus:outline-none focus:border-emerald-400" />
+                  <button type="button" data-slot-paste="${i}" class="px-2 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-[9px] font-extrabold shrink-0 hover:bg-emerald-500/40">📋 পেস্ট</button>
+                  ${k ? `<button type="button" data-del-gem-key="${i}" class="px-1.5 py-1 rounded-lg bg-red-500/25 text-red-200 text-[9px] font-bold shrink-0">✕</button>` : ''}
+                </div>
+              </div>`);
+            }
+            slotsWrap.innerHTML = rows.join('');
+            const addBtn = document.getElementById('vsBtnAddMoreSlots');
+            if (addBtn) {
+              if (count >= BM_MAX_API_KEYS) {
+                addBtn.textContent = '✅ সর্বোচ্চ ৫০টি ঘর খোলা আছে';
+                addBtn.disabled = true;
+              } else {
+                addBtn.textContent = `➕ আরও ৫টি ঘর যোগ করুন (${count}/৫০)`;
+                addBtn.disabled = false;
+              }
             }
           }
         }
@@ -14198,6 +14282,100 @@ JSON ফরম্যাট:
           if (keyInput) keyInput.value = saved[0] || '';
           if (statusEl) statusEl.textContent = `✅ মোট ${saved.length}টি Gemini API Key সেভ হয়েছে (অটো-রোটেশন চালু)!`;
         });
+        function _saveAllSlotInputs(showToast = true) {
+          const slotsWrap = document.getElementById('vsKeySlotsContainer');
+          if (!slotsWrap) return;
+          const keyEls = Array.from(slotsWrap.querySelectorAll('input[data-slot-key]'));
+          const lblEls = Array.from(slotsWrap.querySelectorAll('input[data-slot-label]'));
+          const keys = [];
+          const labels = {};
+          keyEls.forEach((el, idx) => {
+            const parsed = _bmParseKeysFromText(el.value || '');
+            const lbl = (lblEls[idx]?.value || '').trim();
+            if (lbl) labels['slot_' + idx] = lbl;
+            if (parsed.length) {
+              parsed.forEach(pk => {
+                if (!keys.includes(pk) && keys.length < BM_MAX_API_KEYS) {
+                  keys.push(pk);
+                  if (lbl) labels[pk] = lbl;
+                }
+              });
+            }
+          });
+          try { localStorage.setItem('bm_gemini_key_labels_v620', JSON.stringify(labels)); } catch {}
+          const saved = saveGeminiKeyPool(keys);
+          if (keyInput) keyInput.value = saved[0] || '';
+          if (showToast && statusEl) {
+            statusEl.textContent = `✅ মোট ${saved.length}টি Gemini API Key আলাদা ঘরে সেভ হয়েছে (অটো-রোটেশন চালু)!`;
+          }
+        }
+
+        document.getElementById('vsKeyTabSlots')?.addEventListener('click', () => {
+          document.getElementById('vsKeyPaneSlots')?.classList.remove('hidden');
+          document.getElementById('vsKeyPaneBulk')?.classList.add('hidden');
+          document.getElementById('vsKeyTabSlots').className = 'py-1.5 px-2 rounded-lg text-[10px] font-extrabold bg-[#FECF43] text-[#03262C]';
+          document.getElementById('vsKeyTabBulk').className = 'py-1.5 px-2 rounded-lg text-[10px] font-bold text-emerald-200 hover:bg-white/5';
+          renderGeminiKeyVaultUI();
+        });
+        document.getElementById('vsKeyTabBulk')?.addEventListener('click', () => {
+          document.getElementById('vsKeyPaneSlots')?.classList.add('hidden');
+          document.getElementById('vsKeyPaneBulk')?.classList.remove('hidden');
+          document.getElementById('vsKeyTabBulk').className = 'py-1.5 px-2 rounded-lg text-[10px] font-extrabold bg-[#FECF43] text-[#03262C]';
+          document.getElementById('vsKeyTabSlots').className = 'py-1.5 px-2 rounded-lg text-[10px] font-bold text-emerald-200 hover:bg-white/5';
+        });
+        document.getElementById('vsBtnAddMoreSlots')?.addEventListener('click', () => {
+          _saveAllSlotInputs(false);
+          window._bmVisibleKeySlots = Math.min(BM_MAX_API_KEYS, (window._bmVisibleKeySlots || 5) + 5);
+          renderGeminiKeyVaultUI();
+        });
+        document.getElementById('vsBtnSaveSlotKeys')?.addEventListener('click', () => _saveAllSlotInputs(true));
+        document.getElementById('vsBtnPasteBulkClip')?.addEventListener('click', async () => {
+          try {
+            const clip = await navigator.clipboard.readText();
+            const bulkEl = document.getElementById('vsKeyVaultBulk');
+            if (bulkEl && clip) {
+              bulkEl.value = (bulkEl.value.trim() ? bulkEl.value.trim() + '\n' : '') + clip.trim();
+              if (statusEl) statusEl.textContent = '📋 ক্লিপবোর্ড থেকে পেস্ট হয়েছে — এবার "একসাথে সব Key সেভ করুন" চাপুন!';
+            }
+          } catch {
+            if (statusEl) statusEl.textContent = '⚠️ ব্রাউজারে ক্লিপবোর্ড পারমিশন না থাকলে বক্সে চেপে ধরে Paste করুন।';
+          }
+        });
+        document.getElementById('vsKeySlotsContainer')?.addEventListener('click', async (e) => {
+          const pasteBtn = e.target.closest('[data-slot-paste]');
+          if (pasteBtn) {
+            const idx = pasteBtn.getAttribute('data-slot-paste');
+            const inp = document.querySelector(`input[data-slot-key="${idx}"]`);
+            try {
+              const clip = await navigator.clipboard.readText();
+              const parsed = _bmParseKeysFromText(clip);
+              if (inp && parsed.length) {
+                inp.value = parsed[0];
+                _saveAllSlotInputs(true);
+              } else if (inp && clip) {
+                inp.value = clip.trim();
+                _saveAllSlotInputs(true);
+              } else if (statusEl) {
+                statusEl.textContent = '⚠️ ক্লিপবোর্ডে কোনো Key পাওয়া যায়নি। আগে AI Studio থেকে Key কপি করুন।';
+              }
+            } catch {
+              inp?.focus();
+              if (statusEl) statusEl.textContent = '⚠️ এই ঘরে চেপে ধরে Paste করুন, তারপর নিচে সেভ চাপুন।';
+            }
+            return;
+          }
+          const delBtn = e.target.closest('[data-del-gem-key]');
+          if (delBtn) {
+            const idx = parseInt(delBtn.getAttribute('data-del-gem-key'), 10);
+            const pool = getGeminiKeyPool();
+            if (!isNaN(idx) && idx >= 0 && idx < pool.length) {
+              pool.splice(idx, 1);
+              const saved = saveGeminiKeyPool(pool);
+              if (keyInput) keyInput.value = saved[0] || '';
+            }
+          }
+        });
+
         document.getElementById('vsBtnResetExhausted')?.addEventListener('click', () => {
           clearExhaustedKeys();
           if (statusEl) statusEl.textContent = '🔄 সব Key-এর স্ট্যাটাস রিসেট করা হয়েছে!';
@@ -14242,7 +14420,7 @@ JSON ফরম্যাট:
             for (let attempt = 0; attempt < 3; attempt++) {
               const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
                 method: 'POST',
-                headers: { 'x-goog-api-key': activeKey, 'Content-Type': 'application/json' },
+                headers: { 'x-goog-api-key': _bmSanitizeAsciiKey(activeKey), 'Content-Type': 'application/json' },
                 body: JSON.stringify(activePayload)
               });
               if (res.status === 429) {
@@ -15294,5 +15472,1459 @@ JSON ফরম্যাট:
 
 </script>
 
+
+  <!-- ==================== PERSISTENT FLOATING SMART VOICE MIC PILL (v6.4.0) ==================== -->
+  <div id="bmFloatMicWrap" class="hidden fixed bottom-20 right-3 z-[75] flex flex-col items-end gap-1.5">
+    <div id="bmFloatMicStatus" class="hidden max-w-[240px] rounded-xl bg-[#042D34]/95 border border-sky-400/60 px-2.5 py-1.5 text-[10px] text-white shadow-xl backdrop-blur"></div>
+    <div class="flex items-center gap-1.5">
+      <button type="button" id="bmFloatMicOpenFull" title="সম্পূর্ণ রাইটার খুলুন" class="w-9 h-9 rounded-full bg-[#042D34] border border-[#FECF43]/60 text-[#FECF43] shadow-xl flex items-center justify-center text-xs font-bold">📝</button>
+      <button type="button" id="bmFloatMicToggleRec" title="ভয়েস টাইপিং চালু/বন্ধ" class="w-12 h-12 rounded-full bg-gradient-to-br from-sky-400 to-emerald-400 text-[#03262C] shadow-2xl border-2 border-white flex items-center justify-center text-lg font-extrabold">🎙️</button>
+    </div>
+  </div>
+
+  <!-- ==================== SMART VOICE WRITER MODAL (v6.4.0) ==================== -->
+  <div id="bmVoiceWriterModal" class="hidden fixed inset-0 z-[92] bg-[#021A1F]/95 backdrop-blur-md overflow-y-auto p-3">
+    <div class="max-w-[540px] mx-auto rounded-3xl bg-[#042D34] border-2 border-sky-400/60 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-[#021E23] border-b border-sky-400/30 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-sm font-extrabold text-[#FECF43] flex items-center gap-1.5">🎙️ বারাকাহ স্মার্ট ভয়েস রাইটার <span class="px-1.5 py-0.5 rounded bg-sky-400/20 text-sky-200 text-[9px]">AI PRO</span></div>
+          <div class="text-[10px] text-emerald-200/80">মুখে বললেই AI ভুল বানান ও দাঁড়ি-কমা ঠিক করে গুছিয়ে লিখবে · Developer: Robin Hossain</div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="vwBtnPopout" title="পিসিতে মিনি উইন্ডো খুলুন" class="px-2 py-1 rounded-lg bg-white/10 border border-white/20 text-[10px] text-white font-bold">🗗 মিনি</button>
+          <button type="button" id="vwBtnClose" class="w-8 h-8 rounded-full bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-extrabold">✕</button>
+        </div>
+      </div>
+
+      <div class="p-3.5 space-y-3">
+        <!-- Floating Mic Switch & Mode Selector -->
+        <div class="flex items-center justify-between gap-2 rounded-2xl bg-black/35 border border-white/10 px-3 py-2">
+          <label class="flex items-center gap-2 text-[11px] font-bold text-sky-200 cursor-pointer">
+            <input type="checkbox" id="vwChkFloatMic" class="accent-sky-400 w-4 h-4" />
+            <span>🎈 অ্যাপের সব জায়গায় ভাসমান মাইক চালু রাখো</span>
+          </label>
+          <select id="vwInputLang" class="rounded-lg bg-black/50 border border-white/20 px-2 py-1 text-[10px] text-white font-bold">
+            <option value="bn-BD" selected>🇧🇩 বাংলা বলব</option>
+            <option value="en-US">🇺🇸 English বলব</option>
+          </select>
+        </div>
+
+        <!-- AI Refine Output Mode -->
+        <div class="grid grid-cols-4 gap-1 bg-black/40 p-1 rounded-xl border border-white/10 text-[10px] font-bold">
+          <button type="button" data-vw-mode="refine" class="vw-mode-btn py-1.5 rounded-lg bg-[#FECF43] text-[#03262C]">✨ AI রিফাইন</button>
+          <button type="button" data-vw-mode="formal" class="vw-mode-btn py-1.5 rounded-lg text-white/80">💼 অফিসিয়াল</button>
+          <button type="button" data-vw-mode="en" class="vw-mode-btn py-1.5 rounded-lg text-white/80">🌐 English</button>
+          <button type="button" data-vw-mode="ar" class="vw-mode-btn py-1.5 rounded-lg text-white/80">🕌 Arabic</button>
+        </div>
+
+        <!-- Big 1-Tap Mic Button -->
+        <div class="flex flex-col items-center justify-center py-2 space-y-2">
+          <button type="button" id="vwBtnMainMic" class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-400 via-emerald-400 to-[#FECF43] text-[#03262C] shadow-2xl border-4 border-white/80 flex items-center justify-center text-3xl transition active:scale-95">🎙️</button>
+          <div id="vwMicStateText" class="text-xs font-extrabold text-sky-200">ট্যাপ করে কথা বলুন (টানা ৫–১০ মিনিট বলা যাবে)</div>
+        </div>
+
+        <!-- Live / Refined Textarea -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="font-bold text-[#FECF43]">✍️ পরিষ্কার ও গুছানো লেখা:</span>
+            <div class="flex gap-1.5">
+              <button type="button" id="vwBtnRefineNow" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 font-bold">✨ আবার AI রিফাইন</button>
+              <button type="button" id="vwBtnClear" class="px-2 py-0.5 rounded-lg bg-white/10 text-white/80 font-bold">🗑️ মুছুন</button>
+            </div>
+          </div>
+          <textarea id="vwOutputText" rows="6" placeholder="মাইকে চাপ দিয়ে কথা বলুন—এখানে রিয়েল-টাইমে লেখা উঠবে এবং থামলেই AI দাঁড়ি-কমা ও বানান ঠিক করে দেবে..." class="w-full rounded-2xl bg-black/50 border border-sky-400/40 p-3 text-xs text-white leading-relaxed focus:outline-none focus:border-[#FECF43]"></textarea>
+          <details class="text-[10px] text-white/60">
+            <summary class="cursor-pointer hover:text-white">মূল কাঁচা কথা দেখুন (Original)</summary>
+            <div id="vwRawTranscript" class="mt-1 p-2 rounded-xl bg-black/35 text-white/75 whitespace-pre-wrap"></div>
+          </details>
+        </div>
+
+        <!-- Audio File Upload -> Text -->
+        <div class="rounded-2xl bg-black/35 border border-white/10 p-2.5 flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-[10px] text-emerald-200 font-bold">🎵 অডিও ফাইল থেকে লেখা (MP3/WAV/M4A):</div>
+          <label class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/20 text-[10px] font-bold text-white cursor-pointer hover:bg-white/20">
+            📂 অডিও আপলোড
+            <input type="file" id="vwAudioFile" accept="audio/*" class="hidden" />
+          </label>
+        </div>
+
+        <div class="p-2 rounded-xl bg-black/35 border border-emerald-400/30 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-[10px] font-bold text-emerald-200">🎯 WhatsApp-এ কাকে পাঠাবে (নাম্বার অটো বসবে):</label>
+            <button type="button" onclick="window.BM_openWaClassHub && window.BM_openWaClassHub('contacts')" class="text-[9px] font-extrabold text-[#FECF43] underline">+ কন্টাক্ট যোগ</button>
+          </div>
+          <select id="vwTargetContact" class="w-full rounded-lg bg-black/55 border border-white/15 px-2 py-1.5 text-[11px] text-white focus:outline-none focus:border-emerald-400">
+            <option value="">💬 যেকোনো WhatsApp চ্যাট (নিজে সিলেক্ট করবো)</option>
+          </select>
+        </div>
+        <!-- Quick Action Buttons -->
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="vwBtnCopy" class="py-2 rounded-xl gold-btn text-[11px] font-extrabold">📋 কপি করুন</button>
+          <button type="button" id="vwBtnWhatsApp" class="py-2 rounded-xl bg-emerald-600 text-white text-[11px] font-extrabold">💬 WhatsApp</button>
+          <button type="button" id="vwBtnSendToVoice" class="py-2 rounded-xl bg-sky-500/25 border border-sky-400/50 text-sky-100 text-[11px] font-extrabold">🎙️ স্ক্রিপ্টে নাও</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BARAKAH AI STUDIO MODAL (CHAT + BATCH IMAGE + BATCH VIDEO AGENT, v6.4.0) ==================== -->
+  <div id="bmAiStudioModal" class="hidden fixed inset-0 z-[90] bg-[#021A1F]/95 backdrop-blur-md overflow-y-auto p-2.5 sm:p-4">
+    <div class="max-w-[780px] mx-auto rounded-3xl bg-[#042D34] border-2 border-[#FECF43]/60 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Studio Top Bar -->
+      <div class="px-4 py-3 bg-[#021E23] border-b border-[#FECF43]/30 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-sm sm:text-base font-extrabold text-[#FECF43]">🤖 Barakah AI Studio — অল-ইন-ওয়ান AI হাব</div>
+          <div class="text-[10px] text-emerald-200/80">ChatGPT/Gemini চ্যাট · ব্যাচ ছবি ও থাম্বনেইল · ভিডিও এজেন্ট (অটো-ডাউনলোড) · Developer: Robin Hossain</div>
+        </div>
+        <button type="button" id="aisBtnClose" class="w-8 h-8 rounded-full bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-extrabold shrink-0">✕</button>
+      </div>
+
+      <!-- 3 Main Studio Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 p-2.5 bg-[#032329] border-b border-white/10 text-xs font-extrabold">
+        <button type="button" data-ais-tab="chat" class="ais-tab-btn py-2 rounded-xl gold-btn">💬 AI চ্যাট + ছবি</button>
+        <button type="button" data-ais-tab="image" class="ais-tab-btn py-2 rounded-xl bg-black/40 text-white/80">🖼️ ব্যাচ ছবি/থাম্বনেইল</button>
+        <button type="button" data-ais-tab="video" class="ais-tab-btn py-2 rounded-xl bg-black/40 text-white/80">🎬 ভিডিও এজেন্ট</button>
+      </div>
+
+      <div class="p-3 sm:p-4 space-y-3">
+        <!-- ========== TAB 1: PRO MULTI-AI CHAT WITH SIDEBAR HISTORY ========== -->
+        <!-- ALL AI API KEY DIRECT LINKS DIRECTORY (v6.4.0) -->
+        <details class="rounded-2xl bg-black/40 border border-[#FECF43]/45 px-3 py-2">
+          <summary class="text-[11px] font-extrabold text-[#FECF43] cursor-pointer flex items-center justify-between">
+            <span>🔑 সব এআই-এর API Key বানানোর ডাইরেক্ট লিংক লিস্ট (১-ক্লিক)</span>
+            <span class="text-[9px] text-emerald-300 font-bold">খুলুন ▾</span>
+          </summary>
+          <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10px]">
+            <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 text-white hover:bg-emerald-500/25">
+              <div><div class="font-extrabold text-emerald-200">✨ Google Gemini (ফ্রি)</div><div class="text-[9px] text-white/70">চ্যাট, ভয়েস, ছবি, ভিডিও (৫০ Key)</div></div>
+              <span class="px-2 py-0.5 rounded-lg bg-[#FECF43] text-[#03262C] text-[9px] font-extrabold shrink-0">Key বানান →</span>
+            </a>
+            <a href="https://console.groq.com/keys" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-sky-500/15 border border-sky-400/40 text-white hover:bg-sky-500/25">
+              <div><div class="font-extrabold text-sky-200">⚡ Groq AI (ফ্রি ও ফাস্ট)</div><div class="text-[9px] text-white/70">সুপার ফাস্ট AI চ্যাট</div></div>
+              <span class="px-2 py-0.5 rounded-lg bg-sky-400 text-[#03262C] text-[9px] font-extrabold shrink-0">Key বানান →</span>
+            </a>
+            <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-white/10 border border-white/25 text-white hover:bg-white/15">
+              <div><div class="font-extrabold text-white">🤖 ChatGPT / OpenAI</div><div class="text-[9px] text-white/70">GPT চ্যাট ও প্রো ছবি</div></div>
+              <span class="px-2 py-0.5 rounded-lg bg-white text-[#03262C] text-[9px] font-extrabold shrink-0">Key বানান →</span>
+            </a>
+            <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-indigo-500/15 border border-indigo-400/40 text-white hover:bg-indigo-500/25">
+              <div><div class="font-extrabold text-indigo-200">🧠 DeepSeek AI</div><div class="text-[9px] text-white/70">স্মার্ট রিজনিং ও বাংলা চ্যাট</div></div>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-300 text-[#03262C] text-[9px] font-extrabold shrink-0">Key বানান →</span>
+            </a>
+            <a href="https://elevenlabs.io/app/settings/api-keys" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-white hover:bg-amber-500/25">
+              <div><div class="font-extrabold text-amber-200">🎙️ ElevenLabs Voice</div><div class="text-[9px] text-white/70">প্রিমিয়াম ভয়েস ও ক্লোনিং</div></div>
+              <span class="px-2 py-0.5 rounded-lg bg-amber-300 text-[#03262C] text-[9px] font-extrabold shrink-0">Key বানান →</span>
+            </a>
+            <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-teal-500/15 border border-teal-400/40 text-white hover:bg-teal-500/25">
+              <div><div class="font-extrabold text-teal-200">☁️ Google Cloud Project</div><div class="text-[9px] text-white/70">"No Cloud Projects" সমাধান</div></div>
+              <span class="px-2 py-0.5 rounded-lg bg-teal-300 text-[#03262C] text-[9px] font-extrabold shrink-0">খুলুন →</span>
+            </a>
+          </div>
+        </details>
+        <div id="aisPanelChat" class="space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap rounded-2xl bg-black/35 border border-white/10 p-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <select id="aisChatProvider" class="rounded-xl bg-black/60 border border-[#FECF43]/40 px-2.5 py-1.5 text-[11px] text-[#FECF43] font-bold">
+                <option value="gemini" selected>✨ Gemini 2.5 Flash (৫০-Key ফ্রি ভল্ট)</option>
+                <option value="openai">🤖 ChatGPT (OpenAI GPT-4o-mini)</option>
+                <option value="deepseek">🧠 DeepSeek Chat</option>
+                <option value="groq">⚡ Groq Llama 3.3 (ফ্রি ও ফাস্ট)</option>
+              </select>
+              <input id="aisExternalKey" type="password" placeholder="OpenAI / DeepSeek / Groq API Key (Gemini-র জন্য অটো ভল্ট)" class="hidden w-52 rounded-xl bg-black/50 border border-white/20 px-2.5 py-1.5 text-[10px] text-white font-mono" />
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" id="aisBtnToggleHistory" class="px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-[10px] font-bold text-white">🕘 হিস্ট্রি</button>
+              <button type="button" id="aisBtnNewChat" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/25 border border-emerald-400/40 text-[10px] font-bold text-emerald-200">+ নতুন চ্যাট</button>
+            </div>
+          </div>
+
+          <!-- Collapsible Chat History Drawer -->
+          <div id="aisHistoryDrawer" class="hidden rounded-2xl bg-black/45 border border-white/15 p-2.5 space-y-1.5 max-h-40 overflow-y-auto">
+            <div class="text-[10px] font-bold text-[#FECF43]">🕘 পুরনো চ্যাট হিস্ট্রি:</div>
+            <div id="aisHistoryList" class="space-y-1"></div>
+          </div>
+
+          <!-- Messages Feed -->
+          <div id="aisChatMessages" class="h-72 overflow-y-auto rounded-2xl bg-black/40 border border-white/10 p-3 space-y-2.5 text-xs">
+            <div class="text-center text-white/50 text-[11px] py-8">যেকোনো প্রশ্ন করুন, স্ক্রিপ্ট লিখুন বা "ছবি বানাও: ..." লিখুন!</div>
+          </div>
+
+          <!-- Chat Composer -->
+          <div class="flex items-end gap-1.5">
+            <button type="button" id="aisBtnChatMic" title="মুখে বলে লিখুন" class="w-10 h-10 rounded-xl bg-sky-500/25 border border-sky-400/50 text-sky-200 flex items-center justify-center text-base shrink-0">🎙️</button>
+            <textarea id="aisChatInput" rows="2" placeholder="মেসেজ লিখুন (অথবা 'ছবি বানাও: ...' লিখলে সাথে সাথে ছবি তৈরি হবে)..." class="flex-1 rounded-2xl bg-black/55 border border-white/20 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#FECF43]"></textarea>
+            <button type="button" id="aisBtnChatSend" class="h-10 px-4 rounded-xl gold-btn text-xs font-extrabold shrink-0">পাঠান ➤</button>
+          </div>
+        </div>
+
+        <!-- ========== TAB 2: BATCH IMAGE & THUMBNAIL STUDIO + AUTO-DOWNLOAD SWITCH ========== -->
+        <div id="aisPanelImage" class="hidden space-y-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div>
+              <div class="text-[10px] text-[#FECF43] font-bold mb-1">📐 ছবির সাইজ:</div>
+              <select id="aisImgAspect" class="w-full rounded-xl bg-black/55 border border-white/20 px-2.5 py-2 text-[11px] text-white font-bold">
+                <option value="16:9" selected>16:9 (YouTube থাম্বনেইল)</option>
+                <option value="9:16">9:16 (Reels / Shorts)</option>
+                <option value="1:1">1:1 (স্কয়ার পোস্ট)</option>
+                <option value="4:5">4:5 (Facebook / Insta)</option>
+              </select>
+            </div>
+            <div>
+              <div class="text-[10px] text-[#FECF43] font-bold mb-1">🎨 ইমেজ মডেল:</div>
+              <select id="aisImgEngine" class="w-full rounded-xl bg-black/55 border border-white/20 px-2.5 py-2 text-[11px] text-white font-bold">
+                <option value="gemini" selected>✨ Gemini Imagen (৫০-Key ভল্ট)</option>
+                <option value="openai">🤖 OpenAI GPT Image / DALL-E</option>
+              </select>
+            </div>
+            <div class="col-span-2 sm:col-span-1 flex items-end">
+              <label class="w-full flex items-center justify-between gap-2 rounded-xl bg-emerald-500/15 border border-emerald-400/45 px-3 py-2 cursor-pointer">
+                <span class="text-[10px] font-extrabold text-emerald-200">⬇️ অটো-ডাউনলোড (সিরিয়াল)</span>
+                <input type="checkbox" id="aisImgAutoDl" checked class="accent-[#FECF43] w-4 h-4" />
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-bold text-[#FECF43]">📋 ব্যাচ প্রম্পট (প্রতি লাইনে ১টি — একসাথে ১০–১২টি ছবি/থাম্বনেইল):</span>
+              <span id="aisImgCountBadge" class="text-[10px] text-emerald-300 font-mono">০টি প্রম্পট</span>
+            </div>
+            <textarea id="aisImgPrompts" rows="4" placeholder="লাইন ১: Dramatic Bangladeshi YouTube thumbnail, glowing golden light...&#10;লাইন ২: Cute 3D cartoon child studying at desk, warm morning sun...&#10;লাইন ৩: ..." class="w-full rounded-2xl bg-black/50 border border-white/20 p-2.5 text-xs text-white focus:outline-none focus:border-[#FECF43]"></textarea>
+          </div>
+
+          <button type="button" id="aisBtnRunImgBatch" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">🚀 সিরিয়াল অনুযায়ী সব ছবি তৈরি করুন</button>
+          <div id="aisImgStatus" class="text-[11px] text-emerald-300 min-h-[16px]"></div>
+          <div id="aisImgGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- ========== TAB 3: BATCH VIDEO AGENT (TEXT-TO-VIDEO + IMAGE-TO-VIDEO + AUTO-DOWNLOAD) ========== -->
+        <div id="aisPanelVideo" class="hidden space-y-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div>
+              <div class="text-[10px] text-[#FECF43] font-bold mb-1">🎬 মোড:</div>
+              <select id="aisVidMode" class="w-full rounded-xl bg-black/55 border border-white/20 px-2 py-2 text-[11px] text-white font-bold">
+                <option value="t2v" selected>Text → Video</option>
+                <option value="i2v">Image → Video</option>
+              </select>
+            </div>
+            <div>
+              <div class="text-[10px] text-[#FECF43] font-bold mb-1">📐 সাইজ:</div>
+              <select id="aisVidAspect" class="w-full rounded-xl bg-black/55 border border-white/20 px-2 py-2 text-[11px] text-white font-bold">
+                <option value="16:9" selected>16:9 (YouTube)</option>
+                <option value="9:16">9:16 (Reels/Shorts)</option>
+              </select>
+            </div>
+            <div>
+              <div class="text-[10px] text-[#FECF43] font-bold mb-1">⏱️ সময় (সেকেন্ড):</div>
+              <select id="aisVidDuration" class="w-full rounded-xl bg-black/55 border border-white/20 px-2 py-2 text-[11px] text-white font-bold">
+                <option value="5">৫ সেকেন্ড / সিন</option>
+                <option value="8" selected>৮ সেকেন্ড / সিন</option>
+              </select>
+            </div>
+            <div class="flex items-end">
+              <label class="w-full flex items-center justify-between gap-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/45 px-2.5 py-2 cursor-pointer">
+                <span class="text-[10px] font-extrabold text-emerald-200">⬇️ অটো-DL</span>
+                <input type="checkbox" id="aisVidAutoDl" checked class="accent-[#FECF43] w-4 h-4" />
+              </label>
+            </div>
+          </div>
+
+          <div id="aisVidRefWrap" class="hidden rounded-2xl bg-black/35 border border-amber-400/35 p-2.5 flex items-center justify-between gap-2 flex-wrap">
+            <span class="text-[10px] font-bold text-amber-200">🖼️ রেফারেন্স ছবি দিন (Image-to-Video):</span>
+            <input type="file" id="aisVidRefFile" accept="image/*" class="text-[10px] text-white" />
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-bold text-[#FECF43]">🤖 ভিডিও এজেন্ট কিউ (প্রতি লাইনে ১টি সিন প্রম্পট — সিরিয়াল অনুযায়ী ০১, ০২... তৈরি হবে):</span>
+              <span id="aisVidCountBadge" class="text-[10px] text-emerald-300 font-mono">০টি সিন</span>
+            </div>
+            <textarea id="aisVidPrompts" rows="4" placeholder="সিন ১: Cinematic drone shot of lush green Bangladeshi village at golden sunrise...&#10;সিন ২: Close-up of warm cup of tea steaming on wooden table...&#10;সিন ৩: ..." class="w-full rounded-2xl bg-black/50 border border-white/20 p-2.5 text-xs text-white focus:outline-none focus:border-[#FECF43]"></textarea>
+          </div>
+
+          <div class="text-[10px] text-amber-200/90 bg-amber-500/10 border border-amber-400/30 rounded-xl px-2.5 py-1.5">
+            💡 Google Veo API (আপনার ৫০-Key Gemini ভল্ট ব্যবহার করবে — যে Key-তে Google Cloud Billing / Veo চালু আছে সেটি অটো বেছে নেবে)।
+          </div>
+
+          <button type="button" id="aisBtnRunVidBatch" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">🎬 ভিডিও এজেন্ট চালু করুন (সিরিয়াল অটো-ডাউনলোড)</button>
+          <div id="aisVidStatus" class="text-[11px] text-emerald-300 min-h-[16px]"></div>
+          <div id="aisVidGallery" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function initBarakahV620AiStudioAndVoiceWriter() {
+    /* ==================== SHARED HELPERS (50-KEY VAULT + SERIAL DOWNLOAD) ==================== */
+    function _cleanKey(k) { return String(k || '').replace(/[^\x21-\x7E]/g, '').trim(); }
+    function _getVaultKeys() {
+      const out = [];
+      const seen = new Set();
+      try {
+        const arr = JSON.parse(localStorage.getItem('bm_gemini_api_keys_v600') || '[]');
+        if (Array.isArray(arr)) {
+          for (const k of arr) {
+            const c = _cleanKey(k);
+            if (c.length >= 20 && !seen.has(c)) { seen.add(c); out.push(c); }
+          }
+        }
+      } catch {}
+      const leg = _cleanKey(localStorage.getItem('bm_gemini_api_key') || '');
+      if (leg.length >= 20 && !seen.has(leg)) out.unshift(leg);
+      return out;
+    }
+
+    async function _callGeminiTextWithVault(promptText, inlineAudio = null) {
+      const keys = _getVaultKeys();
+      if (!keys.length) throw new Error('আগে ভয়েস স্টুডিওর "📋 ৫০ Key" ভল্টে কমপক্ষে ১টি Gemini API Key সেভ করুন।');
+      const parts = [{ text: promptText }];
+      if (inlineAudio && inlineAudio.data) {
+        parts.push({ inline_data: { mime_type: inlineAudio.mime || 'audio/mp3', data: inlineAudio.data } });
+      }
+      let lastErr = 'Gemini API কল ব্যর্থ হয়েছে।';
+      for (let i = 0; i < keys.length; i++) {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(keys[i])}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ role: 'user', parts }] })
+        });
+        if (res.status === 429) { lastErr = 'ডেইলি কোটা শেষ'; continue; }
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) { lastErr = data?.error?.message || `HTTP ${res.status}`; continue; }
+        const txt = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+        if (txt) return txt;
+      }
+      throw new Error(lastErr);
+    }
+
+    function _triggerSerialDownload(blobOrUrl, filename) {
+      const a = document.createElement('a');
+      a.href = typeof blobOrUrl === 'string' ? blobOrUrl : URL.createObjectURL(blobOrUrl);
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => {
+        a.remove();
+        if (typeof blobOrUrl !== 'string') { try { URL.revokeObjectURL(a.href); } catch {} }
+      }, 1500);
+    }
+
+    function _pad2(n) { return String(n).padStart(2, '0'); }
+
+    /* ==================== 1. SMART VOICE WRITER + PERSISTENT FLOATING MIC ==================== */
+    const vwModal = document.getElementById('bmVoiceWriterModal');
+    const floatWrap = document.getElementById('bmFloatMicWrap');
+    const floatStatus = document.getElementById('bmFloatMicStatus');
+    const floatRecBtn = document.getElementById('bmFloatMicToggleRec');
+    const chkFloatMic = document.getElementById('vwChkFloatMic');
+    const mainMicBtn = document.getElementById('vwBtnMainMic');
+    const micStateTxt = document.getElementById('vwMicStateText');
+    const outBox = document.getElementById('vwOutputText');
+    const rawBox = document.getElementById('vwRawTranscript');
+    const langSel = document.getElementById('vwInputLang');
+
+    let vwMode = 'refine';
+    let vwRecording = false;
+    let vwRecog = null;
+    let vwFinalRaw = '';
+
+    window.BM_openVoiceWriter = function() {
+      vwModal?.classList.remove('hidden');
+    };
+    document.getElementById('vwBtnClose')?.addEventListener('click', () => vwModal?.classList.add('hidden'));
+    document.getElementById('bmFloatMicOpenFull')?.addEventListener('click', () => window.BM_openVoiceWriter());
+
+    // Restore floating mic toggle preference
+    if (localStorage.getItem('bm_float_mic_on') === '1') {
+      if (chkFloatMic) chkFloatMic.checked = true;
+      floatWrap?.classList.remove('hidden');
+    }
+    chkFloatMic?.addEventListener('change', () => {
+      const on = !!chkFloatMic.checked;
+      localStorage.setItem('bm_float_mic_on', on ? '1' : '0');
+      floatWrap?.classList.toggle('hidden', !on);
+      if (typeof showToast === 'function') showToast(on ? '🎈 ভাসমান মাইক চালু হয়েছে!' : 'ভাসমান মাইক বন্ধ করা হয়েছে');
+    });
+
+    document.querySelectorAll('.vw-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        vwMode = btn.dataset.vwMode || 'refine';
+        document.querySelectorAll('.vw-mode-btn').forEach(b => {
+          b.className = b === btn ? 'vw-mode-btn py-1.5 rounded-lg bg-[#FECF43] text-[#03262C]' : 'vw-mode-btn py-1.5 rounded-lg text-white/80';
+        });
+      });
+    });
+
+    async function runAiRefineText(rawInput) {
+      const text = String(rawInput || '').trim();
+      if (!text) return;
+      const modePrompts = {
+        refine: 'নিচের মুখে বলা অগোছালো বাংলা কথাটির বানান ভুল ঠিক করো এবং সঠিক দাঁড়ি (।), কমা (,), প্রশ্নবোধক (?) বসিয়ে একদম পরিষ্কার ও প্রাকৃতিক বাংলায় লিখে দাও। কোনো ভূমিকা বা ব্যাখ্যা দেবে না, শুধু পরিষ্কার লেখাটি দাও:\n\n',
+        formal: 'নিচের কথাটিকে মার্জিত, প্রফেশনাল ও অফিসিয়াল বাংলায় (সঠিক দাঁড়ি-কমা সহ) গুছিয়ে লিখে দাও। শুধু চূড়ান্ত লেখাটি দেবে:\n\n',
+        en: 'Translate and polish the following spoken text into natural, clear, well-punctuated English. Output ONLY the final English text:\n\n',
+        ar: 'Translate and polish the following spoken text into natural, clear, well-punctuated Arabic. Output ONLY the final Arabic text:\n\n'
+      };
+      if (micStateTxt) micStateTxt.textContent = '✨ AI বানান ও দাঁড়ি-কমা ঠিক করছে...';
+      if (floatStatus) { floatStatus.textContent = '✨ AI গুছিয়ে লিখছে...'; floatStatus.classList.remove('hidden'); }
+      try {
+        const refined = await _callGeminiTextWithVault((modePrompts[vwMode] || modePrompts.refine) + text);
+        if (outBox) outBox.value = refined;
+        if (micStateTxt) micStateTxt.textContent = '✅ AI রিফাইন সম্পন্ন! কপি বা শেয়ার করতে পারেন।';
+        if (floatStatus) {
+          floatStatus.textContent = '✅ রেডি: ' + refined.slice(0, 70) + (refined.length > 70 ? '...' : '');
+          try { await navigator.clipboard.writeText(refined); floatStatus.textContent = '✅ অটো-কপি হয়েছে! এখন যেকোনো জায়গায় Paste করুন।'; } catch {}
+          setTimeout(() => floatStatus?.classList.add('hidden'), 5000);
+        }
+      } catch (err) {
+        if (micStateTxt) micStateTxt.textContent = '⚠️ AI রিফাইন হয়নি (কাঁচা লেখা রাখা হয়েছে): ' + (err.message || '');
+        if (floatStatus) { floatStatus.textContent = '⚠️ ' + (err.message || 'API Key দিন'); setTimeout(() => floatStatus?.classList.add('hidden'), 4000); }
+      }
+    }
+
+    function stopVoiceWriterRec() {
+      vwRecording = false;
+      try { vwRecog && vwRecog.stop(); } catch {}
+      if (mainMicBtn) { mainMicBtn.textContent = '🎙️'; mainMicBtn.classList.remove('animate-pulse', 'ring-4', 'ring-red-400'); }
+      if (floatRecBtn) { floatRecBtn.textContent = '🎙️'; floatRecBtn.classList.remove('animate-pulse', 'bg-red-500'); }
+      const captured = (vwFinalRaw || outBox?.value || '').trim();
+      if (captured) runAiRefineText(captured);
+      else if (micStateTxt) micStateTxt.textContent = 'ট্যাপ করে কথা বলুন (টানা ৫–১০ মিনিট বলা যাবে)';
+    }
+
+    function startVoiceWriterRec() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (micStateTxt) micStateTxt.textContent = '❌ এই ব্রাউজারে লাইভ মাইক সাপোর্ট নেই (Chrome ব্যবহার করুন অথবা নিচে অডিও ফাইল আপলোড করুন)।';
+        return;
+      }
+      vwFinalRaw = (outBox?.value || '').trim();
+      if (vwFinalRaw) vwFinalRaw += ' ';
+      vwRecording = true;
+      if (mainMicBtn) { mainMicBtn.textContent = '⏹️'; mainMicBtn.classList.add('animate-pulse', 'ring-4', 'ring-red-400'); }
+      if (floatRecBtn) { floatRecBtn.textContent = '⏹️'; floatRecBtn.classList.add('animate-pulse'); }
+      if (micStateTxt) micStateTxt.textContent = '🔴 শুনছি... কথা বলুন (শেষ হলে আবার ট্যাপ করুন)';
+      if (floatStatus) { floatStatus.textContent = '🔴 শুনছি... কথা বলুন'; floatStatus.classList.remove('hidden'); }
+
+      const launch = () => {
+        if (!vwRecording) return;
+        const r = new SR();
+        r.lang = langSel?.value || 'bn-BD';
+        r.continuous = true;
+        r.interimResults = true;
+        r.onresult = (ev) => {
+          let interim = '';
+          for (let i = ev.resultIndex; i < ev.results.length; i++) {
+            const tr = ev.results[i][0].transcript;
+            if (ev.results[i].isFinal) vwFinalRaw += tr + ' ';
+            else interim += tr;
+          }
+          const full = (vwFinalRaw + interim).trim();
+          if (outBox) outBox.value = full;
+          if (rawBox) rawBox.textContent = full;
+          if (floatStatus && vwRecording) floatStatus.textContent = '🎙️ ' + full.slice(-80);
+        };
+        r.onerror = (e) => {
+          if (e.error === 'not-allowed') {
+            vwRecording = false;
+            if (micStateTxt) micStateTxt.textContent = '❌ মাইক্রোফোন পারমিশন Allow করুন।';
+          }
+        };
+        r.onend = () => { if (vwRecording) { try { launch(); } catch {} } };
+        vwRecog = r;
+        r.start();
+      };
+      launch();
+    }
+
+    mainMicBtn?.addEventListener('click', () => vwRecording ? stopVoiceWriterRec() : startVoiceWriterRec());
+    floatRecBtn?.addEventListener('click', () => vwRecording ? stopVoiceWriterRec() : startVoiceWriterRec());
+    document.getElementById('vwBtnRefineNow')?.addEventListener('click', () => runAiRefineText(outBox?.value || vwFinalRaw));
+    document.getElementById('vwBtnClear')?.addEventListener('click', () => {
+      vwFinalRaw = '';
+      if (outBox) outBox.value = '';
+      if (rawBox) rawBox.textContent = '';
+    });
+    document.getElementById('vwBtnCopy')?.addEventListener('click', async () => {
+      const t = (outBox?.value || '').trim();
+      if (!t) return;
+      try { await navigator.clipboard.writeText(t); if (typeof showToast === 'function') showToast('✅ লেখা কপি হয়েছে!'); } catch {}
+    });
+    document.getElementById('vwBtnWhatsApp')?.addEventListener('click', () => {
+      const t = (outBox?.value || '').trim();
+      if (!t) return;
+      const sel = document.getElementById('vwTargetContact');
+      const phone = (sel?.value || '').replace(/[^0-9]/g, '');
+      const name = sel && sel.selectedIndex > 0 ? sel.options[sel.selectedIndex].textContent : 'WhatsApp';
+      if (phone) {
+        if (window.BM_logWaHistory) window.BM_logWaHistory(name, phone, t, 'ভয়েস মেসেজ');
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
+      } else {
+        if (window.BM_logWaHistory) window.BM_logWaHistory('যেকোনো চ্যাট', '', t, 'ভয়েস মেসেজ');
+        window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
+      }
+    });
+    document.getElementById('vwBtnSendToVoice')?.addEventListener('click', () => {
+      const t = (outBox?.value || '').trim();
+      if (!t) return;
+      const vsBox = document.getElementById('vsFreeScript');
+      if (vsBox) { vsBox.value = t; vsBox.dispatchEvent(new Event('input')); }
+      vwModal?.classList.add('hidden');
+      if (typeof showToast === 'function') showToast('✅ ভয়েস স্টুডিও স্ক্রিপ্টে পাঠানো হয়েছে!');
+    });
+    document.getElementById('vwBtnPopout')?.addEventListener('click', () => {
+      window.open(location.href.split('#')[0] + '#voicewriter', 'BarakahVoiceWriterMini', 'width=420,height=640,resizable=yes,scrollbars=yes');
+    });
+    if (location.hash === '#voicewriter') setTimeout(() => window.BM_openVoiceWriter(), 350);
+
+    // Audio File Upload -> Transcribe & Refine via Gemini
+    document.getElementById('vwAudioFile')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (micStateTxt) micStateTxt.textContent = '⏳ অডিও ফাইল শুনে পরিষ্কার লেখা তৈরি হচ্ছে...';
+      try {
+        const b64 = await new Promise((resolve, reject) => {
+          const fr = new FileReader();
+          fr.onload = () => resolve(String(fr.result || '').split(',')[1] || '');
+          fr.onerror = reject;
+          fr.readAsDataURL(file);
+        });
+        const prompt = vwMode === 'en'
+          ? 'Transcribe this audio and output clean, well-punctuated English text only.'
+          : 'এই অডিওটি মনোযোগ দিয়ে শুনে বানান ভুল ঠিক করে সঠিক দাঁড়ি (।), কমা (,), প্রশ্নবোধক (?) সহ পরিষ্কার বাংলায় লিখে দাও। শুধু লেখাটি দেবে।';
+        const txt = await _callGeminiTextWithVault(prompt, { mime: file.type || 'audio/mp3', data: b64 });
+        if (outBox) outBox.value = txt;
+        if (rawBox) rawBox.textContent = txt;
+        if (micStateTxt) micStateTxt.textContent = '✅ অডিও থেকে নিখুঁত লেখা তৈরি হয়ে গেছে!';
+      } catch (err) {
+        if (micStateTxt) micStateTxt.textContent = '❌ অডিও পড়া যায়নি: ' + (err.message || '');
+      }
+      e.target.value = '';
+    });
+
+    /* ==================== 2. BARAKAH AI STUDIO (CHAT + BATCH IMAGE + BATCH VIDEO AGENT) ==================== */
+    const aisModal = document.getElementById('bmAiStudioModal');
+    window.BM_openAiStudio = function() {
+      aisModal?.classList.remove('hidden');
+      renderChatHistoryList();
+    };
+    document.getElementById('aisBtnClose')?.addEventListener('click', () => aisModal?.classList.add('hidden'));
+
+    document.querySelectorAll('.ais-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.aisTab;
+        document.querySelectorAll('.ais-tab-btn').forEach(b => {
+          b.className = b === btn ? 'ais-tab-btn py-2 rounded-xl gold-btn' : 'ais-tab-btn py-2 rounded-xl bg-black/40 text-white/80';
+        });
+        document.getElementById('aisPanelChat')?.classList.toggle('hidden', tab !== 'chat');
+        document.getElementById('aisPanelImage')?.classList.toggle('hidden', tab !== 'image');
+        document.getElementById('aisPanelVideo')?.classList.toggle('hidden', tab !== 'video');
+      });
+    });
+
+    // --- TAB 1: MULTI-AI CHAT WITH HISTORY ---
+    const CHAT_HIST_KEY = 'bm_ai_studio_chats_v620';
+    let allChats = [];
+    try { allChats = JSON.parse(localStorage.getItem(CHAT_HIST_KEY) || '[]'); } catch { allChats = []; }
+    if (!Array.isArray(allChats)) allChats = [];
+    let activeChatId = allChats[0]?.id || null;
+
+    const provSel = document.getElementById('aisChatProvider');
+    const extKeyInp = document.getElementById('aisExternalKey');
+    provSel?.addEventListener('change', () => {
+      const p = provSel.value;
+      if (extKeyInp) {
+        extKeyInp.classList.toggle('hidden', p === 'gemini');
+        extKeyInp.value = localStorage.getItem(`bm_ext_key_${p}`) || '';
+      }
+    });
+    extKeyInp?.addEventListener('change', () => {
+      const p = provSel?.value || 'openai';
+      localStorage.setItem(`bm_ext_key_${p}`, _cleanKey(extKeyInp.value));
+    });
+
+    function saveChats() {
+      try { localStorage.setItem(CHAT_HIST_KEY, JSON.stringify(allChats.slice(0, 25))); } catch {}
+      renderChatHistoryList();
+    }
+    function getActiveChat() {
+      let c = allChats.find(x => x.id === activeChatId);
+      if (!c) {
+        c = { id: 'c_' + Date.now(), title: 'নতুন চ্যাট', msgs: [] };
+        allChats.unshift(c);
+        activeChatId = c.id;
+      }
+      return c;
+    }
+    function renderChatMessages() {
+      const box = document.getElementById('aisChatMessages');
+      if (!box) return;
+      const c = getActiveChat();
+      if (!c.msgs.length) {
+        box.innerHTML = '<div class="text-center text-white/50 text-[11px] py-8">যেকোনো প্রশ্ন করুন, স্ক্রিপ্ট লিখুন বা "ছবি বানাও: ..." লিখুন!</div>';
+        return;
+      }
+      box.innerHTML = c.msgs.map(m => {
+        const isUser = m.role === 'user';
+        const imgHtml = m.imageUrl ? `<img src="${m.imageUrl}" class="mt-2 rounded-xl max-h-56 border border-white/20" />` : '';
+        return `<div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[85%] rounded-2xl px-3 py-2 whitespace-pre-wrap leading-relaxed ${isUser ? 'bg-[#FECF43] text-[#03262C] font-semibold' : 'bg-white/10 text-white border border-white/10'}">${String(m.text || '').replace(/</g, '&lt;')}${imgHtml}</div>
+        </div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+    function renderChatHistoryList() {
+      const list = document.getElementById('aisHistoryList');
+      if (!list) return;
+      if (!allChats.length) { list.innerHTML = '<div class="text-[10px] text-white/50">কোনো হিস্ট্রি নেই।</div>'; return; }
+      list.innerHTML = allChats.map(c => `
+        <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg ${c.id === activeChatId ? 'bg-[#FECF43]/20 border border-[#FECF43]/50' : 'bg-black/40'} text-[10px]">
+          <button type="button" data-open-chat="${c.id}" class="flex-1 text-left truncate text-white font-semibold">💬 ${String(c.title || 'চ্যাট').replace(/</g, '&lt;')}</button>
+          <button type="button" data-del-chat="${c.id}" class="text-red-300 px-1">✕</button>
+        </div>
+      `).join('');
+    }
+    document.getElementById('aisHistoryList')?.addEventListener('click', (e) => {
+      const ob = e.target.closest('[data-open-chat]');
+      if (ob) { activeChatId = ob.dataset.openChat; renderChatMessages(); renderChatHistoryList(); return; }
+      const db = e.target.closest('[data-del-chat]');
+      if (db) {
+        allChats = allChats.filter(x => x.id !== db.dataset.delChat);
+        if (activeChatId === db.dataset.delChat) activeChatId = allChats[0]?.id || null;
+        saveChats(); renderChatMessages();
+      }
+    });
+    document.getElementById('aisBtnToggleHistory')?.addEventListener('click', () => {
+      document.getElementById('aisHistoryDrawer')?.classList.toggle('hidden');
+      renderChatHistoryList();
+    });
+    document.getElementById('aisBtnNewChat')?.addEventListener('click', () => {
+      const c = { id: 'c_' + Date.now(), title: 'নতুন চ্যাট', msgs: [] };
+      allChats.unshift(c); activeChatId = c.id; saveChats(); renderChatMessages();
+    });
+
+    // Chat Mic shortcut
+    document.getElementById('aisBtnChatMic')?.addEventListener('click', () => {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) return;
+      const r = new SR(); r.lang = 'bn-BD'; r.interimResults = false;
+      const btn = document.getElementById('aisBtnChatMic');
+      if (btn) btn.textContent = '🔴';
+      r.onresult = (ev) => {
+        const inp = document.getElementById('aisChatInput');
+        if (inp) inp.value = (inp.value ? inp.value + ' ' : '') + ev.results[0][0].transcript;
+      };
+      r.onend = () => { if (btn) btn.textContent = '🎙️'; };
+      r.start();
+    });
+
+    async function generateOneImage(prompt, aspect, engine) {
+      if (engine === 'openai') {
+        const key = _cleanKey(localStorage.getItem('bm_ext_key_openai') || extKeyInp?.value || '');
+        if (!key) throw new Error('OpenAI API Key দিন (চ্যাট ট্যাবে ChatGPT সিলেক্ট করে Key বসাতে পারবেন)।');
+        const sizeMap = { '16:9': '1792x1024', '9:16': '1024x1792', '1:1': '1024x1024', '4:5': '1024x1024' };
+        const res = await fetch('https://api.openai.com/v1/images/generations', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+          body: JSON.stringify({ model: 'dall-e-3', prompt, size: sizeMap[aspect] || '1024x1024', response_format: 'b64_json' })
+        });
+        const d = await res.json();
+        if (!res.ok) throw new Error(d?.error?.message || 'OpenAI Image ব্যর্থ');
+        return 'data:image/png;base64,' + d.data[0].b64_json;
+      }
+      // Gemini Imagen 3 / Flash Image with 50-Key Vault Rotation
+      const keys = _getVaultKeys();
+      if (!keys.length) throw new Error('আগে ভয়েস স্টুডিওর "📋 ৫০ Key" ভল্টে কমপক্ষে ১টি Gemini API Key দিন।');
+      let lastErr = 'ছবি তৈরি হয়নি।';
+      for (let i = 0; i < keys.length; i++) {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(keys[i])}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ instances: [{ prompt }], parameters: { sampleCount: 1, aspectRatio: aspect === '4:5' ? '3:4' : aspect } })
+        });
+        if (res.status === 429) { lastErr = 'কোটা শেষ'; continue; }
+        const data = await res.json().catch(() => ({}));
+        const b64 = data?.predictions?.[0]?.bytesBase64Encoded;
+        if (res.ok && b64) return 'data:image/png;base64,' + b64;
+        // Fallback to Gemini 2.0 Flash Image Generation on free keys
+        const res2 = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-exp-image-generation:generateContent?key=${encodeURIComponent(keys[i])}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts: [{ text: `Generate a high quality ${aspect} image: ${prompt}` }] }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } })
+        });
+        const d2 = await res2.json().catch(() => ({}));
+        const imgPart = d2?.candidates?.[0]?.content?.parts?.find(p => p.inlineData?.data);
+        if (res2.ok && imgPart) return `data:${imgPart.inlineData.mimeType || 'image/png'};base64,${imgPart.inlineData.data}`;
+        lastErr = data?.error?.message || d2?.error?.message || `HTTP ${res.status}`;
+      }
+      throw new Error(lastErr);
+    }
+
+    document.getElementById('aisBtnChatSend')?.addEventListener('click', async () => {
+      const inp = document.getElementById('aisChatInput');
+      const text = (inp?.value || '').trim();
+      if (!text) return;
+      const chat = getActiveChat();
+      if (!chat.msgs.length) chat.title = text.slice(0, 32);
+      chat.msgs.push({ role: 'user', text });
+      inp.value = '';
+      renderChatMessages();
+
+      const btn = document.getElementById('aisBtnChatSend');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳...'; }
+      try {
+        if (/^(ছবি বানাও|image:|draw:|থাম্বনেইল)/i.test(text)) {
+          const imgUrl = await generateOneImage(text.replace(/^(ছবি বানাও|image:|draw:)\s*:?/i, '').trim() || text, '16:9', 'gemini');
+          chat.msgs.push({ role: 'assistant', text: '✨ আপনার ছবি তৈরি হয়ে গেছে!', imageUrl: imgUrl });
+        } else {
+          const prov = provSel?.value || 'gemini';
+          let reply = '';
+          if (prov === 'gemini') {
+            const ctxPrompt = chat.msgs.slice(-8).map(m => `${m.role === 'user' ? 'User' : 'Assistant'}: ${m.text}`).join('\n');
+            reply = await _callGeminiTextWithVault(ctxPrompt);
+          } else {
+            const key = _cleanKey(extKeyInp?.value || localStorage.getItem(`bm_ext_key_${prov}`) || '');
+            if (!key) throw new Error(`উপরে আপনার ${prov.toUpperCase()} API Key দিন।`);
+            const epMap = {
+              openai: ['https://api.openai.com/v1/chat/completions', 'gpt-4o-mini'],
+              deepseek: ['https://api.deepseek.com/chat/completions', 'deepseek-chat'],
+              groq: ['https://api.groq.com/openai/v1/chat/completions', 'llama-3.3-70b-versatile']
+            };
+            const [url, model] = epMap[prov];
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+              body: JSON.stringify({ model, messages: chat.msgs.slice(-10).map(m => ({ role: m.role, content: m.text })) })
+            });
+            const d = await res.json();
+            if (!res.ok) throw new Error(d?.error?.message || `HTTP ${res.status}`);
+            reply = d?.choices?.[0]?.message?.content || 'কোনো উত্তর আসেনি।';
+          }
+          chat.msgs.push({ role: 'assistant', text: reply });
+        }
+      } catch (err) {
+        chat.msgs.push({ role: 'assistant', text: '❌ ত্রুটি: ' + (err.message || 'আবার চেষ্টা করুন') });
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'পাঠান ➤'; }
+        saveChats();
+        renderChatMessages();
+      }
+    });
+
+    // --- TAB 2: BATCH IMAGE & THUMBNAIL STUDIO WITH SERIAL AUTO-DOWNLOAD ---
+    const imgPromptsEl = document.getElementById('aisImgPrompts');
+    imgPromptsEl?.addEventListener('input', () => {
+      const cnt = imgPromptsEl.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).length;
+      const b = document.getElementById('aisImgCountBadge');
+      if (b) b.textContent = `${cnt}টি প্রম্পট`;
+    });
+
+    document.getElementById('aisBtnRunImgBatch')?.addEventListener('click', async () => {
+      const lines = (imgPromptsEl?.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const status = document.getElementById('aisImgStatus');
+      const gallery = document.getElementById('aisImgGallery');
+      const btn = document.getElementById('aisBtnRunImgBatch');
+      if (!lines.length) { if (status) status.textContent = '⚠️ অন্তত ১টি প্রম্পট লিখুন।'; return; }
+
+      const aspect = document.getElementById('aisImgAspect')?.value || '16:9';
+      const engine = document.getElementById('aisImgEngine')?.value || 'gemini';
+      const autoDl = !!document.getElementById('aisImgAutoDl')?.checked;
+
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ ব্যাচ এজেন্ট চলছে...'; }
+      let okCount = 0;
+      for (let i = 0; i < lines.length; i++) {
+        const serial = _pad2(i + 1);
+        if (status) status.textContent = `🎨 ছবি ${serial}/${_pad2(lines.length)} তৈরি হচ্ছে...`;
+        try {
+          const dataUrl = await generateOneImage(lines[i], aspect, engine);
+          okCount++;
+          const fname = `${serial}_barakah_image.png`;
+          if (autoDl) _triggerSerialDownload(dataUrl, fname);
+          if (gallery) {
+            const card = document.createElement('div');
+            card.className = 'rounded-xl bg-black/45 border border-white/15 p-1.5 space-y-1';
+            card.innerHTML = `<img src="${dataUrl}" class="w-full rounded-lg object-cover aspect-video" />
+              <div class="flex items-center justify-between text-[9px] text-emerald-200 px-0.5">
+                <span class="font-bold">#${serial} ${autoDl ? '✅ অটো-DL' : 'রেডি'}</span>
+                <a href="${dataUrl}" download="${fname}" class="px-1.5 py-0.5 rounded bg-[#FECF43] text-[#03262C] font-extrabold">⬇</a>
+              </div>`;
+            gallery.prepend(card);
+          }
+        } catch (err) {
+          if (status) status.textContent = `⚠️ ছবি #${serial} ব্যর্থ: ${err.message}`;
+        }
+        if (i < lines.length - 1) await new Promise(r => setTimeout(r, 900));
+      }
+      if (status) status.textContent = `✅ সম্পন্ন! মোট ${okCount}/${lines.length}টি ছবি তৈরি হয়েছে${autoDl ? ' (সিরিয়াল অনুযায়ী অটো-ডাউনলোড হয়েছে!)' : ''}।`;
+      if (btn) { btn.disabled = false; btn.textContent = '🚀 সিরিয়াল অনুযায়ী সব ছবি তৈরি করুন'; }
+    });
+
+    // --- TAB 3: BATCH VIDEO AGENT (TEXT-TO-VIDEO + IMAGE-TO-VIDEO + SERIAL AUTO-DOWNLOAD) ---
+    const vidModeSel = document.getElementById('aisVidMode');
+    const vidPromptsEl = document.getElementById('aisVidPrompts');
+    vidModeSel?.addEventListener('change', () => {
+      document.getElementById('aisVidRefWrap')?.classList.toggle('hidden', vidModeSel.value !== 'i2v');
+    });
+    vidPromptsEl?.addEventListener('input', () => {
+      const cnt = vidPromptsEl.value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).length;
+      const b = document.getElementById('aisVidCountBadge');
+      if (b) b.textContent = `${cnt}টি সিন`;
+    });
+
+    async function generateOneVeoClip(prompt, aspect, durationSec, refImgObj, onStatus) {
+      const keys = _getVaultKeys();
+      if (!keys.length) throw new Error('আগে ভয়েস স্টুডিওর "📋 ৫০ Key" ভল্টে Gemini API Key দিন।');
+      let lastErr = 'Veo ভিডিও তৈরি হয়নি।';
+      for (let k = 0; k < keys.length; k++) {
+        const key = keys[k];
+        const instance = { prompt };
+        if (refImgObj && refImgObj.data) {
+          instance.image = { bytesBase64Encoded: refImgObj.data, mimeType: refImgObj.mime || 'image/jpeg' };
+        }
+        const startRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/veo-2.0-generate-001:predictLongRunning?key=${encodeURIComponent(key)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ instances: [instance], parameters: { aspectRatio: aspect, durationSeconds: Number(durationSec) || 8, personGeneration: 'allow_adult' } })
+        });
+        if (startRes.status === 429) { lastErr = 'কোটা শেষ'; continue; }
+        const op = await startRes.json().catch(() => ({}));
+        if (!startRes.ok || !op.name) { lastErr = op?.error?.message || `HTTP ${startRes.status}`; continue; }
+
+        // Poll operation until done
+        for (let poll = 0; poll < 45; poll++) {
+          if (onStatus) onStatus(`⏳ Key #${k + 1} দিয়ে ভিডিও রেন্ডার হচ্ছে (${poll * 4}s)...`);
+          await new Promise(r => setTimeout(r, 4000));
+          const pRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/${op.name}?key=${encodeURIComponent(key)}`);
+          const pData = await pRes.json().catch(() => ({}));
+          if (pData.done) {
+            const vidUri = pData?.response?.generateVideoResponse?.generatedSamples?.[0]?.video?.uri;
+            if (vidUri) {
+              const dlUrl = vidUri.includes('?') ? `${vidUri}&key=${encodeURIComponent(key)}` : `${vidUri}?key=${encodeURIComponent(key)}`;
+              const vResp = await fetch(dlUrl);
+              if (vResp.ok) return await vResp.blob();
+            }
+            throw new Error(pData?.error?.message || 'ভিডিও ফাইল পাওয়া যায়নি।');
+          }
+        }
+        throw new Error('ভিডিও তৈরি হতে বেশি সময় লাগছে — আবার চেষ্টা করুন।');
+      }
+      throw new Error(lastErr);
+    }
+
+    document.getElementById('aisBtnRunVidBatch')?.addEventListener('click', async () => {
+      const lines = (vidPromptsEl?.value || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const status = document.getElementById('aisVidStatus');
+      const gallery = document.getElementById('aisVidGallery');
+      const btn = document.getElementById('aisBtnRunVidBatch');
+      if (!lines.length) { if (status) status.textContent = '⚠️ অন্তত ১টি ভিডিও প্রম্পট লিখুন।'; return; }
+
+      const mode = vidModeSel?.value || 't2v';
+      const aspect = document.getElementById('aisVidAspect')?.value || '16:9';
+      const dur = document.getElementById('aisVidDuration')?.value || '8';
+      const autoDl = !!document.getElementById('aisVidAutoDl')?.checked;
+
+      let refImgObj = null;
+      if (mode === 'i2v') {
+        const f = document.getElementById('aisVidRefFile')?.files?.[0];
+        if (f) {
+          const b64 = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result || '').split(',')[1] || ''); fr.onerror = rej; fr.readAsDataURL(f); });
+          refImgObj = { mime: f.type || 'image/jpeg', data: b64 };
+        }
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ ভিডিও এজেন্ট কাজ করছে...'; }
+      let okCount = 0;
+      for (let i = 0; i < lines.length; i++) {
+        const serial = _pad2(i + 1);
+        if (status) status.textContent = `🎬 সিন ${serial}/${_pad2(lines.length)} শুরু হয়েছে...`;
+        try {
+          const blob = await generateOneVeoClip(lines[i], aspect, dur, refImgObj, (m) => { if (status) status.textContent = `🎬 সিন ${serial}/${_pad2(lines.length)}: ${m}`; });
+          okCount++;
+          const fname = `${serial}_barakah_video.mp4`;
+          const url = URL.createObjectURL(blob);
+          if (autoDl) _triggerSerialDownload(blob, fname);
+          if (gallery) {
+            const card = document.createElement('div');
+            card.className = 'rounded-xl bg-black/45 border border-white/15 p-2 space-y-1.5';
+            card.innerHTML = `<video src="${url}" controls class="w-full rounded-lg max-h-48 bg-black"></video>
+              <div class="flex items-center justify-between text-[10px] text-emerald-200">
+                <span class="font-bold">সিন #${serial} ${autoDl ? '✅ অটো-DL' : 'রেডি'}</span>
+                <a href="${url}" download="${fname}" class="px-2 py-0.5 rounded bg-[#FECF43] text-[#03262C] font-extrabold">⬇ ডাউনলোড</a>
+              </div>`;
+            gallery.prepend(card);
+          }
+        } catch (err) {
+          if (status) status.textContent = `⚠️ সিন #${serial} ব্যর্থ: ${err.message}`;
+        }
+      }
+      if (status) status.textContent = `✅ সম্পন্ন! ${okCount}/${lines.length}টি ভিডিও তৈরি হয়েছে${autoDl ? ' (সিরিয়াল অনুযায়ী অটো-ডাউনলোড হয়েছে!)' : ''}।`;
+      if (btn) { btn.disabled = false; btn.textContent = '🎬 ভিডিও এজেন্ট চালু করুন (সিরিয়াল অটো-ডাউনলোড)'; }
+    });
+  })();
+  </script>
+
+
+  <!-- ==================== WHATSAPP CLASS & CONTACT DIAL HUB MODAL (v6.4.0) ==================== -->
+  <div id="bmWaClassHubModal" class="hidden fixed inset-0 z-[94] bg-[#021A1F]/95 backdrop-blur-md overflow-y-auto p-3">
+    <div class="max-w-[580px] mx-auto rounded-3xl bg-[#042D34] border-2 border-emerald-400/60 shadow-2xl overflow-hidden flex flex-col">
+      <!-- Header -->
+      <div class="px-4 py-3 bg-[#021E23] border-b border-emerald-400/30 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-sm font-extrabold text-emerald-300 flex items-center gap-1.5">💬 WhatsApp ক্লাস ও কন্টাক্ট হাব <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-400/20 text-emerald-200">v6.3</span></div>
+          <div class="text-[10px] text-white/65">অনলাইন ক্লাস লিংক সবার ইনবক্সে + কন্টাক্ট ডায়াল ও হিস্ট্রি • <span class="text-[#FECF43]/90 font-semibold">Developer: Robin Hossain</span></div>
+        </div>
+        <button type="button" id="waHubCloseBtn" class="px-2.5 py-1.5 rounded-xl bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-extrabold">✕ বন্ধ</button>
+      </div>
+
+      <!-- 3-Tab Switcher -->
+      <div class="grid grid-cols-3 gap-1.5 p-2.5 bg-[#032329] border-b border-white/10">
+        <button type="button" id="waTabBroadcast" class="py-2 px-1.5 rounded-xl bg-emerald-500 text-[#03262C] text-[10px] font-extrabold">📢 ক্লাস লিংক পাঠান</button>
+        <button type="button" id="waTabContacts" class="py-2 px-1.5 rounded-xl bg-white/10 text-emerald-100 text-[10px] font-bold">👥 কন্টাক্ট ডায়াল</button>
+        <button type="button" id="waTabHistory" class="py-2 px-1.5 rounded-xl bg-white/10 text-amber-100 text-[10px] font-bold">🕘 মেসেজ হিস্ট্রি</button>
+      </div>
+
+      <div class="p-3.5 space-y-3">
+        <!-- TAB 1: CLASS LINK BROADCAST TO EVERY STUDENT INBOX -->
+        <div id="waPaneBroadcast" class="space-y-3">
+          <div class="p-2.5 rounded-2xl bg-black/35 border border-emerald-400/30 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] font-bold text-emerald-200 block mb-1">🎯 কোন ব্যাচ / গ্রুপকে পাঠাবে?</label>
+                <select id="waBcGroupFilter" class="w-full rounded-xl bg-black/55 border border-white/15 px-2.5 py-1.5 text-[11px] text-white">
+                  <option value="ALL">সব কন্টাক্ট / স্টুডেন্ট</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] font-bold text-[#FECF43] block mb-1">🔗 অনলাইন ক্লাস লিংক (Meet/Zoom):</label>
+                <input id="waBcMeetLink" type="url" placeholder="https://meet.google.com/xxx-xxxx-xxx" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/40 px-2.5 py-1.5 text-[11px] text-white font-mono focus:outline-none focus:border-[#FECF43]" />
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[10px] font-bold text-emerald-200">✍️ ক্লাস শুরু মেসেজ (অটো নাম ও লিংক বসবে):</label>
+                <button type="button" id="waBcVoiceFill" class="px-2 py-0.5 rounded-lg bg-sky-500/25 border border-sky-400/40 text-sky-200 text-[9px] font-extrabold">🎙️ ভয়েস থেকে আনো</button>
+              </div>
+              <textarea id="waBcTemplate" rows="3" class="w-full rounded-xl bg-black/55 border border-white/15 p-2 text-[11px] text-white focus:outline-none focus:border-emerald-400">আসসালামু আলাইকুম {নাম},
+আমাদের অনলাইন ক্লাস এখন শুরু হয়েছে! অনুগ্রহ করে নিচের লিংকে ক্লিক করে এখনই ক্লাসে জয়েন করুন:
+👉 {লিংক}</textarea>
+            </div>
+            <div class="flex gap-1.5 flex-wrap">
+              <button type="button" id="waBcNextBtn" class="flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-emerald-400 to-[#FECF43] text-[#03262C] text-xs font-extrabold shadow-lg">▶️ পরবর্তী স্টুডেন্টের ইনবক্সে পাঠান (0/0)</button>
+              <button type="button" id="waBcCopyGroupBtn" class="py-2.5 px-2.5 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-bold">📋 গ্রুপের জন্য কপি</button>
+              <button type="button" id="waBcResetQueueBtn" class="py-2.5 px-2.5 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-200 text-[10px] font-bold">🔄 রিসেট</button>
+            </div>
+            <div class="text-[9px] text-emerald-200/80 leading-snug">🛡️ <b>নিরাপদ ১-ট্যাপ সিস্টেম:</b> প্রতিবার বাটনে চাপলেই পরের স্টুডেন্টের ইনবক্সে নামসহ ক্লাস লিংক বসে খুলে যাবে—আপনি শুধু WhatsApp-এ Send চাপবেন। এতে WhatsApp নাম্বার ১০০% নিরাপদ থাকে।</div>
+          </div>
+
+          <div class="p-2.5 rounded-2xl bg-gradient-to-br from-[#073B30] to-[#04242B] border border-[#FECF43]/45 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-extrabold text-[#FECF43]">🚀 ফ্রি ১-ক্লিক Broadcast (২য় বার আর সিলেক্ট লাগে না!)</div>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 text-[9px] font-bold">০ টাকা</span>
+            </div>
+            <div class="text-[10px] text-emerald-100/90 leading-snug">
+              <b>প্রথমবার (১ বার মাত্র):</b> WhatsApp → <b>⋮ → New broadcast</b> → সব স্টুডেন্ট সিলেক্ট করে একটি লিস্ট সেভ করুন (যেমন: <i>বারাকাহ ডিজিটাল টিম পাবলিক গ্রুপ</i>)।<br>
+              <b>২য় দিন থেকে:</b> আর কাউকে সিলেক্ট করা লাগবে না—এখানে ক্লাস লিংক দিয়ে নিচের বাটনে চাপলেই মেসেজ কপি হয়ে WhatsApp খুলে যাবে, তারপর ওই লিস্টে শুধু <b>Paste → Send</b>!
+            </div>
+            <button type="button" id="waBcCopyAndOpenWaBtn" class="w-full py-2 px-3 rounded-xl bg-emerald-500 text-[#03262C] text-[11px] font-extrabold">📋 লিংক+মেসেজ কপি করে WhatsApp Broadcast খুলুন</button>
+          </div>
+          <div id="waBcStatus" class="text-[11px] text-[#FECF43] font-bold min-h-[16px]"></div>
+          <div id="waBcStudentList" class="max-h-64 overflow-y-auto space-y-1.5 pr-0.5"></div>
+        </div>
+
+        <!-- TAB 2: CONTACTS & DIAL LIST (SINGLE + BULK + TEAM IMPORT) -->
+        <div id="waPaneContacts" class="hidden space-y-3">
+          <div class="p-2.5 rounded-2xl bg-black/35 border border-emerald-400/30 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-[11px] font-extrabold text-[#FECF43]">➕ নতুন স্টুডেন্ট / কন্টাক্ট যোগ করুন</div>
+              <button type="button" id="waBtnImportTeam" class="px-2 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/45 text-emerald-200 text-[9px] font-extrabold">📥 ১২ টিম মেম্বার আনুন</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              <input id="waNewName" type="text" placeholder="নাম (যেমন: রহিম)" class="rounded-xl bg-black/55 border border-white/15 px-2.5 py-1.5 text-[11px] text-white" />
+              <input id="waNewPhone" type="tel" placeholder="WhatsApp নাম্বার (017...)" class="rounded-xl bg-black/55 border border-white/15 px-2.5 py-1.5 text-[11px] text-white font-mono" />
+              <input id="waNewGroup" type="text" placeholder="ব্যাচ/গ্রুপ (যেমন: ব্যাচ ১)" value="ব্যাচ ১" class="rounded-xl bg-black/55 border border-white/15 px-2.5 py-1.5 text-[11px] text-white" />
+            </div>
+            <button type="button" id="waBtnAddContact" class="w-full py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-[#FECF43] text-[#03262C] text-[11px] font-extrabold">💾 কন্টাক্ট সেভ করুন</button>
+
+            <details class="pt-1 border-t border-white/10">
+              <summary class="text-[10px] font-bold text-sky-300 cursor-pointer">📋 একসাথে অনেক স্টুডেন্ট যোগ করুন (Bulk Add)</summary>
+              <div class="mt-1.5 space-y-1.5">
+                <textarea id="waBulkContacts" rows="3" placeholder="প্রতি লাইনে: নাম, নাম্বার&#10;রহিম, 01711223344&#10;করিম, 01811223344" class="w-full rounded-xl bg-black/55 border border-white/15 p-2 text-[10px] text-white font-mono"></textarea>
+                <button type="button" id="waBtnSaveBulkContacts" class="w-full py-1.5 rounded-xl bg-sky-500 text-[#03262C] text-[10px] font-extrabold">📥 সব স্টুডেন্ট একসাথে সেভ করুন</button>
+              </div>
+            </details>
+          </div>
+
+          <div class="flex gap-1.5 items-center">
+            <input id="waSearchContact" type="text" placeholder="🔍 নাম, নাম্বার বা ব্যাচ দিয়ে খুঁজুন..." class="flex-1 rounded-xl bg-black/45 border border-white/15 px-3 py-1.5 text-[11px] text-white" />
+            <button type="button" id="waBtnExportVcf" class="px-2 py-1.5 rounded-xl bg-[#FECF43]/20 border border-[#FECF43]/50 text-[#FECF43] text-[10px] font-extrabold shrink-0" title="স্টুডেন্ট লিস্ট .vcf ফাইল হিসেবে ডাউনলোড করুন">📇 .vcf ডাউনলোড</button>
+            <button type="button" id="waBtnImportVcf" class="px-2 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-200 text-[10px] font-extrabold shrink-0" title="টিম থেকে পাওয়া .vcf ফাইল অ্যাপে আপলোড করুন">📂 .vcf আপলোড</button>
+            <input type="file" id="waInputImportVcf" accept=".vcf,text/vcard,text/x-vcard" class="hidden" />
+          </div>
+          <div id="waContactList" class="max-h-64 overflow-y-auto space-y-1.5 pr-0.5"></div>
+        </div>
+
+        <!-- TAB 3: MESSAGE / DIAL HISTORY -->
+        <div id="waPaneHistory" class="hidden space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="text-[11px] font-bold text-amber-200">🕘 পাঠানো মেসেজ ও ক্লাস লিংক হিস্ট্রি</div>
+            <button type="button" id="waBtnClearHistory" class="px-2 py-1 rounded-lg bg-red-500/20 border border-red-400/40 text-red-200 text-[9px] font-bold">🗑️ হিস্ট্রি মুছুন</button>
+          </div>
+          <div id="waHistoryList" class="max-h-80 overflow-y-auto space-y-1.5 pr-0.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function initBarakahV630WaClassHub() {
+    const CONTACTS_KEY = 'bm_wa_contacts_v630';
+    const HISTORY_KEY = 'bm_wa_history_v630';
+    const SENT_SESSION_KEY = 'bm_wa_bc_sent_v630';
+    const VW_OUT_ID = 'vwOutputText';
+
+    const modal = document.getElementById('bmWaClassHubModal');
+    const tabBc = document.getElementById('waTabBroadcast');
+    const tabCt = document.getElementById('waTabContacts');
+    const tabHi = document.getElementById('waTabHistory');
+    const paneBc = document.getElementById('waPaneBroadcast');
+    const paneCt = document.getElementById('waPaneContacts');
+    const paneHi = document.getElementById('waPaneHistory');
+
+    function _normBDPhone(raw) {
+      let d = String(raw || '').replace(/[^0-9]/g, '');
+      if (!d) return '';
+      if (d.startsWith('01') && d.length === 11) return '88' + d;
+      if (d.startsWith('1') && d.length === 10) return '880' + d;
+      return d;
+    }
+
+    function _loadContacts() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(CONTACTS_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+    function _saveContacts(arr) {
+      try { localStorage.setItem(CONTACTS_KEY, JSON.stringify(arr || [])); } catch {}
+      _syncVoiceWriterDropdown();
+      _renderAll();
+    }
+
+    function _loadHistory() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        return Array.isArray(arr) ? arr : [];
+      } catch { return []; }
+    }
+    function _logHistory(name, phone, text, tag = 'মেসেজ') {
+      const list = _loadHistory();
+      list.unshift({
+        id: 'wh_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name: name || 'অজানা',
+        phone: _normBDPhone(phone),
+        text: String(text || '').slice(0, 400),
+        tag,
+        at: new Date().toLocaleString('bn-BD', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })
+      });
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 100))); } catch {}
+      _renderHistory();
+    }
+    window.BM_logWaHistory = _logHistory;
+
+    function _getSentSet() {
+      try { return new Set(JSON.parse(sessionStorage.getItem(SENT_SESSION_KEY) || '[]')); }
+      catch { return new Set(); }
+    }
+    function _saveSentSet(s) {
+      try { sessionStorage.setItem(SENT_SESSION_KEY, JSON.stringify(Array.from(s))); } catch {}
+    }
+
+    function _esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function _syncVoiceWriterDropdown() {
+      const sel = document.getElementById('vwTargetContact');
+      if (!sel) return;
+      const cur = sel.value;
+      const contacts = _loadContacts();
+      sel.innerHTML = '<option value="">💬 যেকোনো WhatsApp চ্যাট (নিজে সিলেক্ট করবো)</option>' +
+        contacts.map(c => `<option value="${_esc(c.phone)}">${_esc(c.name)} (${_esc(c.group || 'সাধারণ')}) — ${_esc(c.phone)}</option>`).join('');
+      if (cur) sel.value = cur;
+    }
+
+    function _switchTab(tab) {
+      paneBc.classList.toggle('hidden', tab !== 'broadcast');
+      paneCt.classList.toggle('hidden', tab !== 'contacts');
+      paneHi.classList.toggle('hidden', tab !== 'history');
+      tabBc.className = tab === 'broadcast' ? 'py-2 px-1.5 rounded-xl bg-emerald-500 text-[#03262C] text-[10px] font-extrabold' : 'py-2 px-1.5 rounded-xl bg-white/10 text-emerald-100 text-[10px] font-bold';
+      tabCt.className = tab === 'contacts' ? 'py-2 px-1.5 rounded-xl bg-emerald-500 text-[#03262C] text-[10px] font-extrabold' : 'py-2 px-1.5 rounded-xl bg-white/10 text-emerald-100 text-[10px] font-bold';
+      tabHi.className = tab === 'history' ? 'py-2 px-1.5 rounded-xl bg-emerald-500 text-[#03262C] text-[10px] font-extrabold' : 'py-2 px-1.5 rounded-xl bg-white/10 text-amber-100 text-[10px] font-bold';
+      _renderAll();
+    }
+
+    function _buildMsg(name) {
+      const link = (document.getElementById('waBcMeetLink')?.value || '').trim();
+      const tpl = (document.getElementById('waBcTemplate')?.value || '').trim();
+      return tpl.replace(/\{নাম\}/g, name || 'প্রিয় শিক্ষার্থী').replace(/\{লিংক\}/g, link || '[Class Link]');
+    }
+
+    function _getFilteredBroadcastContacts() {
+      const grp = document.getElementById('waBcGroupFilter')?.value || 'ALL';
+      const all = _loadContacts();
+      return grp === 'ALL' ? all : all.filter(c => (c.group || 'সাধারণ') === grp);
+    }
+
+    function _sendToStudent(c) {
+      const link = (document.getElementById('waBcMeetLink')?.value || '').trim();
+      const statusEl = document.getElementById('waBcStatus');
+      if (!link && (document.getElementById('waBcTemplate')?.value || '').includes('{লিংক}')) {
+        if (statusEl) statusEl.textContent = '⚠️ আগে উপরের ঘরে অনলাইন ক্লাস লিংকটি পেস্ট করুন!';
+        document.getElementById('waBcMeetLink')?.focus();
+        return;
+      }
+      const msg = _buildMsg(c.name);
+      const sent = _getSentSet();
+      sent.add(c.id);
+      _saveSentSet(sent);
+      _logHistory(c.name, c.phone, msg, 'ক্লাস লিংক');
+      if (statusEl) statusEl.textContent = `✅ ${c.name}-এর WhatsApp ইনবক্স খোলা হয়েছে — Send চাপুন!`;
+      _renderBroadcast();
+      window.open(`https://wa.me/${c.phone}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    }
+
+    function _renderBroadcast() {
+      const sel = document.getElementById('waBcGroupFilter');
+      const all = _loadContacts();
+      if (sel) {
+        const cur = sel.value || 'ALL';
+        const groups = Array.from(new Set(all.map(c => c.group || 'সাধারণ')));
+        sel.innerHTML = `<option value="ALL">সবাই (${all.length} জন)</option>` +
+          groups.map(g => `<option value="${_esc(g)}">${_esc(g)} (${all.filter(x => (x.group || 'সাধারণ') === g).length} জন)</option>`).join('');
+        if (Array.from(sel.options).some(o => o.value === cur)) sel.value = cur;
+      }
+      const list = _getFilteredBroadcastContacts();
+      const sent = _getSentSet();
+      const sentCount = list.filter(c => sent.has(c.id)).length;
+      const nextBtn = document.getElementById('waBcNextBtn');
+      const nextPending = list.find(c => !sent.has(c.id));
+      if (nextBtn) {
+        if (!list.length) {
+          nextBtn.textContent = '⚠️ আগে "👥 কন্টাক্ট ডায়াল" ট্যাবে স্টুডেন্ট যোগ করুন';
+        } else if (!nextPending) {
+          nextBtn.textContent = `🎉 সবাইকে পাঠানো শেষ! (${sentCount}/${list.length})`;
+        } else {
+          nextBtn.textContent = `▶️ পরের জন: ${nextPending.name} (${sentCount}/${list.length})`;
+        }
+      }
+      const wrap = document.getElementById('waBcStudentList');
+      if (!wrap) return;
+      if (!list.length) {
+        wrap.innerHTML = '<div class="text-center py-6 text-[11px] text-white/60">এখনো কোনো স্টুডেন্ট বা কন্টাক্ট যোগ করা হয়নি।<br><button type="button" onclick="document.getElementById(\'waTabContacts\').click()" class="mt-2 px-3 py-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold">+ এখনই স্টুডেন্ট যোগ করুন</button></div>';
+        return;
+      }
+      wrap.innerHTML = list.map((c, idx) => {
+        const isSent = sent.has(c.id);
+        return `<div class="p-2 rounded-xl bg-black/40 border ${isSent ? 'border-emerald-400/50' : 'border-white/15'} flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-extrabold text-white truncate">${idx + 1}. ${_esc(c.name)} <span class="text-[9px] px-1.5 py-0.5 rounded bg-white/10 text-emerald-200 font-normal">${_esc(c.group || 'সাধারণ')}</span></div>
+            <div class="text-[10px] text-white/60 font-mono">${_esc(c.phone)}</div>
+          </div>
+          <button type="button" data-bc-send="${_esc(c.id)}" class="px-2.5 py-1.5 rounded-xl ${isSent ? 'bg-emerald-500/25 border border-emerald-400/50 text-emerald-200' : 'bg-emerald-500 text-[#03262C]'} text-[10px] font-extrabold shrink-0">${isSent ? '✅ আবার পাঠান' : '📨 ইনবক্সে পাঠান'}</button>
+        </div>`;
+      }).join('');
+    }
+
+    function _renderContacts() {
+      const q = (document.getElementById('waSearchContact')?.value || '').trim().toLowerCase();
+      const all = _loadContacts().filter(c => !q || (c.name + ' ' + c.phone + ' ' + (c.group || '')).toLowerCase().includes(q));
+      const wrap = document.getElementById('waContactList');
+      if (!wrap) return;
+      if (!all.length) {
+        wrap.innerHTML = '<div class="text-center py-5 text-[11px] text-white/55">কোনো কন্টাক্ট পাওয়া যায়নি। উপরে নাম ও নাম্বার দিয়ে সেভ করুন।</div>';
+        return;
+      }
+      wrap.innerHTML = all.map(c => `<div class="p-2 rounded-xl bg-black/40 border border-white/15 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[11px] font-extrabold text-white truncate">${_esc(c.name)} <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-200 font-normal">${_esc(c.group || 'সাধারণ')}</span></div>
+          <div class="text-[10px] text-white/65 font-mono">${_esc(c.phone)}</div>
+        </div>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" data-ct-voice="${_esc(c.phone)}" class="px-2 py-1 rounded-lg bg-sky-500/25 border border-sky-400/40 text-sky-200 text-[9px] font-extrabold" title="ভয়েস রাইটারে লেখো">🎙️ ভয়েস</button>
+          <button type="button" data-ct-chat="${_esc(c.id)}" class="px-2 py-1 rounded-lg bg-emerald-500 text-[#03262C] text-[9px] font-extrabold">💬 WhatsApp</button>
+          <button type="button" data-ct-del="${_esc(c.id)}" class="px-1.5 py-1 rounded-lg bg-red-500/25 text-red-200 text-[9px] font-bold">✕</button>
+        </div>
+      </div>`).join('');
+    }
+
+    function _renderHistory() {
+      const list = _loadHistory();
+      const wrap = document.getElementById('waHistoryList');
+      if (!wrap) return;
+      if (!list.length) {
+        wrap.innerHTML = '<div class="text-center py-6 text-[11px] text-white/55">এখনো কোনো মেসেজ পাঠানো হয়নি।</div>';
+        return;
+      }
+      wrap.innerHTML = list.map(h => `<div class="p-2 rounded-xl bg-black/40 border border-white/15 space-y-1">
+        <div class="flex items-center justify-between gap-2">
+          <div class="text-[11px] font-extrabold text-white truncate">${_esc(h.name)} <span class="text-[9px] px-1.5 py-0.5 rounded bg-[#FECF43]/20 text-[#FECF43]">${_esc(h.tag)}</span></div>
+          <div class="text-[9px] text-white/55 shrink-0">${_esc(h.at)}</div>
+        </div>
+        <div class="text-[10px] text-white/80 whitespace-pre-wrap line-clamp-2">${_esc(h.text)}</div>
+        <div class="flex items-center justify-between pt-0.5">
+          <span class="text-[9px] text-white/50 font-mono">${_esc(h.phone || 'যেকোনো চ্যাট')}</span>
+          <button type="button" data-hi-resend="${_esc(h.id)}" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-[9px] font-extrabold">🔁 আবার পাঠান</button>
+        </div>
+      </div>`).join('');
+    }
+
+    function _renderAll() {
+      _renderBroadcast();
+      _renderContacts();
+      _renderHistory();
+    }
+
+    window.BM_openWaClassHub = function(tab = 'broadcast') {
+      modal?.classList.remove('hidden');
+      _switchTab(tab);
+    };
+
+    document.getElementById('waHubCloseBtn')?.addEventListener('click', () => modal?.classList.add('hidden'));
+    tabBc?.addEventListener('click', () => _switchTab('broadcast'));
+    tabCt?.addEventListener('click', () => _switchTab('contacts'));
+    tabHi?.addEventListener('click', () => _switchTab('history'));
+    document.getElementById('waBcGroupFilter')?.addEventListener('change', _renderBroadcast);
+    document.getElementById('waSearchContact')?.addEventListener('input', _renderContacts);
+
+    document.getElementById('waBcVoiceFill')?.addEventListener('click', () => {
+      const vwTxt = (document.getElementById(VW_OUT_ID)?.value || '').trim();
+      if (vwTxt) {
+        document.getElementById('waBcTemplate').value = vwTxt + '\n👉 {লিংক}';
+        document.getElementById('waBcStatus').textContent = '✅ ভয়েস রাইটারের লেখা বসানো হয়েছে!';
+      } else {
+        modal?.classList.add('hidden');
+        if (window.BM_openVoiceWriter) window.BM_openVoiceWriter();
+      }
+    });
+
+    document.getElementById('waBcNextBtn')?.addEventListener('click', () => {
+      const list = _getFilteredBroadcastContacts();
+      if (!list.length) { _switchTab('contacts'); return; }
+      const sent = _getSentSet();
+      const next = list.find(c => !sent.has(c.id));
+      if (!next) {
+        document.getElementById('waBcStatus').textContent = '🎉 এই গ্রুপের সবাইকে পাঠানো শেষ! আবার পাঠাতে "🔄 রিসেট" চাপুন।';
+        return;
+      }
+      _sendToStudent(next);
+    });
+
+    document.getElementById('waBcCopyGroupBtn')?.addEventListener('click', async () => {
+      const msg = _buildMsg('সবাইকে');
+      try {
+        await navigator.clipboard.writeText(msg);
+        document.getElementById('waBcStatus').textContent = '📋 গ্রুপের মেসেজ কপি হয়েছে—এখন WhatsApp গ্রুপে Paste করুন!';
+      } catch {
+        document.getElementById('waBcStatus').textContent = '⚠️ কপি করতে মেসেজ বক্স থেকে ম্যানুয়ালি কপি করুন।';
+      }
+    });
+
+    document.getElementById('waBcCopyAndOpenWaBtn')?.addEventListener('click', async () => {
+      const link = (document.getElementById('waBcMeetLink')?.value || '').trim();
+      const statusEl = document.getElementById('waBcStatus');
+      if (!link && (document.getElementById('waBcTemplate')?.value || '').includes('{লিংক}')) {
+        if (statusEl) statusEl.textContent = '⚠️ আগে উপরের ঘরে অনলাইন ক্লাস লিংকটি পেস্ট করুন!';
+        document.getElementById('waBcMeetLink')?.focus();
+        return;
+      }
+      const msg = _buildMsg('সবাইকে');
+      try { await navigator.clipboard.writeText(msg); } catch {}
+      _logHistory('Broadcast লিস্ট (সবাই)', '', msg, 'Broadcast');
+      if (statusEl) statusEl.textContent = '✅ মেসেজ কপি হয়েছে! WhatsApp-এ আপনার সেভ করা Broadcast লিস্টে Paste → Send চাপুন।';
+      window.open('https://wa.me/', '_blank', 'noopener');
+    });
+
+    document.getElementById('waBtnExportVcf')?.addEventListener('click', () => {
+      const all = _loadContacts();
+      if (!all.length) {
+        alert('আগে কমপক্ষে ১ জন স্টুডেন্ট বা কন্টাক্ট যোগ করুন।');
+        return;
+      }
+      const vcf = all.map(c => {
+        const cleanName = String(c.name || 'Student').replace(/[\r\n;]+/g, ' ').trim();
+        const grp = String(c.group || 'Class').replace(/[\r\n;]+/g, ' ').trim();
+        const phone = '+' + _normBDPhone(c.phone);
+        return `BEGIN:VCARD\r\nVERSION:3.0\r\nFN:${cleanName} (${grp})\r\nTEL;TYPE=CELL:${phone}\r\nEND:VCARD`;
+      }).join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Barakah-Students-Contacts.vcf';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { a.remove(); try { URL.revokeObjectURL(a.href); } catch {} }, 1500);
+      alert(`✅ ${all.length} জন স্টুডেন্টের .vcf ফাইল ডাউনলোড হয়েছে! এটি ফোনে ওপেন করলেই সবাই একসাথে ফোনের Contacts-এ সেভ হয়ে যাবে এবং WhatsApp Broadcast লিস্টে সহজে যোগ করা যাবে।`);
+    });
+
+    document.getElementById('waBtnImportVcf')?.addEventListener('click', () => {
+      document.getElementById('waInputImportVcf')?.click();
+    });
+    document.getElementById('waInputImportVcf')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const cards = text.split(/BEGIN:VCARD/i).slice(1);
+        const list = _loadContacts();
+        const existingPhones = new Set(list.map(x => x.phone));
+        let added = 0;
+        cards.forEach((card, idx) => {
+          const fnMatch = card.match(/^FN[^:]*:(.+)$/im);
+          const telMatch = card.match(/^TEL[^:]*:(.+)$/im);
+          if (!telMatch) return;
+          const phone = _normBDPhone(telMatch[1]);
+          if (phone.length < 10 || existingPhones.has(phone)) return;
+          let rawName = (fnMatch ? fnMatch[1] : 'Student ' + (idx + 1)).trim();
+          let group = 'ইম্পোর্ট';
+          const grpM = rawName.match(/^(.+?)\s*\(([^)]+)\)$/);
+          if (grpM) { rawName = grpM[1].trim(); group = grpM[2].trim(); }
+          list.push({ id: 'wc_vcf_' + Date.now() + '_' + added, name: rawName, phone, group });
+          existingPhones.add(phone);
+          added++;
+        });
+        _saveContacts(list);
+        alert(`✅ .vcf ফাইল থেকে ${added} জন নতুন স্টুডেন্ট অ্যাপে অটো যোগ হয়েছে!`);
+      } catch {
+        alert('⚠️ .vcf ফাইলটি পড়া যায়নি। সঠিক .vcf ফাইল সিলেক্ট করুন।');
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('waBcResetQueueBtn')?.addEventListener('click', () => {
+      _saveSentSet(new Set());
+      document.getElementById('waBcStatus').textContent = '🔄 সিরিয়াল রিসেট করা হয়েছে—আবার ১ নম্বর থেকে পাঠাতে পারবেন!';
+      _renderBroadcast();
+    });
+
+    document.getElementById('waBcStudentList')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-bc-send]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-bc-send');
+      const c = _loadContacts().find(x => x.id === id);
+      if (c) _sendToStudent(c);
+    });
+
+    document.getElementById('waBtnAddContact')?.addEventListener('click', () => {
+      const name = (document.getElementById('waNewName')?.value || '').trim();
+      const phone = _normBDPhone(document.getElementById('waNewPhone')?.value || '');
+      const group = (document.getElementById('waNewGroup')?.value || '').trim() || 'ব্যাচ ১';
+      if (!name || phone.length < 10) {
+        alert('অনুগ্রহ করে সঠিক নাম এবং WhatsApp নাম্বার (যেমন: 017xxxxxxxx) দিন।');
+        return;
+      }
+      const list = _loadContacts();
+      list.unshift({ id: 'wc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), name, phone, group });
+      _saveContacts(list);
+      document.getElementById('waNewName').value = '';
+      document.getElementById('waNewPhone').value = '';
+    });
+
+    document.getElementById('waBtnSaveBulkContacts')?.addEventListener('click', () => {
+      const raw = (document.getElementById('waBulkContacts')?.value || '').trim();
+      const group = (document.getElementById('waNewGroup')?.value || '').trim() || 'ব্যাচ ১';
+      if (!raw) return;
+      const list = _loadContacts();
+      const existingPhones = new Set(list.map(x => x.phone));
+      let added = 0;
+      raw.split(/\n+/).forEach(line => {
+        const parts = line.split(/[,\-|\t]+/).map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 2) {
+          const phone = _normBDPhone(parts[parts.length - 1]);
+          const name = parts.slice(0, -1).join(' ');
+          if (name && phone.length >= 10 && !existingPhones.has(phone)) {
+            list.push({ id: 'wc_' + Date.now() + '_' + added, name, phone, group });
+            existingPhones.add(phone);
+            added++;
+          }
+        }
+      });
+      _saveContacts(list);
+      document.getElementById('waBulkContacts').value = '';
+      alert(`✅ ${added} জন নতুন স্টুডেন্ট সেভ হয়েছে!`);
+    });
+
+    document.getElementById('waBtnImportTeam')?.addEventListener('click', () => {
+      const team = (typeof BM_TEAM_MEMBERS !== 'undefined' && Array.isArray(BM_TEAM_MEMBERS)) ? BM_TEAM_MEMBERS : [];
+      if (!team.length) { alert('টিম মেম্বার লিস্ট পাওয়া যায়নি।'); return; }
+      const list = _loadContacts();
+      const existing = new Set(list.map(x => x.name + '_' + x.phone));
+      let added = 0;
+      team.forEach((m, i) => {
+        const phone = _normBDPhone(m.phone || '');
+        const key = (m.name || '') + '_' + phone;
+        if (m.name && phone.length >= 10 && !existing.has(key)) {
+          list.push({ id: 'wc_tm_' + i + '_' + Date.now(), name: m.name, phone, group: 'টিম মেম্বার' });
+          existing.add(key);
+          added++;
+        }
+      });
+      _saveContacts(list);
+      alert(`✅ ${added} জন টিম মেম্বার কন্টাক্ট লিস্টে যোগ হয়েছে!`);
+    });
+
+    document.getElementById('waContactList')?.addEventListener('click', (e) => {
+      const del = e.target.closest('[data-ct-del]');
+      if (del) {
+        const id = del.getAttribute('data-ct-del');
+        _saveContacts(_loadContacts().filter(x => x.id !== id));
+        return;
+      }
+      const voiceBtn = e.target.closest('[data-ct-voice]');
+      if (voiceBtn) {
+        const phone = voiceBtn.getAttribute('data-ct-voice');
+        modal?.classList.add('hidden');
+        if (window.BM_openVoiceWriter) window.BM_openVoiceWriter();
+        setTimeout(() => {
+          const sel = document.getElementById('vwTargetContact');
+          if (sel) sel.value = phone;
+        }, 120);
+        return;
+      }
+      const chatBtn = e.target.closest('[data-ct-chat]');
+      if (chatBtn) {
+        const id = chatBtn.getAttribute('data-ct-chat');
+        const c = _loadContacts().find(x => x.id === id);
+        if (!c) return;
+        const vwTxt = (document.getElementById(VW_OUT_ID)?.value || '').trim();
+        const url = vwTxt ? `https://wa.me/${c.phone}?text=${encodeURIComponent(vwTxt)}` : `https://wa.me/${c.phone}`;
+        _logHistory(c.name, c.phone, vwTxt || '(সরাসরি চ্যাট)', 'ডায়াল');
+        window.open(url, '_blank', 'noopener');
+      }
+    });
+
+    document.getElementById('waHistoryList')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-hi-resend]');
+      if (!btn) return;
+      const id = btn.getAttribute('data-hi-resend');
+      const h = _loadHistory().find(x => x.id === id);
+      if (!h) return;
+      const url = h.phone
+        ? `https://wa.me/${h.phone}?text=${encodeURIComponent(h.text)}`
+        : `https://wa.me/?text=${encodeURIComponent(h.text)}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    document.getElementById('waBtnClearHistory')?.addEventListener('click', () => {
+      if (confirm('সব মেসেজ হিস্ট্রি মুছে ফেলবেন?')) {
+        try { localStorage.removeItem(HISTORY_KEY); } catch {}
+        _renderHistory();
+      }
+    });
+
+    _syncVoiceWriterDropdown();
+  })();
+  </script>
 </body>
 </html>
