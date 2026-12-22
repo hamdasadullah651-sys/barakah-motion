@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v7.0.1</title>
+  <title>Barakah Motion v7.0.3</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -898,7 +898,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.0.1</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.0.3</button>
               <span class="text-[9px] text-emerald-300/90 font-semibold truncate">· Dev: Robin Hossain</span>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
@@ -15609,7 +15609,16 @@ JSON ফরম্যাট:
 
         <!-- Big 1-Tap Mic Button -->
         <div class="flex flex-col items-center justify-center py-2 space-y-2">
-          <button type="button" id="vwBtnMainMic" class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-400 via-emerald-400 to-[#FECF43] text-[#03262C] shadow-2xl border-4 border-white/80 flex items-center justify-center text-3xl transition active:scale-95">🎙️</button>
+          <div class="flex items-center justify-center gap-5">
+            <div class="flex flex-col items-center gap-1">
+              <button type="button" id="vwBtnMainMic" class="w-20 h-20 rounded-full bg-gradient-to-br from-sky-400 via-emerald-400 to-[#FECF43] text-[#03262C] shadow-2xl border-4 border-white/80 flex items-center justify-center text-3xl transition active:scale-95">🎙️</button>
+              <span class="text-[10px] font-extrabold text-[#FECF43]">মুখে বলে লেখা</span>
+            </div>
+            <div class="flex flex-col items-center gap-1">
+              <button type="button" id="vwBtnTopVoiceMsg" class="w-20 h-20 rounded-full bg-gradient-to-br from-rose-500 via-red-500 to-pink-500 text-white shadow-2xl border-4 border-white/80 flex items-center justify-center text-3xl transition active:scale-95">🔴</button>
+              <span id="vwTopVoiceMsgLbl" class="text-[10px] font-extrabold text-rose-200">ভয়েস মেসেজ</span>
+            </div>
+          </div>
           <div id="vwMicStateText" class="text-xs font-extrabold text-sky-200">ট্যাপ করে কথা বলুন (আনলিমিটেড সময় (১–২+ ঘণ্টা টানা ক্লাস/ভয়েস লেখা যাবে))</div>
           <div class="flex items-center gap-2 flex-wrap justify-center">
             <span id="vwLiveTimerBadge" class="px-2.5 py-0.5 rounded-full bg-black/50 border border-white/15 text-[10px] font-mono text-[#FECF43]">⏱️ 00:00:00 (আনলিমিটেড)</span>
@@ -16330,6 +16339,7 @@ JSON ফরম্যাট:
       else if (micStateTxt) micStateTxt.textContent = 'ট্যাপ করে কথা বলুন (থেমে থেমে বললেও অটো-চালু থাকবে)';
     }
 
+    window._bmStopVoiceTyping = () => { if (vwRecording) stopVoiceWriterRec(); };
     function startVoiceWriterRec() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
@@ -18801,6 +18811,9 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
       if (box) box.classList.add('hidden');
     });
 
+    document.getElementById('vwBtnTopVoiceMsg')?.addEventListener('click', () => {
+      document.getElementById('vwBtnVoiceNoteRec')?.click();
+    });
     document.getElementById('vwBtnVoiceNoteRec')?.addEventListener('click', async () => {
       const btn = document.getElementById('vwBtnVoiceNoteRec');
       const box = document.getElementById('vwVoiceMsgBox');
@@ -18808,7 +18821,22 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
       const pl = document.getElementById('vwVoiceMsgPlayer');
       if (!_vnOn) {
         try {
-          _vnStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          if (typeof window._bmStopVoiceTyping === 'function') {
+            window._bmStopVoiceTyping();
+            await new Promise(r => setTimeout(r, 450));
+          }
+          const tryGetMic = async () => {
+            try { return await navigator.mediaDevices.getUserMedia({ audio: true }); }
+            catch (e1) {
+              await new Promise(r => setTimeout(r, 500));
+              try { return await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+              catch (e2) {
+                await new Promise(r => setTimeout(r, 500));
+                return await navigator.mediaDevices.getUserMedia({ audio: true });
+              }
+            }
+          };
+          _vnStream = await tryGetMic();
           let mime = '';
           if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported) {
             if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) mime = 'audio/webm;codecs=opus';
@@ -18842,18 +18870,21 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
           _vnRec.start();
           _vnOn = true; _vnSec = 0;
           if (btn) btn.textContent = '⏹️ থামান ও পাঠান (🔴 0:00)';
+          const tb = document.getElementById('vwBtnTopVoiceMsg'), tl = document.getElementById('vwTopVoiceMsgLbl'); if (tb) { tb.textContent = '⏹️'; tb.classList.add('animate-pulse'); } if (tl) tl.textContent = '🔴 0:00 (পাঠান)';
           _vnTimer = setInterval(() => {
             _vnSec++;
             const m = Math.floor(_vnSec / 60), s = String(_vnSec % 60).padStart(2, '0');
             if (btn && _vnOn) btn.textContent = `⏹️ থামান ও পাঠান (🔴 ${m}:${s})`;
+            const tl = document.getElementById('vwTopVoiceMsgLbl'); if (tl && _vnOn) tl.textContent = `🔴 ${m}:${s} (পাঠান)`;
           }, 1000);
         } catch (err) {
-          if (typeof showToast === 'function') showToast('⚠️ রেকর্ড চালু হয়নি: ' + (err?.name || err?.message || 'অ্যাপ রিস্টার্ট দিন'));
+          if (typeof showToast === 'function') showToast(err?.name === 'NotReadableError' ? '⚠️ ফোনের মাইক্রোফোন অন্য অ্যাপ বা ভয়েস টাইপিং ধরে রেখেছে—আগে ওটা থামিয়ে আবার চাপুন।' : ('⚠️ রেকর্ড চালু হয়নি: ' + (err?.name || err?.message || 'অ্যাপ রিস্টার্ট দিন')));
         }
       } else {
         _vnOn = false;
         if (_vnTimer) { clearInterval(_vnTimer); _vnTimer = null; }
         if (btn) btn.textContent = '🎤 ভয়েস মেসেজ রেকর্ড ও পাঠান';
+        const tb = document.getElementById('vwBtnTopVoiceMsg'), tl = document.getElementById('vwTopVoiceMsgLbl'); if (tb) { tb.textContent = '🔴'; tb.classList.remove('animate-pulse'); } if (tl) tl.textContent = 'ভয়েস মেসেজ';
         try { _vnRec && _vnRec.stop(); } catch {}
       }
     });

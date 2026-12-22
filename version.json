@@ -1,5 +1,5 @@
 {
-  "version": "7.0.1",
+  "version": "7.0.3",
   "updatedAt": "2026-12-22",
-  "notes": "v7.0.1: 1-File Free Gemini Voice Match (No Consent Audio Required) + Auto-Restart Voice Watchdog + Real WAV Voice Message Share"
+  "notes": "v7.0.3: Dual Side-by-Side Top Buttons (Voice Typing + AI Refine & Audio Voice Message) + Android NotReadableError Fix — No APK Rebuild Needed!"
 }
