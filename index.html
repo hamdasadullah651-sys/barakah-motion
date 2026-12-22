@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v7.0.5</title>
+  <title>Barakah Motion v7.0.6</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -540,7 +540,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v7.0.0</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v7.0.6</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -898,7 +898,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.0.5</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.0.6</button>
               <span class="text-[9px] text-emerald-300/90 font-semibold truncate">· Dev: Robin Hossain</span>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
@@ -12483,7 +12483,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '7.0.5';
+  const CURRENT_APP_VERSION = '7.0.6';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -13749,7 +13749,21 @@ JSON ফরম্যাট:
               .map(x => x[0]).filter(v => v && v.length < 25).slice(0, 30);
             const voiceListStr = availableVoices.length ? availableVoices.join(', ') : 'Puck, Charon, Kore, Fenrir, Aoede, Leda, Orus, Zephyr';
             const prompt = `Listen carefully to this voice sample. Pick the SINGLE closest matching voice name from this exact list: [${voiceListStr}]. Also choose pace from [slow, calm, normal, lively, fast], and write a concise English voice-acting style description (max 18 words) capturing the speaker's gender, age range, pitch, warmth, accent, and energy. Return ONLY valid JSON: {"voice":"...", "pace":"...", "style":"...", "bnSummary":"..."} where bnSummary is a short 1-sentence Bengali description of the speaker's voice.`;
-            const models = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3-flash'];
+            let models = [];
+            try {
+              const lr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+              if (lr.ok) {
+                const ld = await lr.json();
+                const all = (ld.models || [])
+                  .filter(x => Array.isArray(x.supportedGenerationMethods) && x.supportedGenerationMethods.includes('generateContent'))
+                  .map(x => String(x.name || '').replace(/^models\//, ''))
+                  .filter(n => n.startsWith('gemini-') && !/tts|image|embed|aqa|vision|exp-03/i.test(n));
+                const flashOnly = all.filter(n => /flash/i.test(n));
+                const sorted = [...flashOnly, ...all.filter(n => !flashOnly.includes(n))];
+                if (sorted.length) models = sorted.slice(0, 6);
+              }
+            } catch (_) {}
+            if (!models.length) models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro'];
             let parsed = null;
             let lastErr = '';
             for (const m of models) {
@@ -13788,9 +13802,47 @@ JSON ফরম্যাট:
             if (typeof showToast === 'function') showToast(`✅ "${name}" কণ্ঠ ম্যাচ হয়ে সেট হয়েছে (${matchedVoice})`);
           };
 
+          const prepareSampleAudio = async (file) => {
+            try {
+              if (file.size <= 2 * 1024 * 1024 && /mp3|mpeg|ogg|webm|m4a|mp4/i.test(file.type || file.name || '')) {
+                return { mime: file.type || 'audio/mpeg', b64: await fileToBase64(file) };
+              }
+              if (cStatus) cStatus.textContent = '✂️ বড় অডিও থেকে সেরা ১৮ সেকেন্ডের নমুনা তৈরি হচ্ছে...';
+              const arrBuf = await file.arrayBuffer();
+              const AC = window.AudioContext || window.webkitAudioContext;
+              const ctx = new AC();
+              const decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+              try { ctx.close(); } catch (_) {}
+              const targetSr = 16000;
+              const maxSec = Math.min(decoded.duration, 18);
+              const outLen = Math.max(1, Math.floor(maxSec * targetSr));
+              const ch0 = decoded.getChannelData(0);
+              const ratio = decoded.sampleRate / targetSr;
+              const pcm = new Int16Array(outLen);
+              for (let i = 0; i < outLen; i++) {
+                const s = ch0[Math.min(ch0.length - 1, Math.floor(i * ratio))] || 0;
+                pcm[i] = Math.max(-32768, Math.min(32767, Math.round(s * 32767)));
+              }
+              const wavBuf = new ArrayBuffer(44 + pcm.byteLength);
+              const dv = new DataView(wavBuf);
+              const ws = (off, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(off + i, str.charCodeAt(i)); };
+              ws(0, 'RIFF'); dv.setUint32(4, 36 + pcm.byteLength, true); ws(8, 'WAVE');
+              ws(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+              dv.setUint32(24, targetSr, true); dv.setUint32(28, targetSr * 2, true);
+              dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+              ws(36, 'data'); dv.setUint32(40, pcm.byteLength, true);
+              new Int16Array(wavBuf, 44).set(pcm);
+              const blob = new Blob([wavBuf], { type: 'audio/wav' });
+              return { mime: 'audio/wav', b64: await fileToBase64(blob) };
+            } catch (_) {
+              return { mime: file.type || 'audio/wav', b64: await fileToBase64(file) };
+            }
+          };
+
           try {
-            const srcMime = srcFile.type || 'audio/wav';
-            const srcB64 = await fileToBase64(srcFile);
+            const prepared = await prepareSampleAudio(srcFile);
+            const srcMime = prepared.mime;
+            const srcB64 = prepared.b64;
             if (consentFile) {
               if (cStatus) cStatus.textContent = '⏳ Paid Tier ক্লোন চেষ্টা করা হচ্ছে...';
               try {
