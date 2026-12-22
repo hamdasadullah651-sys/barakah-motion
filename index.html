@@ -2543,7 +2543,7 @@
         </div>
       </section>
 
-      <!-- ==================== NEW DEDICATED TAB: ⚡ অটো ভিডিও (SUPER SIMPLE 4-STEP UI, v7.6.0) ==================== -->
+      <!-- ==================== NEW DEDICATED TAB: ⚡ অটো ভিডিও (SUPER SIMPLE 4-STEP UI, v8.2.0) ==================== -->
       <section id="viewAutoVideo" class="hidden space-y-3 pb-6">
         <div class="rounded-2xl bg-gradient-to-br from-[#063842] via-[#072B35] to-[#05242C] border-2 border-[#FECF43]/70 p-3.5 space-y-3 shadow-xl">
           <!-- Top Header + License Button -->
@@ -2558,416 +2558,18 @@
           <!-- 1-Line Extension Status + Direct Download Link -->
           <div class="space-y-1.5">
             <div id="bmExtBridgeBadge" class="rounded-xl bg-black/50 border border-white/20 px-3 py-2 text-[11px] font-bold text-amber-200">
-              ⚪ এক্সটেনশন ছাড়াই চলবে — আর অটো-ভিডিও ও অটো-জিমেইল সুইচের জন্য Barakah Mate v3.8.0 চালু রাখো!
+              ⚪ এক্সটেনশন ছাড়াই চলবে — আর অটো-ভিডিও ও অটো-জিমেইল সুইচের জন্য Barakah Mate v4.1.0 Pro চালু রাখো!
             </div>
-            <!-- v7.6.0 Quick Sub-Studio Switcher (5 Studios) -->
-            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 mt-3 p-1 rounded-2xl bg-black/45 border border-white/15">
-              <button type="button" id="bmSubTabAuto" class="py-2 px-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow transition">🎬 অটো ভিডিও</button>
-              <button type="button" id="bmSubTabMaster" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🧠 ১৪ মাস্টার ফর্ম</button>
-              <button type="button" id="bmSubTabHorror" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">👻 হরর স্টুডিও</button>
-              <button type="button" id="bmSubTabVoice" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🎙️ ভয়েস ও এডিট</button>
-              <button type="button" id="bmSubTabThumbSeo" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition col-span-2 sm:col-span-1">🖼️ থাম্বনেইল ও SEO</button>
-            </div>
-
-            <!-- SUB-PANEL: 👻 ALL-IN-ONE BANGLA 2D HORROR STUDIO (v7.6.0) -->
-            <div id="bmPanelHorrorStudio" class="hidden mt-3 space-y-3 rounded-2xl bg-[#090F14]/95 border border-rose-500/50 p-3.5 shadow-lg">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div>
-                  <div class="text-sm font-black text-rose-300">👻 অল-ইন-ওয়ান বাংলা ২ডি হরর স্টুডিও</div>
-                  <div class="text-[10px] text-white/80">৪–৫টা Claude অ্যাকাউন্ট, ElevenLabs বা কোডিং ছাড়াই — ১ ক্লিকে ১০ ভাইরাল আইডিয়া → মাল্টি-ভয়েস → ৮-লেয়ার ২ডি হরর MP4!</div>
-                </div>
-                <span class="px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-[10px] font-black text-rose-200">১ ক্লিকে ফুল হরর</span>
-              </div>
-
-              <div class="rounded-xl bg-rose-950/35 border border-rose-400/25 p-2.5 text-[10px] text-rose-100/90 leading-relaxed">
-                <b>⚡ কেন এটি ১০ গুণ সহজ?</b> এখানে স্ক্রিপ্ট ইন্সট্রাকশন + মাল্টি-স্পিকার ভয়েসওভার + ৮-লেয়ার সিনেমাটিক ২ডি হরর এডিটিং একসাথে যুক্ত করা হয়েছে। <b>Gemini Task (Free Helium / Pro Neon)</b>-এ পাঠালে ৫-ঘণ্টা লিমিট ছাড়াই অডিও ও ফুল ভিডিও অটো তৈরি হয়ে ডাউনলোড হবে — আর চাইলে <b>Claude</b>-এও চালাতে পারবে!
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[10px] font-black text-[#FECF43] mb-1">১. কীভাবে শুরু করবে?</label>
-                  <select id="bmHrMode" class="w-full rounded-xl bg-black/65 border border-rose-400/50 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="viral_ideas">🔥 আগে ১০টি ভাইরাল বাংলাদেশি হরর আইডিয়া দাও (সেরা)</option>
-                    <option value="custom_title">✍️ আমার নিজের টাইটেল দিয়ে সরাসরি শুরু করো</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[10px] font-black text-[#FECF43] mb-1">২. নিজের টাইটেল / আইডিয়া (ঐচ্ছিক):</label>
-                  <input id="bmHrTitle" type="text" placeholder="যেমন: শেষ রাতের খালি বাস / ৩ নম্বর ফ্ল্যাটের দরজা..." class="w-full rounded-xl bg-black/65 border border-white/25 text-white text-[11px] px-3 py-2" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-3 gap-1.5">
-                <div>
-                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিওর সময়</label>
-                  <select id="bmHrDur" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
-                    <option value="1">১ মি. (১২০ শব্দ)</option>
-                    <option value="3">৩ মি. (৩৬০ শব্দ)</option>
-                    <option value="5" selected>৫ মি. (৬০০ শব্দ)</option>
-                    <option value="10">১০ মি. (১২০০ শব্দ)</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিও সাইজ</label>
-                  <select id="bmHrRatio" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
-                    <option value="16:9 Horizontal YouTube (1920x1080)">🖥️ 16:9 ইউটিউব</option>
-                    <option value="9:16 Vertical Reels/Shorts (1080x1920)">📱 9:16 রিলস/শর্টস</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভয়েসওভার সিস্টেম</label>
-                  <select id="bmHrVoiceMode" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
-                    <option value="gemini_multi">🎙️ Gemini মাল্টি-ভয়েস (ফ্রি)</option>
-                    <option value="elevenlabs_fmt">🔊 ElevenLabs ফরম্যাট</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিও রেন্ডার মোড:</label>
-                <select id="bmHrPipeline" class="w-full rounded-xl bg-black/60 border border-rose-400/40 text-white text-[11px] font-bold px-2.5 py-2">
-                  <option value="gemini_direct">⚡ Gemini Task ১-শট ফুল ৮-লেয়ার ২ডি হরর MP4 (কোনো লিমিট/কোডিং নেই!)</option>
-                  <option value="claude_remotion">🟣 Claude Remotion প্রজেক্ট মোড (EDITING_ROADMAP + SCENES + PROGRESS + ZIP)</option>
-                </select>
-              </div>
-
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-black text-rose-200">📜 অটো-তৈরি অল-ইন-ওয়ান হরর মাস্টার প্রম্পট:</span>
-                <div class="flex items-center gap-2">
-                  <button type="button" id="bmHrDownloadJsonBtn" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-[10px] font-black">💾 JSON ডাউনলোড</button>
-                  <button type="button" id="bmHrRefreshBtn" class="text-[10px] font-black text-[#FECF43] underline">🔄 রিফ্রেশ</button>
-                </div>
-              </div>
-
-              <textarea id="bmHrOutputBox" rows="7" class="w-full rounded-xl bg-black/70 border border-rose-400/35 text-white/90 text-[11px] leading-relaxed p-2.5 font-mono"></textarea>
-
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="bmHrRunHelium" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[11px] font-black shadow">🚀 Gemini Task (Free Helium)</button>
-                <button type="button" id="bmHrRunNeon" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[11px] font-black shadow">💎 Gemini Task (Pro Neon)</button>
-              </div>
-              <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="bmHrRunClaude" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[11px] font-black shadow">🟣 Claude-এ অটো পাঠাও</button>
-                <button type="button" id="bmHrCopyBtn" class="py-2.5 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black hover:bg-white/20">📋 কপি করো</button>
-              </div>
-              <div id="bmHrStatus" class="text-[10px] text-emerald-300 font-bold"></div>
-            </div>
-
-            <!-- SUB-PANEL 2: 14 SEPARATE SERIAL MASTER FORM CARDS (v7.6.0) -->
-            <div id="bmPanelMasterPrompt" class="hidden mt-3 space-y-3 rounded-2xl bg-[#041E24]/95 border border-violet-400/50 p-3.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div>
-                  <div class="text-sm font-black text-violet-200">🧠 ১৪টি আলাদা সিরিয়াল মাস্টার ফর্ম লাইব্রেরি (০১ → ১৪)</div>
-                  <div class="text-[10px] text-white/80">প্রতিটি ক্যাটাগরির জন্য আলাদা আলাদা মাস্টার ফর্ম ও JSON সাজানো আছে — যেটা বানাবে সেটার ফর্ম খুলে ১ ক্লিকে Gemini Task বা Claude-এ পাঠাও!</div>
-                </div>
-                <span class="px-2 py-0.5 rounded-full bg-violet-500/25 border border-violet-400/50 text-[10px] font-black text-violet-200">১৪ আলাদা ফর্ম</span>
-              </div>
-
-              <div class="flex items-center gap-2 flex-wrap">
-                <input id="bmSerialFormSearch" type="text" placeholder="🔍 ক্যাটাগরি খুঁজো (যেমন: হরর, গ্রামীণ, ম্যাপ, পোস্টার, ইসলামিক, রিলস...)" class="flex-1 min-w-[200px] rounded-xl bg-black/60 border border-violet-400/40 text-white text-[11px] px-3 py-2" />
-                <button type="button" id="bmExpandAllFormsBtn" class="px-2.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-black hover:bg-white/20">📂 সব ফর্ম খুলো</button>
-                <button type="button" id="bmCollapseAllFormsBtn" class="px-2.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-black hover:bg-white/20">📁 সব বন্ধ করো</button>
-              </div>
-
-              <div id="bmSerialFormsContainer" class="space-y-2.5"></div>
-              <div id="bmMpStatus" class="text-[10px] text-emerald-300 font-bold"></div>
-            </div>
-
-            <!-- SUB-PANEL 5: 🖼️ 1-CLICK BANGLA THUMBNAIL MAKER (1280x720) + 📈 YOUTUBE SEO & HOOK GENERATOR (v7.6.0) -->
-            <div id="bmPanelThumbSeo" class="hidden mt-3 space-y-4 rounded-2xl bg-[#041E24]/95 border border-amber-400/50 p-3.5">
-              <!-- PART A: 1-CLICK BANGLA HD THUMBNAIL MAKER -->
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div>
-                    <div class="text-sm font-black text-[#FECF43]">🖼️ ১-ক্লিক বাংলা HD থাম্বনেইল মেকার (1280×720)</div>
-                    <div class="text-[10px] text-white/80">PixelLab ছাড়াই অ্যাপের ভেতরেই AI ছবি বসিয়ে হলুদ-কমলা বোল্ড বাংলা হেডলাইন, সাদা সাব-টেক্সট ও লাল ট্যাগ দিয়ে সরাসরি HD থাম্বনেইল ডাউনলোড করো!</div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-black text-amber-200">1280×720 HD</span>
-                </div>
-
-                <div class="rounded-xl overflow-hidden border border-amber-400/40 bg-black/70">
-                  <canvas id="bmThumbCanvas" width="1280" height="720" class="w-full h-auto block"></canvas>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/80 mb-1">১. ব্যাকগ্রাউন্ড ছবি আপলোড করো (ঐচ্ছিক):</label>
-                    <input id="bmThumbImgInput" type="file" accept="image/*" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] px-2 py-1.5" />
-                  </div>
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/80 mb-1">২. লাল কর্নার ট্যাগ (যেমন: পুরা গল্প / ভয়ংকর সত্য):</label>
-                    <input id="bmThumbBadgeInput" type="text" value="পুরা গল্প" placeholder="পুরা গল্প / নতুন পর্ব / ভয়ংকর সত্য" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] px-3 py-1.5" />
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[10px] font-bold text-[#FECF43] mb-1">৩. বড় হেডলাইন (হলুদ-কমলা বোল্ড):</label>
-                    <input id="bmThumbMainInput" type="text" value="শেষ রাতের খালি বাস!" placeholder="বড় হেডলাইন লিখো..." class="w-full rounded-xl bg-black/60 border border-amber-400/45 text-white text-[11px] font-bold px-3 py-2" />
-                  </div>
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/85 mb-1">৪. নিচের সাব-টেক্সট (সাদা বোল্ড):</label>
-                    <input id="bmThumbSubInput" type="text" value="যা দেখলাম বিশ্বাস হয়নি..." placeholder="সাব-টেক্সট লিখো..." class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] px-3 py-2" />
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-3 gap-1.5">
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/75 mb-1">টেক্সট পজিশন</label>
-                    <select id="bmThumbPos" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
-                      <option value="bottom">⬇️ নিচে (সেরা)</option>
-                      <option value="top">⬆️ উপরে</option>
-                      <option value="center">🎯 মাঝখানে</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/75 mb-1">কালার থিম</label>
-                    <select id="bmThumbTheme" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
-                      <option value="gold_red">🔥 হলুদ-কমলা + লাল ট্যাগ</option>
-                      <option value="horror_blood">👻 হরর লাল-সাদা + ডার্ক</option>
-                      <option value="cyan_tech">⚡ টেক সায়ান-হলুদ</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/75 mb-1">ফন্ট সাইজ</label>
-                    <select id="bmThumbFontScale" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
-                      <option value="1">স্বাভাবিক</option>
-                      <option value="1.15">বড় (Viral)</option>
-                      <option value="0.85">মাঝারি</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="bmThumbDownloadBtn" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-500 text-[#03262C] text-[11px] font-black shadow">⬇️ HD থাম্বনেইল ডাউনলোড (PNG)</button>
-                  <button type="button" id="bmThumbClearImgBtn" class="py-2.5 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black">🔄 ছবি রিসেট করো</button>
-                </div>
-                <div id="bmThumbStatus" class="text-[10px] text-emerald-300 font-bold"></div>
-              </div>
-
-              <!-- PART B: 1-CLICK YOUTUBE SEO & VIRAL HOOK GENERATOR -->
-              <div class="pt-3.5 border-t border-white/15 space-y-2.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div>
-                    <div class="text-sm font-black text-emerald-200">📈 ১-ক্লিক YouTube SEO ও ভাইরাল হুক জেনারেটর</div>
-                    <div class="text-[10px] text-white/80">যেকোনো টপিক লিখলেই ৫টি ভাইরাল টাইটেল, প্রথম ৩ সেকেন্ডের হুক, ডেসক্রিপশন, ১৫টি হ্যাশট্যাগ ও ট্যাগ সাথে সাথেই রেডি হবে!</div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-black text-emerald-200">ইনস্ট্যান্ট SEO</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                  <input id="bmSeoTopicInput" type="text" placeholder="তোমার ভিডিওর টপিক লিখো (যেমন: রাত ৩টার শেষ বাসের ভৌতিক ঘটনা)" class="sm:col-span-2 rounded-xl bg-black/60 border border-emerald-400/45 text-white text-[11px] px-3 py-2" />
-                  <select id="bmSeoNiche" class="rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="horror">👻 হরর গল্প</option>
-                    <option value="rural">🌾 গ্রামীণ/ইমোশনাল গল্প</option>
-                    <option value="tech">🤖 টেক/AI টিউটোরিয়াল</option>
-                    <option value="islamic">🕌 ইসলামিক ভিডিও</option>
-                    <option value="facts">🔬 সায়েন্স/হিস্ট্রি ফ্যাক্ট</option>
-                  </select>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-                  <button type="button" id="bmSeoGenLocalBtn" class="py-2 px-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-[#03262C] text-[10px] font-black shadow">⚡ ইনস্ট্যান্ট SEO বানাও</button>
-                  <button type="button" id="bmSeoRunHeliumBtn" class="py-2 px-2 rounded-xl bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-[10px] font-black">🚀 Gemini প্রো SEO</button>
-                  <button type="button" id="bmSeoRunClaudeBtn" class="py-2 px-2 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-200 text-[10px] font-black">🟣 Claude SEO</button>
-                  <button type="button" id="bmSeoCopyBtn" class="py-2 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 সব কপি করো</button>
-                </div>
-
-                <textarea id="bmSeoOutputBox" rows="8" placeholder="উপরে টপিক লিখে '⚡ ইনস্ট্যান্ট SEO বানাও' বাটনে ক্লিক করো..." class="w-full rounded-xl bg-black/70 border border-emerald-400/35 text-white/90 text-[11px] leading-relaxed p-2.5"></textarea>
-                <div id="bmSeoStatus" class="text-[10px] text-emerald-300 font-bold"></div>
-              </div>
-            </div>
-
-            <!-- SUB-PANEL 3: LONG BENGALI VOICEOVER STUDIO (2-3 HOURS IN 1 CLICK) -->
-            <div id="bmPanelLongVoice" class="hidden mt-3 space-y-3 rounded-2xl bg-[#041E24]/95 border border-emerald-400/45 p-3.5">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div>
-                  <div class="text-sm font-black text-emerald-200">🎙️ লং ভয়েসওভার স্টুডিও (২–৩ ঘণ্টা অটো!)</div>
-                  <div class="text-[10px] text-white/70">Gemini Task + Helium (Free) / Neon (Pro) দিয়ে ১ ক্লিকেই বিশাল স্ক্রিপ্টের অডিও!</div>
-                </div>
-                <span id="bmLvEstBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-black text-emerald-200">⏱️ ~০ মিনিট</span>
-              </div>
-
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-[11px] font-black text-white">সম্পূর্ণ স্ক্রিপ্ট এখানে পেস্ট করো (৫ মিনিট থেকে ৩ ঘণ্টা পর্যন্ত):</label>
-                  <button type="button" id="bmLvClearBtn" class="text-[10px] text-rose-300 font-bold">ক্লিয়ার</button>
-                </div>
-                <textarea id="bmLvScriptBox" rows="7" placeholder="তোমার পুরো বাংলা বা ইংরেজি স্ক্রিপ্ট এখানে পেস্ট করো... (যত বড়ই হোক, ২-৩ ঘণ্টার স্ক্রিপ্টও একসাথে কাজ করবে!)" class="w-full rounded-xl bg-black/65 border border-emerald-400/40 text-white text-[12px] leading-relaxed p-3"></textarea>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভয়েস মডেল (Google AI Studio)</label>
-                  <select id="bmLvVoiceModel" class="w-full rounded-xl bg-black/55 border border-emerald-400/40 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="Charon" selected>🎙️ Charon (গম্ভীর ও জনপ্রিয় পুরুষ)</option>
-                    <option value="Orus">🎙️ Orus (স্পষ্ট টিউটোরিয়াল পুরুষ)</option>
-                    <option value="Fenrir">🎙️ Fenrir (গভীর ডকুমেন্টারি পুরুষ)</option>
-                    <option value="Puck">🎙️ Puck (এনার্জেটিক তরুণ পুরুষ)</option>
-                    <option value="Kore">🎙️ Kore (স্পষ্ট প্রফেশনাল মহিলা)</option>
-                    <option value="Aoede">🎙️ Aoede (কোমল গল্পের মহিলা)</option>
-                    <option value="auto-male">👤 অটো পুরুষ কণ্ঠ</option>
-                    <option value="auto-female">👩 অটো মহিলা কণ্ঠ</option>
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-[10px] font-bold text-white/75 mb-1">কণ্ঠের টোন / স্টাইল</label>
-                  <select id="bmLvTone" class="w-full rounded-xl bg-black/55 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="গভীর, আবেগময় ও শ্রুতিমধুর গল্প বলার টোনে">📖 গল্প / ইমোশনাল</option>
-                    <option value="শান্ত, গম্ভীর ও হৃদয়স্পর্শী ইসলামিক বয়ানের টোনে">🕌 ইসলামিক বয়ান / ওয়াজ</option>
-                    <option value="তথ্যবহুল, স্পষ্ট ও প্রফেশনাল ডকুমেন্টারি টোনে">🌍 ডকুমেন্টারি / নিউজ</option>
-                    <option value="উৎসাহী, বন্ধুত্বপূর্ণ ও সহজ টিউটোরিয়াল টোনে">🎓 টিউটোরিয়াল / গাইড</option>
-                    <option value="রহস্যময়, ধীর ও সাসপেন্সপূর্ণ হরর টোনে">👻 হরর / রহস্য</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="block text-[10px] font-bold text-white/75 mb-1">Gemini অ্যাকাউন্ট প্ল্যান</label>
-                  <select id="bmLvPlan" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/50 text-[#FECF43] text-[11px] font-black px-2.5 py-2">
-                    <option value="helium" selected>🆓 Free Account (Task + Helium)</option>
-                    <option value="neon">💎 Pro Account (Task + Neon)</option>
-                  </select>
-                </div>
-                <div class="flex items-end">
-                  <label class="w-full flex items-center gap-2 rounded-xl bg-black/45 border border-white/20 px-2.5 py-2 cursor-pointer text-[10px] font-bold text-white/90">
-                    <input type="checkbox" id="bmLvAutoContinue" checked class="accent-[#FECF43] w-4 h-4 shrink-0" />
-                    <span>অটো Continue চাপবে</span>
-                  </label>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <button type="button" id="bmLvSendBtn" class="py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-[#FECF43] text-[#03262C] text-[12px] font-black shadow-lg">🚀 Gemini-তে অটো লং ভয়েস বানাও</button>
-                <button type="button" id="bmLvCopyBtn" class="py-3 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black hover:bg-white/20">📋 রেডি প্রম্পট কপি করো</button>
-              </div>
-              <div id="bmLvStatus" class="text-[10px] text-emerald-300 font-bold"></div>
-
-              <!-- 🌍 MULTI-LANGUAGE VIDEO DUBBING BOX (v7.6.0) -->
-              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div>
-                    <div class="text-sm font-black text-cyan-200">🌍 বাংলা ভিডিও ডাবিং (একাধিক ভাষায় রূপান্তর)</div>
-                    <div class="text-[10px] text-white/75">বাংলা স্ক্রিপ্ট বা ভিডিওর কথা ১ ক্লিকে English, Hindi, Arabic বা Spanish-এ ডাবিং অডিও বানাও!</div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-black text-cyan-200">গ্লোবাল ডাবিং</span>
-                </div>
-
-                <textarea id="bmDubScriptBox" rows="3" placeholder="তোমার বাংলা ভিডিওর স্ক্রিপ্ট বা সংলাপ এখানে পেস্ট করো (অথবা Gemini-তে ভিডিও আপলোড করে নিচের বাটনে ক্লিক করো)..." class="w-full rounded-xl bg-black/60 border border-cyan-400/35 text-white text-[11px] p-2.5"></textarea>
-
-                <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/75 mb-1">কোন ভাষায় ডাবিং করবে?</label>
-                    <select id="bmDubLang" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
-                      <option value="English (Natural American/Global)">🇺🇸 English (ইংরেজি)</option>
-                      <option value="Hindi (Natural Conversational)">🇮🇳 Hindi (হিন্দি)</option>
-                      <option value="Arabic (Modern Standard / Clear)">🇸🇦 Arabic (আরবি)</option>
-                      <option value="Spanish (Natural Global)">🇪🇸 Spanish (স্প্যানিশ)</option>
-                      <option value="All 3: English + Hindi + Arabic">🌍 একসাথে ৩ ভাষা (EN + HI + AR)</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/75 mb-1">ডাবিং স্টাইল</label>
-                    <select id="bmDubStyle" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
-                      <option value="MrBeast high-retention localized adaptation + native voiceover audio">🔥 MrBeast স্টাইল ডাবিং + অডিও</option>
-                      <option value="Emotional storytelling localization + matching native voiceover audio">❤️ গল্প/ইমোশনাল ডাবিং + অডিও</option>
-                      <option value="Professional tutorial / explainer dubbing + timed SRT">🎓 টিউটোরিয়াল ডাবিং + SRT</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="bmDubRunHelium" class="py-2 px-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#03262C] text-[11px] font-black shadow">🚀 ডাবিং শুরু (Free Helium)</button>
-                  <button type="button" id="bmDubRunNeon" class="py-2 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[11px] font-black shadow">💎 ডাবিং শুরু (Pro Neon)</button>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="bmDubCopyBtn" class="py-2 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black">📋 ডাবিং প্রম্পট কপি</button>
-                  <a href="https://app.heygen.com/video-translation" target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 text-[11px] font-black text-center">👄 HeyGen লিপ-সিঙ্ক খুলো ↗</a>
-                </div>
-                <div id="bmDubStatus" class="text-[10px] text-cyan-300 font-bold"></div>
-              </div>
-
-              <!-- ✂️ AUTO VIDEO EDITING BOX (GEMINI TASK / CLAUDE) (v7.6.0) -->
-              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div>
-                    <div class="text-sm font-black text-amber-200">✂️ অটো ভিডিও এডিটিং (Gemini Task / Claude)</div>
-                    <div class="text-[10px] text-white/75">এডিটিং স্টাইল বেছে ১ ক্লিকে পাঠাও — তারপর Gemini বা Claude-এ তোমার ভিডিও ফাইল অ্যাটাচ করলেই অটো এডিট হয়ে ডাউনলোড হবে!</div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-black text-amber-200">অটো এডিটর</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/75 mb-1">কী ধরনের এডিটিং করবে?</label>
-                    <select id="bmEditPreset" class="w-full rounded-xl bg-black/60 border border-amber-400/45 text-white text-[11px] font-bold px-2.5 py-2">
-                      <option value="himel_reels">🔥 হিমেল স্টাইল রিলস (কাইনেটিক বাংলা সাবটাইটেল + জুম + SFX)</option>
-                      <option value="silence_cut">✂️ অটো সাইলেন্স কাট + ক্লিন অডিও + শার্প জাম্প-কাট</option>
-                      <option value="viral_shorts">📱 লং ভিডিও থেকে ৩টি ভাইরাল শর্টস (9:16 + হুক ক্যাপশন)</option>
-                      <option value="watermark_clean">🧹 ওয়াটারমার্ক ক্লিন + কালার গ্রেডিং + HD এক্সপোর্ট</option>
-                      <option value="custom_edit">📝 আমার নিজের নির্দেশনা অনুযায়ী এডিট</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[10px] font-bold text-white/75 mb-1">আউটপুট সাইজ</label>
-                    <select id="bmEditRatio" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
-                      <option value="9:16 Vertical (1080x1920)">📱 9:16 রিলস/শর্টস</option>
-                      <option value="16:9 Horizontal (1920x1080)">🖥️ 16:9 ইউটিউব</option>
-                      <option value="Keep Original Aspect Ratio">🎬 মূল সাইজ রাখো</option>
-                    </select>
-                  </div>
-                </div>
-
-                <input id="bmEditNotes" type="text" placeholder="অতিরিক্ত কোনো এডিটিং নির্দেশনা থাকলে লিখো (যেমন: প্রথম ৩ সেকেন্ডে লাল হুক টেক্সট দাও)..." class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] px-3 py-2" />
-
-                <div class="grid grid-cols-3 gap-1.5">
-                  <button type="button" id="bmEditRunHelium" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[10px] font-black shadow">🚀 Free Helium</button>
-                  <button type="button" id="bmEditRunNeon" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[10px] font-black shadow">💎 Pro Neon</button>
-                  <button type="button" id="bmEditRunClaude" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[10px] font-black shadow">🟣 Claude</button>
-                </div>
-                <div class="flex items-center justify-between gap-2">
-                  <button type="button" id="bmEditCopyBtn" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 এডিটিং কমান্ড কপি</button>
-                  <span class="text-[10px] text-amber-200/85">💡 পাঠানোর পর চ্যাটে ভিডিও ফাইলটি আপলোড করে দাও</span>
-                </div>
-                <div id="bmEditStatus" class="text-[10px] text-emerald-300 font-bold"></div>
-              </div>
-
-              <!-- 🎬 VIRAL CLIP FINDER: LONG VIDEO TO 3-5 VIRAL SHORTS/REELS (v7.6.0) -->
-              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5">
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                  <div>
-                    <div class="text-sm font-black text-fuchsia-200">🎬 লং ভিডিও থেকে ভাইরাল শর্টস কাটার (Viral Clip Finder)</div>
-                    <div class="text-[10px] text-white/75">বড় ভিডিওর স্ক্রিপ্ট বা লিংক দিলে সবচেয়ে ভাইরাল ৩–৫টি (৩০–৬০ সে.) অংশ বের করে Gemini Task-এ কেটে 9:16 রিলস বানিয়ে দেবে!</div>
-                  </div>
-                  <span class="px-2 py-0.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/50 text-[10px] font-black text-fuchsia-200">৩–৫টি ভাইরাল ক্লিপ</span>
-                </div>
-
-                <textarea id="bmClipScriptBox" rows="3" placeholder="তোমার লং ভিডিওর স্ক্রিপ্ট, ট্রান্সক্রিপ্ট বা ইউটিউব লিংক পেস্ট করো (অথবা Gemini-তে লং ভিডিও আপলোড করো)..." class="w-full rounded-xl bg-black/60 border border-fuchsia-400/35 text-white text-[11px] p-2.5"></textarea>
-
-                <div class="grid grid-cols-2 gap-2">
-                  <select id="bmClipCount" class="rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="3">🔥 সেরা ৩টি ভাইরাল শর্টস (৩০–৬০ সে.)</option>
-                    <option value="5">🚀 সেরা ৫টি ভাইরাল শর্টস (৩০–৬০ সে.)</option>
-                  </select>
-                  <select id="bmClipStyle" class="rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="9:16 vertical + bold Bengali hook title + animated captions + punchy SFX">📱 9:16 হুক ক্যাপশন + SFX</option>
-                    <option value="9:16 clean vertical crop + subtitles only">✨ 9:16 ক্লিন সাবটাইটেল</option>
-                  </select>
-                </div>
-
-                <div class="grid grid-cols-3 gap-1.5">
-                  <button type="button" id="bmClipRunHelium" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[10px] font-black shadow">🚀 Free Helium</button>
-                  <button type="button" id="bmClipRunNeon" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[10px] font-black shadow">💎 Pro Neon</button>
-                  <button type="button" id="bmClipCopyBtn" class="py-2 px-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 কপি করো</button>
-                </div>
-                <div id="bmClipStatus" class="text-[10px] text-fuchsia-300 font-bold"></div>
-              </div>
+            <!-- v8.2.0 Clean Studio Quick-Switch Bar (Zero Clutter) -->
+            <div class="grid grid-cols-2 gap-2 mt-2.5">
+              <button type="button" onclick="window.bmOpenStudio && window.bmOpenStudio('geminitask')" class="py-2 px-2.5 rounded-xl bg-gradient-to-r from-emerald-500/25 to-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-[11px] font-black hover:bg-cyan-500/30 transition">✨ Gemini Task স্টুডিও খুলো →</button>
+              <button type="button" onclick="window.bmOpenStudio && window.bmOpenStudio('claudestudio')" class="py-2 px-2.5 rounded-xl bg-gradient-to-r from-violet-500/25 to-fuchsia-500/25 border border-violet-400/50 text-violet-200 text-[11px] font-black hover:bg-violet-500/30 transition">🟣 Claude AI স্টুডিও খুলো →</button>
             </div>
 
             <div id="bmPanelAutoMain">
 
             <a href="https://drive.google.com/file/d/1_eA3hr7MF8Jit5En2SdDC_8pAd32HXew/view?usp=drivesdk" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-emerald-300 underline">
-              📥 Barakah Mate v3.8.0 এক্সটেনশন ডাউনলোড (Google Drive) ↗
+              📥 Barakah Mate v4.1.0 Pro এক্সটেনশন ডাউনলোড (Google Drive) ↗
             </a>
           </div>
 
@@ -3481,27 +3083,706 @@
 
     </main>
 
-    <!-- BOTTOM 6-TAB NAVIGATION (With Dedicated ⚡ অটো ভিডিও Tab, v7.6.0) -->
-    <nav class="bm-bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-30 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--border)] px-1.5 pt-1.5 pb-2">
-      <div class="grid grid-cols-6 items-end text-center text-[9.5px]">
+
+      <!-- ==================== DEDICATED TOP-LEVEL TAB: ✨ GEMINI TASK STUDIO (v8.2.0) ==================== -->
+      <section id="viewGeminiTask" class="hidden space-y-3 pb-6">
+        <div class="rounded-3xl bg-gradient-to-br from-[#061E26] via-[#072630] to-[#0A192F] border-2 border-cyan-400/60 p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-base font-black text-cyan-300">✨ Gemini Task স্টুডিও (Free Helium ও Pro Neon)</div>
+              <div class="text-[11px] text-white/85">১৪টি আলাদা সিরিয়াল মাস্টার ফর্ম, হরর স্টুডিও, লং ভয়েস, ডাবিং, অটো এডিট ও থাম্বনেইল — সব গোছানো এক জায়গায়!</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-black text-cyan-200">v8.2.0 • Gemini Task</span>
+          </div>
+
+          <!-- Gemini Task Global Auto-Switch & Account Bar -->
+          <div class="rounded-2xl bg-black/45 border border-cyan-400/30 p-3 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+              <div>
+                <label class="block text-[10px] font-bold text-cyan-200 mb-1">কোন জিমেইল থেকে শুরু করবে?</label>
+                <select id="bmGtAccountSlot" class="w-full rounded-xl bg-black/70 border border-cyan-400/40 text-white text-[11px] font-bold px-2.5 py-2">
+                  <option value="0">Gmail #1 (u/0)</option>
+                  <option value="1">Gmail #2 (u/1)</option>
+                  <option value="2">Gmail #3 (u/2)</option>
+                  <option value="3">Gmail #4 (u/3)</option>
+                  <option value="4">Gmail #5 (u/4)</option>
+                  <option value="5">Gmail #6 (u/5)</option>
+                  <option value="6">Gmail #7 (u/6)</option>
+                  <option value="7">Gmail #8 (u/7)</option>
+                  <option value="8">Gmail #9 (u/8)</option>
+                  <option value="9">Gmail #10 (u/9)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-cyan-200 mb-1">ডিফল্ট Gemini মডেল:</label>
+                <select id="bmGtDefaultModel" class="w-full rounded-xl bg-black/70 border border-cyan-400/40 text-white text-[11px] font-bold px-2.5 py-2">
+                  <option value="helium">🚀 Free Helium (১০০% ফ্রি)</option>
+                  <option value="neon">💎 Pro Neon (প্রো অ্যাকাউন্ট)</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 px-3 py-2 cursor-pointer mt-3 sm:mt-4">
+                <input id="bmGtAutoSwitchChk" type="checkbox" checked class="w-4 h-4 accent-emerald-400" />
+                <span class="text-[10px] font-black text-emerald-200 leading-tight">🔄 অটো-জিমেইল সুইচ + ডেটা হ্যান্ডঅফ (লিমিট হলেই পরের জিমেইল!)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Clean 5-Tab Pill Bar Inside Gemini Task Studio (With Unlimited File/Skill/Font Vault!) -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1 rounded-2xl bg-black/50 border border-white/15">
+            <button type="button" id="bmGtTabMaster" class="py-2 px-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow transition">🧠 ১৪ মাস্টার ফর্ম</button>
+            <button type="button" id="bmGtTabHorror" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">👻 হরর স্টুডিও</button>
+            <button type="button" id="bmGtTabVault" class="py-2 px-1.5 rounded-xl bg-transparent text-cyan-200 text-[11px] font-extrabold hover:bg-white/10 transition">📦 স্কিল ও ফন্ট</button>
+            <button type="button" id="bmGtTabVoice" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🎙️ ভয়েস ও এডিট</button>
+            <button type="button" id="bmGtTabThumb" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition col-span-2 sm:col-span-1">🖼️ থাম্বনেইল ও SEO</button>
+          </div>
+
+          <!-- UNLIMITED FILE, .SKILL, BANGLA FONT & ASSET VAULT PANEL (Shared IndexedDB Vault, v8.2.0) -->
+          <div id="bmPanelVaultGemini" class="hidden mt-3 space-y-3 rounded-2xl bg-[#041B24]/95 border border-cyan-400/55 p-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-sm font-black text-cyan-200">📦 আনলিমিটেড ফাইল, .skill ও বাংলা ফন্ট ভল্ট (IndexedDB)</div>
+                <div class="text-[10px] text-white/80">যত খুশি .skill, .txt/.md, বাংলা ফন্ট (.ttf/.otf), SFX (.mp3/.wav), ছবি বা রেফারেন্স এখানে সেভ রাখো — যেগুলো টিক (✅) দেওয়া থাকবে, Gemini Task বা Claude-এ পাঠালেই অটো সাথে চলে যাবে!</div>
+              </div>
+              <span id="bmVaultCountBadgeGt" class="px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-black text-cyan-200">০টি ফাইল সেভড</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <label class="cursor-pointer rounded-xl bg-violet-500/20 border border-violet-400/50 p-2 text-center hover:bg-violet-500/30 transition">
+                <div class="text-[11px] font-black text-violet-200">🧠 .skill / টেক্সট</div>
+                <div class="text-[9px] text-white/75">.skill, .txt, .md, .json</div>
+                <input type="file" multiple accept=".skill,.txt,.md,.json,.csv" data-vault-cat="skill" class="bm-vault-upload-input hidden" />
+              </label>
+              <label class="cursor-pointer rounded-xl bg-amber-500/20 border border-amber-400/50 p-2 text-center hover:bg-amber-500/30 transition">
+                <div class="text-[11px] font-black text-amber-200">🔤 বাংলা ফন্ট</div>
+                <div class="text-[9px] text-white/75">.ttf, .otf, .woff2</div>
+                <input type="file" multiple accept=".ttf,.otf,.woff,.woff2" data-vault-cat="font" class="bm-vault-upload-input hidden" />
+              </label>
+              <label class="cursor-pointer rounded-xl bg-emerald-500/20 border border-emerald-400/50 p-2 text-center hover:bg-emerald-500/30 transition">
+                <div class="text-[11px] font-black text-emerald-200">🎵 অডিও / SFX</div>
+                <div class="text-[9px] text-white/75">.mp3, .wav, .srt</div>
+                <input type="file" multiple accept=".mp3,.wav,.m4a,.ogg,.srt" data-vault-cat="audio" class="bm-vault-upload-input hidden" />
+              </label>
+              <label class="cursor-pointer rounded-xl bg-cyan-500/20 border border-cyan-400/50 p-2 text-center hover:bg-cyan-500/30 transition">
+                <div class="text-[11px] font-black text-cyan-200">🖼️ ছবি / ভিডিও / ZIP</div>
+                <div class="text-[9px] text-white/75">.png, .jpg, .mp4, .zip</div>
+                <input type="file" multiple accept="image/*,video/*,.zip,.pdf" data-vault-cat="media" class="bm-vault-upload-input hidden" />
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" class="bm-vault-select-all px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[10px] font-black">✅ সব সিলেক্ট</button>
+                <button type="button" class="bm-vault-clear-sel px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/20 text-white text-[10px] font-black">⬜ সব বন্ধ</button>
+              </div>
+              <button type="button" class="bm-vault-bundle-zip px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[10px] font-black shadow">📦 সব সিলেক্টেড ফাইল ১টি ZIP বানাও</button>
+            </div>
+
+            <!-- v8.2.0 Dedicated Skill / Editing Instruction Saver + Auto-.txt Toggle -->
+            <div class="rounded-xl bg-black/50 border border-fuchsia-400/40 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[11px] font-black text-fuchsia-200">⚡ নতুন স্কিল বা এডিটিং ইন্সট্রাকশন সেভ করো (সরাসরি পেস্ট করে):</span>
+                <label class="inline-flex items-center gap-1.5 text-[10px] font-black text-amber-200 cursor-pointer">
+                  <input type="checkbox" checked class="bm-vault-autotxt-chk w-3.5 h-3.5 accent-amber-400" />
+                  <span>📄 বড় মাস্টার ফর্ম অটো .txt ফাইল হয়ে যাবে</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                <input type="text" placeholder="স্কিলের নাম (যেমন: হরর এডিটিং ইন্সট্রাকশন)" class="bm-vskill-name sm:col-span-2 rounded-lg bg-black/70 border border-white/20 text-white text-[10px] px-2.5 py-1.5" />
+                <button type="button" class="bm-vskill-save py-1.5 px-2 rounded-lg bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white text-[10px] font-black">💾 স্কিল হিসেবে সেভ করো</button>
+              </div>
+              <textarea rows="2" placeholder="তোমার বড় এডিটিং ইন্সট্রাকশন, স্ক্রিপ্ট রুলস বা কাস্টম স্কিল এখানে পেস্ট করো..." class="bm-vskill-body w-full rounded-lg bg-black/70 border border-white/20 text-white text-[10px] p-2"></textarea>
+            </div>
+
+            <div class="bm-vault-list space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
+            <div class="bm-vault-status text-[10px] text-emerald-300 font-bold">💡 টিপস: ৫টির বেশি ফন্ট বা ফাইল থাকলে '১টি ZIP বানাও' চাপলেই সব ফাইল ১ ক্লিকে ১টা ZIP হয়ে যাবে—যেকোনো AI-তে ১ ফাইল হিসেবে আনলিমিটেড আপলোড করতে পারবে!</div>
+          </div>
+
+          <!-- Cleanly Relocated Gemini Task Panels -->
+            <!-- SUB-PANEL: 👻 ALL-IN-ONE BANGLA 2D HORROR STUDIO (v8.2.0) -->
+            <div id="bmPanelHorrorStudio" class="hidden mt-3 space-y-3 rounded-2xl bg-[#090F14]/95 border border-rose-500/50 p-3.5 shadow-lg">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <div class="text-sm font-black text-rose-300">👻 অল-ইন-ওয়ান বাংলা ২ডি হরর স্টুডিও</div>
+                  <div class="text-[10px] text-white/80">৪–৫টা Claude অ্যাকাউন্ট, ElevenLabs বা কোডিং ছাড়াই — ১ ক্লিকে ১০ ভাইরাল আইডিয়া → মাল্টি-ভয়েস → ৮-লেয়ার ২ডি হরর MP4!</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-[10px] font-black text-rose-200">১ ক্লিকে ফুল হরর</span>
+              </div>
+
+              <div class="rounded-xl bg-rose-950/35 border border-rose-400/25 p-2.5 text-[10px] text-rose-100/90 leading-relaxed">
+                <b>⚡ কেন এটি ১০ গুণ সহজ?</b> এখানে স্ক্রিপ্ট ইন্সট্রাকশন + মাল্টি-স্পিকার ভয়েসওভার + ৮-লেয়ার সিনেমাটিক ২ডি হরর এডিটিং একসাথে যুক্ত করা হয়েছে। <b>Gemini Task (Free Helium / Pro Neon)</b>-এ পাঠালে ৫-ঘণ্টা লিমিট ছাড়াই অডিও ও ফুল ভিডিও অটো তৈরি হয়ে ডাউনলোড হবে — আর চাইলে <b>Claude</b>-এও চালাতে পারবে!
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-black text-[#FECF43] mb-1">১. কীভাবে শুরু করবে?</label>
+                  <select id="bmHrMode" class="w-full rounded-xl bg-black/65 border border-rose-400/50 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="viral_ideas">🔥 আগে ১০টি ভাইরাল বাংলাদেশি হরর আইডিয়া দাও (সেরা)</option>
+                    <option value="custom_title">✍️ আমার নিজের টাইটেল দিয়ে সরাসরি শুরু করো</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-black text-[#FECF43] mb-1">২. নিজের টাইটেল / আইডিয়া (ঐচ্ছিক):</label>
+                  <input id="bmHrTitle" type="text" placeholder="যেমন: শেষ রাতের খালি বাস / ৩ নম্বর ফ্ল্যাটের দরজা..." class="w-full rounded-xl bg-black/65 border border-white/25 text-white text-[11px] px-3 py-2" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-1.5">
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিওর সময়</label>
+                  <select id="bmHrDur" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                    <option value="1">১ মি. (১২০ শব্দ)</option>
+                    <option value="3">৩ মি. (৩৬০ শব্দ)</option>
+                    <option value="5" selected>৫ মি. (৬০০ শব্দ)</option>
+                    <option value="10">১০ মি. (১২০০ শব্দ)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিও সাইজ</label>
+                  <select id="bmHrRatio" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                    <option value="16:9 Horizontal YouTube (1920x1080)">🖥️ 16:9 ইউটিউব</option>
+                    <option value="9:16 Vertical Reels/Shorts (1080x1920)">📱 9:16 রিলস/শর্টস</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভয়েসওভার সিস্টেম</label>
+                  <select id="bmHrVoiceMode" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                    <option value="gemini_multi">🎙️ Gemini মাল্টি-ভয়েস (ফ্রি)</option>
+                    <option value="elevenlabs_fmt">🔊 ElevenLabs ফরম্যাট</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিও রেন্ডার মোড:</label>
+                <select id="bmHrPipeline" class="w-full rounded-xl bg-black/60 border border-rose-400/40 text-white text-[11px] font-bold px-2.5 py-2">
+                  <option value="gemini_direct">⚡ Gemini Task ১-শট ফুল ৮-লেয়ার ২ডি হরর MP4 (কোনো লিমিট/কোডিং নেই!)</option>
+                  <option value="claude_remotion">🟣 Claude Remotion প্রজেক্ট মোড (EDITING_ROADMAP + SCENES + PROGRESS + ZIP)</option>
+                </select>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-black text-rose-200">📜 অটো-তৈরি অল-ইন-ওয়ান হরর মাস্টার প্রম্পট:</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="bmHrDownloadJsonBtn" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-[10px] font-black">💾 JSON ডাউনলোড</button>
+                  <button type="button" id="bmHrRefreshBtn" class="text-[10px] font-black text-[#FECF43] underline">🔄 রিফ্রেশ</button>
+                </div>
+              </div>
+
+              <textarea id="bmHrOutputBox" rows="7" class="w-full rounded-xl bg-black/70 border border-rose-400/35 text-white/90 text-[11px] leading-relaxed p-2.5 font-mono"></textarea>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="bmHrRunHelium" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[11px] font-black shadow">🚀 Gemini Task (Free Helium)</button>
+                <button type="button" id="bmHrRunNeon" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[11px] font-black shadow">💎 Gemini Task (Pro Neon)</button>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="bmHrRunClaude" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[11px] font-black shadow">🟣 Claude-এ অটো পাঠাও</button>
+                <button type="button" id="bmHrCopyBtn" class="py-2.5 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black hover:bg-white/20">📋 কপি করো</button>
+              </div>
+              <div id="bmHrStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+            </div>
+
+            <!-- SUB-PANEL 2: 14 SEPARATE SERIAL MASTER FORM CARDS (v8.2.0) -->
+            <div id="bmPanelMasterPrompt" class="mt-3 space-y-3 rounded-2xl bg-[#041E24]/95 border border-violet-400/50 p-3.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <div class="text-sm font-black text-violet-200">🧠 ১৪টি আলাদা সিরিয়াল মাস্টার ফর্ম লাইব্রেরি (০১ → ১৪)</div>
+                  <div class="text-[10px] text-white/80">প্রতিটি ক্যাটাগরির জন্য আলাদা আলাদা মাস্টার ফর্ম ও JSON সাজানো আছে — যেটা বানাবে সেটার ফর্ম খুলে ১ ক্লিকে Gemini Task বা Claude-এ পাঠাও!</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-violet-500/25 border border-violet-400/50 text-[10px] font-black text-violet-200">১৪ আলাদা ফর্ম</span>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <input id="bmSerialFormSearch" type="text" placeholder="🔍 ক্যাটাগরি খুঁজো (যেমন: হরর, গ্রামীণ, ম্যাপ, পোস্টার, ইসলামিক, রিলস...)" class="flex-1 min-w-[200px] rounded-xl bg-black/60 border border-violet-400/40 text-white text-[11px] px-3 py-2" />
+                <button type="button" id="bmExpandAllFormsBtn" class="px-2.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-black hover:bg-white/20">📂 সব ফর্ম খুলো</button>
+                <button type="button" id="bmCollapseAllFormsBtn" class="px-2.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-black hover:bg-white/20">📁 সব বন্ধ করো</button>
+              </div>
+
+              <div id="bmSerialFormsContainer" class="space-y-2.5"></div>
+              <div id="bmMpStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+            </div>
+
+            <!-- SUB-PANEL 5: 🖼️ 1-CLICK BANGLA THUMBNAIL MAKER (1280x720) + 📈 YOUTUBE SEO & HOOK GENERATOR (v8.2.0) -->
+            <div id="bmPanelThumbSeo" class="hidden mt-3 space-y-4 rounded-2xl bg-[#041E24]/95 border border-amber-400/50 p-3.5">
+              <!-- PART A: 1-CLICK BANGLA HD THUMBNAIL MAKER -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-[#FECF43]">🖼️ ১-ক্লিক বাংলা HD থাম্বনেইল মেকার (1280×720)</div>
+                    <div class="text-[10px] text-white/80">PixelLab ছাড়াই অ্যাপের ভেতরেই AI ছবি বসিয়ে হলুদ-কমলা বোল্ড বাংলা হেডলাইন, সাদা সাব-টেক্সট ও লাল ট্যাগ দিয়ে সরাসরি HD থাম্বনেইল ডাউনলোড করো!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-black text-amber-200">1280×720 HD</span>
+                </div>
+
+                <div class="rounded-xl overflow-hidden border border-amber-400/40 bg-black/70">
+                  <canvas id="bmThumbCanvas" width="1280" height="720" class="w-full h-auto block"></canvas>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/80 mb-1">১. ব্যাকগ্রাউন্ড ছবি আপলোড করো (ঐচ্ছিক):</label>
+                    <input id="bmThumbImgInput" type="file" accept="image/*" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] px-2 py-1.5" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/80 mb-1">২. লাল কর্নার ট্যাগ (যেমন: পুরা গল্প / ভয়ংকর সত্য):</label>
+                    <input id="bmThumbBadgeInput" type="text" value="পুরা গল্প" placeholder="পুরা গল্প / নতুন পর্ব / ভয়ংকর সত্য" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] px-3 py-1.5" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-[#FECF43] mb-1">৩. বড় হেডলাইন (হলুদ-কমলা বোল্ড):</label>
+                    <input id="bmThumbMainInput" type="text" value="শেষ রাতের খালি বাস!" placeholder="বড় হেডলাইন লিখো..." class="w-full rounded-xl bg-black/60 border border-amber-400/45 text-white text-[11px] font-bold px-3 py-2" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/85 mb-1">৪. নিচের সাব-টেক্সট (সাদা বোল্ড):</label>
+                    <input id="bmThumbSubInput" type="text" value="যা দেখলাম বিশ্বাস হয়নি..." placeholder="সাব-টেক্সট লিখো..." class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] px-3 py-2" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">টেক্সট পজিশন</label>
+                    <select id="bmThumbPos" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                      <option value="bottom">⬇️ নিচে (সেরা)</option>
+                      <option value="top">⬆️ উপরে</option>
+                      <option value="center">🎯 মাঝখানে</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">কালার থিম</label>
+                    <select id="bmThumbTheme" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                      <option value="gold_red">🔥 হলুদ-কমলা + লাল ট্যাগ</option>
+                      <option value="horror_blood">👻 হরর লাল-সাদা + ডার্ক</option>
+                      <option value="cyan_tech">⚡ টেক সায়ান-হলুদ</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">ফন্ট সাইজ</label>
+                    <select id="bmThumbFontScale" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                      <option value="1">স্বাভাবিক</option>
+                      <option value="1.15">বড় (Viral)</option>
+                      <option value="0.85">মাঝারি</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="bmThumbDownloadBtn" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-500 text-[#03262C] text-[11px] font-black shadow">⬇️ HD থাম্বনেইল ডাউনলোড (PNG)</button>
+                  <button type="button" id="bmThumbClearImgBtn" class="py-2.5 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black">🔄 ছবি রিসেট করো</button>
+                </div>
+                <div id="bmThumbStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+              </div>
+
+              <!-- PART B: 1-CLICK YOUTUBE SEO & VIRAL HOOK GENERATOR -->
+              <div class="pt-3.5 border-t border-white/15 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-emerald-200">📈 ১-ক্লিক YouTube SEO ও ভাইরাল হুক জেনারেটর</div>
+                    <div class="text-[10px] text-white/80">যেকোনো টপিক লিখলেই ৫টি ভাইরাল টাইটেল, প্রথম ৩ সেকেন্ডের হুক, ডেসক্রিপশন, ১৫টি হ্যাশট্যাগ ও ট্যাগ সাথে সাথেই রেডি হবে!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-black text-emerald-200">ইনস্ট্যান্ট SEO</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input id="bmSeoTopicInput" type="text" placeholder="তোমার ভিডিওর টপিক লিখো (যেমন: রাত ৩টার শেষ বাসের ভৌতিক ঘটনা)" class="sm:col-span-2 rounded-xl bg-black/60 border border-emerald-400/45 text-white text-[11px] px-3 py-2" />
+                  <select id="bmSeoNiche" class="rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="horror">👻 হরর গল্প</option>
+                    <option value="rural">🌾 গ্রামীণ/ইমোশনাল গল্প</option>
+                    <option value="tech">🤖 টেক/AI টিউটোরিয়াল</option>
+                    <option value="islamic">🕌 ইসলামিক ভিডিও</option>
+                    <option value="facts">🔬 সায়েন্স/হিস্ট্রি ফ্যাক্ট</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                  <button type="button" id="bmSeoGenLocalBtn" class="py-2 px-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-[#03262C] text-[10px] font-black shadow">⚡ ইনস্ট্যান্ট SEO বানাও</button>
+                  <button type="button" id="bmSeoRunHeliumBtn" class="py-2 px-2 rounded-xl bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-[10px] font-black">🚀 Gemini প্রো SEO</button>
+                  <button type="button" id="bmSeoRunClaudeBtn" class="py-2 px-2 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-200 text-[10px] font-black">🟣 Claude SEO</button>
+                  <button type="button" id="bmSeoCopyBtn" class="py-2 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 সব কপি করো</button>
+                </div>
+
+                <textarea id="bmSeoOutputBox" rows="8" placeholder="উপরে টপিক লিখে '⚡ ইনস্ট্যান্ট SEO বানাও' বাটনে ক্লিক করো..." class="w-full rounded-xl bg-black/70 border border-emerald-400/35 text-white/90 text-[11px] leading-relaxed p-2.5"></textarea>
+                <div id="bmSeoStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+              </div>
+            </div>
+
+            <!-- SUB-PANEL 3: LONG BENGALI VOICEOVER STUDIO (2-3 HOURS IN 1 CLICK) -->
+            <div id="bmPanelLongVoice" class="hidden mt-3 space-y-3 rounded-2xl bg-[#041E24]/95 border border-emerald-400/45 p-3.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <div class="text-sm font-black text-emerald-200">🎙️ লং ভয়েসওভার স্টুডিও (২–৩ ঘণ্টা অটো!)</div>
+                  <div class="text-[10px] text-white/70">Gemini Task + Helium (Free) / Neon (Pro) দিয়ে ১ ক্লিকেই বিশাল স্ক্রিপ্টের অডিও!</div>
+                </div>
+                <span id="bmLvEstBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-black text-emerald-200">⏱️ ~০ মিনিট</span>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-black text-white">সম্পূর্ণ স্ক্রিপ্ট এখানে পেস্ট করো (৫ মিনিট থেকে ৩ ঘণ্টা পর্যন্ত):</label>
+                  <button type="button" id="bmLvClearBtn" class="text-[10px] text-rose-300 font-bold">ক্লিয়ার</button>
+                </div>
+                <textarea id="bmLvScriptBox" rows="7" placeholder="তোমার পুরো বাংলা বা ইংরেজি স্ক্রিপ্ট এখানে পেস্ট করো... (যত বড়ই হোক, ২-৩ ঘণ্টার স্ক্রিপ্টও একসাথে কাজ করবে!)" class="w-full rounded-xl bg-black/65 border border-emerald-400/40 text-white text-[12px] leading-relaxed p-3"></textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভয়েস মডেল (Google AI Studio)</label>
+                  <select id="bmLvVoiceModel" class="w-full rounded-xl bg-black/55 border border-emerald-400/40 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="Charon" selected>🎙️ Charon (গম্ভীর ও জনপ্রিয় পুরুষ)</option>
+                    <option value="Orus">🎙️ Orus (স্পষ্ট টিউটোরিয়াল পুরুষ)</option>
+                    <option value="Fenrir">🎙️ Fenrir (গভীর ডকুমেন্টারি পুরুষ)</option>
+                    <option value="Puck">🎙️ Puck (এনার্জেটিক তরুণ পুরুষ)</option>
+                    <option value="Kore">🎙️ Kore (স্পষ্ট প্রফেশনাল মহিলা)</option>
+                    <option value="Aoede">🎙️ Aoede (কোমল গল্পের মহিলা)</option>
+                    <option value="auto-male">👤 অটো পুরুষ কণ্ঠ</option>
+                    <option value="auto-female">👩 অটো মহিলা কণ্ঠ</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">কণ্ঠের টোন / স্টাইল</label>
+                  <select id="bmLvTone" class="w-full rounded-xl bg-black/55 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="গভীর, আবেগময় ও শ্রুতিমধুর গল্প বলার টোনে">📖 গল্প / ইমোশনাল</option>
+                    <option value="শান্ত, গম্ভীর ও হৃদয়স্পর্শী ইসলামিক বয়ানের টোনে">🕌 ইসলামিক বয়ান / ওয়াজ</option>
+                    <option value="তথ্যবহুল, স্পষ্ট ও প্রফেশনাল ডকুমেন্টারি টোনে">🌍 ডকুমেন্টারি / নিউজ</option>
+                    <option value="উৎসাহী, বন্ধুত্বপূর্ণ ও সহজ টিউটোরিয়াল টোনে">🎓 টিউটোরিয়াল / গাইড</option>
+                    <option value="রহস্যময়, ধীর ও সাসপেন্সপূর্ণ হরর টোনে">👻 হরর / রহস্য</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">Gemini অ্যাকাউন্ট প্ল্যান</label>
+                  <select id="bmLvPlan" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/50 text-[#FECF43] text-[11px] font-black px-2.5 py-2">
+                    <option value="helium" selected>🆓 Free Account (Task + Helium)</option>
+                    <option value="neon">💎 Pro Account (Task + Neon)</option>
+                  </select>
+                </div>
+                <div class="flex items-end">
+                  <label class="w-full flex items-center gap-2 rounded-xl bg-black/45 border border-white/20 px-2.5 py-2 cursor-pointer text-[10px] font-bold text-white/90">
+                    <input type="checkbox" id="bmLvAutoContinue" checked class="accent-[#FECF43] w-4 h-4 shrink-0" />
+                    <span>অটো Continue চাপবে</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" id="bmLvSendBtn" class="py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-[#FECF43] text-[#03262C] text-[12px] font-black shadow-lg">🚀 Gemini-তে অটো লং ভয়েস বানাও</button>
+                <button type="button" id="bmLvCopyBtn" class="py-3 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black hover:bg-white/20">📋 রেডি প্রম্পট কপি করো</button>
+              </div>
+              <div id="bmLvStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+
+              <!-- 🌍 MULTI-LANGUAGE VIDEO DUBBING BOX (v8.2.0) -->
+              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-cyan-200">🌍 বাংলা ভিডিও ডাবিং (একাধিক ভাষায় রূপান্তর)</div>
+                    <div class="text-[10px] text-white/75">বাংলা স্ক্রিপ্ট বা ভিডিওর কথা ১ ক্লিকে English, Hindi, Arabic বা Spanish-এ ডাবিং অডিও বানাও!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-black text-cyan-200">গ্লোবাল ডাবিং</span>
+                </div>
+
+                <textarea id="bmDubScriptBox" rows="3" placeholder="তোমার বাংলা ভিডিওর স্ক্রিপ্ট বা সংলাপ এখানে পেস্ট করো (অথবা Gemini-তে ভিডিও আপলোড করে নিচের বাটনে ক্লিক করো)..." class="w-full rounded-xl bg-black/60 border border-cyan-400/35 text-white text-[11px] p-2.5"></textarea>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">কোন ভাষায় ডাবিং করবে?</label>
+                    <select id="bmDubLang" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                      <option value="English (Natural American/Global)">🇺🇸 English (ইংরেজি)</option>
+                      <option value="Hindi (Natural Conversational)">🇮🇳 Hindi (হিন্দি)</option>
+                      <option value="Arabic (Modern Standard / Clear)">🇸🇦 Arabic (আরবি)</option>
+                      <option value="Spanish (Natural Global)">🇪🇸 Spanish (স্প্যানিশ)</option>
+                      <option value="All 3: English + Hindi + Arabic">🌍 একসাথে ৩ ভাষা (EN + HI + AR)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">ডাবিং স্টাইল</label>
+                    <select id="bmDubStyle" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                      <option value="MrBeast high-retention localized adaptation + native voiceover audio">🔥 MrBeast স্টাইল ডাবিং + অডিও</option>
+                      <option value="Emotional storytelling localization + matching native voiceover audio">❤️ গল্প/ইমোশনাল ডাবিং + অডিও</option>
+                      <option value="Professional tutorial / explainer dubbing + timed SRT">🎓 টিউটোরিয়াল ডাবিং + SRT</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="bmDubRunHelium" class="py-2 px-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#03262C] text-[11px] font-black shadow">🚀 ডাবিং শুরু (Free Helium)</button>
+                  <button type="button" id="bmDubRunNeon" class="py-2 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[11px] font-black shadow">💎 ডাবিং শুরু (Pro Neon)</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="bmDubCopyBtn" class="py-2 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black">📋 ডাবিং প্রম্পট কপি</button>
+                  <a href="https://app.heygen.com/video-translation" target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 text-[11px] font-black text-center">👄 HeyGen লিপ-সিঙ্ক খুলো ↗</a>
+                </div>
+                <div id="bmDubStatus" class="text-[10px] text-cyan-300 font-bold"></div>
+              </div>
+
+              <!-- ✂️ AUTO VIDEO EDITING BOX (GEMINI TASK / CLAUDE) (v8.2.0) -->
+              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-amber-200">✂️ অটো ভিডিও এডিটিং (Gemini Task / Claude)</div>
+                    <div class="text-[10px] text-white/75">এডিটিং স্টাইল বেছে ১ ক্লিকে পাঠাও — তারপর Gemini বা Claude-এ তোমার ভিডিও ফাইল অ্যাটাচ করলেই অটো এডিট হয়ে ডাউনলোড হবে!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-black text-amber-200">অটো এডিটর</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">কী ধরনের এডিটিং করবে?</label>
+                    <select id="bmEditPreset" class="w-full rounded-xl bg-black/60 border border-amber-400/45 text-white text-[11px] font-bold px-2.5 py-2">
+                      <option value="himel_reels">🔥 হিমেল স্টাইল রিলস (কাইনেটিক বাংলা সাবটাইটেল + জুম + SFX)</option>
+                      <option value="silence_cut">✂️ অটো সাইলেন্স কাট + ক্লিন অডিও + শার্প জাম্প-কাট</option>
+                      <option value="viral_shorts">📱 লং ভিডিও থেকে ৩টি ভাইরাল শর্টস (9:16 + হুক ক্যাপশন)</option>
+                      <option value="watermark_clean">🧹 ওয়াটারমার্ক ক্লিন + কালার গ্রেডিং + HD এক্সপোর্ট</option>
+                      <option value="custom_edit">📝 আমার নিজের নির্দেশনা অনুযায়ী এডিট</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">আউটপুট সাইজ</label>
+                    <select id="bmEditRatio" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                      <option value="9:16 Vertical (1080x1920)">📱 9:16 রিলস/শর্টস</option>
+                      <option value="16:9 Horizontal (1920x1080)">🖥️ 16:9 ইউটিউব</option>
+                      <option value="Keep Original Aspect Ratio">🎬 মূল সাইজ রাখো</option>
+                    </select>
+                  </div>
+                </div>
+
+                <input id="bmEditNotes" type="text" placeholder="অতিরিক্ত কোনো এডিটিং নির্দেশনা থাকলে লিখো (যেমন: প্রথম ৩ সেকেন্ডে লাল হুক টেক্সট দাও)..." class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] px-3 py-2" />
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" id="bmEditRunHelium" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[10px] font-black shadow">🚀 Free Helium</button>
+                  <button type="button" id="bmEditRunNeon" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[10px] font-black shadow">💎 Pro Neon</button>
+                  <button type="button" id="bmEditRunClaude" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[10px] font-black shadow">🟣 Claude</button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" id="bmEditCopyBtn" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 এডিটিং কমান্ড কপি</button>
+                  <span class="text-[10px] text-amber-200/85">💡 পাঠানোর পর চ্যাটে ভিডিও ফাইলটি আপলোড করে দাও</span>
+                </div>
+                <div id="bmEditStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+              </div>
+
+              <!-- 🎬 VIRAL CLIP FINDER: LONG VIDEO TO 3-5 VIRAL SHORTS/REELS (v8.2.0) -->
+              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-fuchsia-200">🎬 লং ভিডিও থেকে ভাইরাল শর্টস কাটার (Viral Clip Finder)</div>
+                    <div class="text-[10px] text-white/75">বড় ভিডিওর স্ক্রিপ্ট বা লিংক দিলে সবচেয়ে ভাইরাল ৩–৫টি (৩০–৬০ সে.) অংশ বের করে Gemini Task-এ কেটে 9:16 রিলস বানিয়ে দেবে!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/50 text-[10px] font-black text-fuchsia-200">৩–৫টি ভাইরাল ক্লিপ</span>
+                </div>
+
+                <textarea id="bmClipScriptBox" rows="3" placeholder="তোমার লং ভিডিওর স্ক্রিপ্ট, ট্রান্সক্রিপ্ট বা ইউটিউব লিংক পেস্ট করো (অথবা Gemini-তে লং ভিডিও আপলোড করো)..." class="w-full rounded-xl bg-black/60 border border-fuchsia-400/35 text-white text-[11px] p-2.5"></textarea>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="bmClipCount" class="rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="3">🔥 সেরা ৩টি ভাইরাল শর্টস (৩০–৬০ সে.)</option>
+                    <option value="5">🚀 সেরা ৫টি ভাইরাল শর্টস (৩০–৬০ সে.)</option>
+                  </select>
+                  <select id="bmClipStyle" class="rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="9:16 vertical + bold Bengali hook title + animated captions + punchy SFX">📱 9:16 হুক ক্যাপশন + SFX</option>
+                    <option value="9:16 clean vertical crop + subtitles only">✨ 9:16 ক্লিন সাবটাইটেল</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" id="bmClipRunHelium" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[10px] font-black shadow">🚀 Free Helium</button>
+                  <button type="button" id="bmClipRunNeon" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[10px] font-black shadow">💎 Pro Neon</button>
+                  <button type="button" id="bmClipCopyBtn" class="py-2 px-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 কপি করো</button>
+                </div>
+                <div id="bmClipStatus" class="text-[10px] text-fuchsia-300 font-bold"></div>
+              </div>
+            </div>
+
+
+        </div>
+      </section>
+
+      <!-- ==================== DEDICATED TOP-LEVEL TAB: 🟣 CLAUDE AI STUDIO (v8.2.0) ==================== -->
+      <section id="viewClaudeStudio" class="hidden space-y-3 pb-6">
+        <div class="rounded-3xl bg-gradient-to-br from-[#160B29] via-[#1D1036] to-[#0D1117] border-2 border-violet-400/65 p-4 shadow-xl space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-base font-black text-violet-200">🟣 Claude AI স্টুডিও (অটো-অ্যাকাউন্ট সুইচ + ডেটা হ্যান্ডঅফ!)</div>
+              <div class="text-[11px] text-white/85">৫-ঘণ্টার লিমিট শেষ হলেই Barakah Mate v4.1.0 নিজে পরের জিমেইলে লগইন করে আগের সব ডেটা ও প্রোগ্রেস নিয়ে সেখান থেকেই কাজ চালিয়ে যাবে!</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-violet-500/25 border border-violet-400/50 text-[10px] font-black text-violet-200">v8.2.0 • Claude Pro</span>
+          </div>
+
+          <!-- Claude Auto-Account Switch + Data Handoff Control Box -->
+          <div class="rounded-2xl bg-black/50 border border-violet-400/40 p-3 space-y-2">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
+              <div>
+                <label class="block text-[10px] font-bold text-violet-200 mb-1">কোন জিমেইল থেকে Claude শুরু হবে?</label>
+                <select id="bmClAccountSlot" class="w-full rounded-xl bg-black/70 border border-violet-400/45 text-white text-[11px] font-bold px-2.5 py-2">
+                  <option value="0">Gmail #1 (Slot 0)</option>
+                  <option value="1">Gmail #2 (Slot 1)</option>
+                  <option value="2">Gmail #3 (Slot 2)</option>
+                  <option value="3">Gmail #4 (Slot 3)</option>
+                  <option value="4">Gmail #5 (Slot 4)</option>
+                  <option value="5">Gmail #6 (Slot 5)</option>
+                  <option value="6">Gmail #7 (Slot 6)</option>
+                  <option value="7">Gmail #8 (Slot 7)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-violet-200 mb-1">সর্বোচ্চ কয়টি জিমেইলে সুইচ করবে?</label>
+                <select id="bmClMaxAccounts" class="w-full rounded-xl bg-black/70 border border-violet-400/45 text-white text-[11px] font-bold px-2.5 py-2">
+                  <option value="4">৪টি জিমেইল (৫-ঘণ্টা লিমিট ফ্রি!)</option>
+                  <option value="6" selected>৬টি জিমেইল</option>
+                  <option value="10">১০টি জিমেইল</option>
+                  <option value="20">২০টি জিমেইল</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-2 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/45 px-3 py-2 cursor-pointer mt-3 sm:mt-4">
+                <input id="bmClAutoHandoffChk" type="checkbox" checked class="w-4 h-4 accent-fuchsia-400" />
+                <span class="text-[10px] font-black text-fuchsia-200 leading-tight">🔄 লিমিট শেষ হলেই অটো পরের জিমেইল + ডেটা হ্যান্ডঅফ!</span>
+              </label>
+            </div>
+            <div class="text-[10px] text-violet-200/85">💡 <b>যেভাবে কাজ করে:</b> Claude-এ ৫-ঘণ্টার লিমিট আসলেই Barakah Mate v4.1.0 প্রোগ্রেস ও ডেটা কপি করে পরের জিমেইলে অটো লগইন করবে এবং ঠিক যেখানে থেমেছিল সেখান থেকেই কাজ শেষ করে অটো ডাউনলোড করবে!</div>
+          </div>
+
+          <!-- Clean 4-Tab Pill Bar Inside Claude Studio (With Unlimited File/Skill/Font Vault!) -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 rounded-2xl bg-black/50 border border-white/15">
+            <button type="button" id="bmClTabForms" class="py-2 px-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow transition">🧠 ১৪ মাস্টার ফর্ম</button>
+            <button type="button" id="bmClTabHorror" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">👻 হরর Remotion</button>
+            <button type="button" id="bmClTabVault" class="py-2 px-1.5 rounded-xl bg-transparent text-violet-200 text-[11px] font-extrabold hover:bg-white/10 transition">📦 স্কিল ও ফন্ট</button>
+            <button type="button" id="bmClTabCustom" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🌐 ওয়েব ও অটো এডিট</button>
+          </div>
+
+          <!-- Claude Sub-Panel: Unlimited File, .skill & Bangla Font Vault (Synced with Shared IndexedDB Vault) -->
+          <div id="bmClPanelVault" class="hidden space-y-3 rounded-2xl bg-black/55 border border-violet-400/50 p-3.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <div class="text-sm font-black text-violet-200">📦 Claude আনলিমিটেড ফাইল, .skill ও বাংলা ফন্ট ভল্ট</div>
+                <div class="text-[10px] text-white/80">এখানে সেভ করা সব .skill, বাংলা ফন্ট (.ttf/.otf), SFX ও ছবি Claude-এ অটো অ্যাটাচ হবে — এমনকি ৫-ঘণ্টা লিমিট পরের জিমেইলে সুইচ হলেও অটো সাথে যাবে!</div>
+              </div>
+              <span id="bmVaultCountBadgeCl" class="px-2.5 py-1 rounded-full bg-violet-500/25 border border-violet-400/50 text-[10px] font-black text-violet-200">০টি ফাইল সেভড</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <label class="cursor-pointer rounded-xl bg-violet-500/20 border border-violet-400/50 p-2 text-center hover:bg-violet-500/30 transition">
+                <div class="text-[11px] font-black text-violet-200">🧠 .skill / টেক্সট</div>
+                <div class="text-[9px] text-white/75">.skill, .txt, .md, .json</div>
+                <input type="file" multiple accept=".skill,.txt,.md,.json,.csv" data-vault-cat="skill" class="bm-vault-upload-input hidden" />
+              </label>
+              <label class="cursor-pointer rounded-xl bg-amber-500/20 border border-amber-400/50 p-2 text-center hover:bg-amber-500/30 transition">
+                <div class="text-[11px] font-black text-amber-200">🔤 বাংলা ফন্ট</div>
+                <div class="text-[9px] text-white/75">.ttf, .otf, .woff2</div>
+                <input type="file" multiple accept=".ttf,.otf,.woff,.woff2" data-vault-cat="font" class="bm-vault-upload-input hidden" />
+              </label>
+              <label class="cursor-pointer rounded-xl bg-emerald-500/20 border border-emerald-400/50 p-2 text-center hover:bg-emerald-500/30 transition">
+                <div class="text-[11px] font-black text-emerald-200">🎵 অডিও / SFX</div>
+                <div class="text-[9px] text-white/75">.mp3, .wav, .srt</div>
+                <input type="file" multiple accept=".mp3,.wav,.m4a,.ogg,.srt" data-vault-cat="audio" class="bm-vault-upload-input hidden" />
+              </label>
+              <label class="cursor-pointer rounded-xl bg-cyan-500/20 border border-cyan-400/50 p-2 text-center hover:bg-cyan-500/30 transition">
+                <div class="text-[11px] font-black text-cyan-200">🖼️ ছবি / ভিডিও / ZIP</div>
+                <div class="text-[9px] text-white/75">.png, .jpg, .mp4, .zip</div>
+                <input type="file" multiple accept="image/*,video/*,.zip,.pdf" data-vault-cat="media" class="bm-vault-upload-input hidden" />
+              </label>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" class="bm-vault-select-all px-2.5 py-1.5 rounded-lg bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 text-[10px] font-black">✅ সব সিলেক্ট</button>
+                <button type="button" class="bm-vault-clear-sel px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/20 text-white text-[10px] font-black">⬜ সব বন্ধ</button>
+              </div>
+              <button type="button" class="bm-vault-bundle-zip px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[10px] font-black shadow">📦 সব সিলেক্টেড ফাইল ১টি ZIP বানাও</button>
+            </div>
+
+            <!-- v8.2.0 Dedicated Skill / Editing Instruction Saver + Auto-.txt Toggle -->
+            <div class="rounded-xl bg-black/50 border border-fuchsia-400/40 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[11px] font-black text-fuchsia-200">⚡ নতুন স্কিল বা এডিটিং ইন্সট্রাকশন সেভ করো (সরাসরি পেস্ট করে):</span>
+                <label class="inline-flex items-center gap-1.5 text-[10px] font-black text-amber-200 cursor-pointer">
+                  <input type="checkbox" checked class="bm-vault-autotxt-chk w-3.5 h-3.5 accent-amber-400" />
+                  <span>📄 বড় মাস্টার ফর্ম অটো .txt ফাইল হয়ে যাবে</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+                <input type="text" placeholder="স্কিলের নাম (যেমন: হরর এডিটিং ইন্সট্রাকশন)" class="bm-vskill-name sm:col-span-2 rounded-lg bg-black/70 border border-white/20 text-white text-[10px] px-2.5 py-1.5" />
+                <button type="button" class="bm-vskill-save py-1.5 px-2 rounded-lg bg-gradient-to-r from-fuchsia-500 to-violet-500 text-white text-[10px] font-black">💾 স্কিল হিসেবে সেভ করো</button>
+              </div>
+              <textarea rows="2" placeholder="তোমার বড় এডিটিং ইন্সট্রাকশন, স্ক্রিপ্ট রুলস বা কাস্টম স্কিল এখানে পেস্ট করো..." class="bm-vskill-body w-full rounded-lg bg-black/70 border border-white/20 text-white text-[10px] p-2"></textarea>
+            </div>
+
+            <div class="bm-vault-list space-y-1.5 max-h-64 overflow-y-auto pr-1"></div>
+            <div class="bm-vault-status text-[10px] text-violet-200 font-bold">💡 সিলেক্ট করা সব ফাইল Gemini Task ও Claude AI দুই জায়গাতেই অটো অ্যাটাচ হয়ে যাবে!</div>
+          </div>
+
+          <!-- Claude Sub-Panel 1: 14 Separate Serial Master Forms (1-Click Claude + Auto Handoff) -->
+          <div id="bmClPanelForms" class="space-y-2.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <input id="bmClFormSearch" type="text" placeholder="🔍 Claude মাস্টার ফর্ম খুঁজো (হরর, গ্রামীণ, ওয়েবসাইট, পোস্টার, ম্যাপ...)" class="flex-1 min-w-[200px] rounded-xl bg-black/60 border border-violet-400/40 text-white text-[11px] px-3 py-2" />
+              <button type="button" id="bmClExpandAllBtn" class="px-2.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-black">📂 সব খুলো</button>
+              <button type="button" id="bmClCollapseAllBtn" class="px-2.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-black">📁 সব বন্ধ</button>
+            </div>
+            <div id="bmClaudeSerialFormsContainer" class="space-y-2.5"></div>
+            <div id="bmClStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+          </div>
+
+          <!-- Claude Sub-Panel 2: Dedicated Claude 2D Horror Remotion + Multi-Account Handoff -->
+          <div id="bmClPanelHorror" class="hidden space-y-3 rounded-2xl bg-black/50 border border-rose-400/45 p-3.5">
+            <div class="text-sm font-black text-rose-300">👻 Claude ২ডি হরর Remotion প্রজেক্ট (অটো ৫-ঘণ্টা লিমিট হ্যান্ডঅফ!)</div>
+            <div class="text-[10px] text-white/80">EDITING_ROADMAP.md + SCENES.md + PROGRESS.md + ZIP অটোমেটিক তৈরি হবে, আর ৫-ঘণ্টা লিমিট শেষ হলেই Barakah Mate v4.1.0 নিজে পরের জিমেইলে ডেটা নিয়ে বাকি কাজ শেষ করবে!</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input id="bmClHrTitle" type="text" placeholder="হরর টাইটেল (খালি রাখলে ১০ ভাইরাল আইডিয়া দেবে)..." class="sm:col-span-2 rounded-xl bg-black/65 border border-white/25 text-white text-[11px] px-3 py-2" />
+              <select id="bmClHrDur" class="rounded-xl bg-black/65 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                <option value="1">১ মি. (১২০ শব্দ)</option>
+                <option value="3">৩ মি. (৩৬০ শব্দ)</option>
+                <option value="5" selected>৫ মি. (৬০০ শব্দ)</option>
+                <option value="10">১০ মি. (১২০০ শব্দ)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="bmClHrLaunchBtn" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[11px] font-black shadow">🟣 Claude-এ হরর প্রজেক্ট শুরু করো</button>
+              <button type="button" id="bmClHrCopyBtn" class="py-2.5 px-3 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black">📋 প্রম্পট কপি করো</button>
+            </div>
+            <div id="bmClHrStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+          </div>
+
+          <!-- Claude Sub-Panel 3: Agency Website + Auto Video Editing + Custom Claude Command -->
+          <div id="bmClPanelCustom" class="hidden space-y-3 rounded-2xl bg-black/50 border border-violet-400/40 p-3.5">
+            <div class="text-sm font-black text-violet-200">🌐 Claude ওয়েবসাইট / অটো ভিডিও এডিটিং / কাস্টম কমান্ড</div>
+            <select id="bmClQuickPreset" class="w-full rounded-xl bg-black/65 border border-violet-400/45 text-white text-[11px] font-bold px-3 py-2">
+              <option value="agency_web">🌐 প্রিমিয়াম এজেন্সি ওয়েবসাইট ও UI মোশন (Emil Kowalski স্টাইল)</option>
+              <option value="himel_edit">✂️ হিমেল স্টাইল রিলস অটো এডিটিং (কাইনেটিক বাংলা সাবটাইটেল + SFX)</option>
+              <option value="vox_3d">🎬 Vox-Style ও ৩ডি মোশন গ্রাফিক্স এক্সপ্লেইনার</option>
+              <option value="custom">✍️ আমার নিজের কাস্টম Claude কমান্ড</option>
+            </select>
+            <textarea id="bmClCustomBox" rows="5" placeholder="তোমার ওয়েবসাইট, ভিডিও এডিটিং বা যেকোনো Claude কাজের নির্দেশনা এখানে লিখো..." class="w-full rounded-xl bg-black/70 border border-white/25 text-white text-[11px] p-2.5"></textarea>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="bmClCustomRunBtn" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[11px] font-black shadow">🟣 Claude-এ অটো পাঠাও (অটো হ্যান্ডঅফসহ)</button>
+              <button type="button" id="bmClCustomCopyBtn" class="py-2.5 px-3 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black">📋 কপি করো</button>
+            </div>
+            <div id="bmClCustomStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+          </div>
+        </div>
+      </section>
+
+    <!-- BOTTOM 7-TAB NAVIGATION (Separate Top-Level Tabs: অটো ভিডিও, Gemini Task, Claude AI, v8.2.0) -->
+    <nav class="bm-bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-30 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--border)] px-1 pt-1.5 pb-2">
+      <div class="grid grid-cols-7 items-end text-center text-[9px]">
         <button type="button" data-nav="home" class="nav-btn tab-active flex flex-col items-center gap-0.5 py-1">
           <span class="text-base">🏠</span><span>হোম</span>
         </button>
         <button type="button" data-nav="autovideo" class="nav-btn text-emerald-300 font-extrabold flex flex-col items-center gap-0.5 py-1">
           <span class="text-base">⚡</span><span>অটো ভিডিও</span>
         </button>
+        <button type="button" data-nav="geminitask" class="nav-btn text-cyan-300 font-extrabold flex flex-col items-center gap-0.5 py-1">
+          <span class="text-base">✨</span><span>Gemini</span>
+        </button>
+        <button type="button" data-nav="claudestudio" class="nav-btn text-violet-300 font-extrabold flex flex-col items-center gap-0.5 py-1">
+          <span class="text-base">🟣</span><span>Claude</span>
+        </button>
         <button type="button" data-nav="editor" class="nav-btn text-[var(--muted)] flex flex-col items-center gap-0.5 py-1">
           <span class="text-base">🎬</span><span>এডিটর</span>
         </button>
-        <button type="button" data-nav="looks" class="nav-btn flex flex-col items-center -mt-5">
-          <span class="w-11 h-11 rounded-full gold-btn shadow-xl border-4 border-[var(--bg)] flex items-center justify-center text-base">🎨</span>
-          <span class="text-[#FECF43] font-bold mt-0.5">Look</span>
+        <button type="button" data-nav="looks" class="nav-btn text-[#FECF43] font-bold flex flex-col items-center gap-0.5 py-1">
+          <span class="text-base">🎨</span><span>Look</span>
         </button>
         <button type="button" data-nav="create" class="nav-btn text-[var(--muted)] flex flex-col items-center gap-0.5 py-1">
           <span class="text-base">🧰</span><span>টুল</span>
-        </button>
-        <button type="button" data-nav="stock" class="nav-btn text-[var(--muted)] flex flex-col items-center gap-0.5 py-1">
-          <span class="text-base">📦</span><span>Stock</span>
         </button>
       </div>
     </nav>
@@ -3737,7 +4018,7 @@
 
     function openView(name) {
       state.view = name;
-      ['Home', 'AutoVideo', 'Create', 'Editor', 'Looks', 'Stock', 'Export', 'Settings', 'VoiceStudio', 'ImageStudio'].forEach((v) => {
+      ['Home', 'AutoVideo', 'GeminiTask', 'ClaudeStudio', 'Create', 'Editor', 'Looks', 'Stock', 'Export', 'Settings', 'VoiceStudio', 'ImageStudio'].forEach((v) => {
         const el = document.getElementById('view' + v);
         if (el) el.classList.toggle('hidden', v.toLowerCase() !== name);
       });
@@ -3748,7 +4029,9 @@
       });
       const titles = {
         home: 'হোম · সব টুল একসাথে',
-        autovideo: '⚡ অটো ভিডিও · সহজ ৪ ধাপে AI ভিডিও',
+        autovideo: '⚡ অটো ভিডিও · Google Flow ও ভিডিও হাব',
+        geminitask: '✨ Gemini Task স্টুডিও · ১৪ ফর্ম, হরর, ভয়েস ও এডিট',
+        claudestudio: '🟣 Claude AI স্টুডিও · অটো-অ্যাকাউন্ট সুইচ ও ডেটা হ্যান্ডঅফ',
         create: 'নতুন ভিডিও — সব ধাপ',
         editor: 'এডিটর · লাইভ মোশন ক্যানভাস',
         looks: 'Look + থিম · স্বাধীন ভিডিও স্টাইল',
@@ -20683,7 +20966,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
 </script>
 
 <script>
-// ==================== BARAKAH MOTION v7.6.0 STUDIO CONTROLLER ====================
+// ==================== BARAKAH MOTION v8.2.0 STUDIO CONTROLLER ====================
 (() => {
   const DEFAULT_UNIVERSAL_FLOW_AGENT_CMD = `UNIVERSAL FLOW AGENT MASTER INSTRUCTION:
 1. CHARACTER & VISUAL LOCK: Strictly use the attached reference image(s) for 100% consistent character faces, clothing, skin tone, lighting, and art style across EVERY clip. Never alter or morph faces or outfits between clips.
@@ -20757,7 +21040,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
     bb.dispatchEvent(new Event('input', { bubbles: true }));
   });
 
-  // Sub-Tab Switcher inside Auto Video tab (5 Studios in v7.6.0)
+  // Sub-Tab Switcher inside Auto Video tab (5 Studios in v8.2.0)
   const subTabs = [
     { btn: document.getElementById('bmSubTabAuto'), panel: document.getElementById('bmPanelAutoMain') },
     { btn: document.getElementById('bmSubTabMaster'), panel: document.getElementById('bmPanelMasterPrompt') },
@@ -20779,7 +21062,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
   }
   subTabs.forEach((t, i) => t.btn?.addEventListener('click', () => activateSubTab(i)));
 
-  // ==================== MASTER PROMPT & JSON LIBRARY (v7.6.0) ====================
+  // ==================== MASTER PROMPT & JSON LIBRARY (v8.2.0) ====================
   const mpCat = document.getElementById('bmMpCategory');
   const mpLang = document.getElementById('bmMpLang');
   const mpRatio = document.getElementById('bmMpRatio');
@@ -21341,7 +21624,7 @@ WORKFLOW:
     if (typeof showToast === 'function') showToast('🎙️ Gemini-তে লং ভয়েসওভার শুরু হয়েছে!');
   });
 
-  // ==================== SHARED DISPATCH HELPER (v7.6.0) ====================
+  // ==================== SHARED DISPATCH HELPER (v8.2.0) ====================
   function bmDispatchPromptToAI(promptText, targetEngine, geminiModel, statusEl, customLabel) {
     const text = (promptText || '').trim();
     if (!text) {
@@ -21375,7 +21658,7 @@ WORKFLOW:
     if (typeof showToast === 'function') showToast(`🚀 ${label}-এ অটো শুরু হয়েছে!`);
   }
 
-  // ==================== 👻 ALL-IN-ONE BANGLA 2D HORROR STUDIO (v7.6.0) ====================
+  // ==================== 👻 ALL-IN-ONE BANGLA 2D HORROR STUDIO (v8.2.0) ====================
   const hrMode = document.getElementById('bmHrMode');
   const hrTitle = document.getElementById('bmHrTitle');
   const hrDur = document.getElementById('bmHrDur');
@@ -21429,7 +21712,7 @@ WORKFLOW:
   });
   document.getElementById('bmHrDownloadJsonBtn')?.addEventListener('click', () => {
     const payload = {
-      studio: 'Barakah Motion v7.6.0 — All-in-One Bangla 2D Horror Studio',
+      studio: 'Barakah Motion v8.2.0 — All-in-One Bangla 2D Horror Studio',
       mode: hrMode?.value,
       title: (hrTitle?.value || '').trim() || null,
       duration_minutes: parseInt(hrDur?.value || '5', 10) || 5,
@@ -21446,7 +21729,7 @@ WORKFLOW:
     if (hrStatus) hrStatus.textContent = '💾 barakah-bangla-2d-horror-studio-v750.json ডাউনলোড হয়েছে!';
   });
 
-  // ==================== 🌍 MULTI-LANGUAGE VIDEO DUBBING (v7.6.0) ====================
+  // ==================== 🌍 MULTI-LANGUAGE VIDEO DUBBING (v8.2.0) ====================
   const dubScript = document.getElementById('bmDubScriptBox');
   const dubLang = document.getElementById('bmDubLang');
   const dubStyle = document.getElementById('bmDubStyle');
@@ -21480,7 +21763,7 @@ INSTRUCTIONS:
     if (typeof showToast === 'function') showToast('✅ ডাবিং প্রম্পট কপি হয়েছে!');
   });
 
-  // ==================== ✂️ AUTO VIDEO EDITING (GEMINI TASK / CLAUDE) (v7.6.0) ====================
+  // ==================== ✂️ AUTO VIDEO EDITING (GEMINI TASK / CLAUDE) (v8.2.0) ====================
   const editPreset = document.getElementById('bmEditPreset');
   const editRatio = document.getElementById('bmEditRatio');
   const editNotes = document.getElementById('bmEditNotes');
@@ -21523,7 +21806,7 @@ WORKFLOW:
   });
 
 
-  // ==================== 14 SEPARATE SERIAL MASTER FORM CARDS (v7.6.0) ====================
+  // ==================== 14 SEPARATE SERIAL MASTER FORM CARDS (v8.2.0) ====================
   const SERIAL_FORMS_ORDER = [
     { num: '০১', key: 'bangla_horror_aio', icon: '👻', title: 'বাংলা ২ডি হরর অ্যানিমেশন স্টুডিও', desc: '১০ ভাইরাল আইডিয়া → পিওর হরর স্ক্রিপ্ট → ফ্রি মাল্টি-ভয়েস + SRT → ৮-লেয়ার ২ডি MP4', defRatio: '16:9 Horizontal YouTube', defDur: '5 minutes' },
     { num: '০২', key: 'rural_v3', icon: '🌾', title: 'গ্রামীণ জীবনের গল্প ২ডি অ্যানিমেশন (Bulbul Islam V3)', desc: 'আঞ্চলিক ভাষায় ১০ টপিক → লং ভয়েসওভার → SRT → YouTube SEO → থাম্বনেইল প্যাকেজ', defRatio: '16:9 Horizontal YouTube', defDur: '10 minutes' },
@@ -21946,6 +22229,578 @@ INSTRUCTIONS:
     if (clipStatus) clipStatus.textContent = '✅ ভাইরাল শর্টস কাটার প্রম্পট কপি হয়েছে!';
     if (typeof showToast === 'function') showToast('✅ শর্টস কাটার প্রম্পট কপি হয়েছে!');
   });
+
+
+  // ==================== v8.2.0 GEMINI TASK & CLAUDE DEDICATED STUDIO CONTROLLERS ====================
+  function wirePillTabs(pairs) {
+    function activate(idx) {
+      pairs.forEach((p, i) => {
+        if (!p.btn || !p.panel) return;
+        if (i === idx) {
+          p.btn.className = 'py-2 px-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow transition';
+          p.panel.classList.remove('hidden');
+        } else {
+          p.btn.className = 'py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition';
+          p.panel.classList.add('hidden');
+        }
+      });
+    }
+    pairs.forEach((p, i) => p.btn?.addEventListener('click', () => activate(i)));
+    activate(0);
+  }
+
+  // Gemini Task Studio 5-pill switcher (with Unlimited Vault!)
+  wirePillTabs([
+    { btn: document.getElementById('bmGtTabMaster'), panel: document.getElementById('bmPanelMasterPrompt') },
+    { btn: document.getElementById('bmGtTabHorror'), panel: document.getElementById('bmPanelHorrorStudio') },
+    { btn: document.getElementById('bmGtTabVault'),  panel: document.getElementById('bmPanelVaultGemini') },
+    { btn: document.getElementById('bmGtTabVoice'),  panel: document.getElementById('bmPanelLongVoice') },
+    { btn: document.getElementById('bmGtTabThumb'),  panel: document.getElementById('bmPanelThumbSeo') }
+  ]);
+
+  // Claude AI Studio 4-pill switcher (with Unlimited Vault!)
+  wirePillTabs([
+    { btn: document.getElementById('bmClTabForms'),  panel: document.getElementById('bmClPanelForms') },
+    { btn: document.getElementById('bmClTabHorror'), panel: document.getElementById('bmClPanelHorror') },
+    { btn: document.getElementById('bmClTabVault'),  panel: document.getElementById('bmClPanelVault') },
+    { btn: document.getElementById('bmClTabCustom'), panel: document.getElementById('bmClPanelCustom') }
+  ]);
+
+  // Dedicated Claude Dispatcher (passes claudeAutoHandoff + slot + maxAccounts to Barakah Mate v4.1.0 Pro!)
+  function bmDispatchClaudeV8(promptText, statusEl, label) {
+    const text = (promptText || '').trim();
+    if (!text) { if (statusEl) statusEl.textContent = '⚠️ আগে প্রম্পট লিখো!'; return; }
+    try { navigator.clipboard.writeText(text).catch(() => {}); } catch (_) {}
+    const slot = parseInt(document.getElementById('bmClAccountSlot')?.value || '0', 10) || 0;
+    const maxAcc = parseInt(document.getElementById('bmClMaxAccounts')?.value || '6', 10) || 6;
+    const autoHandoff = !!document.getElementById('bmClAutoHandoffChk')?.checked;
+    window.postMessage({
+      source: 'BARAKAH_APP',
+      type: 'BM_AUTO_RUN',
+      target: 'claude',
+      accountSlot: slot,
+      autoSwitch: autoHandoff,
+      claudeAutoHandoff: autoHandoff,
+      maxAccounts: maxAcc,
+      kind: 'video',
+      prompt: text,
+      autoDownload: true,
+      flowAgent: false,
+      batchCount: 1,
+      geminiTaskMode: false,
+      geminiModel: '',
+      autoContinue: true
+    }, '*');
+    if (statusEl) statusEl.textContent = `🟣 Claude AI-তে ${label || 'কাজ'} পাঠানো হয়েছে! ৫-ঘণ্টা লিমিট শেষ হলেই অটো পরের জিমেইলে ডেটা নিয়ে চলবে।`;
+    if (typeof showToast === 'function') showToast('🟣 Claude AI-তে অটো শুরু হয়েছে!');
+  }
+
+  // Render 14 Separate Serial Master Form Cards inside Claude AI Studio
+  const clContainer = document.getElementById('bmClaudeSerialFormsContainer');
+  const clStatus = document.getElementById('bmClStatus');
+  if (clContainer && typeof SERIAL_FORMS_ORDER !== 'undefined') {
+    clContainer.innerHTML = '';
+    SERIAL_FORMS_ORDER.forEach((item, idx) => {
+      const tpl = TEMPLATES[item.key];
+      if (!tpl) return;
+      const card = document.createElement('div');
+      card.className = 'bm-cl-serial-card rounded-2xl bg-black/55 border border-violet-400/40 overflow-hidden';
+      card.dataset.searchText = `${item.num} ${item.title} ${item.desc} ${item.key}`.toLowerCase();
+      const open0 = (idx === 0);
+      card.innerHTML = `
+        <button type="button" class="bm-cl-toggle w-full text-left px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-white/5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="shrink-0 px-2 py-1 rounded-lg bg-violet-400 text-[#120824] text-[11px] font-black">${item.num}</span>
+            <div class="min-w-0">
+              <div class="text-[12px] font-black text-white truncate">${item.icon} ${item.title}</div>
+              <div class="text-[10px] text-white/70 truncate">${item.desc}</div>
+            </div>
+          </div>
+          <span class="bm-cl-arrow shrink-0 text-[11px] font-black text-violet-300">${open0 ? '▲ বন্ধ' : '▼ ফর্ম খুলো'}</span>
+        </button>
+        <div class="bm-cl-body ${open0 ? '' : 'hidden'} px-3 pb-3 pt-1 border-t border-white/10 space-y-2">
+          <div class="grid grid-cols-3 gap-1.5">
+            <select class="bm-cl-lang rounded-lg bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2 py-1.5">
+              <option value="Bangladeshi Bengali">🇧🇩 বাংলা</option>
+              <option value="English">🇺🇸 English</option>
+              <option value="Hindi">🇮🇳 Hindi</option>
+            </select>
+            <select class="bm-cl-ratio rounded-lg bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2 py-1.5">
+              <option value="16:9 Horizontal YouTube" ${item.defRatio.includes('16:9') ? 'selected' : ''}>🖥️ 16:9 ইউটিউব</option>
+              <option value="9:16 Vertical Shorts/Reels" ${item.defRatio.includes('9:16') ? 'selected' : ''}>📱 9:16 শর্টস</option>
+            </select>
+            <select class="bm-cl-dur rounded-lg bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2 py-1.5">
+              <option value="1 minute (6 clips x 10s)">১ মি.</option>
+              <option value="3 minutes (18 clips x 10s)">৩ মি.</option>
+              <option value="5 minutes" selected>৫ মি.</option>
+              <option value="10 minutes">১০ মি.</option>
+            </select>
+          </div>
+          <input type="text" class="bm-cl-topic w-full rounded-xl bg-black/70 border border-white/20 text-white text-[11px] px-3 py-1.5" placeholder="নিজের টপিক লিখো (খালি রাখলে Claude নিজেই ১০ ভাইরাল আইডিয়া দেবে)..." />
+          <textarea rows="4" class="bm-cl-out w-full rounded-xl bg-black/80 border border-violet-400/35 text-white/90 text-[10px] p-2 font-mono"></textarea>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" class="bm-cl-run col-span-2 py-2 px-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[10px] font-black shadow">🟣 Claude-এ অটো পাঠাও (অটো-সুইচসহ)</button>
+            <button type="button" class="bm-cl-copy py-2 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 কপি</button>
+          </div>
+        </div>
+      `;
+      const body = card.querySelector('.bm-cl-body');
+      const arrow = card.querySelector('.bm-cl-arrow');
+      const lEl = card.querySelector('.bm-cl-lang');
+      const rEl = card.querySelector('.bm-cl-ratio');
+      const dEl = card.querySelector('.bm-cl-dur');
+      const tEl = card.querySelector('.bm-cl-topic');
+      const oEl = card.querySelector('.bm-cl-out');
+      function rebuild() { oEl.value = tpl.prompt(lEl.value, rEl.value, dEl.value, tEl.value.trim()); }
+      card.querySelector('.bm-cl-toggle').addEventListener('click', () => {
+        const h = body.classList.toggle('hidden');
+        arrow.textContent = h ? '▼ ফর্ম খুলো' : '▲ বন্ধ';
+      });
+      [lEl, rEl, dEl].forEach(e => e.addEventListener('change', rebuild));
+      tEl.addEventListener('input', rebuild);
+      card.querySelector('.bm-cl-run').addEventListener('click', () => bmDispatchClaudeV8(oEl.value, clStatus, `ফর্ম #${item.num}`));
+      card.querySelector('.bm-cl-copy').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(oEl.value); } catch (_) {}
+        if (clStatus) clStatus.textContent = `✅ Claude ফর্ম #${item.num} কপি হয়েছে!`;
+      });
+      rebuild();
+      clContainer.appendChild(card);
+    });
+  }
+
+  document.getElementById('bmClFormSearch')?.addEventListener('input', (e) => {
+    const q = e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.bm-cl-serial-card').forEach(c => {
+      c.style.display = (!q || (c.dataset.searchText || '').includes(q)) ? '' : 'none';
+    });
+  });
+  document.getElementById('bmClExpandAllBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('.bm-cl-serial-card').forEach(c => {
+      c.querySelector('.bm-cl-body')?.classList.remove('hidden');
+      const a = c.querySelector('.bm-cl-arrow'); if (a) a.textContent = '▲ বন্ধ';
+    });
+  });
+  document.getElementById('bmClCollapseAllBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('.bm-cl-serial-card').forEach(c => {
+      c.querySelector('.bm-cl-body')?.classList.add('hidden');
+      const a = c.querySelector('.bm-cl-arrow'); if (a) a.textContent = '▼ ফর্ম খুলো';
+    });
+  });
+
+  // Claude Horror Remotion launcher
+  document.getElementById('bmClHrLaunchBtn')?.addEventListener('click', () => {
+    const title = (document.getElementById('bmClHrTitle')?.value || '').trim();
+    const mins = document.getElementById('bmClHrDur')?.value || '5';
+    const prompt = buildAllInOneHorrorPrompt({
+      mode: title ? 'custom_title' : 'viral_ideas',
+      title, mins, ratio: '16:9 Horizontal YouTube (1920x1080)',
+      voiceMode: 'elevenlabs_fmt', pipeline: 'claude_remotion'
+    });
+    bmDispatchClaudeV8(prompt, document.getElementById('bmClHrStatus'), 'হরর Remotion প্রজেক্ট');
+  });
+  document.getElementById('bmClHrCopyBtn')?.addEventListener('click', async () => {
+    const title = (document.getElementById('bmClHrTitle')?.value || '').trim();
+    const mins = document.getElementById('bmClHrDur')?.value || '5';
+    const prompt = buildAllInOneHorrorPrompt({
+      mode: title ? 'custom_title' : 'viral_ideas',
+      title, mins, ratio: '16:9 Horizontal YouTube (1920x1080)',
+      voiceMode: 'elevenlabs_fmt', pipeline: 'claude_remotion'
+    });
+    try { await navigator.clipboard.writeText(prompt); } catch (_) {}
+    const st = document.getElementById('bmClHrStatus');
+    if (st) st.textContent = '✅ Claude হরর Remotion প্রম্পট কপি হয়েছে!';
+  });
+
+  // Claude Custom / Website / Auto-Edit launcher
+  const clPresetSel = document.getElementById('bmClQuickPreset');
+  const clCustomBox = document.getElementById('bmClCustomBox');
+  function syncClPreset() {
+    if (!clPresetSel || !clCustomBox) return;
+    const v = clPresetSel.value;
+    if (v === 'agency_web') clCustomBox.value = TEMPLATES.agency_web.prompt('Bangladeshi Bengali', 'Responsive Web', 'Full Project', '');
+    else if (v === 'himel_edit') clCustomBox.value = 'AUTO VIDEO EDITING (CLAUDE): Edit the uploaded video in Alight Motion / Himel-style Reels format with kinetic Bengali subtitles, zoom highlights, UI SFX, and export mobile H.264 MP4.';
+    else if (v === 'vox_3d') clCustomBox.value = TEMPLATES.vox_motion.prompt('Bangladeshi Bengali', '16:9 Horizontal YouTube', '3 minutes', '');
+  }
+  clPresetSel?.addEventListener('change', syncClPreset);
+  syncClPreset();
+  document.getElementById('bmClCustomRunBtn')?.addEventListener('click', () => {
+    bmDispatchClaudeV8(clCustomBox?.value || '', document.getElementById('bmClCustomStatus'), 'কাস্টম Claude কমান্ড');
+  });
+  document.getElementById('bmClCustomCopyBtn')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(clCustomBox?.value || ''); } catch (_) {}
+    const st = document.getElementById('bmClCustomStatus');
+    if (st) st.textContent = '✅ কাস্টম Claude প্রম্পট কপি হয়েছে!';
+  });
+
+
+  // ==================== v8.2.0 UNLIMITED FILE, .SKILL & BANGLA FONT VAULT (IndexedDB + Offline ZIP) ====================
+  const VAULT_DB_NAME = 'BarakahMotionUnlimitedVaultDB';
+  const VAULT_STORE = 'vault_files';
+  let bmVaultItems = [];
+
+  function openVaultDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(VAULT_DB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(VAULT_STORE)) {
+          db.createObjectStore(VAULT_STORE, { keyPath: 'id' });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function vaultLoadAll() {
+    try {
+      const db = await openVaultDB();
+      bmVaultItems = await new Promise((resolve, reject) => {
+        const tx = db.transaction(VAULT_STORE, 'readonly');
+        const req = tx.objectStore(VAULT_STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+      bmVaultItems.sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+    } catch (_) {
+      bmVaultItems = [];
+    }
+    renderVaultUI();
+  }
+
+  async function vaultPutItem(item) {
+    const db = await openVaultDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, 'readwrite');
+      tx.objectStore(VAULT_STORE).put(item);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  async function vaultDeleteItem(id) {
+    const db = await openVaultDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(VAULT_STORE, 'readwrite');
+      tx.objectStore(VAULT_STORE).delete(id);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  function formatBytes(b) {
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(2) + ' MB';
+  }
+
+  function catEmoji(cat) {
+    if (cat === 'skill') return '🧠';
+    if (cat === 'font') return '🔤';
+    if (cat === 'audio') return '🎵';
+    return '🖼️';
+  }
+
+  function setVaultStatus(msg) {
+    document.querySelectorAll('.bm-vault-status').forEach(el => { el.textContent = msg; });
+  }
+
+  function renderVaultUI() {
+    const total = bmVaultItems.length;
+    const selCount = bmVaultItems.filter(x => x.selected).length;
+    const badgeTxt = `${total}টি ফাইল (${selCount}টি সিলেক্টেড)`;
+    const b1 = document.getElementById('bmVaultCountBadgeGt');
+    const b2 = document.getElementById('bmVaultCountBadgeCl');
+    if (b1) b1.textContent = badgeTxt;
+    if (b2) b2.textContent = badgeTxt;
+
+    document.querySelectorAll('.bm-vault-list').forEach(listEl => {
+      if (!total) {
+        listEl.innerHTML = '<div class="text-[10px] text-white/60 text-center py-4 rounded-xl bg-black/40 border border-dashed border-white/15">এখনো কোনো ফাইল যোগ করা হয়নি। উপরের বাটন থেকে যত খুশি .skill, বাংলা ফন্ট, SFX বা ছবি আপলোড করো!</div>';
+        return;
+      }
+      listEl.innerHTML = '';
+      bmVaultItems.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-2 rounded-xl bg-black/55 border border-white/15 px-2.5 py-2';
+        row.innerHTML = `
+          <label class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer">
+            <input type="checkbox" ${item.selected ? 'checked' : ''} class="bm-v-chk w-4 h-4 accent-cyan-400 shrink-0" />
+            <div class="min-w-0">
+              <div class="text-[11px] font-bold text-white truncate">${catEmoji(item.cat)} ${item.name}</div>
+              <div class="text-[9px] text-white/60">${formatBytes(item.size || 0)} • ${item.isText ? 'টেক্সট/স্কিল (প্রম্পটে অটো মার্জ)' : 'ফাইল (অটো অ্যাটাচ)'}</div>
+            </div>
+          </label>
+          <button type="button" class="bm-v-del px-2 py-1 rounded-lg bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[10px] font-black shrink-0">🗑️</button>
+        `;
+        row.querySelector('.bm-v-chk').addEventListener('change', async (e) => {
+          item.selected = !!e.target.checked;
+          await vaultPutItem(item);
+          renderVaultUI();
+        });
+        row.querySelector('.bm-v-del').addEventListener('click', async () => {
+          await vaultDeleteItem(item.id);
+          await vaultLoadAll();
+          setVaultStatus(`🗑️ "${item.name}" ভল্ট থেকে মুছে ফেলা হয়েছে।`);
+        });
+        listEl.appendChild(row);
+      });
+    });
+  }
+
+  function readFileAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result || ''));
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(file);
+    });
+  }
+
+  function readFileAsText(file) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(String(r.result || ''));
+      r.onerror = () => reject(r.error);
+      r.readAsText(file);
+    });
+  }
+
+  document.querySelectorAll('.bm-vault-upload-input').forEach(inp => {
+    inp.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const cat = inp.dataset.vaultCat || 'media';
+      let added = 0;
+      for (const f of files) {
+        const lower = (f.name || '').toLowerCase();
+        const isText = /\.(txt|md|json|csv|srt)$/i.test(lower);
+        let textContent = '';
+        let dataUrl = '';
+        try {
+          if (isText && f.size < 2 * 1024 * 1024) {
+            textContent = await readFileAsText(f);
+          }
+          dataUrl = await readFileAsDataUrl(f);
+          await vaultPutItem({
+            id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+            name: f.name,
+            mime: f.type || 'application/octet-stream',
+            size: f.size,
+            cat,
+            isText,
+            textContent,
+            dataUrl,
+            selected: true,
+            addedAt: Date.now()
+          });
+          added++;
+        } catch (_) {}
+      }
+      inp.value = '';
+      await vaultLoadAll();
+      setVaultStatus(`✅ ${added}টি নতুন ফাইল ভল্টে সেভ ও সিলেক্ট হয়েছে! এখন Gemini Task বা Claude-এ পাঠালেই অটো সাথে যাবে।`);
+      if (typeof showToast === 'function') showToast(`✅ ${added}টি ফাইল ভল্টে সেভ হয়েছে!`);
+    });
+  });
+
+  document.querySelectorAll('.bm-vault-select-all').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      for (const it of bmVaultItems) { it.selected = true; await vaultPutItem(it); }
+      renderVaultUI();
+      setVaultStatus('✅ সব ফাইল সিলেক্ট হয়েছে!');
+    });
+  });
+
+  document.querySelectorAll('.bm-vault-clear-sel').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      for (const it of bmVaultItems) { it.selected = false; await vaultPutItem(it); }
+      renderVaultUI();
+      setVaultStatus('⬜ সব ফাইল আনসিলেক্ট করা হয়েছে।');
+    });
+  });
+
+  // Pure-JS Zero-Dependency Store ZIP Builder (bundles unlimited fonts/skills/assets into 1 .zip!)
+  function bmBuildZipBlob(entries) {
+    const crcTable = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      crcTable[n] = c >>> 0;
+    }
+    function crc32(buf) {
+      let c = 0xFFFFFFFF;
+      for (let i = 0; i < buf.length; i++) c = crcTable[(c ^ buf[i]) & 0xFF] ^ (c >>> 8);
+      return (c ^ 0xFFFFFFFF) >>> 0;
+    }
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+    for (const ent of entries) {
+      const nameBytes = enc.encode(ent.name);
+      const data = ent.bytes;
+      const crc = crc32(data);
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, nameBytes.length, true);
+      lh.set(nameBytes, 30);
+      localParts.push(lh, data);
+
+      const ch = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+      centralParts.push(ch);
+      offset += lh.length + data.length;
+    }
+    const cdSize = centralParts.reduce((s, a) => s + a.length, 0);
+    const eocd = new Uint8Array(22);
+    const ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, entries.length, true);
+    ev.setUint16(10, entries.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+  }
+
+  function dataUrlToBytes(dataUrl) {
+    const b64 = (dataUrl.split(',')[1] || '');
+    const bin = atob(b64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  document.querySelectorAll('.bm-vault-bundle-zip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sel = bmVaultItems.filter(x => x.selected && x.dataUrl);
+      if (!sel.length) {
+        setVaultStatus('⚠️ আগে অন্তত ১টি ফাইল সিলেক্ট (✅) করো!');
+        return;
+      }
+      const entries = sel.map(x => ({ name: x.name, bytes: dataUrlToBytes(x.dataUrl) }));
+      const zipBlob = bmBuildZipBlob(entries);
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(zipBlob);
+      a.download = `barakah-vault-bundle-${sel.length}-files.zip`;
+      a.click();
+      setVaultStatus(`📦 ${sel.length}টি ফাইল একসাথে ১টি ZIP বানিয়ে ডাউনলোড হয়েছে! যেকোনো AI-তে ১ ফাইল হিসেবে আপলোড করতে পারবে।`);
+      if (typeof showToast === 'function') showToast(`📦 ${sel.length}টি ফাইল ১টি ZIP হয়েছে!`);
+    });
+  });
+
+  // Save pasted Skill / Editing Instruction directly into IndexedDB Vault
+  document.querySelectorAll('.bm-vskill-save').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const box = btn.closest('.rounded-xl');
+      const nameEl = box?.querySelector('.bm-vskill-name');
+      const bodyEl = box?.querySelector('.bm-vskill-body');
+      const rawName = (nameEl?.value || '').trim() || ('custom-skill-' + Date.now());
+      const body = (bodyEl?.value || '').trim();
+      if (!body) { setVaultStatus('⚠️ আগে নিচের বক্সে তোমার স্কিল বা এডিটিং ইন্সট্রাকশন পেস্ট করো!'); return; }
+      const fname = rawName.endsWith('.txt') || rawName.endsWith('.md') ? rawName : (rawName + '.txt');
+      const blob = new Blob([body], { type: 'text/plain;charset=utf-8' });
+      const dataUrl = await readFileAsDataUrl(blob);
+      await vaultPutItem({
+        id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
+        name: fname,
+        mime: 'text/plain',
+        size: blob.size,
+        cat: 'skill',
+        isText: true,
+        textContent: body,
+        dataUrl,
+        selected: true,
+        addedAt: Date.now()
+      });
+      if (nameEl) nameEl.value = '';
+      if (bodyEl) bodyEl.value = '';
+      await vaultLoadAll();
+      setVaultStatus(`✅ "${fname}" স্কিল হিসেবে সেভ ও সিলেক্ট হয়েছে!`);
+      if (typeof showToast === 'function') showToast(`✅ "${fname}" স্কিল সেভ হয়েছে!`);
+    });
+  });
+
+  // Sync Auto-.txt checkboxes across Gemini & Claude panels
+  document.querySelectorAll('.bm-vault-autotxt-chk').forEach(chk => {
+    chk.addEventListener('change', () => {
+      document.querySelectorAll('.bm-vault-autotxt-chk').forEach(o => { o.checked = chk.checked; });
+    });
+  });
+
+  // Auto-Enrich every BM_AUTO_RUN message:
+  // 1) Long Master Forms (>4500 chars) automatically convert into a clean .txt file attachment!
+  // 2) Unlimited Vault images, fonts, SFX & .skill files (>4 files) automatically pack into 1 single ZIP attachment!
+  const _bmOrigPostMessage = window.postMessage.bind(window);
+  window.postMessage = function(payload, targetOrigin, transfer) {
+    if (payload && payload.source === 'BARAKAH_APP' && payload.type === 'BM_AUTO_RUN' && !payload._vaultEnriched) {
+      (async () => {
+        try {
+          const sel = bmVaultItems.filter(x => x.selected);
+          const autoTxtOn = !!document.querySelector('.bm-vault-autotxt-chk')?.checked;
+          const allFilesToAttach = [];
+          let finalPrompt = String(payload.prompt || '');
+
+          // Collect all selected Vault files (skills, editing instructions, Bangla fonts, images, SFX)
+          for (const item of sel) {
+            if (item.dataUrl) {
+              allFilesToAttach.push({ name: item.name, mime: item.mime || 'application/octet-stream', dataUrl: item.dataUrl });
+            }
+          }
+
+          // If Master Form / Prompt is very long (>4500 chars) and Auto-.txt is ON, send it as a clean .txt file!
+          if (autoTxtOn && finalPrompt.length > 4500) {
+            const txtBlob = new Blob([finalPrompt], { type: 'text/plain;charset=utf-8' });
+            const txtUrl = await readFileAsDataUrl(txtBlob);
+            allFilesToAttach.unshift({ name: 'barakah-master-form-instruction.txt', mime: 'text/plain', dataUrl: txtUrl });
+            finalPrompt = 'Please read the attached "barakah-master-form-instruction.txt" file completely and follow every single instruction step-by-step. Also use all other attached skill, Bangla font, image, and audio files provided in this message.';
+          } else if (sel.length > 0) {
+            finalPrompt += '\n\n[ATTACHED VAULT SKILLS, FONTS & ASSETS: ' + sel.map(x => x.name).join(', ') + ' — Extract/read and use ALL attached files strictly.]';
+          }
+
+          // If >4 files (e.g. 20 images + Bangla fonts + SFX + skills), auto-pack ALL into 1 single ZIP!
+          let finalAttachments = allFilesToAttach;
+          if (allFilesToAttach.length > 4) {
+            const entries = allFilesToAttach.map(x => ({ name: x.name, bytes: dataUrlToBytes(x.dataUrl) }));
+            const zipBlob = bmBuildZipBlob(entries);
+            const zipUrl = await readFileAsDataUrl(zipBlob);
+            const zipName = `barakah-all-assets-${allFilesToAttach.length}-files.zip`;
+            finalAttachments = [{ name: zipName, mime: 'application/zip', dataUrl: zipUrl }];
+            finalPrompt += `\n[NOTE: All ${allFilesToAttach.length} files (master form, skills, Bangla fonts, images, SFX) are bundled inside "${zipName}". Unzip and use every file inside it!]`;
+          }
+
+          _bmOrigPostMessage({
+            ...payload,
+            _vaultEnriched: true,
+            prompt: finalPrompt,
+            attachedFiles: finalAttachments
+          }, targetOrigin, transfer);
+        } catch (_) {
+          _bmOrigPostMessage({ ...payload, _vaultEnriched: true }, targetOrigin, transfer);
+        }
+      })();
+      return;
+    }
+    return _bmOrigPostMessage(payload, targetOrigin, transfer);
+  };
+
+  vaultLoadAll();
 
 })();
 </script>
