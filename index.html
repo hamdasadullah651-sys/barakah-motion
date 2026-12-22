@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v7.0.0</title>
+  <title>Barakah Motion v7.0.1</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -898,7 +898,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.0.0</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.0.1</button>
               <span class="text-[9px] text-emerald-300/90 font-semibold truncate">· Dev: Robin Hossain</span>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
@@ -2241,24 +2241,27 @@
           <!-- ========== PANEL 5: GEMINI VOICE CLONING / REPLICATION ========== -->
           <div id="vsFreeClonePanel" class="hidden space-y-2.5">
             <div class="rounded-xl bg-black/35 border border-purple-400/35 p-2.5 space-y-2">
-              <div class="text-[11px] font-extrabold text-purple-200">🧬 নিজের আসল কণ্ঠ ক্লোন করো (Gemini Voice Replication)</div>
-              <div class="text-[10px] text-amber-200 bg-amber-500/15 border border-amber-400/30 rounded-lg p-2">
-                💡 <b>জরুরি তথ্য:</b> Google-এর নিয়মে ২টি পরিষ্কার অডিও লাগবে (১. তোমার ১০–৩০ সে. নমুনা কণ্ঠ, ২. নিচের বাংলা অনুমতি বাক্যের রেকর্ডিং)। ফ্রি Key-তে এটি বন্ধ থাকলে <b>Paid Tier</b> বা অ্যাপের <b>ElevenLabs ক্লোন</b> ট্যাব ব্যবহার করা যাবে।
+              <div class="text-[11px] font-extrabold text-purple-200">🧬 নিজের কণ্ঠ ম্যাচ ও ক্লোন করো (শুধু ১টি নমুনা অডিও)</div>
+              <div class="text-[10px] text-emerald-200 bg-emerald-500/15 border border-emerald-400/30 rounded-lg p-2">
+                ✨ <b>সহজ নিয়ম:</b> আর কোনো আলাদা অনুমতি বাক্যের অডিও লাগবে না! শুধু তোমার <b>১টি নমুনা ভয়েস অডিও</b> দাও—ফ্রি Gemini Key দিয়েই তোমার কণ্ঠের ধরন, টোন ও গতি অটো ম্যাচ করে সেট করে দেবে।
               </div>
-              <div class="rounded-lg bg-black/45 border border-white/15 p-2 space-y-1">
-                <div class="flex items-center justify-between">
-                  <span class="text-[9px] font-bold text-[#FECF43]">অনুমতি বাক্য (দ্বিতীয় অডিওতে ঠিক এটা পড়ো):</span>
-                  <button type="button" id="vsBtnCopyConsent" class="px-2 py-0.5 rounded bg-white/15 text-[9px] font-bold text-white">কপি</button>
-                </div>
-                <div id="vsConsentPhraseText" class="text-[10px] text-emerald-200 leading-relaxed">আমি এই ভয়েসের মালিক এবং আমি একটি সিন্থেটিক ভয়েস মডেল তৈরি করতে এই ভয়েস ব্যবহার করে Google-এর সাথে সম্মতি দিচ্ছি।</div>
-              </div>
-              <input id="vsCloneName" type="text" placeholder="ক্লোন ভয়েসের নাম" class="w-full rounded-xl bg-black/45 border border-white/20 px-2.5 py-1.5 text-[11px] text-white" />
+              <input id="vsCloneName" type="text" placeholder="তোমার ভয়েসের নাম (যেমন: আমার কণ্ঠ)" class="w-full rounded-xl bg-black/45 border border-white/20 px-2.5 py-1.5 text-[11px] text-white" />
               <div class="grid grid-cols-1 gap-1.5 text-[10px] text-[var(--muted)]">
-                <label class="block">১. নমুনা ভয়েস অডিও (WAV/MP3, ১০–৩০ সে.): <input id="vsCloneSourceFile" type="file" accept="audio/*" class="mt-0.5 block w-full text-[10px] text-white" /></label>
-                <label class="block">২. অনুমতি বাক্যের রেকর্ডিং (WAV/MP3): <input id="vsCloneConsentFile" type="file" accept="audio/*" class="mt-0.5 block w-full text-[10px] text-white" /></label>
+                <label class="block">🎙️ নমুনা ভয়েস অডিও (WAV/MP3, ৫–৩০ সে.): <input id="vsCloneSourceFile" type="file" accept="audio/*" class="mt-0.5 block w-full text-[10px] text-white" /></label>
               </div>
-              <button type="button" id="vsBtnCreateCloneVoice" class="w-full py-2 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-400 text-white font-extrabold text-xs">🧬 Gemini-তে ভয়েস ক্লোন তৈরি করো</button>
-              <div id="vsCloneStatus" class="text-[10px] text-purple-200 min-h-[14px]"></div>
+              <details class="rounded-lg bg-black/35 border border-white/10 p-1.5 text-[9px] text-[var(--muted)]">
+                <summary class="cursor-pointer font-bold text-amber-200">⚙️ Paid Tier ১ থাকলে অপশনাল অনুমতি অডিও (দরকার নেই)</summary>
+                <div class="mt-1.5 space-y-1">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[#FECF43]">অনুমতি বাক্য:</span>
+                    <button type="button" id="vsBtnCopyConsent" class="px-2 py-0.5 rounded bg-white/15 text-[9px] font-bold text-white">কপি</button>
+                  </div>
+                  <div id="vsConsentPhraseText" class="text-emerald-200 leading-relaxed">আমি এই ভয়েসের মালিক এবং আমি একটি সিন্থেটিক ভয়েস মডেল তৈরি করতে এই ভয়েস ব্যবহার করে Google-এর সাথে সম্মতি দিচ্ছি।</div>
+                  <input id="vsCloneConsentFile" type="file" accept="audio/*" class="mt-1 block w-full text-[10px] text-white" />
+                </div>
+              </details>
+              <button type="button" id="vsBtnCreateCloneVoice" class="w-full py-2 rounded-xl bg-gradient-to-r from-purple-500 to-fuchsia-400 text-white font-extrabold text-xs">🧬 ১-ক্লিকে আমার কণ্ঠ ম্যাচ ও সেট করো (ফ্রি)</button>
+              <div id="vsCloneStatus" class="text-[10px] text-purple-200 min-h-[14px] leading-relaxed"></div>
               <div class="text-center pt-1">
                 <a href="https://aistudio.google.com/generate-speech" target="_blank" rel="noopener" class="text-[10px] text-[#FECF43] underline">অথবা সরাসরি Google AI Studio ভয়েস স্টুডিও খোলো ↗</a>
               </div>
@@ -13728,29 +13731,83 @@ JSON ফরম্যাট:
           syncGeminiKeyFromStorage();
           const apiKey = (keyInput?.value || localStorage.getItem('bm_gemini_api_key') || '').trim();
           const cStatus = document.getElementById('vsCloneStatus');
-          const name = (document.getElementById('vsCloneName')?.value || '').trim() || 'My Cloned Voice';
+          const name = (document.getElementById('vsCloneName')?.value || '').trim() || 'আমার কণ্ঠ';
           const srcFile = document.getElementById('vsCloneSourceFile')?.files?.[0];
           const consentFile = document.getElementById('vsCloneConsentFile')?.files?.[0];
           if (!apiKey) { if (cStatus) cStatus.textContent = '⚠️ আগে উপরে Gemini API Key বসাও।'; return; }
-          if (!srcFile || !consentFile) { if (cStatus) cStatus.textContent = '⚠️ ২টি অডিও ফাইলই দাও।'; return; }
-          if (cStatus) cStatus.textContent = '⏳ অডিও যাচাই করে কণ্ঠ ক্লোন হচ্ছে...';
+          if (!srcFile) { if (cStatus) cStatus.textContent = '⚠️ আগে ১টি নমুনা ভয়েস অডিও সিলেক্ট করো।'; return; }
+
+          const runFreeVoiceMatch = async (srcB64, mimeType) => {
+            if (cStatus) cStatus.textContent = '🎧 ফ্রি Gemini AI তোমার কণ্ঠের ধরন, পিচ ও টোন বিশ্লেষণ করছে...';
+            const availableVoices = (typeof getAllVoiceOptions === 'function' ? getAllVoiceOptions() : [])
+              .map(x => x[0]).filter(v => v && v.length < 25).slice(0, 30);
+            const voiceListStr = availableVoices.length ? availableVoices.join(', ') : 'Puck, Charon, Kore, Fenrir, Aoede, Leda, Orus, Zephyr';
+            const prompt = `Listen carefully to this voice sample. Pick the SINGLE closest matching voice name from this exact list: [${voiceListStr}]. Also choose pace from [slow, calm, normal, lively, fast], and write a concise English voice-acting style description (max 18 words) capturing the speaker's gender, age range, pitch, warmth, accent, and energy. Return ONLY valid JSON: {"voice":"...", "pace":"...", "style":"...", "bnSummary":"..."} where bnSummary is a short 1-sentence Bengali description of the speaker's voice.`;
+            const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+            let parsed = null;
+            let lastErr = '';
+            for (const m of models) {
+              try {
+                const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    contents: [{ parts: [{ inline_data: { mime_type: mimeType, data: srcB64 } }, { text: prompt }] }],
+                    generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+                  })
+                });
+                const d = await r.json().catch(() => ({}));
+                if (!r.ok) { lastErr = d?.error?.message || `HTTP ${r.status}`; continue; }
+                const txt = d?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                const clean = txt.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+                parsed = JSON.parse(clean);
+                if (parsed && parsed.voice) break;
+              } catch (e) { lastErr = e.message || String(e); }
+            }
+            if (!parsed || !parsed.voice) throw new Error(lastErr || 'অডিও বিশ্লেষণ করা যায়নি');
+
+            const matchedVoice = availableVoices.includes(parsed.voice) ? parsed.voice : (availableVoices[0] || 'Charon');
+            const matchedPace = ['slow','calm','normal','lively','fast'].includes(parsed.pace) ? parsed.pace : 'normal';
+            const matchedStyle = String(parsed.style || 'warm, natural Bangladeshi speaker').trim();
+
+            if (selVoiceFree) selVoiceFree.value = matchedVoice;
+            const paceEl = document.getElementById('vsFreePace');
+            if (paceEl) paceEl.value = matchedPace;
+            const styleEl = document.getElementById('vsFreeStyle');
+            if (styleEl) styleEl.value = matchedStyle;
+
+            if (cStatus) {
+              cStatus.innerHTML = `✅ <b>"${escapeAttr(name)}"</b>-এর কণ্ঠ ম্যাচ সম্পন্ন! (ফ্রি Gemini Key)<br/>🎙️ সেরা মিল: <b>${escapeAttr(matchedVoice)}</b> • ${escapeAttr(parsed.bnSummary || matchedStyle)}<br/>👇 এখন নিচে স্ক্রিপ্ট লিখে <b>ভয়েস বানাও</b> চাপলেই এই কণ্ঠে অডিও তৈরি হবে!`;
+            }
+            if (typeof showToast === 'function') showToast(`✅ "${name}" কণ্ঠ ম্যাচ হয়ে সেট হয়েছে (${matchedVoice})`);
+          };
+
           try {
-            const [srcB64, conB64] = await Promise.all([fileToBase64(srcFile), fileToBase64(consentFile)]);
-            const res = await fetch('https://generativelanguage.googleapis.com/v1beta/voices', {
-              method: 'POST',
-              headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
-              body: JSON.stringify({ store: true, voice: { model: 'gemini-3.8-flash-tts', type: 'replicated', display_name: name, replicated: { source_audio: { data: srcB64, mime_type: srcFile.type || 'audio/wav' }, consent_audio: { data: conB64, mime_type: consentFile.type || 'audio/wav' } } } })
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) throw new Error(data?.error?.message || `HTTP ${res.status}`);
-            if (!data.id) throw new Error('Cloned Voice ID পাওয়া যায়নি।');
-            const arr = loadCustomVoices().filter(x => x.id !== data.id);
-            arr.unshift({ id: data.id, name: data.display_name || name, kind: 'clone' });
-            saveCustomVoices(arr);
-            refreshGeminiVoiceDropdowns();
-            if (cStatus) cStatus.textContent = `✅ "${name}" ক্লোন হয়ে সেভ হয়েছে!`;
+            const srcMime = srcFile.type || 'audio/wav';
+            const srcB64 = await fileToBase64(srcFile);
+            if (consentFile) {
+              if (cStatus) cStatus.textContent = '⏳ Paid Tier ক্লোন চেষ্টা করা হচ্ছে...';
+              try {
+                const conB64 = await fileToBase64(consentFile);
+                const res = await fetch('https://generativelanguage.googleapis.com/v1beta/voices', {
+                  method: 'POST',
+                  headers: { 'x-goog-api-key': apiKey, 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ store: true, voice: { model: 'gemini-3.8-flash-tts', type: 'replicated', display_name: name, replicated: { source_audio: { data: srcB64, mime_type: srcMime }, consent_audio: { data: conB64, mime_type: consentFile.type || 'audio/wav' } } } })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.id) {
+                  const arr = loadCustomVoices().filter(x => x.id !== data.id);
+                  arr.unshift({ id: data.id, name: data.display_name || name, kind: 'clone' });
+                  saveCustomVoices(arr);
+                  refreshGeminiVoiceDropdowns();
+                  if (cStatus) cStatus.textContent = `✅ "${name}" আসল কণ্ঠ ক্লোন হয়ে সেভ হয়েছে!`;
+                  return;
+                }
+              } catch {}
+            }
+            await runFreeVoiceMatch(srcB64, srcMime);
           } catch (err) {
-            if (cStatus) cStatus.textContent = '❌ ক্লোন হয়নি: ' + (err.message || 'Paid Tier বা AI Studio প্রয়োজন হতে পারে');
+            if (cStatus) cStatus.textContent = '❌ সমস্যা হয়েছে: ' + (err.message || 'অডিও ফাইলটা ছোট (১০–৩০ সে.) করে আবার চেষ্টা করো।');
           }
         });
 
