@@ -1,5 +1,5 @@
 {
-  "version": "8.2.0",
+  "version": "8.5.0",
   "extensionVersion": "3.6.1",
   "updatedAt": "2026-12-22",
   "features": [
@@ -10,6 +10,6 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "Barakah Motion v8.2.0: Dedicated Skill & Editing Instruction Creator, Smart Auto-.txt Conversion for Huge Master Forms, and True Unlimited Auto-ZIP Attachment for 20+ Images, Bangla Fonts, SFX & .skill files in Gemini Task & Claude AI.",
+  "notes": "Barakah Motion v8.5.0: Automatic Full Gmail Address Detection & Display (shows exact user@gmail.com in Live Job Monitor & History automatically via Barakah Mate v4.3.0 Pro).",
   "releaseDate": "2026-12-22"
 }
