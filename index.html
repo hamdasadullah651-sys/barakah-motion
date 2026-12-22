@@ -2542,20 +2542,702 @@
           </div>
         </div>
       </section>
+
+      <!-- ==================== NEW DEDICATED TAB: ⚡ অটো ভিডিও (SUPER SIMPLE 4-STEP UI, v7.3.0) ==================== -->
+      <section id="viewAutoVideo" class="hidden space-y-3 pb-6">
+        <div class="rounded-2xl bg-gradient-to-br from-[#063842] via-[#072B35] to-[#05242C] border-2 border-[#FECF43]/70 p-3.5 space-y-3 shadow-xl">
+          <!-- Top Header + License Button -->
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div>
+              <div class="text-base font-black text-[#FECF43]">⚡ অটো ভিডিও — সহজ ৪ ধাপে AI ভিডিও</div>
+              <div class="text-[11px] text-emerald-100/85">কোনো ঝামেলা ছাড়াই ১ ক্লিকে ভিডিও বানাও ও অটো ডাউনলোড করো</div>
+            </div>
+            <button type="button" id="bmOpenOrderLicenseBtn" class="px-2.5 py-1 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/70 text-[#FECF43] text-[10px] font-black hover:bg-[#FECF43]/30">💎 প্রো লাইসেন্স</button>
+          </div>
+
+          <!-- 1-Line Extension Status + Direct Download Link -->
+          <div class="space-y-1.5">
+            <div id="bmExtBridgeBadge" class="rounded-xl bg-black/50 border border-white/20 px-3 py-2 text-[11px] font-bold text-amber-200">
+              ⚪ এক্সটেনশন ছাড়াই চলবে — আর অটো-ভিডিও ও অটো-জিমেইল সুইচের জন্য Barakah Mate v3.7.0 চালু রাখো!
+            </div>
+            <!-- v7.3.0 Quick Sub-Studio Switcher -->
+            <div class="grid grid-cols-3 gap-1.5 mt-3 p-1 rounded-2xl bg-black/45 border border-white/15">
+              <button type="button" id="bmSubTabAuto" class="py-2 px-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow transition">🎬 অটো ভিডিও</button>
+              <button type="button" id="bmSubTabMaster" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🧠 মাস্টার প্রম্পট</button>
+              <button type="button" id="bmSubTabVoice" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🎙️ লং ভয়েস (৩ঘ.)</button>
+            </div>
+
+            <!-- SUB-PANEL 2: MASTER PROMPT STUDIO (Hidden by default) -->
+            <div id="bmPanelMasterPrompt" class="hidden mt-3 space-y-3 rounded-2xl bg-[#041E24]/95 border border-violet-400/45 p-3.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <div class="text-sm font-black text-violet-200">🧠 মাস্টার প্রম্পট স্টুডিও (ChatGPT / Gemini)</div>
+                  <div class="text-[10px] text-white/70">১ ক্লিকে ১০টি ভাইরাল আইডিয়া → ক্যারেক্টার শিট → Flow Agent কমান্ড → সব ক্লিপ প্রম্পট!</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-violet-500/25 border border-violet-400/50 text-[10px] font-black text-violet-200">৪-ধাপ ফ্লো</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিওর ধরন বেছে নাও</label>
+                  <select id="bmMpCategory" class="w-full rounded-xl bg-black/55 border border-violet-400/40 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="islamic">🕌 ইসলামিক শর্টস ও ওয়াজ গল্প</option>
+                    <option value="emotional">❤️ বাংলাদেশি ইমোশনাল গল্প</option>
+                    <option value="horror">👻 বাংলা হরর / ভূতের গল্প</option>
+                    <option value="documentary">🌍 ডকুমেন্টারি / ইতিহাস</option>
+                    <option value="motivational">🔥 মোটিভেশনাল / লাইফ লেসন</option>
+                    <option value="product">🛍️ প্রোডাক্ট প্রমো / বিজ্ঞাপন</option>
+                    <option value="custom">✨ যেকোনো কাস্টম টপিক</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভাষা ও ডায়ালগ</label>
+                  <select id="bmMpLang" class="w-full rounded-xl bg-black/55 border border-violet-400/40 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="bn">🇧🇩 শুদ্ধ বাংলাদেশি বাংলা</option>
+                    <option value="en">🇺🇸 English (Global)</option>
+                    <option value="hi">🇮🇳 Hindi / Urdu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিও সাইজ</label>
+                  <select id="bmMpRatio" class="w-full rounded-xl bg-black/55 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="9:16 Vertical Shorts/Reels">📱 9:16 শর্টস / রিলস</option>
+                    <option value="16:9 Horizontal YouTube">🖥️ 16:9 ইউটিউব লং ভিডিও</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">মোট সময় (ডিউরেশন)</label>
+                  <select id="bmMpDur" class="w-full rounded-xl bg-black/55 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="1 minute (6 clips x 10s)">১ মিনিট (৬ ক্লিপ × ১০ সে.)</option>
+                    <option value="2 minutes (12 clips x 10s)">২ মিনিট (১২ ক্লিপ × ১০ সে.)</option>
+                    <option value="3 minutes (18 clips x 10s)">৩ মিনিট (১৮ ক্লিপ × ১০ সে.)</option>
+                    <option value="5 minutes (30 clips x 10s)">৫ মিনিট (৩০ ক্লিপ × ১০ সে.)</option>
+                    <option value="10 minutes (60 clips x 10s)">১০ মিনিট (৬০ ক্লিপ × ১০ সে.)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-[10px] font-bold text-white/75 mb-1">নিজের কোনো আইডিয়া থাকলে লিখো (ঐচ্ছিক)</label>
+                <input id="bmMpCustomTopic" type="text" placeholder="যেমন: রাত জেগে মোবাইল চালানো বনাম ফজরের নামাজ..." class="w-full rounded-xl bg-black/55 border border-white/25 text-white text-[11px] px-3 py-2" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-[10px] font-bold text-violet-200">রেডি মাস্টার প্রম্পট (অটো আপডেট হয়):</span>
+                  <button type="button" id="bmMpRebuildBtn" class="text-[10px] font-black text-[#FECF43] underline">🔄 রিফ্রেশ</button>
+                </div>
+                <textarea id="bmMpOutputBox" rows="6" class="w-full rounded-xl bg-black/65 border border-violet-400/35 text-white/90 text-[11px] leading-relaxed p-2.5 font-mono"></textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="bmMpCopyBtn" class="py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black hover:bg-white/20">📋 কপি করো (ChatGPT)</button>
+                <button type="button" id="bmMpSendGeminiBtn" class="py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-cyan-500 text-white text-[11px] font-black shadow">🚀 Gemini-তে অটো পাঠাও</button>
+              </div>
+              <div id="bmMpStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+            </div>
+
+            <!-- SUB-PANEL 3: LONG BENGALI VOICEOVER STUDIO (2-3 HOURS IN 1 CLICK) -->
+            <div id="bmPanelLongVoice" class="hidden mt-3 space-y-3 rounded-2xl bg-[#041E24]/95 border border-emerald-400/45 p-3.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <div class="text-sm font-black text-emerald-200">🎙️ লং ভয়েসওভার স্টুডিও (২–৩ ঘণ্টা অটো!)</div>
+                  <div class="text-[10px] text-white/70">Gemini Task + Helium (Free) / Neon (Pro) দিয়ে ১ ক্লিকেই বিশাল স্ক্রিপ্টের অডিও!</div>
+                </div>
+                <span id="bmLvEstBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-black text-emerald-200">⏱️ ~০ মিনিট</span>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1">
+                  <label class="text-[11px] font-black text-white">সম্পূর্ণ স্ক্রিপ্ট এখানে পেস্ট করো (৫ মিনিট থেকে ৩ ঘণ্টা পর্যন্ত):</label>
+                  <button type="button" id="bmLvClearBtn" class="text-[10px] text-rose-300 font-bold">ক্লিয়ার</button>
+                </div>
+                <textarea id="bmLvScriptBox" rows="7" placeholder="তোমার পুরো বাংলা বা ইংরেজি স্ক্রিপ্ট এখানে পেস্ট করো... (যত বড়ই হোক, ২-৩ ঘণ্টার স্ক্রিপ্টও একসাথে কাজ করবে!)" class="w-full rounded-xl bg-black/65 border border-emerald-400/40 text-white text-[12px] leading-relaxed p-3"></textarea>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভয়েস মডেল (Google AI Studio)</label>
+                  <select id="bmLvVoiceModel" class="w-full rounded-xl bg-black/55 border border-emerald-400/40 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="Charon" selected>🎙️ Charon (গম্ভীর ও জনপ্রিয় পুরুষ)</option>
+                    <option value="Orus">🎙️ Orus (স্পষ্ট টিউটোরিয়াল পুরুষ)</option>
+                    <option value="Fenrir">🎙️ Fenrir (গভীর ডকুমেন্টারি পুরুষ)</option>
+                    <option value="Puck">🎙️ Puck (এনার্জেটিক তরুণ পুরুষ)</option>
+                    <option value="Kore">🎙️ Kore (স্পষ্ট প্রফেশনাল মহিলা)</option>
+                    <option value="Aoede">🎙️ Aoede (কোমল গল্পের মহিলা)</option>
+                    <option value="auto-male">👤 অটো পুরুষ কণ্ঠ</option>
+                    <option value="auto-female">👩 অটো মহিলা কণ্ঠ</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">কণ্ঠের টোন / স্টাইল</label>
+                  <select id="bmLvTone" class="w-full rounded-xl bg-black/55 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="গভীর, আবেগময় ও শ্রুতিমধুর গল্প বলার টোনে">📖 গল্প / ইমোশনাল</option>
+                    <option value="শান্ত, গম্ভীর ও হৃদয়স্পর্শী ইসলামিক বয়ানের টোনে">🕌 ইসলামিক বয়ান / ওয়াজ</option>
+                    <option value="তথ্যবহুল, স্পষ্ট ও প্রফেশনাল ডকুমেন্টারি টোনে">🌍 ডকুমেন্টারি / নিউজ</option>
+                    <option value="উৎসাহী, বন্ধুত্বপূর্ণ ও সহজ টিউটোরিয়াল টোনে">🎓 টিউটোরিয়াল / গাইড</option>
+                    <option value="রহস্যময়, ধীর ও সাসপেন্সপূর্ণ হরর টোনে">👻 হরর / রহস্য</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">Gemini অ্যাকাউন্ট প্ল্যান</label>
+                  <select id="bmLvPlan" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/50 text-[#FECF43] text-[11px] font-black px-2.5 py-2">
+                    <option value="helium" selected>🆓 Free Account (Task + Helium)</option>
+                    <option value="neon">💎 Pro Account (Task + Neon)</option>
+                  </select>
+                </div>
+                <div class="flex items-end">
+                  <label class="w-full flex items-center gap-2 rounded-xl bg-black/45 border border-white/20 px-2.5 py-2 cursor-pointer text-[10px] font-bold text-white/90">
+                    <input type="checkbox" id="bmLvAutoContinue" checked class="accent-[#FECF43] w-4 h-4 shrink-0" />
+                    <span>অটো Continue চাপবে</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" id="bmLvSendBtn" class="py-3 rounded-xl bg-gradient-to-r from-emerald-400 to-[#FECF43] text-[#03262C] text-[12px] font-black shadow-lg">🚀 Gemini-তে অটো লং ভয়েস বানাও</button>
+                <button type="button" id="bmLvCopyBtn" class="py-3 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black hover:bg-white/20">📋 রেডি প্রম্পট কপি করো</button>
+              </div>
+              <div id="bmLvStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+            </div>
+
+            <div id="bmPanelAutoMain">
+
+            <a href="https://drive.google.com/file/d/1_eA3hr7MF8Jit5En2SdDC_8pAd32HXew/view?usp=drivesdk" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-emerald-300 underline">
+              📥 Barakah Mate v3.7.0 এক্সটেনশন ডাউনলোড (Google Drive) ↗
+            </a>
+          </div>
+
+          <!-- ধাপ ১: কোন AI দিয়ে বানাবে? -->
+          <div class="rounded-xl bg-black/35 border border-white/15 p-3 space-y-2">
+            <div class="text-xs font-black text-[#FECF43]">ধাপ ১ — কোন AI দিয়ে ভিডিও বানাবে?</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-bm-ai="gemini" class="bm-ai-pick py-2.5 rounded-xl bg-[#FECF43] text-[#03262C] text-xs font-black shadow">✨ Gemini</button>
+              <button type="button" data-bm-ai="flow" class="bm-ai-pick py-2.5 rounded-xl bg-black/55 border border-cyan-400/45 text-cyan-200 text-xs font-extrabold">🎬 Flow (Veo)</button>
+              <button type="button" data-bm-ai="muse" class="bm-ai-pick py-2.5 rounded-xl bg-black/55 border border-purple-400/45 text-purple-200 text-xs font-extrabold">🤖 Muse AI</button>
+            </div>
+          </div>
+
+          <!-- ধাপ ২: জিমেইল অটো-সুইচ (একবার সেট করলেই হবে) -->
+          <div class="rounded-xl bg-black/35 border border-emerald-400/45 p-3 space-y-2">
+            <div class="text-xs font-black text-emerald-300">ধাপ ২ — জিমেইল অটো-সুইচ (একবার সেট করলেই চলবে)</div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="inline-flex items-center gap-2 text-xs font-extrabold text-white cursor-pointer select-none">
+                <input type="checkbox" id="bmAutoSwitchChk" checked class="w-4 h-4 accent-emerald-400 rounded">
+                <span>🤖 অটো সুইচ চালু</span>
+              </label>
+              <div class="flex items-center gap-1.5">
+                <label for="bmAutoSwitchMaxSel" class="text-[11px] font-extrabold text-[#FECF43]">মোট জিমেইল:</label>
+                <select id="bmAutoSwitchMaxSel" class="rounded-lg bg-[#03262C] border border-[#FECF43]/70 text-white text-xs font-black px-2.5 py-1.5">
+                  <option value="2">২টি (1–2)</option>
+                  <option value="3">৩টি (1–3)</option>
+                  <option value="5" selected>৫টি (1–5)</option>
+                  <option value="10">১০টি (1–10)</option>
+                  <option value="20">২০টি (1–20)</option>
+                  <option value="30">৩০টি (1–30)</option>
+                  <option value="50">৫০টি (1–50)</option>
+                  <option value="100">১০০টি (1–100)</option>
+                  <option value="150">১৫০টি (1–150)</option>
+                  <option value="200">২০০টি (1–200)</option>
+                </select>
+              </div>
+            </div>
+            <div class="text-[10px] text-emerald-100/80">ক্রেডিট শেষ হলেই অ্যাপ নিজে থেকে পরের জিমেইলে (1 &gt; 2 &gt; 3...) গিয়ে ভিডিও বানাবে।</div>
+          </div>
+
+          <!-- ধাপ ৩: প্রম্পট লেখো (অথবা ছবি দাও) + সাইজ ও সময় -->
+          <div class="rounded-xl bg-black/35 border border-white/15 p-3 space-y-2.5">
+            <div class="text-xs font-black text-[#FECF43]">ধাপ ৩ — কী ভিডিও বানাবে লেখো (অথবা ছবি দাও)</div>
+
+            <!-- 1 Video vs Many Videos -->
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" id="bmPromptTabSingle" class="py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-xs font-black shadow">✍️ ১টি ভিডিও</button>
+              <button type="button" id="bmPromptTabBatch" class="py-2 rounded-xl bg-black/55 border border-emerald-400/45 text-emerald-200 text-xs font-extrabold">📚 অনেকগুলো (ব্যাচ)</button>
+            </div>
+
+            <!-- Single Prompt -->
+            <div id="bmSinglePromptWrap">
+              <textarea id="aisFlowPromptBox" rows="4" placeholder="এখানে বাংলা বা ইংরেজিতে লেখো কী ভিডিও বানাতে চাও..." class="w-full min-h-[115px] rounded-xl bg-black/55 border-2 border-[#FECF43]/55 p-3 text-sm leading-relaxed text-white focus:outline-none focus:border-[#FECF43]"></textarea>
+            </div>
+
+            <!-- Multi-Prompt Batch -->
+            <div id="bmBatchPromptWrap" class="hidden space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold text-emerald-200">প্রতি লাইনে ১টি করে প্রম্পট লেখো:</span>
+                <span id="bmBatchCountBadge" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[10px] font-black">📦 ০টি রেডি</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                    <span class="text-[10px] text-emerald-200 font-bold">বড় বড় প্রম্পটের মাঝে <code class="px-1 bg-black/50 rounded text-[#FECF43]">---</code> বা ১ লাইন ফাঁকা রাখো</span>
+                    <button type="button" id="bmInsertSceneSepBtn" class="px-2.5 py-1 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/60 text-[#FECF43] text-[10px] font-black hover:bg-[#FECF43]/30">➕ নতুন সিন (---)</button>
+                  </div>
+                  <textarea id="bmBatchPromptBox" rows="5" placeholder="১. ঢাকা শহরের বৃষ্টিভেজা সন্ধ্যার দৃশ্য&#10;২. গ্রামের সবুজ ধানক্ষেতে সূর্যোদয়&#10;৩. ..." class="w-full min-h-[135px] rounded-xl bg-black/55 border-2 border-emerald-400/55 p-3 text-sm leading-relaxed text-white focus:outline-none focus:border-emerald-400"></textarea>
+              <div class="flex items-center justify-between gap-2 rounded-lg bg-black/45 px-2.5 py-1.5">
+                <span class="text-[10px] font-bold text-white/80">⏱️ পরের ভিডিওর বিরতি:</span>
+                <select id="bmBatchDelaySel" class="rounded-lg bg-[#03262C] border border-emerald-400/50 text-emerald-200 text-[11px] font-bold px-2 py-1">
+                  <option value="auto" selected>অটো (ডাউনলোড হলেই পরেরটা)</option>
+                  <option value="30">৩০ সেকেন্ড পর</option>
+                  <option value="60">৬০ সেকেন্ড পর</option>
+                  <option value="90">৯০ সেকেন্ড পর</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Simple Unlimited Image-to-Video Uploader -->
+            <div id="bmI2vUploaderBox" class="rounded-xl bg-emerald-500/12 border border-emerald-400/45 p-2.5 space-y-2">
+              <input type="file" id="bmHubI2vFiles" accept="image/*" multiple class="hidden" />
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="bmHubI2vAddBtn" class="flex-1 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/65 text-emerald-100 text-xs font-black hover:bg-emerald-500/35">🖼️ ছবি থেকে ভিডিও (যত খুশি ছবি যোগ করো)</button>
+                <button type="button" id="bmHubI2vClearBtn" class="hidden px-2.5 py-2 rounded-xl bg-rose-500/25 border border-rose-400/60 text-rose-200 text-[11px] font-black">🗑️</button>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] text-emerald-100/80">ছবি দিলে অটো Image-to-Video হয়ে ডাউনলোড হবে</span>
+                <span id="bmHubI2vCount" class="text-[10px] font-black text-[#FECF43]">🖼️ ০টি ছবি</span>
+              </div>
+              <div id="bmHubI2vThumbs" class="hidden flex gap-1.5 overflow-x-auto pb-1"></div>
+            </div>
+
+            <!-- Simple 2-Column Size + Duration -->
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <div class="text-[10px] font-bold text-[#FECF43] mb-1">📐 ভিডিওর সাইজ:</div>
+                <select id="bmHubRatio" class="w-full rounded-xl bg-black/55 border border-white/25 px-2.5 py-2 text-xs text-white font-bold">
+                  <option value="9:16" selected>9:16 (Reels / Shorts)</option>
+                  <option value="16:9">16:9 (YouTube)</option>
+                  <option value="1:1">1:1 (Square)</option>
+                  <option value="4:5">4:5 (FB / IG)</option>
+                  <option value="4:3">4:3 (Classic)</option>
+                  <option value="2:3">2:3 (Portrait)</option>
+                  <option value="21:9">21:9 (Cinematic)</option>
+                </select>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-[#FECF43] mb-1">⏱️ ভিডিওর সময়:</div>
+                <select id="bmHubDuration" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/45 px-2.5 py-2 text-xs text-[#FECF43] font-extrabold">
+                  <option value="5 seconds">৫ সেকেন্ড</option>
+                  <option value="6 seconds">৬ সেকেন্ড</option>
+                  <option value="8 seconds" selected>৮ সেকেন্ড</option>
+                  <option value="10 seconds">১০ সেকেন্ড</option>
+                  <option value="15 seconds">১৫ সেকেন্ড</option>
+                  <option value="30 seconds">৩০ সেকেন্ড</option>
+                  <option value="1 minute">১ মিনিট</option>
+                  <option value="2 minutes">২ মিনিট</option>
+                  <option value="3 minutes">৩ মিনিট</option>
+                  <option value="5 minutes">৫ মিনিট</option>
+                  <option value="10 minutes">১০ মিনিট</option>
+                  <option value="15 minutes">১৫ মিনিট</option>
+                  <option value="20 minutes">২০ মিনিট</option>
+                  <option value="30 minutes">৩০ মিনিট</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- ধাপ ৪: বড় ১-ক্লিক বাটন + লাইভ প্রগ্রেস -->
+          <div class="space-y-2">
+            <div class="flex items-center gap-2">
+              <button type="button" id="bmHubSendMain" class="flex-1 py-3.5 rounded-xl gold-btn text-sm font-black shadow-lg">🚀 অটো ভিডিও বানাও</button>
+              <button type="button" id="bmBatchStopBtn" class="hidden px-4 py-3.5 rounded-xl bg-rose-600/90 border border-rose-300/60 text-white text-xs font-black shadow">⏹️ থামাও</button>
+            </div>
+            <div id="aisFlowCopyStatus" class="text-[11px] text-emerald-300 font-bold min-h-[16px]"></div>
+          </div>
+
+          <!-- Live Progress Tracker (Auto-appears while running) -->
+          <div id="bmLiveTrackerCard" class="hidden rounded-2xl bg-black/60 border border-emerald-400/50 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div id="bmLiveStageText" class="text-[11px] font-black text-emerald-300">⏳ প্রস্তুতি চলছে...</div>
+              <div class="flex items-center gap-1.5">
+                <span id="bmLiveTimer" class="px-2 py-0.5 rounded-lg bg-white/10 text-[10px] font-mono font-bold text-[#FECF43]">00:00</span>
+                <button id="bmPeekTabBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/60 text-[#FECF43] text-[10px] font-extrabold">👁️ ট্যাব দেখো</button>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+              <div id="bmLiveBar" class="h-full rounded-full bg-gradient-to-r from-[#FECF43] via-emerald-400 to-cyan-400 transition-all duration-500" style="width:12%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold">
+              <div id="bmStep1" class="py-1 rounded-lg bg-white/10 text-white/70">১. পাঠানো হচ্ছে</div>
+              <div id="bmStep2" class="py-1 rounded-lg bg-white/10 text-white/70">২. তৈরি হচ্ছে</div>
+              <div id="bmStep3" class="py-1 rounded-lg bg-white/10 text-white/70">৩. অটো-ডাউনলোড</div>
+            </div>
+            <div id="bmLivePreviewWrap" class="hidden pt-1 space-y-2">
+              <div class="text-[11px] font-extrabold text-emerald-300">✅ তৈরি শেষ! ফোনে/পিসিতে অটো-ডাউনলোড হয়ে গেছে:</div>
+              <div id="bmLivePreviewBox" class="rounded-xl overflow-hidden border border-white/20 bg-black flex items-center justify-center"></div>
+            </div>
+          </div>
+
+          <!-- FOLDED ADVANCED OPTIONS (Zero Clutter on Main Screen — All Pro Features Still Available!) -->
+          <details class="rounded-xl bg-black/40 border border-white/15 px-3 py-2.5">
+            <summary class="text-xs font-extrabold text-[#FECF43] cursor-pointer flex items-center justify-between">
+              <span>⚙️ বাড়তি অপশন ও লাইভ ক্রেডিট (ঐচ্ছিক)</span>
+              <span class="text-[10px] text-emerald-300">খুলুন ▾</span>
+            </summary>
+            <div class="mt-3 space-y-3">
+              <!-- Manual Account 1-200 Selector -->
+              <div class="rounded-xl bg-black/45 border border-white/15 p-2.5 flex flex-wrap items-center justify-between gap-2">
+                <label for="bmHubAccountSlot" class="text-[11px] font-extrabold text-[#FECF43]">👤 নির্দিষ্ট Gmail সিলেক্ট (1–200):</label>
+                <div class="flex items-center gap-1.5">
+                  <select id="bmHubAccountSlot" class="rounded-lg bg-[#03262C] border border-[#FECF43]/50 text-white text-[11px] font-bold px-2.5 py-1.5">
+                  <option value="0">Gmail Account 1 (Slot 0)</option>
+                  <option value="1">Gmail Account 2 (Slot 1)</option>
+                  <option value="2">Gmail Account 3 (Slot 2)</option>
+                  <option value="3">Gmail Account 4 (Slot 3)</option>
+                  <option value="4">Gmail Account 5 (Slot 4)</option>
+                  <option value="5">Gmail Account 6 (Slot 5)</option>
+                  <option value="6">Gmail Account 7 (Slot 6)</option>
+                  <option value="7">Gmail Account 8 (Slot 7)</option>
+                  <option value="8">Gmail Account 9 (Slot 8)</option>
+                  <option value="9">Gmail Account 10 (Slot 9)</option>
+                  <option value="10">Gmail Account 11 (Slot 10)</option>
+                  <option value="11">Gmail Account 12 (Slot 11)</option>
+                  <option value="12">Gmail Account 13 (Slot 12)</option>
+                  <option value="13">Gmail Account 14 (Slot 13)</option>
+                  <option value="14">Gmail Account 15 (Slot 14)</option>
+                  <option value="15">Gmail Account 16 (Slot 15)</option>
+                  <option value="16">Gmail Account 17 (Slot 16)</option>
+                  <option value="17">Gmail Account 18 (Slot 17)</option>
+                  <option value="18">Gmail Account 19 (Slot 18)</option>
+                  <option value="19">Gmail Account 20 (Slot 19)</option>
+                  <option value="20">Gmail Account 21 (Slot 20)</option>
+                  <option value="21">Gmail Account 22 (Slot 21)</option>
+                  <option value="22">Gmail Account 23 (Slot 22)</option>
+                  <option value="23">Gmail Account 24 (Slot 23)</option>
+                  <option value="24">Gmail Account 25 (Slot 24)</option>
+                  <option value="25">Gmail Account 26 (Slot 25)</option>
+                  <option value="26">Gmail Account 27 (Slot 26)</option>
+                  <option value="27">Gmail Account 28 (Slot 27)</option>
+                  <option value="28">Gmail Account 29 (Slot 28)</option>
+                  <option value="29">Gmail Account 30 (Slot 29)</option>
+                  <option value="30">Gmail Account 31 (Slot 30)</option>
+                  <option value="31">Gmail Account 32 (Slot 31)</option>
+                  <option value="32">Gmail Account 33 (Slot 32)</option>
+                  <option value="33">Gmail Account 34 (Slot 33)</option>
+                  <option value="34">Gmail Account 35 (Slot 34)</option>
+                  <option value="35">Gmail Account 36 (Slot 35)</option>
+                  <option value="36">Gmail Account 37 (Slot 36)</option>
+                  <option value="37">Gmail Account 38 (Slot 37)</option>
+                  <option value="38">Gmail Account 39 (Slot 38)</option>
+                  <option value="39">Gmail Account 40 (Slot 39)</option>
+                  <option value="40">Gmail Account 41 (Slot 40)</option>
+                  <option value="41">Gmail Account 42 (Slot 41)</option>
+                  <option value="42">Gmail Account 43 (Slot 42)</option>
+                  <option value="43">Gmail Account 44 (Slot 43)</option>
+                  <option value="44">Gmail Account 45 (Slot 44)</option>
+                  <option value="45">Gmail Account 46 (Slot 45)</option>
+                  <option value="46">Gmail Account 47 (Slot 46)</option>
+                  <option value="47">Gmail Account 48 (Slot 47)</option>
+                  <option value="48">Gmail Account 49 (Slot 48)</option>
+                  <option value="49">Gmail Account 50 (Slot 49)</option>
+                  <option value="50">Gmail Account 51 (Slot 50)</option>
+                  <option value="51">Gmail Account 52 (Slot 51)</option>
+                  <option value="52">Gmail Account 53 (Slot 52)</option>
+                  <option value="53">Gmail Account 54 (Slot 53)</option>
+                  <option value="54">Gmail Account 55 (Slot 54)</option>
+                  <option value="55">Gmail Account 56 (Slot 55)</option>
+                  <option value="56">Gmail Account 57 (Slot 56)</option>
+                  <option value="57">Gmail Account 58 (Slot 57)</option>
+                  <option value="58">Gmail Account 59 (Slot 58)</option>
+                  <option value="59">Gmail Account 60 (Slot 59)</option>
+                  <option value="60">Gmail Account 61 (Slot 60)</option>
+                  <option value="61">Gmail Account 62 (Slot 61)</option>
+                  <option value="62">Gmail Account 63 (Slot 62)</option>
+                  <option value="63">Gmail Account 64 (Slot 63)</option>
+                  <option value="64">Gmail Account 65 (Slot 64)</option>
+                  <option value="65">Gmail Account 66 (Slot 65)</option>
+                  <option value="66">Gmail Account 67 (Slot 66)</option>
+                  <option value="67">Gmail Account 68 (Slot 67)</option>
+                  <option value="68">Gmail Account 69 (Slot 68)</option>
+                  <option value="69">Gmail Account 70 (Slot 69)</option>
+                  <option value="70">Gmail Account 71 (Slot 70)</option>
+                  <option value="71">Gmail Account 72 (Slot 71)</option>
+                  <option value="72">Gmail Account 73 (Slot 72)</option>
+                  <option value="73">Gmail Account 74 (Slot 73)</option>
+                  <option value="74">Gmail Account 75 (Slot 74)</option>
+                  <option value="75">Gmail Account 76 (Slot 75)</option>
+                  <option value="76">Gmail Account 77 (Slot 76)</option>
+                  <option value="77">Gmail Account 78 (Slot 77)</option>
+                  <option value="78">Gmail Account 79 (Slot 78)</option>
+                  <option value="79">Gmail Account 80 (Slot 79)</option>
+                  <option value="80">Gmail Account 81 (Slot 80)</option>
+                  <option value="81">Gmail Account 82 (Slot 81)</option>
+                  <option value="82">Gmail Account 83 (Slot 82)</option>
+                  <option value="83">Gmail Account 84 (Slot 83)</option>
+                  <option value="84">Gmail Account 85 (Slot 84)</option>
+                  <option value="85">Gmail Account 86 (Slot 85)</option>
+                  <option value="86">Gmail Account 87 (Slot 86)</option>
+                  <option value="87">Gmail Account 88 (Slot 87)</option>
+                  <option value="88">Gmail Account 89 (Slot 88)</option>
+                  <option value="89">Gmail Account 90 (Slot 89)</option>
+                  <option value="90">Gmail Account 91 (Slot 90)</option>
+                  <option value="91">Gmail Account 92 (Slot 91)</option>
+                  <option value="92">Gmail Account 93 (Slot 92)</option>
+                  <option value="93">Gmail Account 94 (Slot 93)</option>
+                  <option value="94">Gmail Account 95 (Slot 94)</option>
+                  <option value="95">Gmail Account 96 (Slot 95)</option>
+                  <option value="96">Gmail Account 97 (Slot 96)</option>
+                  <option value="97">Gmail Account 98 (Slot 97)</option>
+                  <option value="98">Gmail Account 99 (Slot 98)</option>
+                  <option value="99">Gmail Account 100 (Slot 99)</option>
+                  <option value="100">Gmail Account 101 (Slot 100)</option>
+                  <option value="101">Gmail Account 102 (Slot 101)</option>
+                  <option value="102">Gmail Account 103 (Slot 102)</option>
+                  <option value="103">Gmail Account 104 (Slot 103)</option>
+                  <option value="104">Gmail Account 105 (Slot 104)</option>
+                  <option value="105">Gmail Account 106 (Slot 105)</option>
+                  <option value="106">Gmail Account 107 (Slot 106)</option>
+                  <option value="107">Gmail Account 108 (Slot 107)</option>
+                  <option value="108">Gmail Account 109 (Slot 108)</option>
+                  <option value="109">Gmail Account 110 (Slot 109)</option>
+                  <option value="110">Gmail Account 111 (Slot 110)</option>
+                  <option value="111">Gmail Account 112 (Slot 111)</option>
+                  <option value="112">Gmail Account 113 (Slot 112)</option>
+                  <option value="113">Gmail Account 114 (Slot 113)</option>
+                  <option value="114">Gmail Account 115 (Slot 114)</option>
+                  <option value="115">Gmail Account 116 (Slot 115)</option>
+                  <option value="116">Gmail Account 117 (Slot 116)</option>
+                  <option value="117">Gmail Account 118 (Slot 117)</option>
+                  <option value="118">Gmail Account 119 (Slot 118)</option>
+                  <option value="119">Gmail Account 120 (Slot 119)</option>
+                  <option value="120">Gmail Account 121 (Slot 120)</option>
+                  <option value="121">Gmail Account 122 (Slot 121)</option>
+                  <option value="122">Gmail Account 123 (Slot 122)</option>
+                  <option value="123">Gmail Account 124 (Slot 123)</option>
+                  <option value="124">Gmail Account 125 (Slot 124)</option>
+                  <option value="125">Gmail Account 126 (Slot 125)</option>
+                  <option value="126">Gmail Account 127 (Slot 126)</option>
+                  <option value="127">Gmail Account 128 (Slot 127)</option>
+                  <option value="128">Gmail Account 129 (Slot 128)</option>
+                  <option value="129">Gmail Account 130 (Slot 129)</option>
+                  <option value="130">Gmail Account 131 (Slot 130)</option>
+                  <option value="131">Gmail Account 132 (Slot 131)</option>
+                  <option value="132">Gmail Account 133 (Slot 132)</option>
+                  <option value="133">Gmail Account 134 (Slot 133)</option>
+                  <option value="134">Gmail Account 135 (Slot 134)</option>
+                  <option value="135">Gmail Account 136 (Slot 135)</option>
+                  <option value="136">Gmail Account 137 (Slot 136)</option>
+                  <option value="137">Gmail Account 138 (Slot 137)</option>
+                  <option value="138">Gmail Account 139 (Slot 138)</option>
+                  <option value="139">Gmail Account 140 (Slot 139)</option>
+                  <option value="140">Gmail Account 141 (Slot 140)</option>
+                  <option value="141">Gmail Account 142 (Slot 141)</option>
+                  <option value="142">Gmail Account 143 (Slot 142)</option>
+                  <option value="143">Gmail Account 144 (Slot 143)</option>
+                  <option value="144">Gmail Account 145 (Slot 144)</option>
+                  <option value="145">Gmail Account 146 (Slot 145)</option>
+                  <option value="146">Gmail Account 147 (Slot 146)</option>
+                  <option value="147">Gmail Account 148 (Slot 147)</option>
+                  <option value="148">Gmail Account 149 (Slot 148)</option>
+                  <option value="149">Gmail Account 150 (Slot 149)</option>
+                  <option value="150">Gmail Account 151 (Slot 150)</option>
+                  <option value="151">Gmail Account 152 (Slot 151)</option>
+                  <option value="152">Gmail Account 153 (Slot 152)</option>
+                  <option value="153">Gmail Account 154 (Slot 153)</option>
+                  <option value="154">Gmail Account 155 (Slot 154)</option>
+                  <option value="155">Gmail Account 156 (Slot 155)</option>
+                  <option value="156">Gmail Account 157 (Slot 156)</option>
+                  <option value="157">Gmail Account 158 (Slot 157)</option>
+                  <option value="158">Gmail Account 159 (Slot 158)</option>
+                  <option value="159">Gmail Account 160 (Slot 159)</option>
+                  <option value="160">Gmail Account 161 (Slot 160)</option>
+                  <option value="161">Gmail Account 162 (Slot 161)</option>
+                  <option value="162">Gmail Account 163 (Slot 162)</option>
+                  <option value="163">Gmail Account 164 (Slot 163)</option>
+                  <option value="164">Gmail Account 165 (Slot 164)</option>
+                  <option value="165">Gmail Account 166 (Slot 165)</option>
+                  <option value="166">Gmail Account 167 (Slot 166)</option>
+                  <option value="167">Gmail Account 168 (Slot 167)</option>
+                  <option value="168">Gmail Account 169 (Slot 168)</option>
+                  <option value="169">Gmail Account 170 (Slot 169)</option>
+                  <option value="170">Gmail Account 171 (Slot 170)</option>
+                  <option value="171">Gmail Account 172 (Slot 171)</option>
+                  <option value="172">Gmail Account 173 (Slot 172)</option>
+                  <option value="173">Gmail Account 174 (Slot 173)</option>
+                  <option value="174">Gmail Account 175 (Slot 174)</option>
+                  <option value="175">Gmail Account 176 (Slot 175)</option>
+                  <option value="176">Gmail Account 177 (Slot 176)</option>
+                  <option value="177">Gmail Account 178 (Slot 177)</option>
+                  <option value="178">Gmail Account 179 (Slot 178)</option>
+                  <option value="179">Gmail Account 180 (Slot 179)</option>
+                  <option value="180">Gmail Account 181 (Slot 180)</option>
+                  <option value="181">Gmail Account 182 (Slot 181)</option>
+                  <option value="182">Gmail Account 183 (Slot 182)</option>
+                  <option value="183">Gmail Account 184 (Slot 183)</option>
+                  <option value="184">Gmail Account 185 (Slot 184)</option>
+                  <option value="185">Gmail Account 186 (Slot 185)</option>
+                  <option value="186">Gmail Account 187 (Slot 186)</option>
+                  <option value="187">Gmail Account 188 (Slot 187)</option>
+                  <option value="188">Gmail Account 189 (Slot 188)</option>
+                  <option value="189">Gmail Account 190 (Slot 189)</option>
+                  <option value="190">Gmail Account 191 (Slot 190)</option>
+                  <option value="191">Gmail Account 192 (Slot 191)</option>
+                  <option value="192">Gmail Account 193 (Slot 192)</option>
+                  <option value="193">Gmail Account 194 (Slot 193)</option>
+                  <option value="194">Gmail Account 195 (Slot 194)</option>
+                  <option value="195">Gmail Account 196 (Slot 195)</option>
+                  <option value="196">Gmail Account 197 (Slot 196)</option>
+                  <option value="197">Gmail Account 198 (Slot 197)</option>
+                  <option value="198">Gmail Account 199 (Slot 198)</option>
+                  <option value="199">Gmail Account 200 (Slot 199)</option>
+                  </select>
+                  <button id="bmHubNextAccBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/60 text-[#FECF43] text-[10px] font-black">পরের Gmail →</button>
+                </div>
+              </div>
+
+              <!-- Live Credits Bar -->
+              <div id="bmCreditsBar" class="rounded-xl bg-black/55 border border-emerald-400/40 p-2.5 space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div class="text-[11px] font-black text-emerald-300 flex items-center gap-1.5">
+                    <span>💎 লাইভ ক্রেডিট</span>
+                    <span id="bmCreditsAccLabel" class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-[#FECF43]">Account 1</span>
+                  </div>
+                  <button id="bmCheckCreditsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 text-[10px] font-black">🔄 ক্রেডিট চেক</button>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-center">
+                  <div class="rounded-lg bg-cyan-500/15 border border-cyan-400/35 px-2 py-1.5">
+                    <div class="text-[9px] font-bold text-cyan-200/80">🎬 Flow</div>
+                    <div id="bmCredFlowVal" class="text-[11px] font-black text-cyan-200 truncate">চেক করুন</div>
+                  </div>
+                  <div class="rounded-lg bg-purple-500/15 border border-purple-400/35 px-2 py-1.5">
+                    <div class="text-[9px] font-bold text-purple-200/80">🤖 Muse AI</div>
+                    <div id="bmCredMuseVal" class="text-[11px] font-black text-purple-200 truncate">চেক করুন</div>
+                  </div>
+                  <div class="rounded-lg bg-amber-500/15 border border-amber-400/35 px-2 py-1.5">
+                    <div class="text-[9px] font-bold text-amber-200/80">✨ Gemini</div>
+                    <div id="bmCredGeminiVal" class="text-[11px] font-black text-[#FECF43] truncate">চেক করুন</div>
+                  </div>
+                </div>
+                <div id="bmCreditsMeta" class="text-[9px] text-white/60 text-right">চেক বাটনে চাপলে লাইভ ক্রেডিট দেখাবে</div>
+              </div>
+
+              <!-- Flow Agent Mode -->
+              <div id="bmFlowAgentBox" class="rounded-xl bg-cyan-500/15 border border-cyan-400/50 p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <label class="flex items-center gap-2 cursor-pointer text-[11px] font-black text-cyan-200">
+                    <input type="checkbox" id="bmHubFlowAgent" checked class="accent-[#FECF43] w-4 h-4 shrink-0" />
+                    <span>🤖 Flow Agent (ফ্রি ১–৪টি • Pro আনলিমিটেড!)</span>
+                  </label>
+                  <select id="bmHubFlowBatchCount" class="rounded-lg bg-[#03262C] border border-cyan-400/60 text-[#FECF43] text-[11px] font-black px-2 py-1">
+                    <option value="1">১টি</option>
+                    <option value="2">২টি</option>
+                    <option value="3">৩টি</option>
+                    <option value="4" selected>৪টি (ফ্রি)</option>
+                    <option value="6">৬টি (১ মি. শর্টস)</option>
+                    <option value="10">১০টি (Pro)</option>
+                    <option value="20">২০টি (Pro)</option>
+                    <option value="50">৫০টি (Pro)</option>
+                    <option value="100">১০০টি (Pro)</option>
+                    <option value="0">∞ সব প্রম্পট (Pro Unlimited)</option>
+                  </select>
+                </div>
+
+                <!-- Built-in Universal Flow Agent Command (Add Instruction) -->
+                <div class="rounded-xl bg-black/45 border border-cyan-400/35 p-2.5 space-y-2">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-[10px] font-black text-[#FECF43]">📋 Flow Agent কমান্ড (Add Instruction — সব ভিডিওর জন্য রেডি):</span>
+                    <div class="flex items-center gap-1.5">
+                      <button type="button" id="bmAutoGenAgentCmdBtn" class="px-2 py-1 rounded-lg bg-gradient-to-r from-[#FECF43] to-emerald-400 text-[#03262C] text-[10px] font-black shadow">⚡ অটো এজেন্ট কমান্ড বানাও</button>
+                      <button type="button" id="bmResetAgentCmdBtn" class="px-2 py-1 rounded-lg bg-white/10 text-white/80 text-[10px] font-bold">রিসেট</button>
+                    </div>
+                  </div>
+                  <textarea id="bmFlowAgentInstrBox" rows="4" class="w-full rounded-lg bg-black/65 border border-white/20 text-white/90 text-[10px] leading-relaxed p-2 font-mono"></textarea>
+                  <div class="flex items-center justify-between gap-2 flex-wrap text-[10px]">
+                    <label class="flex items-center gap-1.5 cursor-pointer text-emerald-200 font-bold">
+                      <input type="checkbox" id="bmFlowAutoApprove" checked class="accent-[#FECF43] w-3.5 h-3.5" />
+                      <span>✅ Flow Agent-এ অটো Approve চাপবে</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer text-cyan-200 font-bold">
+                      <input type="checkbox" id="bmFlowSendAllTogether" checked class="accent-[#FECF43] w-3.5 h-3.5" />
+                      <span>🚀 ব্যাচ ক্লিপ সব একসাথে Agent-এ পাঠাও</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Mode + Quality -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <div class="text-[10px] font-bold text-[#FECF43] mb-1">🎯 কাজের ধরন:</div>
+                  <select id="bmHubMode" class="w-full rounded-xl bg-black/55 border border-white/25 px-2.5 py-2 text-xs text-white font-bold">
+                    <option value="t2v" selected>📝 Text to Video</option>
+                    <option value="i2v">🖼️ Image to Video</option>
+                    <option value="img">🎨 AI Image / Thumbnail</option>
+                  </select>
+                </div>
+                <div>
+                  <div class="text-[10px] font-bold text-[#FECF43] mb-1">✨ কোয়ালিটি:</div>
+                  <select id="bmHubQuality" class="w-full rounded-xl bg-black/55 border border-white/25 px-2.5 py-2 text-xs text-white font-bold">
+                    <option value="480p">480p (Fast)</option>
+                    <option value="720p HD">720p HD</option>
+                    <option value="1080p Full HD" selected>1080p Full HD</option>
+                    <option value="2K Ultra HD">2K Ultra HD</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 1-Click Duration Chips -->
+              <div class="space-y-1">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold text-[#FECF43]">⚡ শর্টকাট সময় বাটন:</span>
+                  <span id="bmDurActivePill" class="text-[10px] font-black text-emerald-300">সিলেক্টেড: ৮ সেকেন্ড</span>
+                </div>
+                <div id="bmDurChipsWrap" class="flex flex-wrap gap-1">
+                  <button type="button" data-dur="5 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">5s</button>
+                  <button type="button" data-dur="8 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-black shadow">8s</button>
+                  <button type="button" data-dur="10 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">10s</button>
+                  <button type="button" data-dur="15 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">15s</button>
+                  <button type="button" data-dur="30 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">30s</button>
+                  <button type="button" data-dur="1 minute" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">1m</button>
+                  <button type="button" data-dur="2 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">2m</button>
+                  <button type="button" data-dur="3 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">3m</button>
+                  <button type="button" data-dur="5 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">5m</button>
+                  <button type="button" data-dur="10 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">10m</button>
+                  <button type="button" data-dur="15 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">15m</button>
+                  <button type="button" data-dur="30 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">30m</button>
+                </div>
+              </div>
+
+              <!-- Stock Footage Bypass + Extra Toggles -->
+              <label class="flex items-start gap-2 rounded-xl bg-emerald-500/15 border border-emerald-400/40 p-2 cursor-pointer text-[11px] text-emerald-100">
+                <input type="checkbox" id="bmHubStockMode" class="mt-0.5 accent-[#FECF43] w-4 h-4 shrink-0" />
+                <span>🌍 <b>স্টক ফুটেজ মোড:</b> Pexels, Pixabay ও Mixkit থেকে ফুটেজ নিয়ে ভিডিও বানাবে।</span>
+              </label>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
+                <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubVoice" class="accent-[#FECF43]" /> <span>🎙️ ভয়েস</span></label>
+                <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubMusic" class="accent-[#FECF43]" /> <span>🎵 মিউজিক</span></label>
+                <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubSubs" class="accent-[#FECF43]" /> <span>📝 সাবটাইটেল</span></label>
+                <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubAutoDl" checked class="accent-[#FECF43]" /> <span>⬇️ অটো-DL</span></label>
+              </div>
+
+              <button type="button" id="aisBtnCopyOnlyFlow" class="w-full py-2 rounded-xl bg-black/45 border border-white/20 text-white text-xs font-extrabold">📋 শুধু পূর্ণাঙ্গ প্রম্পট কপি করুন</button>
+            </div>
+          </details>
+        </div>
+      
+            </div><!-- /bmPanelAutoMain -->
+</section>
+
     </main>
 
-    <!-- BOTTOM 5-TAB NAVIGATION (Exact Barakah Motion Layout) -->
-    <nav class="bm-bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-30 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--border)] px-2 pt-1.5 pb-2">
-      <div class="grid grid-cols-5 items-end text-center text-[10px]">
+    <!-- BOTTOM 6-TAB NAVIGATION (With Dedicated ⚡ অটো ভিডিও Tab, v7.3.0) -->
+    <nav class="bm-bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-30 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--border)] px-1.5 pt-1.5 pb-2">
+      <div class="grid grid-cols-6 items-end text-center text-[9.5px]">
         <button type="button" data-nav="home" class="nav-btn tab-active flex flex-col items-center gap-0.5 py-1">
           <span class="text-base">🏠</span><span>হোম</span>
+        </button>
+        <button type="button" data-nav="autovideo" class="nav-btn text-emerald-300 font-extrabold flex flex-col items-center gap-0.5 py-1">
+          <span class="text-base">⚡</span><span>অটো ভিডিও</span>
         </button>
         <button type="button" data-nav="editor" class="nav-btn text-[var(--muted)] flex flex-col items-center gap-0.5 py-1">
           <span class="text-base">🎬</span><span>এডিটর</span>
         </button>
         <button type="button" data-nav="looks" class="nav-btn flex flex-col items-center -mt-5">
-          <span class="w-12 h-12 rounded-full gold-btn shadow-xl border-4 border-[var(--bg)] flex items-center justify-center text-lg">🎨</span>
-          <span class="text-[#FECF43] font-bold mt-0.5">Look + থিম</span>
+          <span class="w-11 h-11 rounded-full gold-btn shadow-xl border-4 border-[var(--bg)] flex items-center justify-center text-base">🎨</span>
+          <span class="text-[#FECF43] font-bold mt-0.5">Look</span>
         </button>
         <button type="button" data-nav="create" class="nav-btn text-[var(--muted)] flex flex-col items-center gap-0.5 py-1">
           <span class="text-base">🧰</span><span>টুল</span>
@@ -2797,7 +3479,7 @@
 
     function openView(name) {
       state.view = name;
-      ['Home', 'Create', 'Editor', 'Looks', 'Stock', 'Export', 'Settings', 'VoiceStudio', 'ImageStudio'].forEach((v) => {
+      ['Home', 'AutoVideo', 'Create', 'Editor', 'Looks', 'Stock', 'Export', 'Settings', 'VoiceStudio', 'ImageStudio'].forEach((v) => {
         const el = document.getElementById('view' + v);
         if (el) el.classList.toggle('hidden', v.toLowerCase() !== name);
       });
@@ -2808,6 +3490,7 @@
       });
       const titles = {
         home: 'হোম · সব টুল একসাথে',
+        autovideo: '⚡ অটো ভিডিও · সহজ ৪ ধাপে AI ভিডিও',
         create: 'নতুন ভিডিও — সব ধাপ',
         editor: 'এডিটর · লাইভ মোশন ক্যানভাস',
         looks: 'Look + থিম · স্বাধীন ভিডিও স্টাইল',
@@ -15793,7 +16476,7 @@ JSON ফরম্যাট:
         <button type="button" data-ais-tab="chat" class="ais-tab-btn py-2 px-1 rounded-xl gold-btn">💬 AI চ্যাট</button>
         <button type="button" data-ais-tab="tasks" class="ais-tab-btn py-2 px-1 rounded-xl bg-black/40 text-white/80">⚡ AI টাস্ক</button>
         <button type="button" data-ais-tab="image" class="ais-tab-btn py-2 px-1 rounded-xl bg-black/40 text-white/80">🖼️ ছবি/থাম্বনেইল</button>
-        <button type="button" data-ais-tab="video" class="ais-tab-btn py-2 px-1 rounded-xl bg-black/40 text-white/80">🚀 Gemini/Flow/Muse</button>
+        <button type="button" data-ais-tab="video" class="ais-tab-btn py-2 px-1 rounded-xl bg-black/40 text-white/80">⚡ অটো ভিডিও</button>
       </div>
 
       <div class="p-3 sm:p-4 space-y-3">
@@ -16101,462 +16784,10 @@ JSON ফরম্যাট:
 
         <!-- ========== TAB 3: VIDEO AGENT (TEXT→VIDEO + UNLIMITED 20-50+ IMAGE→VIDEO + FIRST/LAST FRAME) ========== -->
         <div id="aisPanelVideo" class="hidden space-y-3">
-          <div class="rounded-2xl bg-gradient-to-br from-[#063842] via-[#0A2E38] to-[#063842] border-2 border-[#FECF43]/70 p-3.5 space-y-3 shadow-lg">
-            <div>
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="text-sm sm:text-base font-black text-[#FECF43]">🚀 Barakah AI Hub — Gemini • Google Flow • Muse AI</div>
-                <button type="button" id="bmOpenOrderLicenseBtn" class="px-2.5 py-1 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/70 text-[#FECF43] text-[10px] font-black hover:bg-[#FECF43]/30">💎 প্রো লাইসেন্স / অর্ডার</button>
-              </div>
-              <div class="text-[11px] text-emerald-100/90 mt-0.5">সব সাইজ, কোয়ালিটি, ৫ সে.–৩০ মিনিট সময় ও স্টক ফুটেজ মোড সিলেক্ট করে এক ক্লিকে পাঠান—কোনো আলাদা অ্যাপ ছাড়াই!</div>
-            </div>
-
-            <div id="bmExtBridgeBadge" class="rounded-xl bg-black/50 border border-white/20 px-3 py-1.5 text-[11px] font-bold text-amber-200">
-              ⚪ এক্সটেনশন ছাড়াই চলবে (১-ক্লিক স্মার্ট প্রম্পট কপি + ওপেন) — আর Barakah Mate v3 থাকলে অটো-Send ও অটো-ডাউনলোড!
-            </div>
-          <div class="mt-2 rounded-xl bg-black/45 border border-white/20 p-2.5 flex flex-wrap items-center justify-between gap-2">
-            <label for="bmHubAccountSlot" class="text-[11px] font-extrabold text-[#FECF43]">👤 Google Account সুইচ (লগ-আউট ছাড়াই):</label>
-            <div class="flex items-center gap-1.5">
-              <select id="bmHubAccountSlot" class="rounded-lg bg-[#03262C] border border-[#FECF43]/50 text-white text-[11px] font-bold px-2.5 py-1.5">
-                            <option value="0">Gmail Account 1 (Slot 0)</option>
-              <option value="1">Gmail Account 2 (Slot 1)</option>
-              <option value="2">Gmail Account 3 (Slot 2)</option>
-              <option value="3">Gmail Account 4 (Slot 3)</option>
-              <option value="4">Gmail Account 5 (Slot 4)</option>
-              <option value="5">Gmail Account 6 (Slot 5)</option>
-              <option value="6">Gmail Account 7 (Slot 6)</option>
-              <option value="7">Gmail Account 8 (Slot 7)</option>
-              <option value="8">Gmail Account 9 (Slot 8)</option>
-              <option value="9">Gmail Account 10 (Slot 9)</option>
-              <option value="10">Gmail Account 11 (Slot 10)</option>
-              <option value="11">Gmail Account 12 (Slot 11)</option>
-              <option value="12">Gmail Account 13 (Slot 12)</option>
-              <option value="13">Gmail Account 14 (Slot 13)</option>
-              <option value="14">Gmail Account 15 (Slot 14)</option>
-              <option value="15">Gmail Account 16 (Slot 15)</option>
-              <option value="16">Gmail Account 17 (Slot 16)</option>
-              <option value="17">Gmail Account 18 (Slot 17)</option>
-              <option value="18">Gmail Account 19 (Slot 18)</option>
-              <option value="19">Gmail Account 20 (Slot 19)</option>
-              <option value="20">Gmail Account 21 (Slot 20)</option>
-              <option value="21">Gmail Account 22 (Slot 21)</option>
-              <option value="22">Gmail Account 23 (Slot 22)</option>
-              <option value="23">Gmail Account 24 (Slot 23)</option>
-              <option value="24">Gmail Account 25 (Slot 24)</option>
-              <option value="25">Gmail Account 26 (Slot 25)</option>
-              <option value="26">Gmail Account 27 (Slot 26)</option>
-              <option value="27">Gmail Account 28 (Slot 27)</option>
-              <option value="28">Gmail Account 29 (Slot 28)</option>
-              <option value="29">Gmail Account 30 (Slot 29)</option>
-              <option value="30">Gmail Account 31 (Slot 30)</option>
-              <option value="31">Gmail Account 32 (Slot 31)</option>
-              <option value="32">Gmail Account 33 (Slot 32)</option>
-              <option value="33">Gmail Account 34 (Slot 33)</option>
-              <option value="34">Gmail Account 35 (Slot 34)</option>
-              <option value="35">Gmail Account 36 (Slot 35)</option>
-              <option value="36">Gmail Account 37 (Slot 36)</option>
-              <option value="37">Gmail Account 38 (Slot 37)</option>
-              <option value="38">Gmail Account 39 (Slot 38)</option>
-              <option value="39">Gmail Account 40 (Slot 39)</option>
-              <option value="40">Gmail Account 41 (Slot 40)</option>
-              <option value="41">Gmail Account 42 (Slot 41)</option>
-              <option value="42">Gmail Account 43 (Slot 42)</option>
-              <option value="43">Gmail Account 44 (Slot 43)</option>
-              <option value="44">Gmail Account 45 (Slot 44)</option>
-              <option value="45">Gmail Account 46 (Slot 45)</option>
-              <option value="46">Gmail Account 47 (Slot 46)</option>
-              <option value="47">Gmail Account 48 (Slot 47)</option>
-              <option value="48">Gmail Account 49 (Slot 48)</option>
-              <option value="49">Gmail Account 50 (Slot 49)</option>
-              <option value="50">Gmail Account 51 (Slot 50)</option>
-              <option value="51">Gmail Account 52 (Slot 51)</option>
-              <option value="52">Gmail Account 53 (Slot 52)</option>
-              <option value="53">Gmail Account 54 (Slot 53)</option>
-              <option value="54">Gmail Account 55 (Slot 54)</option>
-              <option value="55">Gmail Account 56 (Slot 55)</option>
-              <option value="56">Gmail Account 57 (Slot 56)</option>
-              <option value="57">Gmail Account 58 (Slot 57)</option>
-              <option value="58">Gmail Account 59 (Slot 58)</option>
-              <option value="59">Gmail Account 60 (Slot 59)</option>
-              <option value="60">Gmail Account 61 (Slot 60)</option>
-              <option value="61">Gmail Account 62 (Slot 61)</option>
-              <option value="62">Gmail Account 63 (Slot 62)</option>
-              <option value="63">Gmail Account 64 (Slot 63)</option>
-              <option value="64">Gmail Account 65 (Slot 64)</option>
-              <option value="65">Gmail Account 66 (Slot 65)</option>
-              <option value="66">Gmail Account 67 (Slot 66)</option>
-              <option value="67">Gmail Account 68 (Slot 67)</option>
-              <option value="68">Gmail Account 69 (Slot 68)</option>
-              <option value="69">Gmail Account 70 (Slot 69)</option>
-              <option value="70">Gmail Account 71 (Slot 70)</option>
-              <option value="71">Gmail Account 72 (Slot 71)</option>
-              <option value="72">Gmail Account 73 (Slot 72)</option>
-              <option value="73">Gmail Account 74 (Slot 73)</option>
-              <option value="74">Gmail Account 75 (Slot 74)</option>
-              <option value="75">Gmail Account 76 (Slot 75)</option>
-              <option value="76">Gmail Account 77 (Slot 76)</option>
-              <option value="77">Gmail Account 78 (Slot 77)</option>
-              <option value="78">Gmail Account 79 (Slot 78)</option>
-              <option value="79">Gmail Account 80 (Slot 79)</option>
-              <option value="80">Gmail Account 81 (Slot 80)</option>
-              <option value="81">Gmail Account 82 (Slot 81)</option>
-              <option value="82">Gmail Account 83 (Slot 82)</option>
-              <option value="83">Gmail Account 84 (Slot 83)</option>
-              <option value="84">Gmail Account 85 (Slot 84)</option>
-              <option value="85">Gmail Account 86 (Slot 85)</option>
-              <option value="86">Gmail Account 87 (Slot 86)</option>
-              <option value="87">Gmail Account 88 (Slot 87)</option>
-              <option value="88">Gmail Account 89 (Slot 88)</option>
-              <option value="89">Gmail Account 90 (Slot 89)</option>
-              <option value="90">Gmail Account 91 (Slot 90)</option>
-              <option value="91">Gmail Account 92 (Slot 91)</option>
-              <option value="92">Gmail Account 93 (Slot 92)</option>
-              <option value="93">Gmail Account 94 (Slot 93)</option>
-              <option value="94">Gmail Account 95 (Slot 94)</option>
-              <option value="95">Gmail Account 96 (Slot 95)</option>
-              <option value="96">Gmail Account 97 (Slot 96)</option>
-              <option value="97">Gmail Account 98 (Slot 97)</option>
-              <option value="98">Gmail Account 99 (Slot 98)</option>
-              <option value="99">Gmail Account 100 (Slot 99)</option>
-              <option value="100">Gmail Account 101 (Slot 100)</option>
-              <option value="101">Gmail Account 102 (Slot 101)</option>
-              <option value="102">Gmail Account 103 (Slot 102)</option>
-              <option value="103">Gmail Account 104 (Slot 103)</option>
-              <option value="104">Gmail Account 105 (Slot 104)</option>
-              <option value="105">Gmail Account 106 (Slot 105)</option>
-              <option value="106">Gmail Account 107 (Slot 106)</option>
-              <option value="107">Gmail Account 108 (Slot 107)</option>
-              <option value="108">Gmail Account 109 (Slot 108)</option>
-              <option value="109">Gmail Account 110 (Slot 109)</option>
-              <option value="110">Gmail Account 111 (Slot 110)</option>
-              <option value="111">Gmail Account 112 (Slot 111)</option>
-              <option value="112">Gmail Account 113 (Slot 112)</option>
-              <option value="113">Gmail Account 114 (Slot 113)</option>
-              <option value="114">Gmail Account 115 (Slot 114)</option>
-              <option value="115">Gmail Account 116 (Slot 115)</option>
-              <option value="116">Gmail Account 117 (Slot 116)</option>
-              <option value="117">Gmail Account 118 (Slot 117)</option>
-              <option value="118">Gmail Account 119 (Slot 118)</option>
-              <option value="119">Gmail Account 120 (Slot 119)</option>
-              <option value="120">Gmail Account 121 (Slot 120)</option>
-              <option value="121">Gmail Account 122 (Slot 121)</option>
-              <option value="122">Gmail Account 123 (Slot 122)</option>
-              <option value="123">Gmail Account 124 (Slot 123)</option>
-              <option value="124">Gmail Account 125 (Slot 124)</option>
-              <option value="125">Gmail Account 126 (Slot 125)</option>
-              <option value="126">Gmail Account 127 (Slot 126)</option>
-              <option value="127">Gmail Account 128 (Slot 127)</option>
-              <option value="128">Gmail Account 129 (Slot 128)</option>
-              <option value="129">Gmail Account 130 (Slot 129)</option>
-              <option value="130">Gmail Account 131 (Slot 130)</option>
-              <option value="131">Gmail Account 132 (Slot 131)</option>
-              <option value="132">Gmail Account 133 (Slot 132)</option>
-              <option value="133">Gmail Account 134 (Slot 133)</option>
-              <option value="134">Gmail Account 135 (Slot 134)</option>
-              <option value="135">Gmail Account 136 (Slot 135)</option>
-              <option value="136">Gmail Account 137 (Slot 136)</option>
-              <option value="137">Gmail Account 138 (Slot 137)</option>
-              <option value="138">Gmail Account 139 (Slot 138)</option>
-              <option value="139">Gmail Account 140 (Slot 139)</option>
-              <option value="140">Gmail Account 141 (Slot 140)</option>
-              <option value="141">Gmail Account 142 (Slot 141)</option>
-              <option value="142">Gmail Account 143 (Slot 142)</option>
-              <option value="143">Gmail Account 144 (Slot 143)</option>
-              <option value="144">Gmail Account 145 (Slot 144)</option>
-              <option value="145">Gmail Account 146 (Slot 145)</option>
-              <option value="146">Gmail Account 147 (Slot 146)</option>
-              <option value="147">Gmail Account 148 (Slot 147)</option>
-              <option value="148">Gmail Account 149 (Slot 148)</option>
-              <option value="149">Gmail Account 150 (Slot 149)</option>
-              <option value="150">Gmail Account 151 (Slot 150)</option>
-              <option value="151">Gmail Account 152 (Slot 151)</option>
-              <option value="152">Gmail Account 153 (Slot 152)</option>
-              <option value="153">Gmail Account 154 (Slot 153)</option>
-              <option value="154">Gmail Account 155 (Slot 154)</option>
-              <option value="155">Gmail Account 156 (Slot 155)</option>
-              <option value="156">Gmail Account 157 (Slot 156)</option>
-              <option value="157">Gmail Account 158 (Slot 157)</option>
-              <option value="158">Gmail Account 159 (Slot 158)</option>
-              <option value="159">Gmail Account 160 (Slot 159)</option>
-              <option value="160">Gmail Account 161 (Slot 160)</option>
-              <option value="161">Gmail Account 162 (Slot 161)</option>
-              <option value="162">Gmail Account 163 (Slot 162)</option>
-              <option value="163">Gmail Account 164 (Slot 163)</option>
-              <option value="164">Gmail Account 165 (Slot 164)</option>
-              <option value="165">Gmail Account 166 (Slot 165)</option>
-              <option value="166">Gmail Account 167 (Slot 166)</option>
-              <option value="167">Gmail Account 168 (Slot 167)</option>
-              <option value="168">Gmail Account 169 (Slot 168)</option>
-              <option value="169">Gmail Account 170 (Slot 169)</option>
-              <option value="170">Gmail Account 171 (Slot 170)</option>
-              <option value="171">Gmail Account 172 (Slot 171)</option>
-              <option value="172">Gmail Account 173 (Slot 172)</option>
-              <option value="173">Gmail Account 174 (Slot 173)</option>
-              <option value="174">Gmail Account 175 (Slot 174)</option>
-              <option value="175">Gmail Account 176 (Slot 175)</option>
-              <option value="176">Gmail Account 177 (Slot 176)</option>
-              <option value="177">Gmail Account 178 (Slot 177)</option>
-              <option value="178">Gmail Account 179 (Slot 178)</option>
-              <option value="179">Gmail Account 180 (Slot 179)</option>
-              <option value="180">Gmail Account 181 (Slot 180)</option>
-              <option value="181">Gmail Account 182 (Slot 181)</option>
-              <option value="182">Gmail Account 183 (Slot 182)</option>
-              <option value="183">Gmail Account 184 (Slot 183)</option>
-              <option value="184">Gmail Account 185 (Slot 184)</option>
-              <option value="185">Gmail Account 186 (Slot 185)</option>
-              <option value="186">Gmail Account 187 (Slot 186)</option>
-              <option value="187">Gmail Account 188 (Slot 187)</option>
-              <option value="188">Gmail Account 189 (Slot 188)</option>
-              <option value="189">Gmail Account 190 (Slot 189)</option>
-              <option value="190">Gmail Account 191 (Slot 190)</option>
-              <option value="191">Gmail Account 192 (Slot 191)</option>
-              <option value="192">Gmail Account 193 (Slot 192)</option>
-              <option value="193">Gmail Account 194 (Slot 193)</option>
-              <option value="194">Gmail Account 195 (Slot 194)</option>
-              <option value="195">Gmail Account 196 (Slot 195)</option>
-              <option value="196">Gmail Account 197 (Slot 196)</option>
-              <option value="197">Gmail Account 198 (Slot 197)</option>
-              <option value="198">Gmail Account 199 (Slot 198)</option>
-              <option value="199">Gmail Account 200 (Slot 199)</option>
-              </select>
-              <button id="bmHubNextAccBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/60 text-[#FECF43] text-[10px] font-black hover:bg-[#FECF43]/30">পরের Gmail →</button>
-            </div>
-          
-          <div class="w-full pt-2 mt-1 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
-            <label class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-300 cursor-pointer select-none">
-              <input type="checkbox" id="bmAutoSwitchChk" checked class="w-3.5 h-3.5 accent-emerald-400 rounded">
-              <span>🤖 অটো অ্যাকাউন্ট সুইচ চালু</span>
-            </label>
-            <div class="flex items-center gap-1.5">
-              <label for="bmAutoSwitchMaxSel" class="text-[10px] font-bold text-amber-200">মোট জিমেইল:</label>
-              <select id="bmAutoSwitchMaxSel" class="rounded-lg bg-[#03262C] border border-emerald-400/50 text-white text-[10px] font-extrabold px-2 py-1">
-                                <option value="2">২টি (1–2)</option>
-                <option value="3">৩টি (1–3)</option>
-                <option value="5" selected>৫টি (1–5)</option>
-                <option value="10">১০টি (1–10)</option>
-                <option value="20">২০টি (1–20)</option>
-                <option value="30">৩০টি (1–30)</option>
-                <option value="50">৫০টি (1–50)</option>
-                <option value="100">১০০টি (1–100)</option>
-                <option value="150">১৫০টি (1–150)</option>
-                <option value="200">২০০টি (1–200)</option>
-              </select>
-            </div>
-            <div class="w-full text-[10px] text-emerald-100/80">ক্রেডিট ০ বা লিমিট শেষ হলেই অটো পরের জিমেইলে (1 &gt; 2 &gt; 3...) চলে যাবে—হাত দিতে হবে না!</div>
-          </div></div>
-
-            <!-- LIVE CREDITS BAR (v7.2.0 — Per Gmail Account 1-20) -->
-            <div id="bmCreditsBar" class="rounded-xl bg-black/55 border border-emerald-400/45 p-2.5 space-y-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="text-[11px] font-black text-emerald-300 flex items-center gap-1.5">
-                  <span>💎 লাইভ ক্রেডিট স্ট্যাটাস</span>
-                  <span id="bmCreditsAccLabel" class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-[#FECF43]">Account 1</span>
-                </div>
-                <button id="bmCheckCreditsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 text-[10px] font-black hover:bg-emerald-500/35">🔄 ক্রেডিট চেক</button>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5 text-center">
-                <div class="rounded-lg bg-cyan-500/15 border border-cyan-400/35 px-2 py-1.5">
-                  <div class="text-[9px] font-bold text-cyan-200/80">🎬 Google Flow</div>
-                  <div id="bmCredFlowVal" class="text-[11px] font-black text-cyan-200 truncate">চেক করুন</div>
-                </div>
-                <div class="rounded-lg bg-purple-500/15 border border-purple-400/35 px-2 py-1.5">
-                  <div class="text-[9px] font-bold text-purple-200/80">🤖 Muse AI</div>
-                  <div id="bmCredMuseVal" class="text-[11px] font-black text-purple-200 truncate">চেক করুন</div>
-                </div>
-                <div class="rounded-lg bg-amber-500/15 border border-amber-400/35 px-2 py-1.5">
-                  <div class="text-[9px] font-bold text-amber-200/80">✨ Gemini</div>
-                  <div id="bmCredGeminiVal" class="text-[11px] font-black text-[#FECF43] truncate">চেক করুন</div>
-                </div>
-              </div>
-              <div id="bmCreditsMeta" class="text-[9px] text-white/60 text-right">Gmail বদলালেই ওই অ্যাকাউন্টের সেভ করা ক্রেডিট দেখাবে</div>
-            </div>
-
-            <!-- 3 AI Selector -->
-            <div class="grid grid-cols-3 gap-1.5">
-              <button type="button" data-bm-ai="gemini" class="bm-ai-pick py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow">✨ Gemini</button>
-              <button type="button" data-bm-ai="flow" class="bm-ai-pick py-2 rounded-xl bg-black/50 border border-cyan-400/40 text-cyan-200 text-[11px] font-extrabold">🎬 Flow (Veo 3)</button>
-              <button type="button" data-bm-ai="muse" class="bm-ai-pick py-2 rounded-xl bg-black/50 border border-purple-400/45 text-purple-200 text-[11px] font-extrabold">🤖 Muse AI</button>
-            </div>
-
-            <!-- GOOGLE FLOW AGENT MODE (v7.2.0 — 1 to 4 Free Videos Together) -->
-            <div id="bmFlowAgentBox" class="rounded-xl bg-cyan-500/15 border border-cyan-400/50 p-2.5 space-y-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <label class="flex items-center gap-2 cursor-pointer text-[11px] font-black text-cyan-200">
-                  <input type="checkbox" id="bmHubFlowAgent" checked class="accent-[#FECF43] w-4 h-4 shrink-0" />
-                  <span>🤖 Google Flow Agent মোড চালু (একসাথে ৩–৪টি ফ্রি ভিডিও)</span>
-                </label>
-                <div class="flex items-center gap-1">
-                  <span class="text-[10px] font-bold text-white/80">সংখ্যা:</span>
-                  <select id="bmHubFlowBatchCount" class="rounded-lg bg-[#03262C] border border-cyan-400/60 text-[#FECF43] text-[11px] font-black px-2 py-1">
-                    <option value="1">১টি</option>
-                    <option value="2">২টি</option>
-                    <option value="3">৩টি</option>
-                    <option value="4" selected>৪টি (ফ্রি)</option>
-                  </select>
-                </div>
-              </div>
-              <div class="text-[10px] text-cyan-100/80 leading-snug">Flow সিলেক্ট করে Agent চালু রাখলে একটি Gmail থেকেই একবারে ৩–৪টি ফ্রি ভিডিও অটো তৈরি হবে; ক্রেডিট শেষ হলে উপরে "পরের Gmail →" চাপুন!</div>
-            </div>
-
-            <!-- Mode + Size + Duration + Quality (EXACT Muse Mate style!) -->
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <div class="text-[10px] font-bold text-[#FECF43] mb-1">🎯 কাজের ধরন (Mode):</div>
-                <select id="bmHubMode" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/45 px-2.5 py-2 text-xs text-white font-bold">
-                  <option value="t2v" selected>📝 Text to Video</option>
-                  <option value="i2v">🖼️ Image to Video</option>
-                  <option value="img">🎨 AI Image / Thumbnail</option>
-                </select>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-[#FECF43] mb-1">📐 সাইজ (Aspect Ratio):</div>
-                <select id="bmHubRatio" class="w-full rounded-xl bg-black/55 border border-white/25 px-2.5 py-2 text-xs text-white font-bold">
-                  <option value="9:16" selected>9:16 (Reels / Shorts)</option>
-                  <option value="16:9">16:9 (YouTube Long)</option>
-                  <option value="1:1">1:1 (Square)</option>
-                  <option value="4:5">4:5 (FB / IG Post)</option>
-                  <option value="4:3">4:3 (Classic)</option>
-                  <option value="2:3">2:3 (Portrait / Pin)</option>
-                  <option value="21:9">21:9 (Cinematic)</option>
-                </select>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-[#FECF43] mb-1">⏱️ ভিডিওর সময় (5s – 30m):</div>
-                <select id="bmHubDuration" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/45 px-2.5 py-2 text-xs text-[#FECF43] font-extrabold">
-                  <option value="5 seconds">৫ সেকেন্ড</option>
-                  <option value="6 seconds">৬ সেকেন্ড</option>
-                  <option value="8 seconds" selected>৮ সেকেন্ড</option>
-                  <option value="10 seconds">১০ সেকেন্ড</option>
-                  <option value="15 seconds">১৫ সেকেন্ড</option>
-                  <option value="30 seconds">৩০ সেকেন্ড</option>
-                  <option value="1 minute">১ মিনিট</option>
-                  <option value="2 minutes">২ মিনিট</option>
-                  <option value="3 minutes">৩ মিনিট</option>
-                  <option value="5 minutes">৫ মিনিট</option>
-                  <option value="10 minutes">১০ মিনিট</option>
-                  <option value="15 minutes">১৫ মিনিট</option>
-                  <option value="20 minutes">২০ মিনিট</option>
-                  <option value="30 minutes">৩০ মিনিট</option>
-                </select>
-              </div>
-              <div>
-                <div class="text-[10px] font-bold text-[#FECF43] mb-1">✨ কোয়ালিটি:</div>
-                <select id="bmHubQuality" class="w-full rounded-xl bg-black/55 border border-white/25 px-2.5 py-2 text-xs text-white font-bold">
-                  <option value="480p">480p (Fast)</option>
-                  <option value="720p HD">720p HD</option>
-                  <option value="1080p Full HD" selected>1080p Full HD</option>
-                  <option value="2K Ultra HD">2K Ultra HD</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- 1-CLICK DIRECT DURATION BUTTONS (Muse-Mate Style — No Slider Needed!) -->
-            <div class="rounded-xl bg-black/45 border border-[#FECF43]/35 p-2 space-y-1.5">
-              <div class="flex items-center justify-between">
-                <span class="text-[10px] font-black text-[#FECF43]">⚡ ১-ক্লিক সময় সিলেক্ট (সেকেন্ড / মিনিট — স্লাইডার ছাড়াই):</span>
-                <span id="bmDurActivePill" class="text-[10px] font-black text-emerald-300">সিলেক্টেড: ৮ সেকেন্ড</span>
-              </div>
-              <div id="bmDurChipsWrap" class="flex flex-wrap gap-1">
-                <button type="button" data-dur="5 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">5s</button>
-                <button type="button" data-dur="8 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-black shadow">8s</button>
-                <button type="button" data-dur="10 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">10s</button>
-                <button type="button" data-dur="15 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">15s</button>
-                <button type="button" data-dur="30 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">30s</button>
-                <button type="button" data-dur="1 minute" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">1m</button>
-                <button type="button" data-dur="2 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">2m</button>
-                <button type="button" data-dur="3 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">3m</button>
-                <button type="button" data-dur="5 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">5m</button>
-                <button type="button" data-dur="10 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">10m</button>
-                <button type="button" data-dur="15 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">15m</button>
-                <button type="button" data-dur="30 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">30m</button>
-              </div>
-            </div>
-
-            <!-- UNLIMITED IMAGE-TO-VIDEO MULTI-IMAGE UPLOADER (v7.2.1 — 1 to 50+ Images!) -->
-            <div id="bmI2vUploaderBox" class="rounded-xl bg-emerald-500/12 border border-emerald-400/50 p-2.5 space-y-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="text-[11px] font-black text-emerald-300">🖼️ Image-to-Video ছবি আপলোড (আনলিমিটেড — ২০–৫০+ ছবি):</div>
-                <span id="bmHubI2vCount" class="px-2 py-0.5 rounded-lg bg-black/50 border border-emerald-400/50 text-[#FECF43] text-[10px] font-black">🖼️ ০টি ছবি যুক্ত</span>
-              </div>
-              <input type="file" id="bmHubI2vFiles" accept="image/*" multiple class="hidden" />
-              <div class="flex items-center gap-1.5">
-                <button type="button" id="bmHubI2vAddBtn" class="flex-1 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/70 text-emerald-100 text-[11px] font-black hover:bg-emerald-500/35">➕ আনলিমিটেড ছবি যোগ করুন (Image to Video)</button>
-                <button type="button" id="bmHubI2vClearBtn" class="hidden px-2.5 py-2 rounded-xl bg-rose-500/25 border border-rose-400/60 text-rose-200 text-[10px] font-black">🗑️ মুছুন</button>
-              </div>
-              <div id="bmHubI2vThumbs" class="hidden flex gap-1.5 overflow-x-auto pb-1"></div>
-              <div class="text-[10px] text-emerald-100/80 leading-snug">যত খুশি ছবি যোগ করুন—১টি বা ৫০টি! ছবি দিলেই অটো <b>Image to Video</b> চালু হবে এবং প্রতিটি ছবি একে একে অটো ভিডিও হয়ে ডাউনলোড হবে।</div>
-            </div>
-
-            <!-- Country Restriction / Stock Footage Bypass Toggle (EXACT Muse Mate feature!) -->
-            <label class="flex items-start gap-2 rounded-xl bg-emerald-500/15 border border-emerald-400/45 p-2.5 cursor-pointer text-[11px] text-emerald-100 leading-snug">
-              <input type="checkbox" id="bmHubStockMode" class="mt-0.5 accent-[#FECF43] w-4 h-4 shrink-0" />
-              <span>🌍 <b>কান্ট্রি রেস্ট্রিকশন / স্টক ফুটেজ মোড:</b> Muse AI বা অন্য AI-তে ভিডিও বন্ধ থাকলে <b>Pexels, Pixabay ও Mixkit</b> থেকে স্টক ভিডিও ফুটেজ এনে সম্পূর্ণ ভিডিও বানিয়ে দেবে!</span>
-            </label>
-
-            <!-- Extra production toggles -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
-              <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubVoice" class="accent-[#FECF43]" /> <span>🎙️ ভয়েসওভার</span></label>
-              <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubMusic" class="accent-[#FECF43]" /> <span>🎵 মিউজিক</span></label>
-              <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubSubs" class="accent-[#FECF43]" /> <span>📝 সাবটাইটেল</span></label>
-              <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubAutoDl" checked class="accent-[#FECF43]" /> <span>⬇️ অটো-DL</span></label>
-            </div>
-
-            <!-- Single vs Multi-Prompt Batch Switch (Muse-Mate Style!) -->
-            <div class="grid grid-cols-2 gap-1.5">
-              <button type="button" id="bmPromptTabSingle" class="py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow">✍️ সিঙ্গেল প্রম্পট</button>
-              <button type="button" id="bmPromptTabBatch" class="py-2 rounded-xl bg-black/50 border border-emerald-400/45 text-emerald-200 text-[11px] font-extrabold">📚 মাল্টি-প্রম্পট ব্যাচ (একসাথে সব)</button>
-            </div>
-
-            <!-- Single Prompt Box -->
-            <div id="bmSinglePromptWrap">
-              <div class="text-[11px] font-extrabold text-[#FECF43] mb-1">📝 আপনার ভিডিও বা ছবির প্রম্পট (বড় বক্স — বাংলা বা ইংরেজি):</div>
-              <textarea id="aisFlowPromptBox" rows="6" placeholder="এখানে আপনার ভিডিও, গল্প বা থাম্বনেইলের বর্ণনা লিখুন...&#10;সাইজ, সময়, কোয়ালিটি আর স্টক ফুটেজ নির্দেশনা অ্যাপ নিজেই প্রম্পটের সাথে যুক্ত করে দেবে!" class="w-full min-h-[168px] rounded-2xl bg-black/55 border-2 border-[#FECF43]/55 p-3.5 text-[15px] leading-relaxed text-white focus:outline-none focus:border-[#FECF43]"></textarea>
-            </div>
-
-            <!-- Multi-Prompt Batch Queue Box (v7.2.0) -->
-            <div id="bmBatchPromptWrap" class="hidden space-y-2">
-              <div class="flex items-center justify-between gap-2 flex-wrap">
-                <div class="text-[11px] font-extrabold text-emerald-300">📚 প্রতি লাইনে ১টি করে প্রম্পট দিন (সবগুলো একে একে অটো তৈরি হবে):</div>
-                <span id="bmBatchCountBadge" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[10px] font-black">📦 ০টি প্রম্পট রেডি</span>
-              </div>
-              <textarea id="bmBatchPromptBox" rows="7" placeholder="১. ঢাকা শহরের বৃষ্টিভেজা সন্ধ্যার সিনেমাটিক দৃশ্য&#10;২. গ্রামের সবুজ ধানক্ষেতে সূর্যোদয়ের ড্রোন শট&#10;৩. আধুনিক স্মার্টফোন হাতে তরুণ উদ্যোক্তা...&#10;(প্রতি লাইনে ১টি প্রম্পট লিখুন বা পেস্ট করুন)" class="w-full min-h-[175px] rounded-2xl bg-black/55 border-2 border-emerald-400/55 p-3.5 text-[14px] leading-relaxed text-white focus:outline-none focus:border-emerald-400"></textarea>
-              <div class="flex items-center justify-between gap-2 flex-wrap rounded-xl bg-black/45 border border-white/15 px-2.5 py-2">
-                <span class="text-[10px] font-bold text-white/80">⏱️ প্রতি ভিডিওর পর অপেক্ষা:</span>
-                <select id="bmBatchDelaySel" class="rounded-lg bg-[#03262C] border border-emerald-400/50 text-emerald-200 text-[11px] font-bold px-2 py-1">
-                  <option value="auto" selected>অটো (ডাউনলোড হলেই পরেরটা)</option>
-                  <option value="30">৩০ সেকেন্ড পর পর</option>
-                  <option value="60">৬০ সেকেন্ড পর পর</option>
-                  <option value="90">৯০ সেকেন্ড পর পর</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button type="button" id="bmHubSendMain" class="flex-1 py-3 rounded-xl gold-btn text-sm font-black shadow">🚀 সিলেক্ট করা AI-তে পাঠাও (অটো সেটআপসহ)</button>
-              <button type="button" id="bmBatchStopBtn" class="hidden px-3.5 py-3 rounded-xl bg-rose-600/90 border border-rose-300/60 text-white text-xs font-black shadow">⏹️ থামাও</button>
-            </div>
-            <button type="button" id="aisBtnCopyOnlyFlow" class="w-full py-2 rounded-xl bg-black/45 border border-white/20 text-white text-xs font-extrabold">📋 শুধু পূর্ণাঙ্গ প্রম্পট কপি করুন</button>
-            <div id="aisFlowCopyStatus" class="text-[11px] text-emerald-300 font-bold min-h-[16px]"></div>
-          <div id="bmLiveTrackerCard" class="hidden mt-3 rounded-2xl bg-black/60 border border-emerald-400/50 p-3 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div id="bmLiveStageText" class="text-[11px] font-black text-emerald-300">⏳ প্রস্তুতি চলছে...</div>
-              <div class="flex items-center gap-1.5">
-                <span id="bmLiveTimer" class="px-2 py-0.5 rounded-lg bg-white/10 text-[10px] font-mono font-bold text-[#FECF43]">00:00</span>
-                <button id="bmPeekTabBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/60 text-[#FECF43] text-[10px] font-extrabold hover:bg-[#FECF43]/30">👁️ লাইভ ট্যাব দেখো</button>
-              </div>
-            </div>
-            <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
-              <div id="bmLiveBar" class="h-full rounded-full bg-gradient-to-r from-[#FECF43] via-emerald-400 to-cyan-400 transition-all duration-500" style="width:12%"></div>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold">
-              <div id="bmStep1" class="py-1 rounded-lg bg-white/10 text-white/70">১. প্রম্পট সেন্ড</div>
-              <div id="bmStep2" class="py-1 rounded-lg bg-white/10 text-white/70">২. AI তৈরি করছে</div>
-              <div id="bmStep3" class="py-1 rounded-lg bg-white/10 text-white/70">৩. অটো-ডাউনলোড</div>
-            </div>
-            <div id="bmLivePreviewWrap" class="hidden pt-1 space-y-2">
-              <div class="text-[11px] font-extrabold text-emerald-300">✅ তৈরি সম্পন্ন! নিচে প্রিভিউ দেখো (ফোনে/পিসিতে সেভ হয়ে গেছে):</div>
-              <div id="bmLivePreviewBox" class="rounded-xl overflow-hidden border border-white/20 bg-black flex items-center justify-center"></div>
-            </div>
-          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-[#063842] to-[#04242C] border-2 border-[#FECF43]/70 p-4 text-center space-y-3">
+            <div class="text-base font-black text-[#FECF43]">⚡ অটো ভিডিও এখন আলাদা সহজ ট্যাবে!</div>
+            <div class="text-xs text-emerald-100/90 leading-relaxed">ব্যবহার করা আরও সহজ করতে এক্সটেনশন, অটো জিমেইল সুইচ ও ভিডিও বানানোর সব অপশন আলাদা <b>⚡ অটো ভিডিও</b> ট্যাবে সুন্দর ৪ ধাপে সাজানো হয়েছে।</div>
+            <button type="button" onclick="document.getElementById('bmAiStudioModal')?.classList.add('hidden'); window.bmOpenStudio && window.bmOpenStudio('autovideo');" class="w-full py-3 rounded-xl gold-btn text-sm font-black shadow">⚡ অটো ভিডিও ট্যাব খোলো →</button>
           </div>
         <!-- UNIVERSAL SOCIAL MEDIA DIRECT SHARE BAR (v7.0.0: video) -->
         <div class="rounded-2xl bg-black/40 border border-[#FECF43]/35 p-2 space-y-1.5">
@@ -19741,8 +19972,8 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
   checkCredBtn?.addEventListener('click', () => {
     const slot = parseInt(accSel?.value || '0', 10) || 0;
     if (!extConnected) {
-      if (credMeta) credMeta.textContent = '⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.6 এক্সটেনশন চালু করুন।';
-      if (typeof showToast === 'function') showToast('⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.6 এক্সটেনশন চালু করুন!');
+      if (credMeta) credMeta.textContent = '⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.7 এক্সটেনশন চালু করুন।';
+      if (typeof showToast === 'function') showToast('⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.7 এক্সটেনশন চালু করুন!');
       return;
     }
     if (credMeta) credMeta.textContent = `⏳ Account ${slot + 1}-এর Flow, Muse AI ও Gemini ক্রেডিট চেক হচ্ছে...`;
@@ -19775,8 +20006,22 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
 
   // Single vs Multi-Prompt Batch Mode Switch
   function parseBatchPrompts() {
-    const raw = (batchBox?.value || '').split(/\r?\n/);
-    return raw
+    const txt = (batchBox?.value || '').trim();
+    if (!txt) return [];
+    // 1) Explicit --- or === divider (best for huge multi-paragraph prompts)
+    if (/^\s*(?:---|===)\s*$/m.test(txt)) {
+      return txt.split(/^\s*(?:---|===)\s*$/m).map(s => s.trim()).filter(Boolean);
+    }
+    // 2) Explicit Clip / Scene / Prompt headers (e.g., [CLIP 1], Clip 1:, Scene 1:, Prompt 1:)
+    const headerRe = /(?=^(?:\[\s*(?:CLIP|SCENE|PROMPT)\s*\d+\s*\]|(?:CLIP|SCENE|PROMPT|সিন|ক্লিপ)\s*[0-9০-৯]+\s*[:\-\.]?))/gmi;
+    const byHeader = txt.split(headerRe).map(s => s.trim()).filter(Boolean);
+    if (byHeader.length > 1) return byHeader;
+    // 3) Double blank lines (paragraph blocks)
+    if (/\r?\n\s*\r?\n/.test(txt)) {
+      return txt.split(/\r?\n\s*\r?\n+/).map(s => s.trim()).filter(Boolean);
+    }
+    // 4) Fallback: 1 prompt per line
+    return txt.split(/\r?\n/)
       .map(line => line.trim().replace(/^(?:[0-9০-৯]+[.)\-:]|[-•*])\s*/, '').trim())
       .filter(Boolean);
   }
@@ -19983,7 +20228,11 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
     const autoSwitch = !!autoSwitchChk?.checked;
     const maxAccounts = Math.max(2, Math.min(200, parseInt(autoSwitchMaxSel?.value || '5', 10) || 5));
     const flowAgent = (selectedAI === 'flow') && !!flowAgentChk?.checked;
-    const batchCount = flowAgent ? (parseInt(flowBatchSel?.value || '4', 10) || 4) : 1;
+    const rawBatchVal = parseInt(flowBatchSel?.value ?? '4', 10);
+    const batchCount = flowAgent ? (isNaN(rawBatchVal) ? 4 : rawBatchVal) : 1;
+    const flowAgentInstruction = flowAgent ? ((document.getElementById('bmFlowAgentInstrBox')?.value || '').trim()) : '';
+    const autoApprove = !!document.getElementById('bmFlowAutoApprove')?.checked;
+    const flowSendAllTogether = flowAgent && !!document.getElementById('bmFlowSendAllTogether')?.checked;
 
     const delayVal = batchDelaySel?.value || 'auto';
     const autoAdvanceOnDownload = delayVal === 'auto';
@@ -20018,11 +20267,13 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
           autoDownload: autoDl,
           flowAgent,
           batchCount,
+          flowAgentInstruction,
+          autoApprove,
           delaySec,
           autoAdvanceOnDownload
         }, '*');
       } else {
-        if (statusEl) statusEl.textContent = `✅ ${richItems.length}টি ছবির প্রম্পট কপি হয়েছে! অটো Image-to-Video ব্যাচের জন্য Barakah Mate v3.6 এক্সটেনশন চালু করুন।`;
+        if (statusEl) statusEl.textContent = `✅ ${richItems.length}টি ছবির প্রম্পট কপি হয়েছে! অটো Image-to-Video ব্যাচের জন্য Barakah Mate v3.7 এক্সটেনশন চালু করুন।`;
         window.open(getSlotUrl(selectedAI), '_blank', 'noopener');
       }
       return;
@@ -20040,23 +20291,47 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
         stopBatchBtn?.classList.remove('hidden');
         startLiveTracker(aiNames[selectedAI], `📦 ব্যাচ কিউ শুরু (${items.length}টি প্রম্পট) — ${aiNames[selectedAI]}...`);
         if (statusEl) statusEl.textContent = `📦 ${items.length}টি প্রম্পট একসাথে ${aiNames[selectedAI]}-তে পাঠানো হচ্ছে...`;
-        window.postMessage({
-          source: 'BARAKAH_APP',
-          type: 'BM_BATCH_RUN',
-          target: selectedAI,
-          accountSlot,
-          autoSwitch,
-          maxAccounts,
-          kind,
-          prompts: items,
-          autoDownload: autoDl,
-          flowAgent,
-          batchCount,
-          delaySec,
-          autoAdvanceOnDownload
-        }, '*');
+        if (flowSendAllTogether && selectedAI === 'flow') {
+          const combinedPrompt = items.map((p, idx) => `[CLIP ${idx + 1}]\n${p}`).join('\n\n');
+          const oneRef = i2vImages.length >= 1 ? i2vImages[0] : null;
+          window.postMessage({
+            source: 'BARAKAH_APP',
+            type: 'BM_AUTO_RUN',
+            target: 'flow',
+            accountSlot,
+            autoSwitch,
+            maxAccounts,
+            kind,
+            prompt: combinedPrompt,
+            imageDataUrl: oneRef ? oneRef.dataUrl : '',
+            imageName: oneRef ? oneRef.name : '',
+            autoDownload: autoDl,
+            flowAgent: true,
+            batchCount: batchCount === 0 ? items.length : batchCount,
+            flowAgentInstruction,
+            autoApprove
+          }, '*');
+        } else {
+          window.postMessage({
+            source: 'BARAKAH_APP',
+            type: 'BM_BATCH_RUN',
+            target: selectedAI,
+            accountSlot,
+            autoSwitch,
+            maxAccounts,
+            kind,
+            prompts: items,
+            autoDownload: autoDl,
+            flowAgent,
+            batchCount,
+            flowAgentInstruction,
+            autoApprove,
+            delaySec,
+            autoAdvanceOnDownload
+          }, '*');
+        }
       } else {
-        if (statusEl) statusEl.textContent = `✅ সব ${items.length}টি প্রম্পট কপি হয়েছে! অটো ব্যাচের জন্য Barakah Mate v3.6 এক্সটেনশন চালু করুন।`;
+        if (statusEl) statusEl.textContent = `✅ সব ${items.length}টি প্রম্পট কপি হয়েছে! অটো ব্যাচের জন্য Barakah Mate v3.7 এক্সটেনশন চালু করুন।`;
         window.open(getSlotUrl(selectedAI), '_blank', 'noopener');
       }
       return;
@@ -20086,7 +20361,9 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
         imageName: oneImg ? oneImg.name : '',
         autoDownload: autoDl,
         flowAgent,
-        batchCount
+        batchCount,
+        flowAgentInstruction,
+        autoApprove
       }, '*');
     } else {
       if (statusEl) statusEl.textContent = `✅ সাইজ, সময় ও কোয়ালিটিসহ প্রম্পট কপি হয়েছে! ${aiNames[selectedAI]} খোলা হচ্ছে — ওখানে Paste দিন।`;
@@ -20145,5 +20422,275 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
   });
 })();
 </script>
+
+<script>
+// ==================== BARAKAH MOTION v7.3.0 STUDIO CONTROLLER ====================
+(() => {
+  const DEFAULT_UNIVERSAL_FLOW_AGENT_CMD = `UNIVERSAL FLOW AGENT MASTER INSTRUCTION:
+1. CHARACTER & VISUAL LOCK: Strictly use the attached reference image(s) for 100% consistent character faces, clothing, skin tone, lighting, and art style across EVERY clip. Never alter or morph faces or outfits between clips.
+2. EXACT DIALOGUE & LIP-SYNC: Carefully match every spoken dialogue line strictly to the exact character assigned in that clip. Never let one character speak another character's dialogue. Keep natural lip-sync and expressive acting.
+3. SERIAL CLIP EXECUTION: Generate EVERY numbered clip ([CLIP 1], [CLIP 2], [CLIP 3]...) in exact order without skipping any clip. Preserve each clip's exact [CLIP N] tag in the prompt so files can be downloaded in sequence.
+4. CONTINUITY & QUALITY: Keep smooth visual continuity from the ending frame of Clip N into the opening frame of Clip N+1. Maintain crisp cinematic framing, clean audio, and zero garbled text or watermarks.
+5. MODEL & FORMAT: Follow the requested aspect ratio (9:16 or 16:9) and use Omni Flash / Veo 3 Fast for reliable high-speed generation.`;
+
+  const instrBox = document.getElementById('bmFlowAgentInstrBox');
+  const AGENT_CMD_KEY = 'bm_flow_agent_instr_v730';
+  if (instrBox) {
+    try {
+      const saved = localStorage.getItem(AGENT_CMD_KEY);
+      instrBox.value = (saved && saved.trim()) ? saved : DEFAULT_UNIVERSAL_FLOW_AGENT_CMD;
+    } catch (_) {
+      instrBox.value = DEFAULT_UNIVERSAL_FLOW_AGENT_CMD;
+    }
+    instrBox.addEventListener('input', () => {
+      try { localStorage.setItem(AGENT_CMD_KEY, instrBox.value); } catch (_) {}
+    });
+  }
+
+  document.getElementById('bmResetAgentCmdBtn')?.addEventListener('click', () => {
+    if (!instrBox) return;
+    instrBox.value = DEFAULT_UNIVERSAL_FLOW_AGENT_CMD;
+    try { localStorage.setItem(AGENT_CMD_KEY, DEFAULT_UNIVERSAL_FLOW_AGENT_CMD); } catch (_) {}
+    if (typeof showToast === 'function') showToast('✅ ইউনিভার্সাল Flow Agent কমান্ড রিসেট হয়েছে!');
+  });
+
+  // Auto-Smart Agent Command Generator (reads user's pasted prompts + ratio + duration!)
+  document.getElementById('bmAutoGenAgentCmdBtn')?.addEventListener('click', () => {
+    if (!instrBox) return;
+    const singleP = (document.getElementById('aisFlowPromptBox')?.value || '').trim();
+    const batchP = (document.getElementById('bmBatchPromptBox')?.value || '').trim();
+    const sample = (batchP || singleP).slice(0, 1200);
+    const ratio = document.getElementById('bmHubRatio')?.value || '9:16';
+    const dur = document.getElementById('bmHubDuration')?.value || '10 seconds';
+    const hasBangla = /[\u0980-\u09FF]/.test(sample);
+    const isIslamic = /ইসলাম|নামাজ|কোরআন|হুজুর|শয়তান|দোয়া|আল্লাহ|islamic|mosque|quran|imam/i.test(sample);
+    const isHorror = /ভূত|হরর|রাত|ভয়|অন্ধকার|horror|ghost|haunted|scary/i.test(sample);
+    const clipMatches = sample.match(/(?:\[\s*CLIP\s*\d+\s*\]|CLIP\s*\d+|SCENE\s*\d+)/gi) || [];
+    const clipNote = clipMatches.length > 1 ? `Generate ALL ${clipMatches.length} clips in strict serial order ([CLIP 1] to [CLIP ${clipMatches.length}]).` : 'Generate every provided scene/clip in strict serial order without skipping any prompt.';
+    const genreRule = isIslamic
+      ? 'Respectful, authentic Bangladeshi Islamic aesthetic; modest traditional attire; warm emotional spiritual atmosphere; strictly zero inappropriate visuals.'
+      : (isHorror
+        ? 'Suspenseful moody dark cinematic lighting, eerie atmospheric soundscape, consistent horror visual style across all clips.'
+        : 'Consistent high-retention cinematic lighting, realistic motion, and cohesive visual world across every clip.');
+    const langRule = hasBangla
+      ? 'Preserve natural Bangladeshi Bengali dialogue pronunciation, accurate lip-sync, and assign each character strictly their own spoken line.'
+      : 'Preserve clear spoken dialogue, natural lip-sync, and ensure each character only speaks their own assigned line.';
+
+    const generated = `AUTO-GENERATED FLOW AGENT INSTRUCTION:
+1. ASPECT RATIO & PACING: Strictly render in ${ratio} aspect ratio, targeting ${dur} per clip with smooth cinematic pacing.
+2. CHARACTER REFERENCE LOCK: Lock 100% of character faces, outfits, proportions, and visual style to the attached reference image(s) across every single clip.
+3. DIALOGUE & ACTING: ${langRule}
+4. GENRE & MOOD: ${genreRule}
+5. SERIAL BATCH RULE: ${clipNote} Keep smooth continuity from the end of each clip to the start of the next clip, and keep each clip's [CLIP N] label intact for ordered downloading.`;
+
+    instrBox.value = generated;
+    try { localStorage.setItem(AGENT_CMD_KEY, generated); } catch (_) {}
+    if (typeof showToast === 'function') showToast('⚡ তোমার প্রম্পট বুঝে অটো Flow Agent কমান্ড তৈরি হয়েছে!');
+  });
+
+  // Insert "---" Scene Separator in Batch Box
+  document.getElementById('bmInsertSceneSepBtn')?.addEventListener('click', () => {
+    const bb = document.getElementById('bmBatchPromptBox');
+    if (!bb) return;
+    const sep = (bb.value.trim() ? '\n\n---\n\n' : '');
+    bb.value = bb.value + sep;
+    bb.focus();
+    bb.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
+  // Sub-Tab Switcher inside Auto Video tab
+  const subTabs = [
+    { btn: document.getElementById('bmSubTabAuto'), panel: document.getElementById('bmPanelAutoMain') },
+    { btn: document.getElementById('bmSubTabMaster'), panel: document.getElementById('bmPanelMasterPrompt') },
+    { btn: document.getElementById('bmSubTabVoice'), panel: document.getElementById('bmPanelLongVoice') }
+  ];
+  function activateSubTab(activeIdx) {
+    subTabs.forEach((t, i) => {
+      if (!t.btn || !t.panel) return;
+      if (i === activeIdx) {
+        t.btn.className = 'py-2 px-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow transition';
+        t.panel.classList.remove('hidden');
+      } else {
+        t.btn.className = 'py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition';
+        t.panel.classList.add('hidden');
+      }
+    });
+  }
+  subTabs.forEach((t, i) => t.btn?.addEventListener('click', () => activateSubTab(i)));
+
+  // ==================== MASTER PROMPT STUDIO ====================
+  const mpCat = document.getElementById('bmMpCategory');
+  const mpLang = document.getElementById('bmMpLang');
+  const mpRatio = document.getElementById('bmMpRatio');
+  const mpDur = document.getElementById('bmMpDur');
+  const mpTopic = document.getElementById('bmMpCustomTopic');
+  const mpOut = document.getElementById('bmMpOutputBox');
+  const mpStatus = document.getElementById('bmMpStatus');
+
+  const catLabels = {
+    islamic: 'Bangladeshi Islamic Short Story / Moral Reminder (high-retention viral shorts)',
+    emotional: 'Bangladeshi Emotional Family / Social Story',
+    horror: 'Bangladeshi Urban/Rural Horror Story (zero inappropriate iconography)',
+    documentary: 'Engaging Historical / Educational Documentary',
+    motivational: 'High-Retention Motivational & Self-Improvement Story',
+    product: 'High-Converting Product / Brand Promo Ad',
+    custom: 'Viral High-Retention Storytelling Video'
+  };
+  const langLabels = {
+    bn: 'Pure, natural Bangladeshi Bengali (spoken dialogue + Bengali narration)',
+    en: 'Natural conversational English',
+    hi: 'Natural conversational Hindi/Urdu'
+  };
+
+  function buildMasterPromptText() {
+    if (!mpOut) return;
+    const cat = catLabels[mpCat?.value || 'islamic'] || catLabels.islamic;
+    const lang = langLabels[mpLang?.value || 'bn'] || langLabels.bn;
+    const ratio = mpRatio?.value || '9:16 Vertical Shorts/Reels';
+    const dur = mpDur?.value || '1 minute (6 clips x 10s)';
+    const custom = (mpTopic?.value || '').trim();
+
+    mpOut.value = `ACT AS AN EXPERT VIRAL VIDEO DIRECTOR & GOOGLE FLOW AGENT PROMPT ENGINEER.
+Category: ${cat}
+Dialogue Language: ${lang}
+Video Format: ${ratio}
+Target Duration: ${dur}
+${custom ? 'User Seed Idea: ' + custom : ''}
+
+FOLLOW THIS STRICT 4-STEP INTERACTIVE WORKFLOW (WAIT FOR MY REPLY AFTER EACH STEP):
+
+STEP 1 — 10 VIRAL IDEAS:
+Immediately give me 10 viral, high-retention video topic ideas in this category (numbered 1 to 10) with emotional hooks. Ask me to pick a number (or say "নতুন ১০টা দাও" for 10 fresh ideas). STOP and wait for my choice.
+
+STEP 2 — CHARACTER SHEET IMAGE PROMPT + FLOW AGENT INSTRUCTION:
+Once I choose a topic, confirm my size (${ratio}) and duration (${dur}), then output TWO ready-to-copy blocks:
+(A) MASTER CHARACTER SHEET IMAGE PROMPT (for Gemini): Describes ALL characters in the story together on one clean reference sheet with exact faces, ages, clothing, and consistent art style so they never change.
+(B) FLOW AGENT SYSTEM INSTRUCTION (for Google Flow "Add Instruction"): Locks 100% character consistency to the reference image, enforces exact speaker-to-dialogue lip-sync, and mandates serial [CLIP 1], [CLIP 2]... generation.
+Tell me to generate the character image in Gemini, then reply "Next". STOP and wait.
+
+STEP 3 — ALL SERIAL VIDEO CLIP PROMPTS (READY FOR FLOW AGENT):
+When I reply "Next", generate ALL video clip prompts needed for ${dur} (each clip 8-10 seconds) in ONE clean copyable block, formatted strictly as:
+[CLIP 1]
+(Detailed visual action, camera movement, lighting, exact character name + spoken dialogue in ${lang}, ending transition cue)
+---
+[CLIP 2]
+(Seamless continuation from Clip 1...)
+
+Start with STEP 1 right now!`;
+  }
+
+  [mpCat, mpLang, mpRatio, mpDur, mpTopic].forEach(el => el?.addEventListener('change', buildMasterPromptText));
+  mpTopic?.addEventListener('input', buildMasterPromptText);
+  document.getElementById('bmMpRebuildBtn')?.addEventListener('click', buildMasterPromptText);
+  buildMasterPromptText();
+
+  document.getElementById('bmMpCopyBtn')?.addEventListener('click', async () => {
+    if (!mpOut) return;
+    try { await navigator.clipboard.writeText(mpOut.value); } catch (_) {}
+    if (mpStatus) mpStatus.textContent = '✅ মাস্টার প্রম্পট কপি হয়েছে! এখন ChatGPT বা Gemini-তে পেস্ট করলেই ১০টি আইডিয়া দিবে।';
+    if (typeof showToast === 'function') showToast('✅ মাস্টার প্রম্পট কপি হয়েছে!');
+  });
+
+  document.getElementById('bmMpSendGeminiBtn')?.addEventListener('click', async () => {
+    if (!mpOut) return;
+    const text = mpOut.value.trim();
+    try { await navigator.clipboard.writeText(text); } catch (_) {}
+    const slot = parseInt(document.getElementById('bmHubAccountSlot')?.value || '0', 10) || 0;
+    window.postMessage({
+      source: 'BARAKAH_APP',
+      type: 'BM_AUTO_RUN',
+      target: 'gemini',
+      accountSlot: slot,
+      autoSwitch: !!document.getElementById('bmAutoSwitchChk')?.checked,
+      maxAccounts: parseInt(document.getElementById('bmAutoSwitchMaxSel')?.value || '5', 10) || 5,
+      kind: 'text',
+      prompt: text,
+      autoDownload: false,
+      flowAgent: false,
+      batchCount: 1
+    }, '*');
+    if (mpStatus) mpStatus.textContent = '🚀 Gemini-তে মাস্টার প্রম্পট পাঠানো হয়েছে! ১০টি আইডিয়া চলে আসবে।';
+  });
+
+  // ==================== LONG BENGALI VOICEOVER STUDIO (2-3 HOURS) ====================
+  const lvScript = document.getElementById('bmLvScriptBox');
+  const lvVoice = document.getElementById('bmLvVoiceModel');
+  const lvTone = document.getElementById('bmLvTone');
+  const lvPlan = document.getElementById('bmLvPlan');
+  const lvAutoCont = document.getElementById('bmLvAutoContinue');
+  const lvEst = document.getElementById('bmLvEstBadge');
+  const lvStatus = document.getElementById('bmLvStatus');
+
+  function updateLvEstimate() {
+    const words = (lvScript?.value || '').trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(0, Math.round(words / 130));
+    if (lvEst) {
+      if (mins >= 60) {
+        const h = Math.floor(mins / 60), m = mins % 60;
+        lvEst.textContent = `⏱️ ~${h} ঘণ্টা ${m} মিনিট (${words} শব্দ)`;
+      } else {
+        lvEst.textContent = `⏱️ ~${mins} মিনিট (${words} শব্দ)`;
+      }
+    }
+  }
+  lvScript?.addEventListener('input', updateLvEstimate);
+  document.getElementById('bmLvClearBtn')?.addEventListener('click', () => {
+    if (lvScript) lvScript.value = '';
+    updateLvEstimate();
+  });
+
+  function buildLongVoicePrompt() {
+    const script = (lvScript?.value || '').trim();
+    if (!script) return '';
+    const vVal = lvVoice?.value || 'Charon';
+    const tone = lvTone?.value || 'গভীর, আবেগময় ও শ্রুতিমধুর গল্প বলার টোনে';
+    let voiceLine = '';
+    if (vVal === 'auto-male') voiceLine = 'পুরুষ কণ্ঠে (Charon বা Orus স্টাইলে)';
+    else if (vVal === 'auto-female') voiceLine = 'মহিলা কণ্ঠে (Kore বা Aoede স্টাইলে)';
+    else voiceLine = `Google AI Studio-এর "${vVal}" ভয়েস মডেল ব্যবহার করে`;
+
+    return `${script}
+
+---
+নির্দেশনা: উপরের পুরো লেখাটি একদম শুরু থেকে শেষ পর্যন্ত বাদ না দিয়ে সুন্দর ও আকর্ষণীয়ভাবে সম্পূর্ণ ভয়েসওভার অডিও ফাইল তৈরি করে দাও।
+- কণ্ঠ: ${voiceLine}
+- টোন ও স্টাইল: ${tone}
+- নিয়ম: প্রতিটি দাঁড়ি, কমা, প্রশ্নবোধক চিহ্ন ও স্বাভাবিক বিরতি ১০০% ঠিক রাখবে। শুরু থেকে শেষ পর্যন্ত একই ভয়েস, একই টোন এবং প্রফেশনাল অডিও কোয়ালিটি বজায় রেখে সম্পূর্ণ একটি অডিও ফাইল তৈরি করে ডাউনলোডের জন্য দাও।`;
+  }
+
+  document.getElementById('bmLvCopyBtn')?.addEventListener('click', async () => {
+    const full = buildLongVoicePrompt();
+    if (!full) { if (lvStatus) lvStatus.textContent = '⚠️ আগে উপরের বক্সে তোমার স্ক্রিপ্ট পেস্ট করো!'; return; }
+    try { await navigator.clipboard.writeText(full); } catch (_) {}
+    const planTxt = lvPlan?.value === 'neon' ? 'Task + Neon (Pro)' : 'Task + Helium (Free)';
+    if (lvStatus) lvStatus.textContent = `✅ পুরো লং ভয়েসওভার প্রম্পট কপি হয়েছে! Gemini-তে ${planTxt} অন করে পেস্ট করো।`;
+    if (typeof showToast === 'function') showToast('✅ লং ভয়েসওভার প্রম্পট কপি হয়েছে!');
+  });
+
+  document.getElementById('bmLvSendBtn')?.addEventListener('click', async () => {
+    const full = buildLongVoicePrompt();
+    if (!full) { if (lvStatus) lvStatus.textContent = '⚠️ আগে উপরের বক্সে তোমার স্ক্রিপ্ট পেস্ট করো!'; return; }
+    try { await navigator.clipboard.writeText(full); } catch (_) {}
+    const slot = parseInt(document.getElementById('bmHubAccountSlot')?.value || '0', 10) || 0;
+    const modelChoice = lvPlan?.value || 'helium';
+    const autoContinue = !!lvAutoCont?.checked;
+    window.postMessage({
+      source: 'BARAKAH_APP',
+      type: 'BM_LONG_VOICE_RUN',
+      accountSlot: slot,
+      autoSwitch: !!document.getElementById('bmAutoSwitchChk')?.checked,
+      maxAccounts: parseInt(document.getElementById('bmAutoSwitchMaxSel')?.value || '5', 10) || 5,
+      prompt: full,
+      geminiTaskMode: true,
+      geminiModel: modelChoice,
+      autoContinue,
+      autoDownload: true
+    }, '*');
+    if (lvStatus) lvStatus.textContent = `🚀 Gemini (${modelChoice === 'neon' ? 'Task + Neon' : 'Task + Helium'})-এ সম্পূর্ণ স্ক্রিপ্ট পাঠানো হয়েছে! ১–২ মিনিটেই পুরো অডিও রেডি হয়ে যাবে।`;
+    if (typeof showToast === 'function') showToast('🎙️ Gemini-তে লং ভয়েসওভার শুরু হয়েছে!');
+  });
+})();
+</script>
+
 </body>
 </html>

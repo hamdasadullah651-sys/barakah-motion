@@ -1,5 +1,5 @@
 {
-  "version": "7.2.4",
+  "version": "7.3.0",
   "extensionVersion": "3.6.1",
   "updatedAt": "2026-12-22",
   "features": [
@@ -8,5 +8,7 @@
     "Multi-Prompt Batch Queue + Google Flow Agent (1-4 videos)",
     "Live Credits Bar + Optional Non-Blocking Pro License Modal"
   ],
-  "maxGmailAccounts": 200
+  "maxGmailAccounts": 200,
+  "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
+  "notes": "v7.3.0: Pro Unlimited Flow Agent + Built-in Universal & Auto Agent Command + Big Multi-Paragraph Batch Prompts + Master Prompt Studio + 2-3 Hour Gemini Task Long Bengali Voiceover"
 }
