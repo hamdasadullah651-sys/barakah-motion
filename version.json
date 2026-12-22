@@ -1,5 +1,12 @@
 {
-  "version": "7.2.2",
+  "version": "7.2.4",
+  "extensionVersion": "3.6.1",
   "updatedAt": "2026-12-22",
-  "notes": "v7.2.2 All-in-One: 100% Open Team Access (No Lock Screen) + Optional Buyer Order/License Button + Pre-Generate Gmail License Key Tool + Unlimited I2V + Flow Agent + Live Credits!"
+  "features": [
+    "Auto Account Switcher (2-20 Gmail auto-rotation on 0 credits / limit)",
+    "Unlimited Image-to-Video Auto Batch",
+    "Multi-Prompt Batch Queue + Google Flow Agent (1-4 videos)",
+    "Live Credits Bar + Optional Non-Blocking Pro License Modal"
+  ],
+  "maxGmailAccounts": 200
 }
