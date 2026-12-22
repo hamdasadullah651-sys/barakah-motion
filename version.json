@@ -1,6 +1,6 @@
 {
-  "version": "8.5.0",
-  "extensionVersion": "3.6.1",
+  "version": "8.6.0",
+  "extensionVersion": "4.3.0",
   "updatedAt": "2026-12-22",
   "features": [
     "Auto Account Switcher (2-20 Gmail auto-rotation on 0 credits / limit)",
@@ -10,6 +10,6 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "Barakah Motion v8.5.0: Automatic Full Gmail Address Detection & Display (shows exact user@gmail.com in Live Job Monitor & History automatically via Barakah Mate v4.3.0 Pro).",
+  "notes": "Barakah Motion v8.6.0: Added Live Class Video+Audio Recorder (PC Screen+Mic & Camera+Mic with Auto-Download), 1 GB Large Video WhatsApp Document & Drive Share Hub, and Premium BDT Master Trainer Batch Manager (Batch 1, Batch 2, unlimited batches, 30-seat tracker) alongside Free Class.",
   "releaseDate": "2026-12-22"
 }
