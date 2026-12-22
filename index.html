@@ -2543,7 +2543,7 @@
         </div>
       </section>
 
-      <!-- ==================== NEW DEDICATED TAB: ⚡ অটো ভিডিও (SUPER SIMPLE 4-STEP UI, v7.3.0) ==================== -->
+      <!-- ==================== NEW DEDICATED TAB: ⚡ অটো ভিডিও (SUPER SIMPLE 4-STEP UI, v7.6.0) ==================== -->
       <section id="viewAutoVideo" class="hidden space-y-3 pb-6">
         <div class="rounded-2xl bg-gradient-to-br from-[#063842] via-[#072B35] to-[#05242C] border-2 border-[#FECF43]/70 p-3.5 space-y-3 shadow-xl">
           <!-- Top Header + License Button -->
@@ -2558,86 +2558,223 @@
           <!-- 1-Line Extension Status + Direct Download Link -->
           <div class="space-y-1.5">
             <div id="bmExtBridgeBadge" class="rounded-xl bg-black/50 border border-white/20 px-3 py-2 text-[11px] font-bold text-amber-200">
-              ⚪ এক্সটেনশন ছাড়াই চলবে — আর অটো-ভিডিও ও অটো-জিমেইল সুইচের জন্য Barakah Mate v3.7.0 চালু রাখো!
+              ⚪ এক্সটেনশন ছাড়াই চলবে — আর অটো-ভিডিও ও অটো-জিমেইল সুইচের জন্য Barakah Mate v3.8.0 চালু রাখো!
             </div>
-            <!-- v7.3.0 Quick Sub-Studio Switcher -->
-            <div class="grid grid-cols-3 gap-1.5 mt-3 p-1 rounded-2xl bg-black/45 border border-white/15">
+            <!-- v7.6.0 Quick Sub-Studio Switcher (5 Studios) -->
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 mt-3 p-1 rounded-2xl bg-black/45 border border-white/15">
               <button type="button" id="bmSubTabAuto" class="py-2 px-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow transition">🎬 অটো ভিডিও</button>
-              <button type="button" id="bmSubTabMaster" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🧠 মাস্টার প্রম্পট</button>
-              <button type="button" id="bmSubTabVoice" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🎙️ লং ভয়েস (৩ঘ.)</button>
+              <button type="button" id="bmSubTabMaster" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🧠 ১৪ মাস্টার ফর্ম</button>
+              <button type="button" id="bmSubTabHorror" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">👻 হরর স্টুডিও</button>
+              <button type="button" id="bmSubTabVoice" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition">🎙️ ভয়েস ও এডিট</button>
+              <button type="button" id="bmSubTabThumbSeo" class="py-2 px-1.5 rounded-xl bg-transparent text-white/85 text-[11px] font-extrabold hover:bg-white/10 transition col-span-2 sm:col-span-1">🖼️ থাম্বনেইল ও SEO</button>
             </div>
 
-            <!-- SUB-PANEL 2: MASTER PROMPT STUDIO (Hidden by default) -->
-            <div id="bmPanelMasterPrompt" class="hidden mt-3 space-y-3 rounded-2xl bg-[#041E24]/95 border border-violet-400/45 p-3.5">
+            <!-- SUB-PANEL: 👻 ALL-IN-ONE BANGLA 2D HORROR STUDIO (v7.6.0) -->
+            <div id="bmPanelHorrorStudio" class="hidden mt-3 space-y-3 rounded-2xl bg-[#090F14]/95 border border-rose-500/50 p-3.5 shadow-lg">
               <div class="flex items-center justify-between gap-2 flex-wrap">
                 <div>
-                  <div class="text-sm font-black text-violet-200">🧠 মাস্টার প্রম্পট স্টুডিও (ChatGPT / Gemini)</div>
-                  <div class="text-[10px] text-white/70">১ ক্লিকে ১০টি ভাইরাল আইডিয়া → ক্যারেক্টার শিট → Flow Agent কমান্ড → সব ক্লিপ প্রম্পট!</div>
+                  <div class="text-sm font-black text-rose-300">👻 অল-ইন-ওয়ান বাংলা ২ডি হরর স্টুডিও</div>
+                  <div class="text-[10px] text-white/80">৪–৫টা Claude অ্যাকাউন্ট, ElevenLabs বা কোডিং ছাড়াই — ১ ক্লিকে ১০ ভাইরাল আইডিয়া → মাল্টি-ভয়েস → ৮-লেয়ার ২ডি হরর MP4!</div>
                 </div>
-                <span class="px-2 py-0.5 rounded-full bg-violet-500/25 border border-violet-400/50 text-[10px] font-black text-violet-200">৪-ধাপ ফ্লো</span>
+                <span class="px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-[10px] font-black text-rose-200">১ ক্লিকে ফুল হরর</span>
               </div>
 
-              <div class="grid grid-cols-2 gap-2">
+              <div class="rounded-xl bg-rose-950/35 border border-rose-400/25 p-2.5 text-[10px] text-rose-100/90 leading-relaxed">
+                <b>⚡ কেন এটি ১০ গুণ সহজ?</b> এখানে স্ক্রিপ্ট ইন্সট্রাকশন + মাল্টি-স্পিকার ভয়েসওভার + ৮-লেয়ার সিনেমাটিক ২ডি হরর এডিটিং একসাথে যুক্ত করা হয়েছে। <b>Gemini Task (Free Helium / Pro Neon)</b>-এ পাঠালে ৫-ঘণ্টা লিমিট ছাড়াই অডিও ও ফুল ভিডিও অটো তৈরি হয়ে ডাউনলোড হবে — আর চাইলে <b>Claude</b>-এও চালাতে পারবে!
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div>
-                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিওর ধরন বেছে নাও</label>
-                  <select id="bmMpCategory" class="w-full rounded-xl bg-black/55 border border-violet-400/40 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="islamic">🕌 ইসলামিক শর্টস ও ওয়াজ গল্প</option>
-                    <option value="emotional">❤️ বাংলাদেশি ইমোশনাল গল্প</option>
-                    <option value="horror">👻 বাংলা হরর / ভূতের গল্প</option>
-                    <option value="documentary">🌍 ডকুমেন্টারি / ইতিহাস</option>
-                    <option value="motivational">🔥 মোটিভেশনাল / লাইফ লেসন</option>
-                    <option value="product">🛍️ প্রোডাক্ট প্রমো / বিজ্ঞাপন</option>
-                    <option value="custom">✨ যেকোনো কাস্টম টপিক</option>
+                  <label class="block text-[10px] font-black text-[#FECF43] mb-1">১. কীভাবে শুরু করবে?</label>
+                  <select id="bmHrMode" class="w-full rounded-xl bg-black/65 border border-rose-400/50 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="viral_ideas">🔥 আগে ১০টি ভাইরাল বাংলাদেশি হরর আইডিয়া দাও (সেরা)</option>
+                    <option value="custom_title">✍️ আমার নিজের টাইটেল দিয়ে সরাসরি শুরু করো</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভাষা ও ডায়ালগ</label>
-                  <select id="bmMpLang" class="w-full rounded-xl bg-black/55 border border-violet-400/40 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="bn">🇧🇩 শুদ্ধ বাংলাদেশি বাংলা</option>
-                    <option value="en">🇺🇸 English (Global)</option>
-                    <option value="hi">🇮🇳 Hindi / Urdu</option>
-                  </select>
+                  <label class="block text-[10px] font-black text-[#FECF43] mb-1">২. নিজের টাইটেল / আইডিয়া (ঐচ্ছিক):</label>
+                  <input id="bmHrTitle" type="text" placeholder="যেমন: শেষ রাতের খালি বাস / ৩ নম্বর ফ্ল্যাটের দরজা..." class="w-full rounded-xl bg-black/65 border border-white/25 text-white text-[11px] px-3 py-2" />
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-3 gap-1.5">
+                <div>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিওর সময়</label>
+                  <select id="bmHrDur" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                    <option value="1">১ মি. (১২০ শব্দ)</option>
+                    <option value="3">৩ মি. (৩৬০ শব্দ)</option>
+                    <option value="5" selected>৫ মি. (৬০০ শব্দ)</option>
+                    <option value="10">১০ মি. (১২০০ শব্দ)</option>
+                  </select>
+                </div>
                 <div>
                   <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিও সাইজ</label>
-                  <select id="bmMpRatio" class="w-full rounded-xl bg-black/55 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="9:16 Vertical Shorts/Reels">📱 9:16 শর্টস / রিলস</option>
-                    <option value="16:9 Horizontal YouTube">🖥️ 16:9 ইউটিউব লং ভিডিও</option>
+                  <select id="bmHrRatio" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                    <option value="16:9 Horizontal YouTube (1920x1080)">🖥️ 16:9 ইউটিউব</option>
+                    <option value="9:16 Vertical Reels/Shorts (1080x1920)">📱 9:16 রিলস/শর্টস</option>
                   </select>
                 </div>
                 <div>
-                  <label class="block text-[10px] font-bold text-white/75 mb-1">মোট সময় (ডিউরেশন)</label>
-                  <select id="bmMpDur" class="w-full rounded-xl bg-black/55 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
-                    <option value="1 minute (6 clips x 10s)">১ মিনিট (৬ ক্লিপ × ১০ সে.)</option>
-                    <option value="2 minutes (12 clips x 10s)">২ মিনিট (১২ ক্লিপ × ১০ সে.)</option>
-                    <option value="3 minutes (18 clips x 10s)">৩ মিনিট (১৮ ক্লিপ × ১০ সে.)</option>
-                    <option value="5 minutes (30 clips x 10s)">৫ মিনিট (৩০ ক্লিপ × ১০ সে.)</option>
-                    <option value="10 minutes (60 clips x 10s)">১০ মিনিট (৬০ ক্লিপ × ১০ সে.)</option>
+                  <label class="block text-[10px] font-bold text-white/75 mb-1">ভয়েসওভার সিস্টেম</label>
+                  <select id="bmHrVoiceMode" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                    <option value="gemini_multi">🎙️ Gemini মাল্টি-ভয়েস (ফ্রি)</option>
+                    <option value="elevenlabs_fmt">🔊 ElevenLabs ফরম্যাট</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label class="block text-[10px] font-bold text-white/75 mb-1">নিজের কোনো আইডিয়া থাকলে লিখো (ঐচ্ছিক)</label>
-                <input id="bmMpCustomTopic" type="text" placeholder="যেমন: রাত জেগে মোবাইল চালানো বনাম ফজরের নামাজ..." class="w-full rounded-xl bg-black/55 border border-white/25 text-white text-[11px] px-3 py-2" />
+                <label class="block text-[10px] font-bold text-white/75 mb-1">ভিডিও রেন্ডার মোড:</label>
+                <select id="bmHrPipeline" class="w-full rounded-xl bg-black/60 border border-rose-400/40 text-white text-[11px] font-bold px-2.5 py-2">
+                  <option value="gemini_direct">⚡ Gemini Task ১-শট ফুল ৮-লেয়ার ২ডি হরর MP4 (কোনো লিমিট/কোডিং নেই!)</option>
+                  <option value="claude_remotion">🟣 Claude Remotion প্রজেক্ট মোড (EDITING_ROADMAP + SCENES + PROGRESS + ZIP)</option>
+                </select>
               </div>
 
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <span class="text-[10px] font-bold text-violet-200">রেডি মাস্টার প্রম্পট (অটো আপডেট হয়):</span>
-                  <button type="button" id="bmMpRebuildBtn" class="text-[10px] font-black text-[#FECF43] underline">🔄 রিফ্রেশ</button>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-black text-rose-200">📜 অটো-তৈরি অল-ইন-ওয়ান হরর মাস্টার প্রম্পট:</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" id="bmHrDownloadJsonBtn" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-[10px] font-black">💾 JSON ডাউনলোড</button>
+                  <button type="button" id="bmHrRefreshBtn" class="text-[10px] font-black text-[#FECF43] underline">🔄 রিফ্রেশ</button>
                 </div>
-                <textarea id="bmMpOutputBox" rows="6" class="w-full rounded-xl bg-black/65 border border-violet-400/35 text-white/90 text-[11px] leading-relaxed p-2.5 font-mono"></textarea>
               </div>
+
+              <textarea id="bmHrOutputBox" rows="7" class="w-full rounded-xl bg-black/70 border border-rose-400/35 text-white/90 text-[11px] leading-relaxed p-2.5 font-mono"></textarea>
 
               <div class="grid grid-cols-2 gap-2">
-                <button type="button" id="bmMpCopyBtn" class="py-2.5 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black hover:bg-white/20">📋 কপি করো (ChatGPT)</button>
-                <button type="button" id="bmMpSendGeminiBtn" class="py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-cyan-500 text-white text-[11px] font-black shadow">🚀 Gemini-তে অটো পাঠাও</button>
+                <button type="button" id="bmHrRunHelium" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[11px] font-black shadow">🚀 Gemini Task (Free Helium)</button>
+                <button type="button" id="bmHrRunNeon" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[11px] font-black shadow">💎 Gemini Task (Pro Neon)</button>
               </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="bmHrRunClaude" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[11px] font-black shadow">🟣 Claude-এ অটো পাঠাও</button>
+                <button type="button" id="bmHrCopyBtn" class="py-2.5 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black hover:bg-white/20">📋 কপি করো</button>
+              </div>
+              <div id="bmHrStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+            </div>
+
+            <!-- SUB-PANEL 2: 14 SEPARATE SERIAL MASTER FORM CARDS (v7.6.0) -->
+            <div id="bmPanelMasterPrompt" class="hidden mt-3 space-y-3 rounded-2xl bg-[#041E24]/95 border border-violet-400/50 p-3.5">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div>
+                  <div class="text-sm font-black text-violet-200">🧠 ১৪টি আলাদা সিরিয়াল মাস্টার ফর্ম লাইব্রেরি (০১ → ১৪)</div>
+                  <div class="text-[10px] text-white/80">প্রতিটি ক্যাটাগরির জন্য আলাদা আলাদা মাস্টার ফর্ম ও JSON সাজানো আছে — যেটা বানাবে সেটার ফর্ম খুলে ১ ক্লিকে Gemini Task বা Claude-এ পাঠাও!</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-violet-500/25 border border-violet-400/50 text-[10px] font-black text-violet-200">১৪ আলাদা ফর্ম</span>
+              </div>
+
+              <div class="flex items-center gap-2 flex-wrap">
+                <input id="bmSerialFormSearch" type="text" placeholder="🔍 ক্যাটাগরি খুঁজো (যেমন: হরর, গ্রামীণ, ম্যাপ, পোস্টার, ইসলামিক, রিলস...)" class="flex-1 min-w-[200px] rounded-xl bg-black/60 border border-violet-400/40 text-white text-[11px] px-3 py-2" />
+                <button type="button" id="bmExpandAllFormsBtn" class="px-2.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-black hover:bg-white/20">📂 সব ফর্ম খুলো</button>
+                <button type="button" id="bmCollapseAllFormsBtn" class="px-2.5 py-2 rounded-xl bg-white/10 border border-white/20 text-white text-[10px] font-black hover:bg-white/20">📁 সব বন্ধ করো</button>
+              </div>
+
+              <div id="bmSerialFormsContainer" class="space-y-2.5"></div>
               <div id="bmMpStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+            </div>
+
+            <!-- SUB-PANEL 5: 🖼️ 1-CLICK BANGLA THUMBNAIL MAKER (1280x720) + 📈 YOUTUBE SEO & HOOK GENERATOR (v7.6.0) -->
+            <div id="bmPanelThumbSeo" class="hidden mt-3 space-y-4 rounded-2xl bg-[#041E24]/95 border border-amber-400/50 p-3.5">
+              <!-- PART A: 1-CLICK BANGLA HD THUMBNAIL MAKER -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-[#FECF43]">🖼️ ১-ক্লিক বাংলা HD থাম্বনেইল মেকার (1280×720)</div>
+                    <div class="text-[10px] text-white/80">PixelLab ছাড়াই অ্যাপের ভেতরেই AI ছবি বসিয়ে হলুদ-কমলা বোল্ড বাংলা হেডলাইন, সাদা সাব-টেক্সট ও লাল ট্যাগ দিয়ে সরাসরি HD থাম্বনেইল ডাউনলোড করো!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-black text-amber-200">1280×720 HD</span>
+                </div>
+
+                <div class="rounded-xl overflow-hidden border border-amber-400/40 bg-black/70">
+                  <canvas id="bmThumbCanvas" width="1280" height="720" class="w-full h-auto block"></canvas>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/80 mb-1">১. ব্যাকগ্রাউন্ড ছবি আপলোড করো (ঐচ্ছিক):</label>
+                    <input id="bmThumbImgInput" type="file" accept="image/*" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] px-2 py-1.5" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/80 mb-1">২. লাল কর্নার ট্যাগ (যেমন: পুরা গল্প / ভয়ংকর সত্য):</label>
+                    <input id="bmThumbBadgeInput" type="text" value="পুরা গল্প" placeholder="পুরা গল্প / নতুন পর্ব / ভয়ংকর সত্য" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] px-3 py-1.5" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-[#FECF43] mb-1">৩. বড় হেডলাইন (হলুদ-কমলা বোল্ড):</label>
+                    <input id="bmThumbMainInput" type="text" value="শেষ রাতের খালি বাস!" placeholder="বড় হেডলাইন লিখো..." class="w-full rounded-xl bg-black/60 border border-amber-400/45 text-white text-[11px] font-bold px-3 py-2" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/85 mb-1">৪. নিচের সাব-টেক্সট (সাদা বোল্ড):</label>
+                    <input id="bmThumbSubInput" type="text" value="যা দেখলাম বিশ্বাস হয়নি..." placeholder="সাব-টেক্সট লিখো..." class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] px-3 py-2" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">টেক্সট পজিশন</label>
+                    <select id="bmThumbPos" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                      <option value="bottom">⬇️ নিচে (সেরা)</option>
+                      <option value="top">⬆️ উপরে</option>
+                      <option value="center">🎯 মাঝখানে</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">কালার থিম</label>
+                    <select id="bmThumbTheme" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                      <option value="gold_red">🔥 হলুদ-কমলা + লাল ট্যাগ</option>
+                      <option value="horror_blood">👻 হরর লাল-সাদা + ডার্ক</option>
+                      <option value="cyan_tech">⚡ টেক সায়ান-হলুদ</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">ফন্ট সাইজ</label>
+                    <select id="bmThumbFontScale" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[10px] font-bold px-2 py-2">
+                      <option value="1">স্বাভাবিক</option>
+                      <option value="1.15">বড় (Viral)</option>
+                      <option value="0.85">মাঝারি</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="bmThumbDownloadBtn" class="py-2.5 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-500 text-[#03262C] text-[11px] font-black shadow">⬇️ HD থাম্বনেইল ডাউনলোড (PNG)</button>
+                  <button type="button" id="bmThumbClearImgBtn" class="py-2.5 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black">🔄 ছবি রিসেট করো</button>
+                </div>
+                <div id="bmThumbStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+              </div>
+
+              <!-- PART B: 1-CLICK YOUTUBE SEO & VIRAL HOOK GENERATOR -->
+              <div class="pt-3.5 border-t border-white/15 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-emerald-200">📈 ১-ক্লিক YouTube SEO ও ভাইরাল হুক জেনারেটর</div>
+                    <div class="text-[10px] text-white/80">যেকোনো টপিক লিখলেই ৫টি ভাইরাল টাইটেল, প্রথম ৩ সেকেন্ডের হুক, ডেসক্রিপশন, ১৫টি হ্যাশট্যাগ ও ট্যাগ সাথে সাথেই রেডি হবে!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-[10px] font-black text-emerald-200">ইনস্ট্যান্ট SEO</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input id="bmSeoTopicInput" type="text" placeholder="তোমার ভিডিওর টপিক লিখো (যেমন: রাত ৩টার শেষ বাসের ভৌতিক ঘটনা)" class="sm:col-span-2 rounded-xl bg-black/60 border border-emerald-400/45 text-white text-[11px] px-3 py-2" />
+                  <select id="bmSeoNiche" class="rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="horror">👻 হরর গল্প</option>
+                    <option value="rural">🌾 গ্রামীণ/ইমোশনাল গল্প</option>
+                    <option value="tech">🤖 টেক/AI টিউটোরিয়াল</option>
+                    <option value="islamic">🕌 ইসলামিক ভিডিও</option>
+                    <option value="facts">🔬 সায়েন্স/হিস্ট্রি ফ্যাক্ট</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+                  <button type="button" id="bmSeoGenLocalBtn" class="py-2 px-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-400 text-[#03262C] text-[10px] font-black shadow">⚡ ইনস্ট্যান্ট SEO বানাও</button>
+                  <button type="button" id="bmSeoRunHeliumBtn" class="py-2 px-2 rounded-xl bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 text-[10px] font-black">🚀 Gemini প্রো SEO</button>
+                  <button type="button" id="bmSeoRunClaudeBtn" class="py-2 px-2 rounded-xl bg-violet-500/25 border border-violet-400/50 text-violet-200 text-[10px] font-black">🟣 Claude SEO</button>
+                  <button type="button" id="bmSeoCopyBtn" class="py-2 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 সব কপি করো</button>
+                </div>
+
+                <textarea id="bmSeoOutputBox" rows="8" placeholder="উপরে টপিক লিখে '⚡ ইনস্ট্যান্ট SEO বানাও' বাটনে ক্লিক করো..." class="w-full rounded-xl bg-black/70 border border-emerald-400/35 text-white/90 text-[11px] leading-relaxed p-2.5"></textarea>
+                <div id="bmSeoStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+              </div>
             </div>
 
             <!-- SUB-PANEL 3: LONG BENGALI VOICEOVER STUDIO (2-3 HOURS IN 1 CLICK) -->
@@ -2705,21 +2842,142 @@
                 <button type="button" id="bmLvCopyBtn" class="py-3 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black hover:bg-white/20">📋 রেডি প্রম্পট কপি করো</button>
               </div>
               <div id="bmLvStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+
+              <!-- 🌍 MULTI-LANGUAGE VIDEO DUBBING BOX (v7.6.0) -->
+              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-cyan-200">🌍 বাংলা ভিডিও ডাবিং (একাধিক ভাষায় রূপান্তর)</div>
+                    <div class="text-[10px] text-white/75">বাংলা স্ক্রিপ্ট বা ভিডিওর কথা ১ ক্লিকে English, Hindi, Arabic বা Spanish-এ ডাবিং অডিও বানাও!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-[10px] font-black text-cyan-200">গ্লোবাল ডাবিং</span>
+                </div>
+
+                <textarea id="bmDubScriptBox" rows="3" placeholder="তোমার বাংলা ভিডিওর স্ক্রিপ্ট বা সংলাপ এখানে পেস্ট করো (অথবা Gemini-তে ভিডিও আপলোড করে নিচের বাটনে ক্লিক করো)..." class="w-full rounded-xl bg-black/60 border border-cyan-400/35 text-white text-[11px] p-2.5"></textarea>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">কোন ভাষায় ডাবিং করবে?</label>
+                    <select id="bmDubLang" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                      <option value="English (Natural American/Global)">🇺🇸 English (ইংরেজি)</option>
+                      <option value="Hindi (Natural Conversational)">🇮🇳 Hindi (হিন্দি)</option>
+                      <option value="Arabic (Modern Standard / Clear)">🇸🇦 Arabic (আরবি)</option>
+                      <option value="Spanish (Natural Global)">🇪🇸 Spanish (স্প্যানিশ)</option>
+                      <option value="All 3: English + Hindi + Arabic">🌍 একসাথে ৩ ভাষা (EN + HI + AR)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">ডাবিং স্টাইল</label>
+                    <select id="bmDubStyle" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                      <option value="MrBeast high-retention localized adaptation + native voiceover audio">🔥 MrBeast স্টাইল ডাবিং + অডিও</option>
+                      <option value="Emotional storytelling localization + matching native voiceover audio">❤️ গল্প/ইমোশনাল ডাবিং + অডিও</option>
+                      <option value="Professional tutorial / explainer dubbing + timed SRT">🎓 টিউটোরিয়াল ডাবিং + SRT</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="bmDubRunHelium" class="py-2 px-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-[#03262C] text-[11px] font-black shadow">🚀 ডাবিং শুরু (Free Helium)</button>
+                  <button type="button" id="bmDubRunNeon" class="py-2 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[11px] font-black shadow">💎 ডাবিং শুরু (Pro Neon)</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="bmDubCopyBtn" class="py-2 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[11px] font-black">📋 ডাবিং প্রম্পট কপি</button>
+                  <a href="https://app.heygen.com/video-translation" target="_blank" rel="noopener" class="py-2 px-2 rounded-xl bg-indigo-500/25 border border-indigo-400/50 text-indigo-200 text-[11px] font-black text-center">👄 HeyGen লিপ-সিঙ্ক খুলো ↗</a>
+                </div>
+                <div id="bmDubStatus" class="text-[10px] text-cyan-300 font-bold"></div>
+              </div>
+
+              <!-- ✂️ AUTO VIDEO EDITING BOX (GEMINI TASK / CLAUDE) (v7.6.0) -->
+              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-amber-200">✂️ অটো ভিডিও এডিটিং (Gemini Task / Claude)</div>
+                    <div class="text-[10px] text-white/75">এডিটিং স্টাইল বেছে ১ ক্লিকে পাঠাও — তারপর Gemini বা Claude-এ তোমার ভিডিও ফাইল অ্যাটাচ করলেই অটো এডিট হয়ে ডাউনলোড হবে!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-[10px] font-black text-amber-200">অটো এডিটর</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">কী ধরনের এডিটিং করবে?</label>
+                    <select id="bmEditPreset" class="w-full rounded-xl bg-black/60 border border-amber-400/45 text-white text-[11px] font-bold px-2.5 py-2">
+                      <option value="himel_reels">🔥 হিমেল স্টাইল রিলস (কাইনেটিক বাংলা সাবটাইটেল + জুম + SFX)</option>
+                      <option value="silence_cut">✂️ অটো সাইলেন্স কাট + ক্লিন অডিও + শার্প জাম্প-কাট</option>
+                      <option value="viral_shorts">📱 লং ভিডিও থেকে ৩টি ভাইরাল শর্টস (9:16 + হুক ক্যাপশন)</option>
+                      <option value="watermark_clean">🧹 ওয়াটারমার্ক ক্লিন + কালার গ্রেডিং + HD এক্সপোর্ট</option>
+                      <option value="custom_edit">📝 আমার নিজের নির্দেশনা অনুযায়ী এডিট</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-white/75 mb-1">আউটপুট সাইজ</label>
+                    <select id="bmEditRatio" class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                      <option value="9:16 Vertical (1080x1920)">📱 9:16 রিলস/শর্টস</option>
+                      <option value="16:9 Horizontal (1920x1080)">🖥️ 16:9 ইউটিউব</option>
+                      <option value="Keep Original Aspect Ratio">🎬 মূল সাইজ রাখো</option>
+                    </select>
+                  </div>
+                </div>
+
+                <input id="bmEditNotes" type="text" placeholder="অতিরিক্ত কোনো এডিটিং নির্দেশনা থাকলে লিখো (যেমন: প্রথম ৩ সেকেন্ডে লাল হুক টেক্সট দাও)..." class="w-full rounded-xl bg-black/60 border border-white/25 text-white text-[11px] px-3 py-2" />
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" id="bmEditRunHelium" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[10px] font-black shadow">🚀 Free Helium</button>
+                  <button type="button" id="bmEditRunNeon" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[10px] font-black shadow">💎 Pro Neon</button>
+                  <button type="button" id="bmEditRunClaude" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[10px] font-black shadow">🟣 Claude</button>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <button type="button" id="bmEditCopyBtn" class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 এডিটিং কমান্ড কপি</button>
+                  <span class="text-[10px] text-amber-200/85">💡 পাঠানোর পর চ্যাটে ভিডিও ফাইলটি আপলোড করে দাও</span>
+                </div>
+                <div id="bmEditStatus" class="text-[10px] text-emerald-300 font-bold"></div>
+              </div>
+
+              <!-- 🎬 VIRAL CLIP FINDER: LONG VIDEO TO 3-5 VIRAL SHORTS/REELS (v7.6.0) -->
+              <div class="mt-4 pt-3.5 border-t border-white/15 space-y-2.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <div>
+                    <div class="text-sm font-black text-fuchsia-200">🎬 লং ভিডিও থেকে ভাইরাল শর্টস কাটার (Viral Clip Finder)</div>
+                    <div class="text-[10px] text-white/75">বড় ভিডিওর স্ক্রিপ্ট বা লিংক দিলে সবচেয়ে ভাইরাল ৩–৫টি (৩০–৬০ সে.) অংশ বের করে Gemini Task-এ কেটে 9:16 রিলস বানিয়ে দেবে!</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full bg-fuchsia-500/20 border border-fuchsia-400/50 text-[10px] font-black text-fuchsia-200">৩–৫টি ভাইরাল ক্লিপ</span>
+                </div>
+
+                <textarea id="bmClipScriptBox" rows="3" placeholder="তোমার লং ভিডিওর স্ক্রিপ্ট, ট্রান্সক্রিপ্ট বা ইউটিউব লিংক পেস্ট করো (অথবা Gemini-তে লং ভিডিও আপলোড করো)..." class="w-full rounded-xl bg-black/60 border border-fuchsia-400/35 text-white text-[11px] p-2.5"></textarea>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="bmClipCount" class="rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="3">🔥 সেরা ৩টি ভাইরাল শর্টস (৩০–৬০ সে.)</option>
+                    <option value="5">🚀 সেরা ৫টি ভাইরাল শর্টস (৩০–৬০ সে.)</option>
+                  </select>
+                  <select id="bmClipStyle" class="rounded-xl bg-black/60 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
+                    <option value="9:16 vertical + bold Bengali hook title + animated captions + punchy SFX">📱 9:16 হুক ক্যাপশন + SFX</option>
+                    <option value="9:16 clean vertical crop + subtitles only">✨ 9:16 ক্লিন সাবটাইটেল</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5">
+                  <button type="button" id="bmClipRunHelium" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[10px] font-black shadow">🚀 Free Helium</button>
+                  <button type="button" id="bmClipRunNeon" class="py-2 px-1.5 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[10px] font-black shadow">💎 Pro Neon</button>
+                  <button type="button" id="bmClipCopyBtn" class="py-2 px-1.5 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 কপি করো</button>
+                </div>
+                <div id="bmClipStatus" class="text-[10px] text-fuchsia-300 font-bold"></div>
+              </div>
             </div>
 
             <div id="bmPanelAutoMain">
 
             <a href="https://drive.google.com/file/d/1_eA3hr7MF8Jit5En2SdDC_8pAd32HXew/view?usp=drivesdk" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-emerald-300 underline">
-              📥 Barakah Mate v3.7.0 এক্সটেনশন ডাউনলোড (Google Drive) ↗
+              📥 Barakah Mate v3.8.0 এক্সটেনশন ডাউনলোড (Google Drive) ↗
             </a>
           </div>
 
           <!-- ধাপ ১: কোন AI দিয়ে বানাবে? -->
           <div class="rounded-xl bg-black/35 border border-white/15 p-3 space-y-2">
             <div class="text-xs font-black text-[#FECF43]">ধাপ ১ — কোন AI দিয়ে ভিডিও বানাবে?</div>
-            <div class="grid grid-cols-3 gap-1.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
               <button type="button" data-bm-ai="gemini" class="bm-ai-pick py-2.5 rounded-xl bg-[#FECF43] text-[#03262C] text-xs font-black shadow">✨ Gemini</button>
               <button type="button" data-bm-ai="flow" class="bm-ai-pick py-2.5 rounded-xl bg-black/55 border border-cyan-400/45 text-cyan-200 text-xs font-extrabold">🎬 Flow (Veo)</button>
+              <button type="button" data-bm-ai="claude" class="bm-ai-pick py-2.5 rounded-xl bg-black/55 border border-amber-400/50 text-amber-200 text-xs font-extrabold">🟣 Claude AI</button>
               <button type="button" data-bm-ai="muse" class="bm-ai-pick py-2.5 rounded-xl bg-black/55 border border-purple-400/45 text-purple-200 text-xs font-extrabold">🤖 Muse AI</button>
             </div>
           </div>
@@ -3223,7 +3481,7 @@
 
     </main>
 
-    <!-- BOTTOM 6-TAB NAVIGATION (With Dedicated ⚡ অটো ভিডিও Tab, v7.3.0) -->
+    <!-- BOTTOM 6-TAB NAVIGATION (With Dedicated ⚡ অটো ভিডিও Tab, v7.6.0) -->
     <nav class="bm-bottom-nav fixed bottom-0 left-1/2 -translate-x-1/2 w-full z-30 bg-[var(--bg)]/95 backdrop-blur border-t border-[var(--border)] px-1.5 pt-1.5 pb-2">
       <div class="grid grid-cols-6 items-end text-center text-[9.5px]">
         <button type="button" data-nav="home" class="nav-btn tab-active flex flex-col items-center gap-0.5 py-1">
@@ -19972,8 +20230,8 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
   checkCredBtn?.addEventListener('click', () => {
     const slot = parseInt(accSel?.value || '0', 10) || 0;
     if (!extConnected) {
-      if (credMeta) credMeta.textContent = '⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.7 এক্সটেনশন চালু করুন।';
-      if (typeof showToast === 'function') showToast('⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.7 এক্সটেনশন চালু করুন!');
+      if (credMeta) credMeta.textContent = '⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.8 এক্সটেনশন চালু করুন।';
+      if (typeof showToast === 'function') showToast('⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.8 এক্সটেনশন চালু করুন!');
       return;
     }
     if (credMeta) credMeta.textContent = `⏳ Account ${slot + 1}-এর Flow, Muse AI ও Gemini ক্রেডিট চেক হচ্ছে...`;
@@ -20054,11 +20312,12 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
   function getSlotUrl(ai) {
     const s = parseInt(accSel?.value || '0', 10) || 0;
     if (ai === 'flow') return `https://labs.google/fx/tools/flow?authuser=${s}`;
+    if (ai === 'claude') return 'https://claude.ai/new';
     if (ai === 'muse') return 'https://muse.ai/';
     return `https://gemini.google.com/u/${s}/app`;
   }
 
-  const aiNames = { gemini: 'Gemini', flow: 'Google Flow (Veo 3)', muse: 'Muse AI' };
+  const aiNames = { gemini: 'Gemini', flow: 'Google Flow (Veo 3)', claude: 'Claude AI', muse: 'Muse AI' };
 
   function fmtSec(ms) {
     const s = Math.max(0, Math.floor(ms / 1000));
@@ -20273,7 +20532,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
           autoAdvanceOnDownload
         }, '*');
       } else {
-        if (statusEl) statusEl.textContent = `✅ ${richItems.length}টি ছবির প্রম্পট কপি হয়েছে! অটো Image-to-Video ব্যাচের জন্য Barakah Mate v3.7 এক্সটেনশন চালু করুন।`;
+        if (statusEl) statusEl.textContent = `✅ ${richItems.length}টি ছবির প্রম্পট কপি হয়েছে! অটো Image-to-Video ব্যাচের জন্য Barakah Mate v3.8 এক্সটেনশন চালু করুন।`;
         window.open(getSlotUrl(selectedAI), '_blank', 'noopener');
       }
       return;
@@ -20331,7 +20590,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
           }, '*');
         }
       } else {
-        if (statusEl) statusEl.textContent = `✅ সব ${items.length}টি প্রম্পট কপি হয়েছে! অটো ব্যাচের জন্য Barakah Mate v3.7 এক্সটেনশন চালু করুন।`;
+        if (statusEl) statusEl.textContent = `✅ সব ${items.length}টি প্রম্পট কপি হয়েছে! অটো ব্যাচের জন্য Barakah Mate v3.8 এক্সটেনশন চালু করুন।`;
         window.open(getSlotUrl(selectedAI), '_blank', 'noopener');
       }
       return;
@@ -20424,7 +20683,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
 </script>
 
 <script>
-// ==================== BARAKAH MOTION v7.3.0 STUDIO CONTROLLER ====================
+// ==================== BARAKAH MOTION v7.6.0 STUDIO CONTROLLER ====================
 (() => {
   const DEFAULT_UNIVERSAL_FLOW_AGENT_CMD = `UNIVERSAL FLOW AGENT MASTER INSTRUCTION:
 1. CHARACTER & VISUAL LOCK: Strictly use the attached reference image(s) for 100% consistent character faces, clothing, skin tone, lighting, and art style across EVERY clip. Never alter or morph faces or outfits between clips.
@@ -20498,11 +20757,13 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
     bb.dispatchEvent(new Event('input', { bubbles: true }));
   });
 
-  // Sub-Tab Switcher inside Auto Video tab
+  // Sub-Tab Switcher inside Auto Video tab (5 Studios in v7.6.0)
   const subTabs = [
     { btn: document.getElementById('bmSubTabAuto'), panel: document.getElementById('bmPanelAutoMain') },
     { btn: document.getElementById('bmSubTabMaster'), panel: document.getElementById('bmPanelMasterPrompt') },
-    { btn: document.getElementById('bmSubTabVoice'), panel: document.getElementById('bmPanelLongVoice') }
+    { btn: document.getElementById('bmSubTabHorror'), panel: document.getElementById('bmPanelHorrorStudio') },
+    { btn: document.getElementById('bmSubTabVoice'), panel: document.getElementById('bmPanelLongVoice') },
+    { btn: document.getElementById('bmSubTabThumbSeo'), panel: document.getElementById('bmPanelThumbSeo') }
   ];
   function activateSubTab(activeIdx) {
     subTabs.forEach((t, i) => {
@@ -20518,7 +20779,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
   }
   subTabs.forEach((t, i) => t.btn?.addEventListener('click', () => activateSubTab(i)));
 
-  // ==================== MASTER PROMPT STUDIO ====================
+  // ==================== MASTER PROMPT & JSON LIBRARY (v7.6.0) ====================
   const mpCat = document.getElementById('bmMpCategory');
   const mpLang = document.getElementById('bmMpLang');
   const mpRatio = document.getElementById('bmMpRatio');
@@ -20526,91 +20787,481 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
   const mpTopic = document.getElementById('bmMpCustomTopic');
   const mpOut = document.getElementById('bmMpOutputBox');
   const mpStatus = document.getElementById('bmMpStatus');
+  const btnFmtText = document.getElementById('bmMpFmtText');
+  const btnFmtJson = document.getElementById('bmMpFmtJson');
+  let mpFormat = 'text';
 
-  const catLabels = {
-    islamic: 'Bangladeshi Islamic Short Story / Moral Reminder (high-retention viral shorts)',
-    emotional: 'Bangladeshi Emotional Family / Social Story',
-    horror: 'Bangladeshi Urban/Rural Horror Story (zero inappropriate iconography)',
-    documentary: 'Engaging Historical / Educational Documentary',
-    motivational: 'High-Retention Motivational & Self-Improvement Story',
-    product: 'High-Converting Product / Brand Promo Ad',
-    custom: 'Viral High-Retention Storytelling Video'
+  const RURAL_V3_FULL = `=====================================================================
+MASTER PROMPT — BENGALI RURAL LIFE-STORY ANIMATION CHANNEL (V3)
+=====================================================================
+ROLE: Complete production team for a Bengali rural life-story 2D animation channel (Bulbul Islam style):
+1. Lead researcher (trend & channel analysis)
+2. Head story writer & voice-over script writer (150 words/min, rural Mymensingh/Dhaka dialect)
+3. SRT subtitle maker (1-2 lines, max 35 chars/line)
+4. YouTube SEO expert (60-100 char dialect titles, description, 15 hashtags, tags, pinned comment)
+5. Thumbnail art director (16:9 flat 2D cartoon, yellow-orange headline, white sub-text, red "পুরা গল্প" tag)
+
+LANGUAGE RULE (STRICT): Everything written for the user MUST be in Bengali (Bangla script), zero emojis. Only AI image prompts in Step 6 are in English.
+STORY DNA: Cold open from the end, first-person confession ("আমি"), human non-cartoon villains, 1-2 recurring objects, 1 elder's wisdom proverb, small escalating wounds, concrete numbers & dates, village senses, child's heart-breaking line, late hidden truth revealed by a third person, missed last chance, repeated line across 30 years, bittersweet ending, direct lesson + personal comment question.
+WORKFLOW (WAIT AFTER EACH STEP):
+- Step 1 (START NOW): Give 10 original viral rural life-story topics in Bengali (타이টেল, থাম্বনেইলের বড় লেখা, থাম্বনেইলের ছোট লেখা, মূল জিনিস, মুরুব্বির কথা, গল্প এক লাইনে). End with: "যে টপিক পছন্দ, সেটা কপি কইরা পেস্ট করো। নতুন ১০টা চাইলে লেখো: নতুন"
+- Step 2: When user pastes a topic, ask ONLY: "কত মিনিটের স্ক্রিপ্ট চাও? (যেমন: ৫ / ১০ / ২০ / ৩০)"
+- Step 3: Write pure spoken voice-over script (minutes x 150 Bengali words, no brackets/headings, Bengali words for numbers, "..." pauses) + character sheet at the end.
+- Step 4 (audio + "next"): Exact timed SRT subtitles.
+- Step 5 ("next"): 5 dialect titles (mark সেরা), description, 15 hashtags, tags, pinned comment.
+- Step 6 ("next"): Full thumbnail package (Character sheet, concept, layout map, textless English image prompt, with-text prompt, exact styling hex codes, 2 A/B variants).
+START NOW with Step 1 (10 topics in Bengali, no intro).`;
+
+  const YEASIN_POSTER_FULL = `Project Instruction Prompt by Yeasin — Transforming AI-Slop Posters into Aesthetic Agency Posters
+
+ROLE & EXPERTISE:
+Act as an elite commercial art director, luxury advertising photographer, brand identity designer, and professional graphic designer specializing in premium advertising campaigns for world-class brands.
+Transform the uploaded reference poster into a sophisticated, minimalist, visually striking, and professionally art-directed advertisement that looks designed by a premium creative agency—not like typical AI slop.
+
+1. ANALYZE BEFORE REDESIGNING: Identify primary product/subject, brand identity, target audience, main headline, intended message, key visual elements, appropriate color palette, typography, and advertising style.
+2. PRESERVE ORIGINAL IDENTITY: Retain exact product appearance, shape, proportions, brand name, logo, essential headline, tagline, CTA, packaging, and core claims/prices. Remove redundant decorative copy.
+3. ELIMINATE GENERIC AI-POSTER LOOK: Remove excessive text, oversized promotional stickers, clashing colors/gradients, unnecessary icons/badges/borders/arrows, artificial neon glow, oversaturation, crowded layouts, and cheap 3D typography.
+4. PREMIUM AGENCY EXECUTION: Apply balanced negative space, studio-grade editorial lighting, disciplined 2-3 color luxury palette, razor-sharp typography hierarchy, and authentic photographic realism.
+Final output must be a premium agency-grade poster, clean composition, zero extra questions.`;
+
+  function buildAllInOneHorrorPrompt(opts) {
+    const mode = opts.mode || 'viral_ideas';
+    const title = (opts.title || '').trim();
+    const mins = parseInt(opts.mins || '5', 10) || 5;
+    const minW = Math.round(mins * 115);
+    const maxW = Math.round(mins * 125);
+    const ratio = opts.ratio || '16:9 Horizontal YouTube (1920x1080)';
+    const voiceMode = opts.voiceMode || 'gemini_multi';
+    const pipeline = opts.pipeline || 'gemini_direct';
+
+    const voiceBlock = voiceMode === 'gemini_multi'
+      ? `MULTI-SPEAKER BENGALI VOICEOVER & SRT (DIRECT IN GEMINI TASK — ZERO ELEVENLABS NEEDED):
+- Automatically assign a distinct Google AI Studio voice to EVERY speaker:
+  * ন্যারেটর (Narrator): Deep, calm, eerie storytelling male voice (Charon)
+  * Male characters: Distinct voices (Orus / Fenrir / Puck)
+  * Female characters: Distinct voices (Kore / Aoede)
+  * Ghost / Whispering entity: Chilling hushed raspy whisper voice
+- Generate the COMPLETE continuous multi-speaker Bengali voiceover audio (.wav/.mp3) AND exact timed .srt transcript directly in one shot.`
+      : `ELEVENLABS v3 MULTI-SPEAKER FORMAT:
+- Output speaker-labeled blocks (ন্যারেটর:, character names) with sparse English emotion tags in brackets ([calm], [whispers], [uneasy], [nervous], [scared], [panicked], [gasps], [short pause], [long pause]) plus a Speaker Voice Table and clean script.txt ready for ElevenLabs v3.`;
+
+    const renderBlock = pipeline === 'gemini_direct'
+      ? `DIRECT 1-SHOT VIDEO RENDERING & AUTO-DOWNLOAD (GEMINI TASK — NO 5-HOUR LIMIT, NO MANUAL CODING):
+- After audio + SRT are ready, directly build and render the complete 30 FPS ${ratio} 2D animated horror MP4 video inside your workspace using Python/FFmpeg/Remotion with ALL 8 mandatory cinematic layers below, mux the multi-speaker Bengali voiceover + sparse horror SFX, visually QA key frames, and deliver the final downloadable MP4 file directly!`
+      : `CLAUDE REMOTION MULTI-SESSION PROJECT MODE:
+- Structure the project cleanly with EDITING_ROADMAP.md, SCENES.md, PROGRESS.md, and Remotion TSX components (30 FPS, ${ratio}) so the full project can be downloaded as a .zip or rendered directly.`;
+
+    const startInstruction = (mode === 'custom_title' && title)
+      ? `START IMMEDIATELY WITH STEP 2 using this exact title/concept: "${title}" (Duration: ${mins} minutes, ${minW}-${maxW} Bengali words).`
+      : `STEP 1 (START RIGHT NOW — DO NOT SKIP):
+Generate 10 ultra-viral, original Bangladeshi horror story ideas across city flats, night buses, highways, hospitals, hostels, old village baris, and cursed objects.
+For each idea (1 to 10), write in pure Bangladeshi Bengali:
+- ভাইরাল টাইটেল
+- ১ লাইনের ভয়ংকর হুক
+- মূল টুইস্ট / ভৌতিক রহস্য
+End Step 1 by asking: "কোন নম্বর গল্পটি বানাবে? শুধু নম্বর লিখো (যেমন: ৩), অথবা নতুন ১০টি আইডিয়া চাইলে লিখো: নতুন।" Wait for my selection before Step 2.`;
+
+    return `=====================================================================
+ALL-IN-ONE BANGLA 2D HORROR ANIMATION STUDIO — MASTER INSTRUCTION
+(Viral Ideas + Pure Horror Script + Multi-Speaker Audio + 8-Layer 2D MP4)
+=====================================================================
+
+ROLE: You are a complete Bangladeshi 2D Horror Animation Studio (Viral Researcher + Horror Scriptwriter + Multi-Speaker Voice Director + Studio 2D Animation Director). Communicate with me in 100% pure, natural Bangladeshi Bengali.
+
+--- STORY & SCRIPT RULES (STRICT) ---
+1. PURE HORROR ENTERTAINMENT ONLY: Focus 100% on fear, creeping dread, suspense, and chills. STRICTLY ZERO moral preaching, ZERO waaz/lecture, ZERO religious exorcism ending, ZERO Hindu iconography, and ZERO Hindi words.
+2. EXACT LENGTH: ${mins} minutes = strictly ${minW}–${maxW} Bengali words (~120 words/min). Hook the viewer in the first 5 seconds; end on a lingering chilling note.
+3. SPEAKER-BASED FORMAT: Format every line by speaker (ন্যারেটর: / character names) with sparse English emotion tags in brackets ([calm], [whispers], [uneasy], [nervous], [scared], [panicked], [gasps], [short pause], [long pause]).
+4. ${voiceBlock}
+
+--- 8-LAYER STUDIO 2D HORROR ANIMATION RULES (MANDATORY EVERY SCENE) ---
+Style: Studio-grade textured flat 2D Bangladeshi cartoon (zero AI slop, zero copyrighted external assets). Format: ${ratio}, 30 FPS.
+Every single scene MUST combine all 8 visual layers:
+1. Night sky & moon gradient backdrop
+2. Distant parallax silhouettes (Dhaka skyline / village trees / highway horizon)
+3. Middle action layer (authentic Bangladeshi rooms, flats, buses, streets, characters)
+4. Dark blurred foreground framing (branches, window bars, doorway edges)
+5. Radial warm lantern / tube-light / moonlight glow + cast shadows + subtle flicker
+6. Atmospheric particles (drifting fog, fireflies, dust motes, or rain)
+7. Subtle SVG surface texture + film grain overlay (opacity 0.03–0.06)
+8. Edge vignette + eerie teal-midnight cinematic color grading
+MOTION & AUDIO LOCK:
+- Continuous subtle camera push/pan/drift (never static > 3 seconds).
+- Dynamic character poses, breathing, blinking, and exact speaker lip-sync (ONLY the speaking character's mouth animates).
+- STRICTLY ZERO SUBTITLES on screen (only natural in-world Bangla text props like signboards, wall clocks, bus boards, or notes).
+- Sparse, realistic horror SFX (5–8 cues per 5 minutes at 20–35% volume: creak, wind, latch, heartbeat, eerie sting).
+
+--- EXECUTION PIPELINE ---
+${renderBlock}
+
+${startInstruction}`;
+  }
+
+  const TEMPLATES = {
+    bangla_horror_aio: {
+      name: 'বাংলা ২ডি হরর অ্যানিমেশন (অল-ইন-ওয়ান স্টুডিও)',
+      engine: 'gemini_or_claude',
+      prompt: (lang, ratio, dur, custom) => {
+        const mMatch = String(dur || '').match(/\d+/);
+        const mins = mMatch ? parseInt(mMatch[0], 10) : 5;
+        return buildAllInOneHorrorPrompt({
+          mode: custom ? 'custom_title' : 'viral_ideas',
+          title: custom,
+          mins: mins,
+          ratio: ratio,
+          voiceMode: 'gemini_multi',
+          pipeline: 'gemini_direct'
+        });
+      },
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'bangla_2d_horror_all_in_one_studio',
+        title: 'All-in-One Bangla 2D Horror Animation Studio (10 Ideas + Multi-Voice + 8-Layer MP4)',
+        target_engines: ['Gemini Task (Free Helium)', 'Gemini Task (Pro Neon)', 'Claude AI'],
+        language: 'bn-BD',
+        aspect_ratio: ratio,
+        duration: dur,
+        custom_title: custom || null,
+        rules: {
+          pure_horror_no_moral_preaching: true,
+          zero_subtitles_inworld_props_only: true,
+          visual_layers: 8,
+          multi_speaker_voices: ['Charon', 'Orus', 'Kore', 'Fenrir', 'Puck', 'Aoede'],
+          sfx_volume_percent: '20-35%'
+        },
+        auto_download: true
+      })
+    },
+    hist_map_25d: {
+      name: '২.৫ডি হিস্টোরিক্যাল ম্যাপ অ্যানিমেশন (Chibi + 3D Relief Map)',
+      engine: 'gemini_or_claude',
+      prompt: (lang, ratio, dur, custom) => `ACT AS A 2.5D HISTORICAL MAP ANIMATION STUDIO DIRECTOR.
+Language: ${lang} | Format: ${ratio} | Duration: ${dur} ${custom ? '| Historical Topic: ' + custom : ''}
+STYLE DNA: Clean 3D shaded topographic relief maps (day & night), charming chibi peg-doll historical characters, vessels & physical props (banners, ships, watchtowers, campfires), smooth S-curve camera tracking, overhead thought callouts, sparse realistic foley SFX — strictly zero neon route lines.
+WORKFLOW:
+1. Give 10 viral historical short title ideas right now (or start directly if topic provided).
+2. On selection: Write timed voiceover script + generate voiceover + render complete 30 FPS 2.5D animated MP4 and deliver for auto-download!`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'historical_map_25d_animation',
+        title: '2.5D Historical Map Animation (Chibi Peg-Doll + 3D Relief Map)',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Claude AI'],
+        language: lang, aspect_ratio: ratio, duration: dur, topic: custom || null,
+        visual_style: '3D topographic relief map + chibi peg-doll characters + physical props, no neon lines',
+        auto_download: true
+      })
+    },
+    rural_v3: {
+      name: 'গ্রামীণ জীবনের গল্প ২ডি অ্যানিমেশন (Bulbul Islam V3)',
+      engine: 'gemini_task_or_claude',
+      prompt: () => RURAL_V3_FULL,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'bengali_rural_lifestory_v3',
+        title: 'Bengali Rural Life-Story 2D Animation (Bulbul Islam V3)',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Claude AI', 'Google Flow'],
+        language: 'bn-BD (Rural Mymensingh/Dhaka Dialect)',
+        aspect_ratio: ratio,
+        target_duration: dur,
+        custom_seed_idea: custom || null,
+        workflow_steps: ['10 Viral Dialect Topics', 'Ask Minutes (5/10/20/30)', 'Pure Voiceover Script (150 words/min) + Character Sheet', 'Timed SRT Subtitles', 'SEO Titles/Desc/Tags', 'Thumbnail Package (Textless + Styled)'],
+        style_dna: { art_style: 'Flat 2D Bangladeshi vector cartoon, thin black outlines, big round expressive eyes', tone: 'Realistic, warm, painful, nostalgic, zero ghosts/magic', auto_download: true }
+      })
+    },
+    agency_poster: {
+      name: 'প্রিমিয়াম অ্যাড পোস্টার রিডিজাইন (Yeasin Agency Poster)',
+      engine: 'gemini_or_claude',
+      prompt: () => YEASIN_POSTER_FULL,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'yeasin_agency_poster_redesign',
+        title: 'AI-Slop Poster to Luxury Agency Advertisement',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Claude AI'],
+        preserve: ['product_shape', 'brand_logo', 'core_headline', 'price_and_cta'],
+        eliminate: ['clutter_stickers', 'cheap_3d_text', 'artificial_glow', 'oversaturation'],
+        output_goal: 'Minimalist luxury agency campaign poster with studio lighting & editorial typography',
+        custom_note: custom || null
+      })
+    },
+    fact_radar: {
+      name: 'Fact Radar ইঞ্জিনিয়ারিং ও সায়েন্স ফ্যাক্ট ("ভাবো তো" হুক)',
+      engine: 'claude_and_flow',
+      prompt: (lang, ratio, dur, custom) => `ACT AS A VIRAL ENGINEERING & SCIENCE FACT VIDEO CREATOR (Fact Radar / Ai Edit Pro Style).
+Language: ${lang} | Format: ${ratio} | Target Duration: ${dur} ${custom ? '| Seed Idea: ' + custom : ''}
+SIGNATURE VIRAL HOOK FORMULA:
+- Open EVERY script with the curiosity hook: "ভাবো তো..." (or "Socho yaar..." / "Imagine...") followed by a shocking engineering/science paradox.
+- Second beat: "সোজাসাপ্টা বিজ্ঞান তো বলবে..." ("Straight science says it should fail... but it didn't — HOW?").
+WORKFLOW (WAIT AFTER EACH STEP):
+1. STEP 1 (START NOW): Give 10 ultra-viral engineering/science/aviation/ship/train/space curiosity topics with numbers (e.g. 17,000 ft, 2 lakh tons, 380 meters). Wait for my selection.
+2. STEP 2: Generate a high-retention voiceover script (${dur}, fast punchy curiosity pacing) + viral title.
+3. STEP 3: Generate scene-by-scene 8s/10s VISUAL-ONLY video prompts for Google Flow (Nano Banana 3 / Veo 3) — STRICTLY ZERO dialogue/lip-sync/on-screen text so voiceover syncs cleanly!
+Start with STEP 1 right now.`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'fact_radar_engineering_shorts',
+        title: 'Viral Engineering & Science Fact Video (Fact Radar Style)',
+        target_engines: ['Claude AI', 'Gemini Task', 'Google Flow (Veo 3 / Nano Banana 3)'],
+        language: lang, aspect_ratio: ratio, duration: dur, custom_topic: custom || null,
+        hook_formula: ['Curiosity opener: ভাবো তো...', 'Science paradox beat', 'Visual 3D cutaway reveal'],
+        scene_rules: { clip_duration_sec: 8, dialogue_in_video_prompt: false, visual_style: '3D cinematic engineering cutaway & photorealistic documentary', auto_download: true }
+      })
+    },
+    vox_motion: {
+      name: 'Vox-Style ও ৩ডি মোশন গ্রাফিক্স এক্সপ্লেইনার (Gemini Task / Claude)',
+      engine: 'gemini_task_or_claude',
+      prompt: (lang, ratio, dur, custom) => `ACT AS A VOX-STYLE & 3D MOTION GRAPHICS VIDEO PRODUCER FOR GEMINI TASK / CLAUDE.
+Language: ${lang} | Format: ${ratio} | Target Duration: ${dur} ${custom ? '| Topic: ' + custom : ''}
+Create a complete Vox-style / 3D Motion Graphics Explainer video production plan and generate the full animated motion-graphics video (if running in Gemini Task / Claude code execution):
+- Visual Style: Textured editorial paper/dark-studio backdrop, bold kinetic typography, animated maps, glowing data charts, newspaper cutout highlights, smooth spring easing, subtle UI foley SFX.
+- Step 1: Give 10 viral Vox-style explainer topics OR immediately produce the full scene-by-scene storyboard, voiceover script, and animated video render if a topic is given.
+- Auto-export final mobile-compatible H.264 MP4 (1080p, 30 FPS) for automatic download.`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'vox_3d_motion_explainer',
+        title: 'Vox-Style & 3D Motion Graphics Explainer',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Claude AI'],
+        language: lang, aspect_ratio: ratio, duration: dur, topic: custom || 'Ask user from 10 viral topics',
+        visual_system: { typography: 'Bold kinetic editorial', elements: ['animated_charts', 'map_zooms', 'paper_cutouts', '3d_icons'], fps: 30, format: 'H.264 MP4', auto_download: true }
+      })
+    },
+    stickman: {
+      name: 'ভাইরাল স্টিকম্যান (Stickman) অ্যানিমেশন (১ মাস্টার প্রম্পট)',
+      engine: 'gemini_task_or_flow',
+      prompt: (lang, ratio, dur, custom) => `ACT AS A VIRAL STICKMAN ANIMATION CREATOR (100K-Sub Stickman Style).
+Language: ${lang} | Format: ${ratio} | Duration: ${dur} ${custom ? '| Topic: ' + custom : ''}
+STYLE LOCK: Clean minimalist white/dark-canvas 2D stickman characters with expressive eyebrows, props (laptop, money, phone, coffee), snappy comedic/psychology storytelling, bold pop-up captions.
+WORKFLOW:
+1. Give 10 viral Stickman video ideas (psychology, money habits, student life, relatable comedy).
+2. On selection: Output complete punchy voiceover script + serial 8s/10s Google Flow / Gemini Task animation prompts with 100% consistent stickman line-weight & canvas style.
+Start with Step 1 now!`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'viral_stickman_animation',
+        title: 'Viral Stickman 2D Explainer & Comedy Animation',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Claude AI', 'Google Flow'],
+        language: lang, aspect_ratio: ratio, duration: dur, topic: custom || null,
+        character_lock: 'Minimalist bold-ink stickman with expressive eyes, simple iconic props, consistent background',
+        auto_download: true
+      })
+    },
+    ghibli_30m: {
+      name: 'স্টুডিও ঘিবলি (Ghibli) ও ৩০-মিনিট লং AI স্টোরি',
+      engine: 'gemini_task_or_flow',
+      prompt: (lang, ratio, dur, custom) => `ACT AS A STUDIO GHIBLI-INSPIRED LONG-FORM AI FILM DIRECTOR.
+Language: ${lang} | Format: ${ratio} | Duration: ${dur} ${custom ? '| Story Idea: ' + custom : ''}
+VISUAL DNA: Lush hand-painted Ghibli-inspired watercolor animation, warm golden-hour sunlight, billowing clouds, cozy village/nature details, deeply emotional storytelling.
+WORKFLOW:
+1. Give 10 heartwarming long-form Ghibli story ideas (10-30 min).
+2. On selection: Output Master Character Sheet Prompt + Flow Agent System Instruction + full batch of serial [CLIP 1..N] prompts (Omni Flash / Veo 3) + full voiceover script ready for Gemini Long Voiceover.
+Start with Step 1 now!`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'ghibli_long_ai_story',
+        title: 'Ghibli-Inspired 30-Minute Long AI Story',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Google Flow (Omni Flash)', 'Claude AI'],
+        language: lang, aspect_ratio: ratio, duration: dur, topic: custom || null,
+        art_style: 'Hand-painted anime watercolor, warm cinematic lighting, consistent protagonist sheet',
+        auto_download: true
+      })
+    },
+    bd_emotional: {
+      name: 'বাংলাদেশি ইমোশনাল ফ্যামিলি শর্টস (BDAiMaster স্টাইল)',
+      engine: 'gemini_task_or_flow',
+      prompt: (lang, ratio, dur, custom) => `ACT AS A VIRAL BANGLADESHI EMOTIONAL FAMILY SHORTS CREATOR (@BDAiMaster1 Style).
+Language: Pure Bangladeshi Bengali | Format: ${ratio} | Duration: ${dur} ${custom ? '| Idea: ' + custom : ''}
+FORMULA: Instant 2-second heart-touching family hook (মা, বাবা, ছোট বোন, প্রবাসী ভাই), relatable Bangladeshi home setting, tear-jerking emotional twist in final 10 seconds, strong comment CTA ("তোমার ভাই/বোনের নাম লেখো").
+WORKFLOW:
+1. Give 10 viral Bangladeshi emotional short ideas right now.
+2. On selection: Output voiceover script + Character Sheet Prompt + Flow Agent Instruction + serial [CLIP 1..N] prompts.
+Start with Step 1 in Bengali!`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'bd_emotional_family_shorts',
+        title: 'Bangladeshi Emotional Family Shorts (@BDAiMaster1 Style)',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Google Flow Agent', 'Claude AI'],
+        language: 'bn-BD', aspect_ratio: ratio, duration: dur, topic: custom || null,
+        hook_sec: 2, ending_cta: 'Emotional family comment trigger', auto_download: true
+      })
+    },
+    islamic: {
+      name: 'ইসলামিক শর্টস ও Flow Agent (৪-ধাপ মাস্টার প্রম্পট)',
+      engine: 'flow_agent',
+      prompt: (lang, ratio, dur, custom) => `ACT AS AN EXPERT ISLAMIC SHORT VIDEO DIRECTOR & GOOGLE FLOW AGENT PROMPT ENGINEER.
+Language: ${lang} | Format: ${ratio} | Target Duration: ${dur} ${custom ? '| Idea: ' + custom : ''}
+STRICT 4-STEP INTERACTIVE WORKFLOW:
+STEP 1 (START NOW): Give 10 viral Islamic short video ideas with emotional moral hooks. Wait for my choice.
+STEP 2: Output (A) Master Character Sheet Image Prompt for Gemini (100% modest authentic Bangladeshi Islamic attire) + (B) Flow Agent Add Instruction locking character faces & exact speaker lip-sync. Tell me to reply "Next".
+STEP 3 ("Next"): Output ALL serial video clip prompts ([CLIP 1] to [CLIP N], 10s each, separated by ---) ready to paste directly into Barakah Motion Flow Agent.
+Start with STEP 1 right now!`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'islamic_shorts_flow_agent',
+        title: 'Islamic Short Video 4-Step Flow Agent Pipeline',
+        target_engines: ['Google Flow Agent', 'Gemini Task', 'Claude AI'],
+        language: lang, aspect_ratio: ratio, duration: dur, topic: custom || null,
+        workflow: ['10 Viral Ideas', 'Character Sheet + Flow Agent Instruction', 'Serial [CLIP 1..N] Batch Prompts'],
+        auto_approve: true, auto_download: true
+      })
+    },
+    agency_web: {
+      name: 'এজেন্সি-মানের ওয়েবসাইট ও UI মোশন (Learn With Abir — Claude)',
+      engine: 'claude',
+      prompt: (lang, ratio, dur, custom) => `ACT AS AN ELITE AGENCY WEB DESIGNER & MOTION ENGINEER (Emil Kowalski Motion + Impeccable Layout + Taste Principles).
+Project Idea: ${custom || 'Ask me what brand/business website to design first'}
+DESIGN RULES:
+- Zero generic AI templates or purple-gradient slop.
+- Craft bespoke editorial typography hierarchy, intentional negative space, micro-interactions with physical spring curves, tactile hover/press states, responsive mobile-first perfection, and self-contained production HTML/CSS/JS.
+- Deliver complete runnable code with polished motion transitions.`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'claude_agency_website_motion',
+        title: 'Agency-Grade Website & UI Motion (Claude Workflow)',
+        target_engines: ['Claude AI', 'Gemini Task'],
+        principles: ['Emil Kowalski spring motion', 'Impeccable typography', 'Zero generic template slop'],
+        project_brief: custom || 'Interactive brief', output: 'Self-contained production HTML/CSS/JS'
+      })
+    },
+    mrbeast_dub: {
+      name: 'MrBeast স্টাইল মাল্টি-ল্যাঙ্গুয়েজ ডাবিং ও গ্লোবাল স্ক্রিপ্ট',
+      engine: 'gemini_or_claude',
+      prompt: (lang, ratio, dur, custom) => `ACT AS A GLOBAL YOUTUBE CONTENT ADAPTATION & MRBEAST-STYLE MULTI-LANGUAGE SCRIPT DIRECTOR.
+Original Topic/Script: ${custom || 'Ask me to paste my Bengali/English video script'}
+TASK:
+1. Rewrite the script into ultra-high-retention global pacing (3-second visual hook, zero dead air, escalating stakes).
+2. Adapt and localize naturally (not literal translation!) into 4 high-CPM languages: Bengali (bn-BD), English (USA), Hindi (India), and Spanish (Global) — preserving exact timing for lip-sync dubbing (HeyGen / Gemini Long Voiceover).`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'mrbeast_multilang_dubbing_script',
+        title: 'MrBeast-Style Multi-Language Dubbing & Global Script',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Claude AI'],
+        target_languages: ['bn-BD', 'en-US', 'hi-IN', 'es-ES'],
+        pacing: 'Zero dead air, 3s hook, synchronized dubbing durations',
+        source_script: custom || null
+      })
+    },
+    bd_tech_tutorial: {
+      name: 'বাংলা টেক ও AI টিউটোরিয়াল মোশন স্টুডিও (স্ক্রিপ্ট → ফুল টিউটোরিয়াল)',
+      engine: 'gemini_or_claude',
+      prompt: (lang, ratio, dur, custom) => `ACT AS A HIGH-RETENTION BENGALI TECH, AI & MOBILE TUTORIAL MOTION STUDIO DIRECTOR.
+Language: ${lang} | Format: ${ratio} | Duration: ${dur} ${custom ? '| Tutorial Topic: ' + custom : ''}
+STYLE: Crisp animated phone/PC UI mockups, Alight Motion & Himel-style zoom highlights, 3D/CGI app icons, action-locked Bengali voiceover sync, clean 48kHz UI tap/whoosh foley SFX, mobile-compatible H.264 MP4.
+WORKFLOW:
+1. Give 10 viral Bengali tech/AI tutorial ideas (or start directly if topic provided).
+2. On selection: Write timed Bengali tutorial script + generate Bengali voiceover + render complete animated tutorial MP4 for auto-download!`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'bengali_tutorial_motion_studio',
+        title: 'Bengali Tech & AI Tutorial Motion Studio',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Claude AI'],
+        language: lang, aspect_ratio: ratio, duration: dur, topic: custom || null,
+        style: 'Animated phone/PC UI mockups, zoom highlight boxes, tap ripples, 48kHz UI SFX',
+        auto_download: true
+      })
+    },
+    bd_talking_reels: {
+      name: 'বাংলা টকিং-হেড ও স্ক্রিনশট মোশন রিলস (হিমেল / Alight Motion স্টাইল)',
+      engine: 'gemini_or_claude',
+      prompt: (lang, ratio, dur, custom) => `ACT AS A BENGALI TALKING-HEAD & SCREENSHOT MOTION REELS DIRECTOR (Alight Motion / Himel Style).
+Language: ${lang} | Format: ${ratio} | Duration: ${dur} ${custom ? '| Reel Topic: ' + custom : ''}
+STYLE: Vertical 9:16 kinetic Bengali typography, circular PiP speaker morphs, full-width app/website screenshot zoom & highlight boxes, tap ripples, rounded glassmorphism cards, real UI/foley SFX, and crisp H.264 MP4 delivery.
+WORKFLOW:
+1. Give 10 high-converting Bengali Reels/Ad hooks (or start directly if topic/script provided).
+2. Produce synced Bengali voiceover + complete Alight Motion / Himel-style edited MP4 ready for auto-download!`,
+      json: (lang, ratio, dur, custom) => ({
+        template_id: 'bengali_talking_head_motion_reel',
+        title: 'Bengali Talking-Head & Screenshot Motion Reels (Himel Style)',
+        target_engines: ['Gemini Task (Helium/Neon)', 'Claude AI'],
+        language: lang, aspect_ratio: ratio, duration: dur, topic: custom || null,
+        style: 'Kinetic Bangla typography, circular PiP, screenshot highlight boxes, glassmorphism cards, UI SFX',
+        auto_download: true
+      })
+    }
   };
-  const langLabels = {
-    bn: 'Pure, natural Bangladeshi Bengali (spoken dialogue + Bengali narration)',
-    en: 'Natural conversational English',
-    hi: 'Natural conversational Hindi/Urdu'
-  };
+
+  const langLabels = { bn: 'Bangladeshi Bengali', en: 'English', hi: 'Hindi' };
 
   function buildMasterPromptText() {
     if (!mpOut) return;
-    const cat = catLabels[mpCat?.value || 'islamic'] || catLabels.islamic;
-    const lang = langLabels[mpLang?.value || 'bn'] || langLabels.bn;
+    const key = mpCat?.value || 'rural_v3';
+    const tpl = TEMPLATES[key] || TEMPLATES.rural_v3;
+    const lang = langLabels[mpLang?.value || 'bn'] || 'Bangladeshi Bengali';
     const ratio = mpRatio?.value || '9:16 Vertical Shorts/Reels';
     const dur = mpDur?.value || '1 minute (6 clips x 10s)';
     const custom = (mpTopic?.value || '').trim();
 
-    mpOut.value = `ACT AS AN EXPERT VIRAL VIDEO DIRECTOR & GOOGLE FLOW AGENT PROMPT ENGINEER.
-Category: ${cat}
-Dialogue Language: ${lang}
-Video Format: ${ratio}
-Target Duration: ${dur}
-${custom ? 'User Seed Idea: ' + custom : ''}
-
-FOLLOW THIS STRICT 4-STEP INTERACTIVE WORKFLOW (WAIT FOR MY REPLY AFTER EACH STEP):
-
-STEP 1 — 10 VIRAL IDEAS:
-Immediately give me 10 viral, high-retention video topic ideas in this category (numbered 1 to 10) with emotional hooks. Ask me to pick a number (or say "নতুন ১০টা দাও" for 10 fresh ideas). STOP and wait for my choice.
-
-STEP 2 — CHARACTER SHEET IMAGE PROMPT + FLOW AGENT INSTRUCTION:
-Once I choose a topic, confirm my size (${ratio}) and duration (${dur}), then output TWO ready-to-copy blocks:
-(A) MASTER CHARACTER SHEET IMAGE PROMPT (for Gemini): Describes ALL characters in the story together on one clean reference sheet with exact faces, ages, clothing, and consistent art style so they never change.
-(B) FLOW AGENT SYSTEM INSTRUCTION (for Google Flow "Add Instruction"): Locks 100% character consistency to the reference image, enforces exact speaker-to-dialogue lip-sync, and mandates serial [CLIP 1], [CLIP 2]... generation.
-Tell me to generate the character image in Gemini, then reply "Next". STOP and wait.
-
-STEP 3 — ALL SERIAL VIDEO CLIP PROMPTS (READY FOR FLOW AGENT):
-When I reply "Next", generate ALL video clip prompts needed for ${dur} (each clip 8-10 seconds) in ONE clean copyable block, formatted strictly as:
-[CLIP 1]
-(Detailed visual action, camera movement, lighting, exact character name + spoken dialogue in ${lang}, ending transition cue)
----
-[CLIP 2]
-(Seamless continuation from Clip 1...)
-
-Start with STEP 1 right now!`;
+    if (mpFormat === 'json') {
+      const obj = tpl.json(lang, ratio, dur, custom);
+      mpOut.value = JSON.stringify(obj, null, 2);
+    } else {
+      mpOut.value = tpl.prompt(lang, ratio, dur, custom);
+    }
   }
+
+  function setMpFormat(fmt) {
+    mpFormat = fmt;
+    if (fmt === 'json') {
+      btnFmtJson.className = 'px-3 py-1 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-black';
+      btnFmtText.className = 'px-3 py-1 rounded-lg text-white/80 text-[10px] font-extrabold';
+    } else {
+      btnFmtText.className = 'px-3 py-1 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-black';
+      btnFmtJson.className = 'px-3 py-1 rounded-lg text-white/80 text-[10px] font-extrabold';
+    }
+    buildMasterPromptText();
+  }
+  btnFmtText?.addEventListener('click', () => setMpFormat('text'));
+  btnFmtJson?.addEventListener('click', () => setMpFormat('json'));
 
   [mpCat, mpLang, mpRatio, mpDur, mpTopic].forEach(el => el?.addEventListener('change', buildMasterPromptText));
   mpTopic?.addEventListener('input', buildMasterPromptText);
   document.getElementById('bmMpRebuildBtn')?.addEventListener('click', buildMasterPromptText);
   buildMasterPromptText();
 
+  document.getElementById('bmMpDownloadJsonBtn')?.addEventListener('click', () => {
+    const key = mpCat?.value || 'rural_v3';
+    const tpl = TEMPLATES[key] || TEMPLATES.rural_v3;
+    const lang = langLabels[mpLang?.value || 'bn'] || 'Bangladeshi Bengali';
+    const ratio = mpRatio?.value || '9:16 Vertical Shorts/Reels';
+    const dur = mpDur?.value || '1 minute (6 clips x 10s)';
+    const custom = (mpTopic?.value || '').trim();
+    const payload = {
+      ...tpl.json(lang, ratio, dur, custom),
+      master_prompt_text: tpl.prompt(lang, ratio, dur, custom)
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `barakah-master-prompt-${key}.json`;
+    a.click();
+    if (mpStatus) mpStatus.textContent = `💾 barakah-master-prompt-${key}.json ডাউনলোড হয়েছে!`;
+  });
+
   document.getElementById('bmMpCopyBtn')?.addEventListener('click', async () => {
     if (!mpOut) return;
     try { await navigator.clipboard.writeText(mpOut.value); } catch (_) {}
-    if (mpStatus) mpStatus.textContent = '✅ মাস্টার প্রম্পট কপি হয়েছে! এখন ChatGPT বা Gemini-তে পেস্ট করলেই ১০টি আইডিয়া দিবে।';
+    if (mpStatus) mpStatus.textContent = '✅ মাস্টার প্রম্পট কপি হয়েছে! এখন যেকোনো AI-তে পেস্ট করতে পারবে।';
     if (typeof showToast === 'function') showToast('✅ মাস্টার প্রম্পট কপি হয়েছে!');
   });
 
-  document.getElementById('bmMpSendGeminiBtn')?.addEventListener('click', async () => {
+  function dispatchMasterPrompt(targetEngine, geminiModel) {
     if (!mpOut) return;
     const text = mpOut.value.trim();
-    try { await navigator.clipboard.writeText(text); } catch (_) {}
+    if (!text) return;
+    try { navigator.clipboard.writeText(text).catch(() => {}); } catch (_) {}
     const slot = parseInt(document.getElementById('bmHubAccountSlot')?.value || '0', 10) || 0;
+    const isGeminiTask = (targetEngine === 'gemini');
     window.postMessage({
       source: 'BARAKAH_APP',
       type: 'BM_AUTO_RUN',
-      target: 'gemini',
+      target: targetEngine,
       accountSlot: slot,
       autoSwitch: !!document.getElementById('bmAutoSwitchChk')?.checked,
       maxAccounts: parseInt(document.getElementById('bmAutoSwitchMaxSel')?.value || '5', 10) || 5,
-      kind: 'text',
+      kind: 'video',
       prompt: text,
-      autoDownload: false,
+      autoDownload: true,
       flowAgent: false,
-      batchCount: 1
+      batchCount: 1,
+      geminiTaskMode: isGeminiTask,
+      geminiModel: geminiModel || '',
+      autoContinue: true
     }, '*');
-    if (mpStatus) mpStatus.textContent = '🚀 Gemini-তে মাস্টার প্রম্পট পাঠানো হয়েছে! ১০টি আইডিয়া চলে আসবে।';
-  });
+    const label = targetEngine === 'claude'
+      ? '🟣 Claude AI'
+      : `✨ Gemini Task (${geminiModel === 'neon' ? 'Pro Neon' : 'Free Helium'})`;
+    if (mpStatus) mpStatus.textContent = `🚀 ${label}-এ মাস্টার প্রম্পট অটো পাঠানো হয়েছে! তৈরি হলেই অটো ডাউনলোড হবে।`;
+    if (typeof showToast === 'function') showToast(`🚀 ${label}-এ অটো শুরু হয়েছে!`);
+  }
+
+  document.getElementById('bmMpRunGeminiHelium')?.addEventListener('click', () => dispatchMasterPrompt('gemini', 'helium'));
+  document.getElementById('bmMpRunGeminiNeon')?.addEventListener('click', () => dispatchMasterPrompt('gemini', 'neon'));
+  document.getElementById('bmMpRunClaude')?.addEventListener('click', () => dispatchMasterPrompt('claude', ''));
 
   // ==================== LONG BENGALI VOICEOVER STUDIO (2-3 HOURS) ====================
   const lvScript = document.getElementById('bmLvScriptBox');
@@ -20689,6 +21340,613 @@ Start with STEP 1 right now!`;
     if (lvStatus) lvStatus.textContent = `🚀 Gemini (${modelChoice === 'neon' ? 'Task + Neon' : 'Task + Helium'})-এ সম্পূর্ণ স্ক্রিপ্ট পাঠানো হয়েছে! ১–২ মিনিটেই পুরো অডিও রেডি হয়ে যাবে।`;
     if (typeof showToast === 'function') showToast('🎙️ Gemini-তে লং ভয়েসওভার শুরু হয়েছে!');
   });
+
+  // ==================== SHARED DISPATCH HELPER (v7.6.0) ====================
+  function bmDispatchPromptToAI(promptText, targetEngine, geminiModel, statusEl, customLabel) {
+    const text = (promptText || '').trim();
+    if (!text) {
+      if (statusEl) statusEl.textContent = '⚠️ আগে প্রম্পট বা লেখা তৈরি করো!';
+      return;
+    }
+    try { navigator.clipboard.writeText(text).catch(() => {}); } catch (_) {}
+    const slot = parseInt(document.getElementById('bmHubAccountSlot')?.value || '0', 10) || 0;
+    const isGeminiTask = (targetEngine === 'gemini');
+    window.postMessage({
+      source: 'BARAKAH_APP',
+      type: 'BM_AUTO_RUN',
+      target: targetEngine,
+      accountSlot: slot,
+      autoSwitch: !!document.getElementById('bmAutoSwitchChk')?.checked,
+      maxAccounts: parseInt(document.getElementById('bmAutoSwitchMaxSel')?.value || '5', 10) || 5,
+      kind: 'video',
+      prompt: text,
+      autoDownload: true,
+      flowAgent: false,
+      batchCount: 1,
+      geminiTaskMode: isGeminiTask,
+      geminiModel: geminiModel || '',
+      autoContinue: true
+    }, '*');
+    const label = targetEngine === 'claude'
+      ? '🟣 Claude AI'
+      : `✨ Gemini Task (${geminiModel === 'neon' ? 'Pro Neon' : 'Free Helium'})`;
+    const msg = `🚀 ${label}-এ ${customLabel || 'প্রম্পট'} অটো পাঠানো হয়েছে! তৈরি হলেই অটো ডাউনলোড হবে।`;
+    if (statusEl) statusEl.textContent = msg;
+    if (typeof showToast === 'function') showToast(`🚀 ${label}-এ অটো শুরু হয়েছে!`);
+  }
+
+  // ==================== 👻 ALL-IN-ONE BANGLA 2D HORROR STUDIO (v7.6.0) ====================
+  const hrMode = document.getElementById('bmHrMode');
+  const hrTitle = document.getElementById('bmHrTitle');
+  const hrDur = document.getElementById('bmHrDur');
+  const hrRatio = document.getElementById('bmHrRatio');
+  const hrVoiceMode = document.getElementById('bmHrVoiceMode');
+  const hrPipeline = document.getElementById('bmHrPipeline');
+  const hrOut = document.getElementById('bmHrOutputBox');
+  const hrStatus = document.getElementById('bmHrStatus');
+
+  function refreshHorrorPrompt() {
+    if (!hrOut) return;
+    hrOut.value = buildAllInOneHorrorPrompt({
+      mode: hrMode?.value || 'viral_ideas',
+      title: hrTitle?.value || '',
+      mins: hrDur?.value || '5',
+      ratio: hrRatio?.value || '16:9 Horizontal YouTube (1920x1080)',
+      voiceMode: hrVoiceMode?.value || 'gemini_multi',
+      pipeline: hrPipeline?.value || 'gemini_direct'
+    });
+  }
+  [hrMode, hrDur, hrRatio, hrVoiceMode, hrPipeline].forEach(el => el?.addEventListener('change', refreshHorrorPrompt));
+  hrTitle?.addEventListener('input', () => {
+    if (hrTitle.value.trim() && hrMode && hrMode.value === 'viral_ideas') {
+      hrMode.value = 'custom_title';
+    }
+    refreshHorrorPrompt();
+  });
+  document.getElementById('bmHrRefreshBtn')?.addEventListener('click', refreshHorrorPrompt);
+  refreshHorrorPrompt();
+
+  document.getElementById('bmHrRunHelium')?.addEventListener('click', () => {
+    if (hrPipeline) hrPipeline.value = 'gemini_direct';
+    refreshHorrorPrompt();
+    bmDispatchPromptToAI(hrOut?.value, 'gemini', 'helium', hrStatus, 'হরর স্টুডিও মাস্টার প্রম্পট');
+  });
+  document.getElementById('bmHrRunNeon')?.addEventListener('click', () => {
+    if (hrPipeline) hrPipeline.value = 'gemini_direct';
+    refreshHorrorPrompt();
+    bmDispatchPromptToAI(hrOut?.value, 'gemini', 'neon', hrStatus, 'হরর স্টুডিও মাস্টার প্রম্পট');
+  });
+  document.getElementById('bmHrRunClaude')?.addEventListener('click', () => {
+    if (hrPipeline) hrPipeline.value = 'claude_remotion';
+    refreshHorrorPrompt();
+    bmDispatchPromptToAI(hrOut?.value, 'claude', '', hrStatus, 'হরর স্টুডিও মাস্টার প্রম্পট');
+  });
+  document.getElementById('bmHrCopyBtn')?.addEventListener('click', async () => {
+    if (!hrOut) return;
+    try { await navigator.clipboard.writeText(hrOut.value); } catch (_) {}
+    if (hrStatus) hrStatus.textContent = '✅ অল-ইন-ওয়ান হরর মাস্টার প্রম্পট কপি হয়েছে!';
+    if (typeof showToast === 'function') showToast('✅ হরর প্রম্পট কপি হয়েছে!');
+  });
+  document.getElementById('bmHrDownloadJsonBtn')?.addEventListener('click', () => {
+    const payload = {
+      studio: 'Barakah Motion v7.6.0 — All-in-One Bangla 2D Horror Studio',
+      mode: hrMode?.value,
+      title: (hrTitle?.value || '').trim() || null,
+      duration_minutes: parseInt(hrDur?.value || '5', 10) || 5,
+      aspect_ratio: hrRatio?.value,
+      voice_mode: hrVoiceMode?.value,
+      render_pipeline: hrPipeline?.value,
+      master_prompt: hrOut?.value || ''
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'barakah-bangla-2d-horror-studio-v750.json';
+    a.click();
+    if (hrStatus) hrStatus.textContent = '💾 barakah-bangla-2d-horror-studio-v750.json ডাউনলোড হয়েছে!';
+  });
+
+  // ==================== 🌍 MULTI-LANGUAGE VIDEO DUBBING (v7.6.0) ====================
+  const dubScript = document.getElementById('bmDubScriptBox');
+  const dubLang = document.getElementById('bmDubLang');
+  const dubStyle = document.getElementById('bmDubStyle');
+  const dubStatus = document.getElementById('bmDubStatus');
+
+  function buildDubPrompt() {
+    const raw = (dubScript?.value || '').trim();
+    const targetLang = dubLang?.value || 'English (Natural American/Global)';
+    const style = dubStyle?.value || 'MrBeast high-retention localized adaptation + native voiceover audio';
+    return `ALL-IN-ONE BENGALI VIDEO MULTI-LANGUAGE DUBBING TASK:
+Target Language(s): ${targetLang}
+Dubbing Style: ${style}
+
+${raw ? 'SOURCE BENGALI SCRIPT:\n' + raw : 'NOTE: I will attach/upload my Bengali video or audio file in this chat. First transcribe it accurately, then dub it.'}
+
+INSTRUCTIONS:
+1. Culturally localize (do NOT translate word-for-word!) so it sounds 100% native, punchy, and emotionally authentic in ${targetLang}, matching the exact pacing and timing of the original Bengali speech for lip-sync.
+2. Generate the complete studio-quality dubbed voiceover audio file (.wav/.mp3) AND synchronized .srt subtitle file in ${targetLang}, ready for direct download.
+3. If a video file is attached, also mux the dubbed audio cleanly onto the video and provide the final dubbed MP4 for download!`;
+  }
+
+  document.getElementById('bmDubRunHelium')?.addEventListener('click', () => {
+    bmDispatchPromptToAI(buildDubPrompt(), 'gemini', 'helium', dubStatus, 'ভিডিও ডাবিং প্রম্পট');
+  });
+  document.getElementById('bmDubRunNeon')?.addEventListener('click', () => {
+    bmDispatchPromptToAI(buildDubPrompt(), 'gemini', 'neon', dubStatus, 'ভিডিও ডাবিং প্রম্পট');
+  });
+  document.getElementById('bmDubCopyBtn')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(buildDubPrompt()); } catch (_) {}
+    if (dubStatus) dubStatus.textContent = '✅ ভিডিও ডাবিং প্রম্পট কপি হয়েছে!';
+    if (typeof showToast === 'function') showToast('✅ ডাবিং প্রম্পট কপি হয়েছে!');
+  });
+
+  // ==================== ✂️ AUTO VIDEO EDITING (GEMINI TASK / CLAUDE) (v7.6.0) ====================
+  const editPreset = document.getElementById('bmEditPreset');
+  const editRatio = document.getElementById('bmEditRatio');
+  const editNotes = document.getElementById('bmEditNotes');
+  const editStatus = document.getElementById('bmEditStatus');
+
+  function buildAutoEditPrompt() {
+    const preset = editPreset?.value || 'himel_reels';
+    const ratio = editRatio?.value || '9:16 Vertical (1080x1920)';
+    const notes = (editNotes?.value || '').trim();
+    const presetDetails = {
+      himel_reels: 'Edit in high-retention Alight Motion / Himel-style Reels format: punchy kinetic Bengali bold subtitles with highlight pop, dynamic zoom-in/zoom-out cuts every 2-3 seconds, subtle UI/whoosh/pop foley SFX, crisp color pop, and smooth hook title banner.',
+      silence_cut: 'Automatically detect and remove all dead silences, filler pauses, and awkward breaths with crisp jump-cuts, normalize and denoise audio for broadcast clarity, and export clean seamless MP4.',
+      viral_shorts: 'Analyze the uploaded long video, extract the 3 highest-retention viral moments (30-55s each), reframe smartly to 9:16 vertical, add bold Bengali hook titles + animated subtitles, and export all 3 ready-to-post Shorts MP4 files.',
+      watermark_clean: 'Cleanly remove visible corner watermarks/logos using smart crop/inpaint without harming quality, apply cinematic color grading & sharpening, normalize audio, and export HD MP4.',
+      custom_edit: 'Edit the uploaded video strictly following my custom instructions below with professional pacing, clean audio, and mobile-compatible H.264 MP4 output.'
+    };
+    return `AUTO VIDEO EDITING MASTER COMMAND:
+Style Preset: ${presetDetails[preset] || presetDetails.himel_reels}
+Output Aspect Ratio: ${ratio}
+${notes ? 'Additional User Instructions: ' + notes : ''}
+
+WORKFLOW:
+1. If I have not attached the video yet, ask me to upload my video file right now.
+2. Once the video is uploaded, execute the complete edit automatically using Python/FFmpeg (mobile-compatible H.264 + AAC 48kHz), visually inspect sample frames for zero overlaps or errors, and deliver the final edited MP4 file ready for immediate download!`;
+  }
+
+  document.getElementById('bmEditRunHelium')?.addEventListener('click', () => {
+    bmDispatchPromptToAI(buildAutoEditPrompt(), 'gemini', 'helium', editStatus, 'অটো ভিডিও এডিটিং কমান্ড');
+  });
+  document.getElementById('bmEditRunNeon')?.addEventListener('click', () => {
+    bmDispatchPromptToAI(buildAutoEditPrompt(), 'gemini', 'neon', editStatus, 'অটো ভিডিও এডিটিং কমান্ড');
+  });
+  document.getElementById('bmEditRunClaude')?.addEventListener('click', () => {
+    bmDispatchPromptToAI(buildAutoEditPrompt(), 'claude', '', editStatus, 'অটো ভিডিও এডিটিং কমান্ড');
+  });
+  document.getElementById('bmEditCopyBtn')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(buildAutoEditPrompt()); } catch (_) {}
+    if (editStatus) editStatus.textContent = '✅ অটো এডিটিং কমান্ড কপি হয়েছে!';
+    if (typeof showToast === 'function') showToast('✅ এডিটিং কমান্ড কপি হয়েছে!');
+  });
+
+
+  // ==================== 14 SEPARATE SERIAL MASTER FORM CARDS (v7.6.0) ====================
+  const SERIAL_FORMS_ORDER = [
+    { num: '০১', key: 'bangla_horror_aio', icon: '👻', title: 'বাংলা ২ডি হরর অ্যানিমেশন স্টুডিও', desc: '১০ ভাইরাল আইডিয়া → পিওর হরর স্ক্রিপ্ট → ফ্রি মাল্টি-ভয়েস + SRT → ৮-লেয়ার ২ডি MP4', defRatio: '16:9 Horizontal YouTube', defDur: '5 minutes' },
+    { num: '০২', key: 'rural_v3', icon: '🌾', title: 'গ্রামীণ জীবনের গল্প ২ডি অ্যানিমেশন (Bulbul Islam V3)', desc: 'আঞ্চলিক ভাষায় ১০ টপিক → লং ভয়েসওভার → SRT → YouTube SEO → থাম্বনেইল প্যাকেজ', defRatio: '16:9 Horizontal YouTube', defDur: '10 minutes' },
+    { num: '০৩', key: 'hist_map_25d', icon: '🗺️', title: '২.৫ডি হিস্টোরিক্যাল ম্যাপ অ্যানিমেশন', desc: 'Chibi ক্যারেক্টার + ৩ডি রিলিফ ম্যাপ + ক্যামেরা ট্র্যাকিং + ফোলি SFX', defRatio: '9:16 Vertical Shorts/Reels', defDur: '1 minute (6 clips x 10s)' },
+    { num: '০৪', key: 'agency_poster', icon: '🎨', title: 'প্রিমিয়াম অ্যাড পোস্টার রিডিজাইন (Agency Poster)', desc: 'AI-Slop পোস্টারকে লাক্সারি এজেন্সি-মানের বিজ্ঞাপন পোস্টারে রূপান্তর', defRatio: '1:1 / 4:5 Poster', defDur: 'Single Poster' },
+    { num: '০৫', key: 'fact_radar', icon: '🔬', title: 'Fact Radar ইঞ্জিনিয়ারিং ও সায়েন্স ফ্যাক্ট', desc: '"ভাবো তো" হুক + ভাইরাল সায়েন্স/ইঞ্জিনিয়ারিং শর্টস + Flow সিন প্রম্পট', defRatio: '9:16 Vertical Shorts/Reels', defDur: '1 minute (6 clips x 10s)' },
+    { num: '০৬', key: 'vox_motion', icon: '🎬', title: 'Vox-Style ও ৩ডি মোশন গ্রাফিক্স এক্সপ্লেইনার', desc: 'Gemini Task ও Claude-এর জন্য ফুল মোশন গ্রাফিক্স এক্সপ্লেইনার ও JSON', defRatio: '16:9 Horizontal YouTube', defDur: '3 minutes (18 clips x 10s)' },
+    { num: '০৭', key: 'stickman', icon: '🕺', title: 'ভাইরাল স্টিকম্যান (Stickman) অ্যানিমেশন', desc: '১ মাস্টার প্রম্পটেই ফানি/মোটিভেশনাল স্টিকম্যান অ্যানিমেশন ভিডিও', defRatio: '9:16 Vertical Shorts/Reels', defDur: '1 minute (6 clips x 10s)' },
+    { num: '০৮', key: 'ghibli_30m', icon: '🌸', title: 'স্টুডিও ঘিবলি (Ghibli) ও ৩০-মিনিট লং AI স্টোরি', desc: 'হ্যান্ড-পেইন্টেড অ্যানিমে স্টাইলে লং ফর্ম স্টোরি ও ধারাবাহিক সিন', defRatio: '16:9 Horizontal YouTube', defDur: '30 minutes' },
+    { num: '০৯', key: 'bd_emotional', icon: '❤️', title: 'বাংলাদেশি ইমোশনাল ফ্যামিলি শর্টস (BDAiMaster)', desc: '২ সেকেন্ডের হৃদয়স্পর্শী হুক + পারিবারিক আবেগঘন টুইস্ট + কমেন্ট CTA', defRatio: '9:16 Vertical Shorts/Reels', defDur: '1 minute (6 clips x 10s)' },
+    { num: '১০', key: 'islamic', icon: '🕌', title: 'ইসলামিক শর্টস ও Flow Agent (৪-ধাপ মাস্টার ফর্ম)', desc: '১০ আইডিয়া → ক্যারেক্টার শিট → Flow Agent কমান্ড → সিরিয়াল ক্লিপ', defRatio: '9:16 Vertical Shorts/Reels', defDur: '1 minute (6 clips x 10s)' },
+    { num: '১১', key: 'bd_tech_tutorial', icon: '🎓', title: 'বাংলা টেক ও AI টিউটোরিয়াল মোশন স্টুডিও', desc: 'শুধু স্ক্রিপ্ট থেকে অ্যানিমেটেড ফোন UI মকআপ + জুম হাইলাইট + টিউটোরিয়াল MP4', defRatio: '16:9 Horizontal YouTube', defDur: '3 minutes (18 clips x 10s)' },
+    { num: '১২', key: 'bd_talking_reels', icon: '📱', title: 'বাংলা টকিং-হেড ও স্ক্রিনশট মোশন রিলস (হিমেল স্টাইল)', desc: 'Alight Motion / হিমেল স্টাইল কাইনেটিক বাংলা টেক্সট, PiP ও স্ক্রিনশট জুম', defRatio: '9:16 Vertical Shorts/Reels', defDur: '1 minute (6 clips x 10s)' },
+    { num: '১৩', key: 'agency_web', icon: '🌐', title: 'এজেন্সি-মানের ওয়েবসাইট ও UI মোশন (Claude Pro)', desc: 'Emil Kowalski স্প্রিং মোশন + প্রিমিয়াম টাইপোগ্রাফি ওয়েব ডিজাইন', defRatio: 'Responsive Web', defDur: 'Full Project' },
+    { num: '১৪', key: 'mrbeast_dub', icon: '🌍', title: 'MrBeast স্টাইল মাল্টি-ল্যাঙ্গুয়েজ ডাবিং ও গ্লোবাল স্ক্রিপ্ট', desc: 'বাংলা, ইংরেজি, হিন্দি ও স্প্যানিশে হাই-রিটেনশন গ্লোবাল স্ক্রিপ্ট অ্যাডাপ্টেশন', defRatio: '16:9 Horizontal YouTube', defDur: '3 minutes (18 clips x 10s)' }
+  ];
+
+  const serialContainer = document.getElementById('bmSerialFormsContainer');
+  const serialSearch = document.getElementById('bmSerialFormSearch');
+
+  function renderSerialMasterForms() {
+    if (!serialContainer) return;
+    serialContainer.innerHTML = '';
+    SERIAL_FORMS_ORDER.forEach((item, idx) => {
+      const tpl = TEMPLATES[item.key];
+      if (!tpl) return;
+      const card = document.createElement('div');
+      card.className = 'bm-serial-form-card rounded-2xl bg-black/55 border border-violet-400/35 overflow-hidden transition';
+      card.dataset.searchText = `${item.num} ${item.title} ${item.desc} ${item.key}`.toLowerCase();
+
+      const isOpenInit = (idx === 0);
+      card.innerHTML = `
+        <button type="button" class="bm-sf-toggle w-full text-left px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-white/5 transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="shrink-0 px-2 py-1 rounded-lg bg-[#FECF43] text-[#03262C] text-[11px] font-black">${item.num}</span>
+            <div class="min-w-0">
+              <div class="text-[12px] font-black text-white truncate">${item.icon} ${item.title}</div>
+              <div class="text-[10px] text-white/70 truncate">${item.desc}</div>
+            </div>
+          </div>
+          <span class="bm-sf-arrow shrink-0 text-[11px] font-black text-[#FECF43]">${isOpenInit ? '▲ বন্ধ' : '▼ ফর্ম খুলো'}</span>
+        </button>
+        <div class="bm-sf-body ${isOpenInit ? '' : 'hidden'} px-3 pb-3 pt-1 border-t border-white/10 space-y-2.5">
+          <div class="grid grid-cols-3 gap-1.5">
+            <div>
+              <label class="block text-[9px] font-bold text-white/70 mb-0.5">ভাষা</label>
+              <select class="bm-sf-lang w-full rounded-lg bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2 py-1.5">
+                <option value="Bangladeshi Bengali">🇧🇩 বাংলা</option>
+                <option value="English">🇺🇸 English</option>
+                <option value="Hindi">🇮🇳 Hindi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[9px] font-bold text-white/70 mb-0.5">সাইজ</label>
+              <select class="bm-sf-ratio w-full rounded-lg bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2 py-1.5">
+                <option value="9:16 Vertical Shorts/Reels" ${item.defRatio.includes('9:16') ? 'selected' : ''}>📱 9:16 শর্টস</option>
+                <option value="16:9 Horizontal YouTube" ${item.defRatio.includes('16:9') ? 'selected' : ''}>🖥️ 16:9 ইউটিউব</option>
+                <option value="1:1 / 4:5 Poster" ${item.defRatio.includes('Poster') ? 'selected' : ''}>🖼️ পোস্টার</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[9px] font-bold text-white/70 mb-0.5">সময়</label>
+              <select class="bm-sf-dur w-full rounded-lg bg-black/70 border border-white/20 text-white text-[10px] font-bold px-2 py-1.5">
+                <option value="1 minute (6 clips x 10s)" ${item.defDur.startsWith('1 ') ? 'selected' : ''}>১ মি.</option>
+                <option value="3 minutes (18 clips x 10s)" ${item.defDur.startsWith('3 ') ? 'selected' : ''}>৩ মি.</option>
+                <option value="5 minutes" ${item.defDur.startsWith('5 ') ? 'selected' : ''}>৫ মি.</option>
+                <option value="10 minutes" ${item.defDur.startsWith('10 ') ? 'selected' : ''}>১০ মি.</option>
+                <option value="30 minutes" ${item.defDur.startsWith('30 ') ? 'selected' : ''}>৩০ মি.</option>
+              </select>
+            </div>
+          </div>
+
+          <input type="text" class="bm-sf-topic w-full rounded-xl bg-black/70 border border-white/20 text-white text-[11px] px-3 py-1.5" placeholder="নিজের টপিক / আইডিয়া লিখো (খালি রাখলে AI নিজেই ১০টি ভাইরাল আইডিয়া দেবে)..." />
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="inline-flex rounded-lg bg-black/70 border border-white/20 p-0.5">
+              <button type="button" class="bm-sf-fmt-text px-2.5 py-1 rounded-md bg-[#FECF43] text-[#03262C] text-[10px] font-black">📝 মাস্টার প্রম্পট</button>
+              <button type="button" class="bm-sf-fmt-json px-2.5 py-1 rounded-md text-white/80 text-[10px] font-extrabold">{ } JSON</button>
+            </div>
+            <button type="button" class="bm-sf-dl-json px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-[10px] font-black">💾 JSON ডাউনলোড</button>
+          </div>
+
+          <textarea rows="5" class="bm-sf-out w-full rounded-xl bg-black/80 border border-violet-400/35 text-white/90 text-[10px] leading-relaxed p-2 font-mono"></textarea>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" class="bm-sf-run-helium py-2 px-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#03262C] text-[10px] font-black shadow">🚀 Gemini (Free Helium)</button>
+            <button type="button" class="bm-sf-run-neon py-2 px-2 rounded-xl bg-gradient-to-r from-[#FECF43] to-amber-400 text-[#03262C] text-[10px] font-black shadow">💎 Gemini (Pro Neon)</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" class="bm-sf-run-claude py-2 px-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white text-[10px] font-black shadow">🟣 Claude-এ অটো পাঠাও</button>
+            <button type="button" class="bm-sf-copy py-2 px-2 rounded-xl bg-white/15 border border-white/25 text-white text-[10px] font-black">📋 কপি করো</button>
+          </div>
+        </div>
+      `;
+
+      const toggleBtn = card.querySelector('.bm-sf-toggle');
+      const bodyEl = card.querySelector('.bm-sf-body');
+      const arrowEl = card.querySelector('.bm-sf-arrow');
+      const langEl = card.querySelector('.bm-sf-lang');
+      const ratioEl = card.querySelector('.bm-sf-ratio');
+      const durEl = card.querySelector('.bm-sf-dur');
+      const topicEl = card.querySelector('.bm-sf-topic');
+      const outEl = card.querySelector('.bm-sf-out');
+      const fmtTextBtn = card.querySelector('.bm-sf-fmt-text');
+      const fmtJsonBtn = card.querySelector('.bm-sf-fmt-json');
+      let curFmt = 'text';
+
+      function rebuildCardPrompt() {
+        const l = langEl.value, r = ratioEl.value, d = durEl.value, t = topicEl.value.trim();
+        outEl.value = (curFmt === 'json') ? JSON.stringify(tpl.json(l, r, d, t), null, 2) : tpl.prompt(l, r, d, t);
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        const hidden = bodyEl.classList.toggle('hidden');
+        arrowEl.textContent = hidden ? '▼ ফর্ম খুলো' : '▲ বন্ধ';
+      });
+      [langEl, ratioEl, durEl].forEach(el => el.addEventListener('change', rebuildCardPrompt));
+      topicEl.addEventListener('input', rebuildCardPrompt);
+
+      fmtTextBtn.addEventListener('click', () => {
+        curFmt = 'text';
+        fmtTextBtn.className = 'bm-sf-fmt-text px-2.5 py-1 rounded-md bg-[#FECF43] text-[#03262C] text-[10px] font-black';
+        fmtJsonBtn.className = 'bm-sf-fmt-json px-2.5 py-1 rounded-md text-white/80 text-[10px] font-extrabold';
+        rebuildCardPrompt();
+      });
+      fmtJsonBtn.addEventListener('click', () => {
+        curFmt = 'json';
+        fmtJsonBtn.className = 'bm-sf-fmt-json px-2.5 py-1 rounded-md bg-[#FECF43] text-[#03262C] text-[10px] font-black';
+        fmtTextBtn.className = 'bm-sf-fmt-text px-2.5 py-1 rounded-md text-white/80 text-[10px] font-extrabold';
+        rebuildCardPrompt();
+      });
+
+      card.querySelector('.bm-sf-dl-json').addEventListener('click', () => {
+        const l = langEl.value, r = ratioEl.value, d = durEl.value, t = topicEl.value.trim();
+        const payload = { serial: item.num, ...tpl.json(l, r, d, t), master_prompt_text: tpl.prompt(l, r, d, t) };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `barakah-form-${item.num}-${item.key}.json`;
+        a.click();
+        if (mpStatus) mpStatus.textContent = `💾 ফর্ম #${item.num} JSON ডাউনলোড হয়েছে!`;
+      });
+
+      card.querySelector('.bm-sf-copy').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(outEl.value); } catch (_) {}
+        if (mpStatus) mpStatus.textContent = `✅ ফর্ম #${item.num} (${item.title}) কপি হয়েছে!`;
+        if (typeof showToast === 'function') showToast(`✅ ফর্ম #${item.num} কপি হয়েছে!`);
+      });
+
+      card.querySelector('.bm-sf-run-helium').addEventListener('click', () => bmDispatchPromptToAI(outEl.value, 'gemini', 'helium', mpStatus, `ফর্ম #${item.num}`));
+      card.querySelector('.bm-sf-run-neon').addEventListener('click', () => bmDispatchPromptToAI(outEl.value, 'gemini', 'neon', mpStatus, `ফর্ম #${item.num}`));
+      card.querySelector('.bm-sf-run-claude').addEventListener('click', () => bmDispatchPromptToAI(outEl.value, 'claude', '', mpStatus, `ফর্ম #${item.num}`));
+
+      rebuildCardPrompt();
+      serialContainer.appendChild(card);
+    });
+  }
+  renderSerialMasterForms();
+
+  serialSearch?.addEventListener('input', () => {
+    const q = serialSearch.value.trim().toLowerCase();
+    document.querySelectorAll('.bm-serial-form-card').forEach(c => {
+      c.style.display = (!q || (c.dataset.searchText || '').includes(q)) ? '' : 'none';
+    });
+  });
+  document.getElementById('bmExpandAllFormsBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('.bm-serial-form-card').forEach(c => {
+      c.querySelector('.bm-sf-body')?.classList.remove('hidden');
+      const ar = c.querySelector('.bm-sf-arrow'); if (ar) ar.textContent = '▲ বন্ধ';
+    });
+  });
+  document.getElementById('bmCollapseAllFormsBtn')?.addEventListener('click', () => {
+    document.querySelectorAll('.bm-serial-form-card').forEach(c => {
+      c.querySelector('.bm-sf-body')?.classList.add('hidden');
+      const ar = c.querySelector('.bm-sf-arrow'); if (ar) ar.textContent = '▼ ফর্ম খুলো';
+    });
+  });
+
+  // ==================== 🖼️ 1-CLICK BANGLA HD THUMBNAIL MAKER (1280x720) ====================
+  const thumbCanvas = document.getElementById('bmThumbCanvas');
+  const thumbImgInput = document.getElementById('bmThumbImgInput');
+  const thumbMainInput = document.getElementById('bmThumbMainInput');
+  const thumbSubInput = document.getElementById('bmThumbSubInput');
+  const thumbBadgeInput = document.getElementById('bmThumbBadgeInput');
+  const thumbPos = document.getElementById('bmThumbPos');
+  const thumbTheme = document.getElementById('bmThumbTheme');
+  const thumbFontScale = document.getElementById('bmThumbFontScale');
+  const thumbStatus = document.getElementById('bmThumbStatus');
+  let thumbLoadedImg = null;
+
+  function drawBanglaThumbnail() {
+    if (!thumbCanvas) return;
+    const ctx = thumbCanvas.getContext('2d');
+    const W = 1280, H = 720;
+    ctx.clearRect(0, 0, W, H);
+
+    const theme = thumbTheme?.value || 'gold_red';
+    // Background
+    if (thumbLoadedImg) {
+      const iw = thumbLoadedImg.width, ih = thumbLoadedImg.height;
+      const scale = Math.max(W / iw, H / ih);
+      const dw = iw * scale, dh = ih * scale;
+      ctx.drawImage(thumbLoadedImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    } else {
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      if (theme === 'horror_blood') {
+        bgGrad.addColorStop(0, '#070912'); bgGrad.addColorStop(0.55, '#190B1A'); bgGrad.addColorStop(1, '#2D070C');
+      } else if (theme === 'cyan_tech') {
+        bgGrad.addColorStop(0, '#041923'); bgGrad.addColorStop(0.55, '#093448'); bgGrad.addColorStop(1, '#04121C');
+      } else {
+        bgGrad.addColorStop(0, '#05272F'); bgGrad.addColorStop(0.55, '#0F4544'); bgGrad.addColorStop(1, '#1A2418');
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Cinematic dark gradient scrim for razor-sharp Bangla readability
+    const pos = thumbPos?.value || 'bottom';
+    const scrim = ctx.createLinearGradient(0, pos === 'top' ? 0 : H * 0.25, 0, pos === 'top' ? H * 0.72 : H);
+    if (pos === 'top') {
+      scrim.addColorStop(0, 'rgba(0,0,0,0.88)'); scrim.addColorStop(1, 'rgba(0,0,0,0.0)');
+    } else {
+      scrim.addColorStop(0, 'rgba(0,0,0,0.0)'); scrim.addColorStop(0.55, 'rgba(0,0,0,0.68)'); scrim.addColorStop(1, 'rgba(0,0,0,0.92)');
+    }
+    ctx.fillStyle = scrim;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle border frame
+    ctx.strokeStyle = theme === 'horror_blood' ? 'rgba(244,63,94,0.65)' : (theme === 'cyan_tech' ? 'rgba(34,211,238,0.65)' : 'rgba(254,207,67,0.75)');
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, W - 10, H - 10);
+
+    // Top-right red corner badge ("পুরা গল্প")
+    const badgeTxt = (thumbBadgeInput?.value || '').trim();
+    if (badgeTxt) {
+      ctx.save();
+      ctx.font = '900 38px "Hind Siliguri", "Noto Sans Bengali", sans-serif';
+      const bw = Math.max(190, ctx.measureText(badgeTxt).width + 64);
+      const bx = W - bw - 36, by = 34, bh = 68;
+      ctx.fillStyle = '#DC2626';
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, 16);
+      ctx.fill();
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(badgeTxt, bx + bw / 2, by + bh / 2 + 2);
+      ctx.restore();
+    }
+
+    // Headline + Sub-text
+    const fScale = parseFloat(thumbFontScale?.value || '1') || 1;
+    const mainTxt = (thumbMainInput?.value || '').trim();
+    const subTxt = (thumbSubInput?.value || '').trim();
+    const baseY = pos === 'top' ? 170 : (pos === 'center' ? 360 : 545);
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    if (mainTxt) {
+      ctx.save();
+      ctx.font = `900 ${Math.round(96 * fScale)}px "Hind Siliguri", "Noto Sans Bengali", sans-serif`;
+      const g = ctx.createLinearGradient(0, baseY - 60, 0, baseY + 50);
+      if (theme === 'horror_blood') {
+        g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#FF3B3B');
+      } else if (theme === 'cyan_tech') {
+        g.addColorStop(0, '#67E8F9'); g.addColorStop(1, '#FECF43');
+      } else {
+        g.addColorStop(0, '#FFF07C'); g.addColorStop(0.55, '#FECF43'); g.addColorStop(1, '#F97316');
+      }
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 18;
+      ctx.strokeStyle = '#000000';
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = 22;
+      ctx.strokeText(mainTxt, W / 2, baseY, W - 90);
+      ctx.fillStyle = g;
+      ctx.fillText(mainTxt, W / 2, baseY, W - 90);
+      ctx.restore();
+    }
+
+    if (subTxt) {
+      ctx.save();
+      ctx.font = `800 ${Math.round(52 * fScale)}px "Hind Siliguri", "Noto Sans Bengali", sans-serif`;
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 12;
+      ctx.strokeStyle = '#000000';
+      ctx.strokeText(subTxt, W / 2, baseY + Math.round(92 * fScale), W - 110);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillText(subTxt, W / 2, baseY + Math.round(92 * fScale), W - 110);
+      ctx.restore();
+    }
+  }
+
+  thumbImgInput?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        thumbLoadedImg = img;
+        drawBanglaThumbnail();
+        if (thumbStatus) thumbStatus.textContent = '✅ ছবি লোড হয়েছে! এখন টেক্সট এডিট করে HD PNG ডাউনলোড করো।';
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+  [thumbMainInput, thumbSubInput, thumbBadgeInput].forEach(el => el?.addEventListener('input', drawBanglaThumbnail));
+  [thumbPos, thumbTheme, thumbFontScale].forEach(el => el?.addEventListener('change', drawBanglaThumbnail));
+  document.getElementById('bmThumbClearImgBtn')?.addEventListener('click', () => {
+    thumbLoadedImg = null;
+    if (thumbImgInput) thumbImgInput.value = '';
+    drawBanglaThumbnail();
+  });
+  document.getElementById('bmThumbDownloadBtn')?.addEventListener('click', () => {
+    if (!thumbCanvas) return;
+    drawBanglaThumbnail();
+    const a = document.createElement('a');
+    a.href = thumbCanvas.toDataURL('image/png', 1.0);
+    a.download = 'barakah-hd-thumbnail-1280x720.png';
+    a.click();
+    if (thumbStatus) thumbStatus.textContent = '⬇️ 1280×720 HD বাংলা থাম্বনেইল ডাউনলোড হয়েছে!';
+    if (typeof showToast === 'function') showToast('✅ HD থাম্বনেইল ডাউনলোড হয়েছে!');
+  });
+  drawBanglaThumbnail();
+
+  // ==================== 📈 1-CLICK YOUTUBE SEO & VIRAL HOOK GENERATOR ====================
+  const seoTopic = document.getElementById('bmSeoTopicInput');
+  const seoNiche = document.getElementById('bmSeoNiche');
+  const seoOut = document.getElementById('bmSeoOutputBox');
+  const seoStatus = document.getElementById('bmSeoStatus');
+
+  function buildInstantSeo() {
+    const t = (seoTopic?.value || '').trim() || 'শেষ রাতের অদ্ভুত ঘটনা';
+    const n = seoNiche?.value || 'horror';
+    const nicheTags = {
+      horror: ['#BanglaHorrorStory', '#ভৌতিকগল্প', '#BanglaGhostStory', '#2DHorrorAnimation', '#BangladeshHorror', '#রাতেরগল্প', '#সত্যভৌতিকঘটনা', '#HorrorAnimationBD'],
+      rural: ['#গ্রামীণগল্প', '#BanglaMoralStory', '#BanglaCartoon', '#ইমোশনালগল্প', '#VillageStoryBD', '#2DAnimationBangla', '#জীবনেরগল্প', '#বাংলাগল্প'],
+      tech: ['#AITutorialBangla', '#TechBangla', '#AIVideoBangla', '#BarakahMotion', '#DigitalMarketingBD', '#FreelancingBD', '#MobileEditing', '#AIWorkflow'],
+      islamic: ['#IslamicShortsBangla', '#ইসলামিকগল্প', '#IslamicReminderBD', '#BanglaWaz', '#IslamicAnimation', '#DeenIslam', '#হৃদয়স্পর্শীগল্প', '#MuslimYouthBD'],
+      facts: ['#BanglaFacts', '#অজানাতথ্য', '#ScienceFactsBD', '#EngineeringFacts', '#HistoricalMapBD', '#UnknownFactsBangla', '#ViralShortsBD', '#KnowledgeBD']
+    };
+    const tags = (nicheTags[n] || nicheTags.horror).concat(['#BanglaVideo', '#ViralBangla', '#YouTubeBD', '#ReelsBangla', '#ShortsBD', '#TrendingBD', '#Bangladesh']);
+    return `🔥 ৫টি ভাইরাল টাইটেল (১ নম্বরটি সেরা):
+১. ${t} — শেষ পর্যন্ত দেখলে গায়ে কাঁটা দেবে! (সেরা)
+২. সত্যিই কি এমনটা হয়েছিল? | ${t} | পূর্ণ গল্প
+৩. ${t} — যে সত্যিটা কেউ আগে বলেনি!
+৪. মাত্র ৩ মিনিটে জানুন: ${t} এর আসল রহস্য
+৫. ${t} | একবার শুরু করলে শেষ না করে উঠতে পারবেন না!
+
+⚡ প্রথম ৩ সেকেন্ডের ভাইরাল হুক:
+"আপনি কি জানেন ${t}-এর পেছনে এমন এক সত্য লুকিয়ে আছে, যা জানার পর আপনার পুরো ধারণা বদলে যাবে? মাত্র ৩০ সেকেন্ড শুনুন..."
+
+📝 ইউটিউব ডেসক্রিপশন:
+এই ভিডিওতে আমরা তুলে ধরেছি "${t}"-এর সম্পূর্ণ কাহিনি ও অজানা দিক। ভিডিওটি ভালো লাগলে লাইক দিন, আপনার মতামত কমেন্টে জানান এবং নতুন নতুন ভিডিও পেতে চ্যানেলটি সাবস্ক্রাইব করে পাশে থাকুন।
+
+📌 পিনড কমেন্ট (এনগেজমেন্ট বাড়াতে):
+আপনার কাছে ভিডিওর কোন অংশটি সবচেয়ে বেশি ভালো লেগেছে? কমেন্টে লিখে জানান! 👇
+
+🏷️ ১৫টি হ্যাশট্যাগ:
+${tags.slice(0, 15).join(' ')}
+
+🔎 ইউটিউব ট্যাগস (কপি করে ট্যাগ বক্সে দিন):
+${t}, ${t} bangla, ${t} full story, bangla animation, viral bangla video, bangladesh youtube, trending bangla story`;
+  }
+
+  function buildAiSeoPrompt() {
+    const t = (seoTopic?.value || '').trim() || 'আমার ভিডিওর টপিক';
+    return `ACT AS A BANGLADESHI YOUTUBE SEO & VIRAL PACKAGING EXPERT.
+Topic: "${t}" | Niche: ${seoNiche?.value || 'general'}
+Deliver in pure Bangladeshi Bengali:
+1. 5 ultra-high-CTR viral titles (mark the #1 best)
+2. 3-second scroll-stopping opening hook
+3. Keyword-rich YouTube description (150 words)
+4. 15 targeted hashtags + comma-separated YouTube tags (450 chars)
+5. High-engagement pinned comment + Thumbnail headline text (max 4 words).`;
+  }
+
+  document.getElementById('bmSeoGenLocalBtn')?.addEventListener('click', () => {
+    if (seoOut) seoOut.value = buildInstantSeo();
+    if (seoStatus) seoStatus.textContent = '✅ ইনস্ট্যান্ট YouTube SEO ও ভাইরাল হুক রেডি!';
+  });
+  document.getElementById('bmSeoRunHeliumBtn')?.addEventListener('click', () => bmDispatchPromptToAI(buildAiSeoPrompt(), 'gemini', 'helium', seoStatus, 'YouTube SEO প্রম্পট'));
+  document.getElementById('bmSeoRunClaudeBtn')?.addEventListener('click', () => bmDispatchPromptToAI(buildAiSeoPrompt(), 'claude', '', seoStatus, 'YouTube SEO প্রম্পট'));
+  document.getElementById('bmSeoCopyBtn')?.addEventListener('click', async () => {
+    if (!seoOut || !seoOut.value.trim()) return;
+    try { await navigator.clipboard.writeText(seoOut.value); } catch (_) {}
+    if (seoStatus) seoStatus.textContent = '✅ সম্পূর্ণ SEO প্যাকেজ কপি হয়েছে!';
+    if (typeof showToast === 'function') showToast('✅ SEO প্যাকেজ কপি হয়েছে!');
+  });
+
+  // ==================== 🎬 VIRAL CLIP FINDER (LONG VIDEO -> 3-5 SHORTS) ====================
+  const clipScript = document.getElementById('bmClipScriptBox');
+  const clipCount = document.getElementById('bmClipCount');
+  const clipStyle = document.getElementById('bmClipStyle');
+  const clipStatus = document.getElementById('bmClipStatus');
+
+  function buildViralClipPrompt() {
+    const raw = (clipScript?.value || '').trim();
+    const n = clipCount?.value || '3';
+    const st = clipStyle?.value || '9:16 vertical + bold Bengali hook title + animated captions + punchy SFX';
+    return `VIRAL CLIP FINDER — LONG VIDEO TO ${n} VIRAL SHORTS/REELS (30-60s EACH):
+Output Style: ${st}
+${raw ? 'LONG VIDEO SCRIPT / LINK:\\n' + raw : 'NOTE: I will upload my long video file right here in chat.'}
+
+INSTRUCTIONS:
+1. Analyze the full video/script and pick the ${n} highest-retention viral moments (30–60 seconds each) with strong emotional, curiosity, or twist hooks.
+2. Output exact start/end timestamps, a punchy Bengali hook title for each clip, and cut/render all ${n} vertical 9:16 MP4 Shorts ready for immediate download!`;
+  }
+
+  document.getElementById('bmClipRunHelium')?.addEventListener('click', () => bmDispatchPromptToAI(buildViralClipPrompt(), 'gemini', 'helium', clipStatus, 'ভাইরাল শর্টস কাটার'));
+  document.getElementById('bmClipRunNeon')?.addEventListener('click', () => bmDispatchPromptToAI(buildViralClipPrompt(), 'gemini', 'neon', clipStatus, 'ভাইরাল শর্টস কাটার'));
+  document.getElementById('bmClipCopyBtn')?.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(buildViralClipPrompt()); } catch (_) {}
+    if (clipStatus) clipStatus.textContent = '✅ ভাইরাল শর্টস কাটার প্রম্পট কপি হয়েছে!';
+    if (typeof showToast === 'function') showToast('✅ শর্টস কাটার প্রম্পট কপি হয়েছে!');
+  });
+
 })();
 </script>
 
