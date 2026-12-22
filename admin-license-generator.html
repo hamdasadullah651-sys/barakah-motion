@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barakah Motion Pro — অর্ডার লাইসেন্স কী জেনারেটর</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Noto Sans Bengali', sans-serif; }
+    body { margin: 0; background: #041C22; color: #F8FAFC; min-height: 100vh; padding: 18px; }
+    .wrap { max-width: 540px; margin: 0 auto; }
+    .card { background: #0A2E38; border: 1.5px solid rgba(254, 207, 67, 0.55); border-radius: 18px; padding: 18px; margin-bottom: 14px; }
+    h1 { margin: 0 0 4px; font-size: 20px; color: #FECF43; }
+    .sub { font-size: 12px; color: #A7F3D0; margin-bottom: 14px; }
+    label { display: block; font-size: 12px; font-weight: 700; color: #FECF43; margin: 10px 0 5px; }
+    input, select { width: 100%; padding: 11px 12px; border-radius: 12px; border: 1.5px solid rgba(255,255,255,0.2); background: #021419; color: #fff; font-size: 14px; font-weight: 700; }
+    .btn { width: 100%; padding: 12px; border-radius: 12px; border: none; font-size: 14px; font-weight: 900; cursor: pointer; margin-top: 12px; background: #FECF43; color: #03262C; }
+    .btn-row { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-em { background: #10B981; color: #02201A; flex: 1; padding: 10px; border-radius: 10px; border: none; font-weight: 800; cursor: pointer; font-size: 13px; }
+    .btn-wa { background: #25D366; color: #02201A; flex: 1; padding: 10px; border-radius: 10px; border: none; font-weight: 800; cursor: pointer; font-size: 13px; }
+    .result-box { background: #021419; border: 2px solid #34D399; border-radius: 14px; padding: 14px; text-align: center; margin-top: 14px; display: none; }
+    .key-txt { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 18px; font-weight: 900; color: #FECF43; word-break: break-all; }
+    .hist-item { background: #062129; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>🔑 Barakah Motion Pro — লাইসেন্স কী জেনারেটর</h1>
+      <div class="sub">অর্ডার পেলেই কাস্টমারের নাম বা Gmail দিয়ে ১ সেকেন্ডে লাইসেন্স কী তৈরি করে পাঠিয়ে দিন!</div>
+
+      <label for="buyerEmail">📧 কাস্টমারের Gmail বা নাম (যেমন: customer@gmail.com):</label>
+      <input id="buyerEmail" type="text" placeholder="customer@gmail.com বা রফিক ভাই" />
+
+      <label for="planSel">📦 মেয়াদ / প্ল্যান:</label>
+      <select id="planSel">
+        <option value="LIFE" selected>লাইফটাইম (Lifetime)</option>
+        <option value="1YR">১ বছর (1 Year)</option>
+        <option value="90D">৯০ দিন (3 Months)</option>
+        <option value="30D">৩০ দিন (Monthly)</option>
+      </select>
+
+      <button class="btn" id="genBtn" type="button">⚡ লাইসেন্স কী তৈরি করুন</button>
+
+      <div class="result-box" id="resBox">
+        <div style="font-size:11px;color:#34D399;font-weight:800;margin-bottom:4px;">✅ কাস্টমারের লাইসেন্স কী রেডি:</div>
+        <div class="key-txt" id="outKey"></div>
+        <div class="btn-row">
+          <button class="btn-em" id="copyBtn" type="button">📋 কপি করুন</button>
+          <button class="btn-wa" id="waBtn" type="button">💬 WhatsApp-এ পাঠান</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="font-size:14px;font-weight:900;color:#34D399;">📒 অর্ডার ও লাইসেন্স হিস্ট্রি</div>
+      <div id="histList" style="margin-top:8px;font-size:12px;color:#94A3B8;">এখনো কোনো অর্ডার কী তৈরি করা হয়নি।</div>
+    </div>
+  </div>
+  <script>
+    const HIST_KEY = 'bm_order_keys_v722';
+    function hash8(str) {
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      return (h1 >>> 0).toString(16).toUpperCase().padStart(8, '0');
+    }
+    function loadHist() { try { return JSON.parse(localStorage.getItem(HIST_KEY) || '[]') || []; } catch (_) { return []; } }
+    function renderHist() {
+      const arr = loadHist();
+      const box = document.getElementById('histList');
+      if (!arr.length) { box.innerHTML = 'এখনো কোনো অর্ডার কী তৈরি করা হয়নি।'; return; }
+      box.innerHTML = arr.slice(0, 30).map(x => `<div class="hist-item"><b>${x.buyer}</b> (${x.plan})<br><span style="color:#FECF43;font-family:monospace;font-weight:800;">${x.key}</span><div style="font-size:10px;color:#94A3B8;">${x.time}</div></div>`).join('');
+    }
+    renderHist();
+    let last = null;
+    document.getElementById('genBtn').addEventListener('click', () => {
+      const buyer = document.getElementById('buyerEmail').value.trim() || ('ORDER-' + Date.now().toString().slice(-4));
+      const plan = document.getElementById('planSel').value;
+      const now = new Date();
+      const dt = '' + now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+      const code = hash8(buyer.toUpperCase() + '|' + plan + '|' + dt + '|BARAKAH01932259299');
+      const key = 'BMP-' + plan + '-' + dt + '-' + code;
+      last = { buyer, plan, key };
+      document.getElementById('outKey').textContent = key;
+      document.getElementById('resBox').style.display = 'block';
+      const arr = loadHist();
+      arr.unshift({ buyer, plan, key, time: now.toLocaleString() });
+      try { localStorage.setItem(HIST_KEY, JSON.stringify(arr.slice(0, 100))); } catch (_) {}
+      renderHist();
+    });
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      if (!last) return;
+      try { await navigator.clipboard.writeText(last.key); alert('✅ কী কপি হয়েছে!'); } catch (_) { prompt('কপি করুন:', last.key); }
+    });
+    document.getElementById('waBtn').addEventListener('click', () => {
+      if (!last) return;
+      const msg = 'আসসালামু আলাইকুম!\n\nআপনার Barakah Motion Pro লাইসেন্স কী:\n' + last.key + '\n\nঅ্যাপ লিংক: https://hamdasadullah651-sys.github.io/barakah-motion/\nধন্যবাদ — Barakah Digital Team (01932259299)';
+      window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+    });
+  </script>
+</body>
+</html>

@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v7.0.6</title>
+  <title>Barakah Motion v7.2.2</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -540,7 +540,7 @@
       <!-- Hero Section -->
       <section class="text-center space-y-4 pt-2">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#083D46] border border-[#FECF43]/40 text-[11px] font-bold text-[#FECF43]">
-          <span>✨ নতুন ভার্সন v7.0.6</span> · <span>After Effects · Windows/Mac · Android</span>
+          <span>✨ নতুন ভার্সন v7.2.2</span> · <span>After Effects · Windows/Mac · Android</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-extrabold leading-snug text-white">
           Claude ও Gemini-এর ভিডিও, এখন সম্পূর্ণ <span class="text-[#FECF43]">Editable</span> — Full Control আপনার হাতে
@@ -898,7 +898,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.0.6</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.2.2</button>
               <span class="text-[9px] text-emerald-300/90 font-semibold truncate">· Dev: Robin Hossain</span>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
@@ -12483,7 +12483,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '7.0.6';
+  const CURRENT_APP_VERSION = '7.2.2';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -15793,7 +15793,7 @@ JSON ফরম্যাট:
         <button type="button" data-ais-tab="chat" class="ais-tab-btn py-2 px-1 rounded-xl gold-btn">💬 AI চ্যাট</button>
         <button type="button" data-ais-tab="tasks" class="ais-tab-btn py-2 px-1 rounded-xl bg-black/40 text-white/80">⚡ AI টাস্ক</button>
         <button type="button" data-ais-tab="image" class="ais-tab-btn py-2 px-1 rounded-xl bg-black/40 text-white/80">🖼️ ছবি/থাম্বনেইল</button>
-        <button type="button" data-ais-tab="video" class="ais-tab-btn py-2 px-1 rounded-xl bg-black/40 text-white/80">🎬 ভিডিও</button>
+        <button type="button" data-ais-tab="video" class="ais-tab-btn py-2 px-1 rounded-xl bg-black/40 text-white/80">🚀 Gemini/Flow/Muse</button>
       </div>
 
       <div class="p-3 sm:p-4 space-y-3">
@@ -16042,9 +16042,10 @@ JSON ফরম্যাট:
             </div>
             <div>
               <div class="text-[10px] text-[#FECF43] font-bold mb-1">🎨 ইমেজ মডেল:</div>
-              <select id="aisImgEngine" class="w-full rounded-xl bg-black/55 border border-white/20 px-2.5 py-2 text-[11px] text-white font-bold">
-                <option value="gemini" selected>✨ Gemini Imagen / Flash (৫০-Key)</option>
-                <option value="openai">🤖 OpenAI GPT Image / DALL-E</option>
+              <select id="aisImgEngine" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/55 px-2.5 py-2 text-[11px] text-[#FECF43] font-extrabold">
+                <option value="free_flux" selected>⚡ ফ্রি AI ছবি (Flux — ১০০% ফ্রি, কার্ড ছাড়াই)</option>
+                <option value="gemini">✨ Gemini Imagen / Flash (Paid / ৫০-Key)</option>
+                <option value="openai">🤖 OpenAI GPT Image / DALL-E (Paid)</option>
               </select>
             </div>
             <div class="col-span-2 sm:col-span-1 flex items-end">
@@ -16077,6 +16078,7 @@ JSON ফরম্যাট:
           </div>
 
           <button type="button" id="aisBtnRunImgBatch" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">🚀 সিরিয়াল অনুযায়ী সব ছবি তৈরি করুন</button>
+          <button type="button" id="aisBtnBridgeImgGemini" class="w-full py-2.5 rounded-xl bg-cyan-500/20 border border-cyan-400/55 text-cyan-200 text-xs font-extrabold">✨ এক্সটেনশন দিয়ে সরাসরি Gemini-তে ছবি/থাম্বনেইল বানান (ফ্রি)</button>
           <div id="aisImgStatus" class="text-[11px] text-emerald-300 min-h-[16px]"></div>
           <div id="aisImgGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         <!-- UNIVERSAL SOCIAL MEDIA DIRECT SHARE BAR (v7.0.0: image) -->
@@ -16099,123 +16101,261 @@ JSON ফরম্যাট:
 
         <!-- ========== TAB 3: VIDEO AGENT (TEXT→VIDEO + UNLIMITED 20-50+ IMAGE→VIDEO + FIRST/LAST FRAME) ========== -->
         <div id="aisPanelVideo" class="hidden space-y-3">
-          <!-- Google Flow-Style Separate Mode Switch: Single Video (Agent OFF) vs Batch Agent (Agent ON) -->
-          <div class="grid grid-cols-2 gap-1.5 bg-black/45 border border-white/15 p-1 rounded-2xl text-[11px] font-extrabold">
-            <button type="button" id="aisVidSubSingle" class="py-2 px-2 rounded-xl bg-[#FECF43] text-[#03262C]">⚡ ১টি ভিডিও (এজেন্ট ছাড়া)</button>
-            <button type="button" id="aisVidSubAgent" class="py-2 px-2 rounded-xl text-white/80">🤖 ব্যাচ এজেন্ট (এজেন্ট চালু)</button>
-          </div>
-          <div id="aisVidSubHint" class="text-[10px] text-emerald-200/90 bg-emerald-500/10 border border-emerald-400/30 rounded-xl px-2.5 py-1.5">
-            ⚡ <b>এজেন্ট বন্ধ (Google Flow / Gemini-র মতো):</b> ক্লাসে দেখানোর জন্য বা দ্রুত কাজ করার জন্য একবারে ১টি করে ভিডিও বানান (লিমিট থাকা পর্যন্ত যতগুলো ইচ্ছা)।
-          </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <div class="col-span-2 sm:col-span-1">
-              <div class="text-[10px] text-[#FECF43] font-bold mb-1">🎬 ভিডিও মোড:</div>
-              <select id="aisVidMode" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/50 px-2 py-2 text-[11px] text-[#FECF43] font-extrabold">
-                <option value="i2v" selected>🖼️ Image → Video (আনলিমিটেড ছবি)</option>
-                <option value="flf">🎬 First + Last Frame → Video</option>
-                <option value="t2v">📝 Text → Video</option>
-              </select>
-            </div>
+          <div class="rounded-2xl bg-gradient-to-br from-[#063842] via-[#0A2E38] to-[#063842] border-2 border-[#FECF43]/70 p-3.5 space-y-3 shadow-lg">
             <div>
-              <div class="text-[10px] text-[#FECF43] font-bold mb-1">⚙️ ইঞ্জিন:</div>
-              <select id="aisVidEngine" class="w-full rounded-xl bg-black/55 border border-white/20 px-2 py-2 text-[11px] text-white font-bold">
-                <option value="veo3" selected>✨ Google Veo 3 (+ Veo 2/ফ্রি ব্যাকআপ)</option>
-                <option value="veo_auto">✨ Google Veo 2 (+ ফ্রি ব্যাকআপ)</option>
-                <option value="free_motion">⚡ ফ্রি HD মোশন ইঞ্জিন (১০০% ফ্রি)</option>
-              </select>
-            </div>
-            <div>
-              <div class="text-[10px] text-[#FECF43] font-bold mb-1">📐 সাইজ ও সময়:</div>
-              <div class="flex gap-1">
-                <select id="aisVidAspect" class="flex-1 rounded-xl bg-black/55 border border-white/20 px-1.5 py-2 text-[10px] text-white font-bold">
-                  <option value="16:9" selected>16:9</option>
-                  <option value="9:16">9:16</option>
-                </select>
-                <select id="aisVidDuration" class="flex-1 rounded-xl bg-black/55 border border-[#FECF43]/45 px-1.5 py-2 text-[10px] text-[#FECF43] font-extrabold">
-                  <option value="5">৫ সেকেন্ড (Veo / ফ্রি)</option>
-                  <option value="6">৬ সেকেন্ড (Veo / ফ্রি)</option>
-                  <option value="8">৮ সেকেন্ড (Veo সর্বোচ্চ)</option>
-                  <option value="10" selected>১০ সেকেন্ড (ক্লাস ডেমো / ফ্রি)</option>
-                  <option value="20">২০ সেকেন্ড (ফ্রি ইঞ্জিন)</option>
-                  <option value="60">১ মিনিট (অটো সিন)</option>
-                  <option value="300">৫ মিনিট (অটো সিন)</option>
-                  <option value="600">১০ মিনিট (অটো সিন)</option>
-                  <option value="1200">২০ মিনিট (অটো সিন)</option>
-                  <option value="1800">৩০ মিনিট (অটো সিন)</option>
-                </select>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="text-sm sm:text-base font-black text-[#FECF43]">🚀 Barakah AI Hub — Gemini • Google Flow • Muse AI</div>
+                <button type="button" id="bmOpenOrderLicenseBtn" class="px-2.5 py-1 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/70 text-[#FECF43] text-[10px] font-black hover:bg-[#FECF43]/30">💎 প্রো লাইসেন্স / অর্ডার</button>
               </div>
+              <div class="text-[11px] text-emerald-100/90 mt-0.5">সব সাইজ, কোয়ালিটি, ৫ সে.–৩০ মিনিট সময় ও স্টক ফুটেজ মোড সিলেক্ট করে এক ক্লিকে পাঠান—কোনো আলাদা অ্যাপ ছাড়াই!</div>
             </div>
-            <div class="flex items-end">
-              <label class="w-full flex items-center justify-between gap-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/45 px-2.5 py-2 cursor-pointer">
-                <span class="text-[10px] font-extrabold text-emerald-200">⬇️ অটো-DL</span>
-                <input type="checkbox" id="aisVidAutoDl" checked class="accent-[#FECF43] w-4 h-4" />
-              </label>
+
+            <div id="bmExtBridgeBadge" class="rounded-xl bg-black/50 border border-white/20 px-3 py-1.5 text-[11px] font-bold text-amber-200">
+              ⚪ এক্সটেনশন ছাড়াই চলবে (১-ক্লিক স্মার্ট প্রম্পট কপি + ওপেন) — আর Barakah Mate v3 থাকলে অটো-Send ও অটো-ডাউনলোড!
+            </div>
+          <div class="mt-2 rounded-xl bg-black/45 border border-white/20 p-2.5 flex flex-wrap items-center justify-between gap-2">
+            <label for="bmHubAccountSlot" class="text-[11px] font-extrabold text-[#FECF43]">👤 Google Account সুইচ (লগ-আউট ছাড়াই):</label>
+            <div class="flex items-center gap-1.5">
+              <select id="bmHubAccountSlot" class="rounded-lg bg-[#03262C] border border-[#FECF43]/50 text-white text-[11px] font-bold px-2.5 py-1.5">
+              <option value="0">Gmail Account 1 (Slot 0)</option>
+              <option value="1">Gmail Account 2 (Slot 1)</option>
+              <option value="2">Gmail Account 3 (Slot 2)</option>
+              <option value="3">Gmail Account 4 (Slot 3)</option>
+              <option value="4">Gmail Account 5 (Slot 4)</option>
+              <option value="5">Gmail Account 6 (Slot 5)</option>
+              <option value="6">Gmail Account 7 (Slot 6)</option>
+              <option value="7">Gmail Account 8 (Slot 7)</option>
+              <option value="8">Gmail Account 9 (Slot 8)</option>
+              <option value="9">Gmail Account 10 (Slot 9)</option>
+              <option value="10">Gmail Account 11 (Slot 10)</option>
+              <option value="11">Gmail Account 12 (Slot 11)</option>
+              <option value="12">Gmail Account 13 (Slot 12)</option>
+              <option value="13">Gmail Account 14 (Slot 13)</option>
+              <option value="14">Gmail Account 15 (Slot 14)</option>
+              <option value="15">Gmail Account 16 (Slot 15)</option>
+              <option value="16">Gmail Account 17 (Slot 16)</option>
+              <option value="17">Gmail Account 18 (Slot 17)</option>
+              <option value="18">Gmail Account 19 (Slot 18)</option>
+              <option value="19">Gmail Account 20 (Slot 19)</option>
+              </select>
+              <button id="bmHubNextAccBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/60 text-[#FECF43] text-[10px] font-black hover:bg-[#FECF43]/30">পরের Gmail →</button>
             </div>
           </div>
 
-          <!-- MODE A: UNLIMITED MULTI-IMAGE TO VIDEO (20, 50, 100+ SCENES!) -->
-          <div id="aisVidMultiImgWrap" class="rounded-2xl bg-black/40 border border-emerald-400/45 p-2.5 space-y-2">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <div class="text-[11px] font-extrabold text-emerald-200">🖼️ একক বা আনলিমিটেড সিন ছবি যোগ করুন (১টি বা ২০–৫০+ ছবি!)</div>
-                <div class="text-[9px] text-white/70">১টি ছবি দিলে দ্রুত ১টি ভিডিও (ক্লাস ডেমো), আর ২০–৫০+ ছবি দিলে ব্যাচ এজেন্ট অটো ভিডিও বানাবে</div>
+            <!-- LIVE CREDITS BAR (v7.2.0 — Per Gmail Account 1-20) -->
+            <div id="bmCreditsBar" class="rounded-xl bg-black/55 border border-emerald-400/45 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="text-[11px] font-black text-emerald-300 flex items-center gap-1.5">
+                  <span>💎 লাইভ ক্রেডিট স্ট্যাটাস</span>
+                  <span id="bmCreditsAccLabel" class="px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-[#FECF43]">Account 1</span>
+                </div>
+                <button id="bmCheckCreditsBtn" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/60 text-emerald-200 text-[10px] font-black hover:bg-emerald-500/35">🔄 ক্রেডিট চেক</button>
               </div>
-              <div class="flex items-center gap-1.5">
-                <input type="file" id="aisVidMultiFiles" accept="image/*" multiple class="hidden" />
-                <button type="button" id="aisBtnVidAddImgs" class="px-3 py-1.5 rounded-xl bg-[#FECF43] text-[#03262C] text-[10px] font-extrabold">➕ ছবি যোগ করুন</button>
-                <button type="button" id="aisBtnVidClearImgs" class="hidden px-2 py-1.5 rounded-xl bg-red-500/25 text-red-200 text-[10px] font-bold">সব মুছুন</button>
+              <div class="grid grid-cols-3 gap-1.5 text-center">
+                <div class="rounded-lg bg-cyan-500/15 border border-cyan-400/35 px-2 py-1.5">
+                  <div class="text-[9px] font-bold text-cyan-200/80">🎬 Google Flow</div>
+                  <div id="bmCredFlowVal" class="text-[11px] font-black text-cyan-200 truncate">চেক করুন</div>
+                </div>
+                <div class="rounded-lg bg-purple-500/15 border border-purple-400/35 px-2 py-1.5">
+                  <div class="text-[9px] font-bold text-purple-200/80">🤖 Muse AI</div>
+                  <div id="bmCredMuseVal" class="text-[11px] font-black text-purple-200 truncate">চেক করুন</div>
+                </div>
+                <div class="rounded-lg bg-amber-500/15 border border-amber-400/35 px-2 py-1.5">
+                  <div class="text-[9px] font-bold text-amber-200/80">✨ Gemini</div>
+                  <div id="bmCredGeminiVal" class="text-[11px] font-black text-[#FECF43] truncate">চেক করুন</div>
+                </div>
               </div>
+              <div id="bmCreditsMeta" class="text-[9px] text-white/60 text-right">Gmail বদলালেই ওই অ্যাকাউন্টের সেভ করা ক্রেডিট দেখাবে</div>
             </div>
-            <div class="flex items-center justify-between gap-2 flex-wrap text-[10px]">
-              <span id="aisVidMultiCount" class="font-extrabold text-[#FECF43]">📂 ০টি সিন ছবি সিলেক্টেড</span>
-              <select id="aisVidMotionStyle" class="rounded-lg bg-black/60 border border-white/20 px-2 py-1 text-[10px] text-white font-bold">
-                <option value="auto_mix" selected>🎥 অটো সিনেমাটিক মিক্স (Zoom + Pan)</option>
-                <option value="zoom_in">🔍 স্মুথ Zoom In</option>
-                <option value="zoom_out">🔎 স্মুথ Zoom Out</option>
-                <option value="pan_right">➡️ ডানদিকে প্যান (Pan Right)</option>
-                <option value="pan_left">⬅️ বামদিকে প্যান (Pan Left)</option>
-              </select>
-            </div>
-            <div id="aisVidMultiThumbs" class="grid grid-cols-4 sm:grid-cols-6 gap-1.5 max-h-40 overflow-y-auto"></div>
-          </div>
 
-          <!-- MODE B: FIRST FRAME + LAST FRAME TO VIDEO -->
-          <div id="aisVidFlfWrap" class="hidden rounded-2xl bg-black/40 border border-[#FECF43]/45 p-2.5 space-y-2">
-            <div class="text-[11px] font-extrabold text-[#FECF43]">🎬 First Frame (শুরুর ছবি) → Last Frame (শেষের ছবি) ভিডিও</div>
+            <!-- 3 AI Selector -->
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-bm-ai="gemini" class="bm-ai-pick py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow">✨ Gemini</button>
+              <button type="button" data-bm-ai="flow" class="bm-ai-pick py-2 rounded-xl bg-black/50 border border-cyan-400/40 text-cyan-200 text-[11px] font-extrabold">🎬 Flow (Veo 3)</button>
+              <button type="button" data-bm-ai="muse" class="bm-ai-pick py-2 rounded-xl bg-black/50 border border-purple-400/45 text-purple-200 text-[11px] font-extrabold">🤖 Muse AI</button>
+            </div>
+
+            <!-- GOOGLE FLOW AGENT MODE (v7.2.0 — 1 to 4 Free Videos Together) -->
+            <div id="bmFlowAgentBox" class="rounded-xl bg-cyan-500/15 border border-cyan-400/50 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <label class="flex items-center gap-2 cursor-pointer text-[11px] font-black text-cyan-200">
+                  <input type="checkbox" id="bmHubFlowAgent" checked class="accent-[#FECF43] w-4 h-4 shrink-0" />
+                  <span>🤖 Google Flow Agent মোড চালু (একসাথে ৩–৪টি ফ্রি ভিডিও)</span>
+                </label>
+                <div class="flex items-center gap-1">
+                  <span class="text-[10px] font-bold text-white/80">সংখ্যা:</span>
+                  <select id="bmHubFlowBatchCount" class="rounded-lg bg-[#03262C] border border-cyan-400/60 text-[#FECF43] text-[11px] font-black px-2 py-1">
+                    <option value="1">১টি</option>
+                    <option value="2">২টি</option>
+                    <option value="3">৩টি</option>
+                    <option value="4" selected>৪টি (ফ্রি)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="text-[10px] text-cyan-100/80 leading-snug">Flow সিলেক্ট করে Agent চালু রাখলে একটি Gmail থেকেই একবারে ৩–৪টি ফ্রি ভিডিও অটো তৈরি হবে; ক্রেডিট শেষ হলে উপরে "পরের Gmail →" চাপুন!</div>
+            </div>
+
+            <!-- Mode + Size + Duration + Quality (EXACT Muse Mate style!) -->
             <div class="grid grid-cols-2 gap-2">
-              <label class="rounded-xl bg-emerald-500/10 border border-emerald-400/45 p-2 text-center cursor-pointer block space-y-1">
-                <div class="text-[10px] font-extrabold text-emerald-200">🟢 First Frame (শুরুর ছবি)</div>
-                <input type="file" id="aisVidFirstFrame" accept="image/*" class="hidden" />
-                <img id="aisVidFirstPrev" class="hidden w-full h-24 object-cover rounded-lg border border-white/20" />
-                <div id="aisVidFirstHint" class="py-5 text-[10px] text-white/65">➕ ট্যাপ করে শুরুর ছবি দিন</div>
-              </label>
-              <label class="rounded-xl bg-rose-500/10 border border-rose-400/45 p-2 text-center cursor-pointer block space-y-1">
-                <div class="text-[10px] font-extrabold text-rose-200">🔴 Last Frame (শেষের ছবি)</div>
-                <input type="file" id="aisVidLastFrame" accept="image/*" class="hidden" />
-                <img id="aisVidLastPrev" class="hidden w-full h-24 object-cover rounded-lg border border-white/20" />
-                <div id="aisVidLastHint" class="py-5 text-[10px] text-white/65">➕ ট্যাপ করে শেষের ছবি দিন</div>
-              </label>
+              <div>
+                <div class="text-[10px] font-bold text-[#FECF43] mb-1">🎯 কাজের ধরন (Mode):</div>
+                <select id="bmHubMode" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/45 px-2.5 py-2 text-xs text-white font-bold">
+                  <option value="t2v" selected>📝 Text to Video</option>
+                  <option value="i2v">🖼️ Image to Video</option>
+                  <option value="img">🎨 AI Image / Thumbnail</option>
+                </select>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-[#FECF43] mb-1">📐 সাইজ (Aspect Ratio):</div>
+                <select id="bmHubRatio" class="w-full rounded-xl bg-black/55 border border-white/25 px-2.5 py-2 text-xs text-white font-bold">
+                  <option value="9:16" selected>9:16 (Reels / Shorts)</option>
+                  <option value="16:9">16:9 (YouTube Long)</option>
+                  <option value="1:1">1:1 (Square)</option>
+                  <option value="4:5">4:5 (FB / IG Post)</option>
+                  <option value="4:3">4:3 (Classic)</option>
+                  <option value="2:3">2:3 (Portrait / Pin)</option>
+                  <option value="21:9">21:9 (Cinematic)</option>
+                </select>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-[#FECF43] mb-1">⏱️ ভিডিওর সময় (5s – 30m):</div>
+                <select id="bmHubDuration" class="w-full rounded-xl bg-black/55 border border-[#FECF43]/45 px-2.5 py-2 text-xs text-[#FECF43] font-extrabold">
+                  <option value="5 seconds">৫ সেকেন্ড</option>
+                  <option value="6 seconds">৬ সেকেন্ড</option>
+                  <option value="8 seconds" selected>৮ সেকেন্ড</option>
+                  <option value="10 seconds">১০ সেকেন্ড</option>
+                  <option value="15 seconds">১৫ সেকেন্ড</option>
+                  <option value="30 seconds">৩০ সেকেন্ড</option>
+                  <option value="1 minute">১ মিনিট</option>
+                  <option value="2 minutes">২ মিনিট</option>
+                  <option value="3 minutes">৩ মিনিট</option>
+                  <option value="5 minutes">৫ মিনিট</option>
+                  <option value="10 minutes">১০ মিনিট</option>
+                  <option value="15 minutes">১৫ মিনিট</option>
+                  <option value="20 minutes">২০ মিনিট</option>
+                  <option value="30 minutes">৩০ মিনিট</option>
+                </select>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold text-[#FECF43] mb-1">✨ কোয়ালিটি:</div>
+                <select id="bmHubQuality" class="w-full rounded-xl bg-black/55 border border-white/25 px-2.5 py-2 text-xs text-white font-bold">
+                  <option value="480p">480p (Fast)</option>
+                  <option value="720p HD">720p HD</option>
+                  <option value="1080p Full HD" selected>1080p Full HD</option>
+                  <option value="2K Ultra HD">2K Ultra HD</option>
+                </select>
+              </div>
             </div>
-          </div>
 
-          <div>
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-[10px] font-bold text-[#FECF43]">🤖 মোশন প্রম্পট (Image-to-Video তে ফাঁকা রাখলেও অটো চলবে — প্রতি লাইনে ১ সিন):</span>
-              <span id="aisVidCountBadge" class="text-[10px] text-emerald-300 font-mono">০টি প্রম্পট</span>
+            <!-- 1-CLICK DIRECT DURATION BUTTONS (Muse-Mate Style — No Slider Needed!) -->
+            <div class="rounded-xl bg-black/45 border border-[#FECF43]/35 p-2 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-black text-[#FECF43]">⚡ ১-ক্লিক সময় সিলেক্ট (সেকেন্ড / মিনিট — স্লাইডার ছাড়াই):</span>
+                <span id="bmDurActivePill" class="text-[10px] font-black text-emerald-300">সিলেক্টেড: ৮ সেকেন্ড</span>
+              </div>
+              <div id="bmDurChipsWrap" class="flex flex-wrap gap-1">
+                <button type="button" data-dur="5 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">5s</button>
+                <button type="button" data-dur="8 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-black shadow">8s</button>
+                <button type="button" data-dur="10 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">10s</button>
+                <button type="button" data-dur="15 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">15s</button>
+                <button type="button" data-dur="30 seconds" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">30s</button>
+                <button type="button" data-dur="1 minute" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">1m</button>
+                <button type="button" data-dur="2 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">2m</button>
+                <button type="button" data-dur="3 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">3m</button>
+                <button type="button" data-dur="5 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">5m</button>
+                <button type="button" data-dur="10 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">10m</button>
+                <button type="button" data-dur="15 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">15m</button>
+                <button type="button" data-dur="30 minutes" class="bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold">30m</button>
+              </div>
             </div>
-            <textarea id="aisVidPrompts" rows="3" placeholder="ঐচ্ছিক (ফাঁকা রাখলেও সব ছবির ভিডিও অটো হবে) অথবা লিখুন:&#10;সিন ১: Cinematic slow camera zoom with warm golden light...&#10;সিন ২: Smooth transition to evening village scene..." class="w-full rounded-2xl bg-black/50 border border-white/20 p-2.5 text-xs text-white focus:outline-none focus:border-[#FECF43]"></textarea>
-          </div>
 
-          <div id="aisVidAgentOptionsBar" class="hidden rounded-xl bg-black/35 border border-white/15 px-2.5 py-1.5 flex items-center justify-between gap-2 flex-wrap text-[10px]">
-            <label class="flex items-center gap-1.5 cursor-pointer text-emerald-200 font-bold">
-              <input type="checkbox" id="aisVidJoinAll" class="accent-[#FECF43] w-3.5 h-3.5" />
-              <span>🎞️ সব ছবি জুড়ে ১টি সম্পূর্ণ লম্বা ভিডিও বানান (১০–৩০ মি. পর্যন্ত)</span>
+            <!-- UNLIMITED IMAGE-TO-VIDEO MULTI-IMAGE UPLOADER (v7.2.1 — 1 to 50+ Images!) -->
+            <div id="bmI2vUploaderBox" class="rounded-xl bg-emerald-500/12 border border-emerald-400/50 p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="text-[11px] font-black text-emerald-300">🖼️ Image-to-Video ছবি আপলোড (আনলিমিটেড — ২০–৫০+ ছবি):</div>
+                <span id="bmHubI2vCount" class="px-2 py-0.5 rounded-lg bg-black/50 border border-emerald-400/50 text-[#FECF43] text-[10px] font-black">🖼️ ০টি ছবি যুক্ত</span>
+              </div>
+              <input type="file" id="bmHubI2vFiles" accept="image/*" multiple class="hidden" />
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="bmHubI2vAddBtn" class="flex-1 py-2 rounded-xl bg-emerald-500/25 border border-emerald-400/70 text-emerald-100 text-[11px] font-black hover:bg-emerald-500/35">➕ আনলিমিটেড ছবি যোগ করুন (Image to Video)</button>
+                <button type="button" id="bmHubI2vClearBtn" class="hidden px-2.5 py-2 rounded-xl bg-rose-500/25 border border-rose-400/60 text-rose-200 text-[10px] font-black">🗑️ মুছুন</button>
+              </div>
+              <div id="bmHubI2vThumbs" class="hidden flex gap-1.5 overflow-x-auto pb-1"></div>
+              <div class="text-[10px] text-emerald-100/80 leading-snug">যত খুশি ছবি যোগ করুন—১টি বা ৫০টি! ছবি দিলেই অটো <b>Image to Video</b> চালু হবে এবং প্রতিটি ছবি একে একে অটো ভিডিও হয়ে ডাউনলোড হবে।</div>
+            </div>
+
+            <!-- Country Restriction / Stock Footage Bypass Toggle (EXACT Muse Mate feature!) -->
+            <label class="flex items-start gap-2 rounded-xl bg-emerald-500/15 border border-emerald-400/45 p-2.5 cursor-pointer text-[11px] text-emerald-100 leading-snug">
+              <input type="checkbox" id="bmHubStockMode" class="mt-0.5 accent-[#FECF43] w-4 h-4 shrink-0" />
+              <span>🌍 <b>কান্ট্রি রেস্ট্রিকশন / স্টক ফুটেজ মোড:</b> Muse AI বা অন্য AI-তে ভিডিও বন্ধ থাকলে <b>Pexels, Pixabay ও Mixkit</b> থেকে স্টক ভিডিও ফুটেজ এনে সম্পূর্ণ ভিডিও বানিয়ে দেবে!</span>
             </label>
-            <span class="text-[9px] text-amber-200/90">ℹ️ Google Veo AI এক ক্লিপে সর্বোচ্চ ৮ সে. দেয়; ১০ সে.–৩০ মি. ফ্রি মোশন ইঞ্জিনে অটো রেন্ডার হবে।</span>
+
+            <!-- Extra production toggles -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-[11px]">
+              <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubVoice" class="accent-[#FECF43]" /> <span>🎙️ ভয়েসওভার</span></label>
+              <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubMusic" class="accent-[#FECF43]" /> <span>🎵 মিউজিক</span></label>
+              <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubSubs" class="accent-[#FECF43]" /> <span>📝 সাবটাইটেল</span></label>
+              <label class="flex items-center gap-1.5 rounded-lg bg-black/40 border border-white/15 px-2 py-1.5 cursor-pointer"><input type="checkbox" id="bmHubAutoDl" checked class="accent-[#FECF43]" /> <span>⬇️ অটো-DL</span></label>
+            </div>
+
+            <!-- Single vs Multi-Prompt Batch Switch (Muse-Mate Style!) -->
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" id="bmPromptTabSingle" class="py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow">✍️ সিঙ্গেল প্রম্পট</button>
+              <button type="button" id="bmPromptTabBatch" class="py-2 rounded-xl bg-black/50 border border-emerald-400/45 text-emerald-200 text-[11px] font-extrabold">📚 মাল্টি-প্রম্পট ব্যাচ (একসাথে সব)</button>
+            </div>
+
+            <!-- Single Prompt Box -->
+            <div id="bmSinglePromptWrap">
+              <div class="text-[11px] font-extrabold text-[#FECF43] mb-1">📝 আপনার ভিডিও বা ছবির প্রম্পট (বড় বক্স — বাংলা বা ইংরেজি):</div>
+              <textarea id="aisFlowPromptBox" rows="6" placeholder="এখানে আপনার ভিডিও, গল্প বা থাম্বনেইলের বর্ণনা লিখুন...&#10;সাইজ, সময়, কোয়ালিটি আর স্টক ফুটেজ নির্দেশনা অ্যাপ নিজেই প্রম্পটের সাথে যুক্ত করে দেবে!" class="w-full min-h-[168px] rounded-2xl bg-black/55 border-2 border-[#FECF43]/55 p-3.5 text-[15px] leading-relaxed text-white focus:outline-none focus:border-[#FECF43]"></textarea>
+            </div>
+
+            <!-- Multi-Prompt Batch Queue Box (v7.2.0) -->
+            <div id="bmBatchPromptWrap" class="hidden space-y-2">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="text-[11px] font-extrabold text-emerald-300">📚 প্রতি লাইনে ১টি করে প্রম্পট দিন (সবগুলো একে একে অটো তৈরি হবে):</div>
+                <span id="bmBatchCountBadge" class="px-2 py-0.5 rounded-lg bg-emerald-500/25 border border-emerald-400/50 text-emerald-200 text-[10px] font-black">📦 ০টি প্রম্পট রেডি</span>
+              </div>
+              <textarea id="bmBatchPromptBox" rows="7" placeholder="১. ঢাকা শহরের বৃষ্টিভেজা সন্ধ্যার সিনেমাটিক দৃশ্য&#10;২. গ্রামের সবুজ ধানক্ষেতে সূর্যোদয়ের ড্রোন শট&#10;৩. আধুনিক স্মার্টফোন হাতে তরুণ উদ্যোক্তা...&#10;(প্রতি লাইনে ১টি প্রম্পট লিখুন বা পেস্ট করুন)" class="w-full min-h-[175px] rounded-2xl bg-black/55 border-2 border-emerald-400/55 p-3.5 text-[14px] leading-relaxed text-white focus:outline-none focus:border-emerald-400"></textarea>
+              <div class="flex items-center justify-between gap-2 flex-wrap rounded-xl bg-black/45 border border-white/15 px-2.5 py-2">
+                <span class="text-[10px] font-bold text-white/80">⏱️ প্রতি ভিডিওর পর অপেক্ষা:</span>
+                <select id="bmBatchDelaySel" class="rounded-lg bg-[#03262C] border border-emerald-400/50 text-emerald-200 text-[11px] font-bold px-2 py-1">
+                  <option value="auto" selected>অটো (ডাউনলোড হলেই পরেরটা)</option>
+                  <option value="30">৩০ সেকেন্ড পর পর</option>
+                  <option value="60">৬০ সেকেন্ড পর পর</option>
+                  <option value="90">৯০ সেকেন্ড পর পর</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" id="bmHubSendMain" class="flex-1 py-3 rounded-xl gold-btn text-sm font-black shadow">🚀 সিলেক্ট করা AI-তে পাঠাও (অটো সেটআপসহ)</button>
+              <button type="button" id="bmBatchStopBtn" class="hidden px-3.5 py-3 rounded-xl bg-rose-600/90 border border-rose-300/60 text-white text-xs font-black shadow">⏹️ থামাও</button>
+            </div>
+            <button type="button" id="aisBtnCopyOnlyFlow" class="w-full py-2 rounded-xl bg-black/45 border border-white/20 text-white text-xs font-extrabold">📋 শুধু পূর্ণাঙ্গ প্রম্পট কপি করুন</button>
+            <div id="aisFlowCopyStatus" class="text-[11px] text-emerald-300 font-bold min-h-[16px]"></div>
+          <div id="bmLiveTrackerCard" class="hidden mt-3 rounded-2xl bg-black/60 border border-emerald-400/50 p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div id="bmLiveStageText" class="text-[11px] font-black text-emerald-300">⏳ প্রস্তুতি চলছে...</div>
+              <div class="flex items-center gap-1.5">
+                <span id="bmLiveTimer" class="px-2 py-0.5 rounded-lg bg-white/10 text-[10px] font-mono font-bold text-[#FECF43]">00:00</span>
+                <button id="bmPeekTabBtn" type="button" class="px-2.5 py-1 rounded-lg bg-[#FECF43]/20 border border-[#FECF43]/60 text-[#FECF43] text-[10px] font-extrabold hover:bg-[#FECF43]/30">👁️ লাইভ ট্যাব দেখো</button>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white/15 overflow-hidden">
+              <div id="bmLiveBar" class="h-full rounded-full bg-gradient-to-r from-[#FECF43] via-emerald-400 to-cyan-400 transition-all duration-500" style="width:12%"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-bold">
+              <div id="bmStep1" class="py-1 rounded-lg bg-white/10 text-white/70">১. প্রম্পট সেন্ড</div>
+              <div id="bmStep2" class="py-1 rounded-lg bg-white/10 text-white/70">২. AI তৈরি করছে</div>
+              <div id="bmStep3" class="py-1 rounded-lg bg-white/10 text-white/70">৩. অটো-ডাউনলোড</div>
+            </div>
+            <div id="bmLivePreviewWrap" class="hidden pt-1 space-y-2">
+              <div class="text-[11px] font-extrabold text-emerald-300">✅ তৈরি সম্পন্ন! নিচে প্রিভিউ দেখো (ফোনে/পিসিতে সেভ হয়ে গেছে):</div>
+              <div id="bmLivePreviewBox" class="rounded-xl overflow-hidden border border-white/20 bg-black flex items-center justify-center"></div>
+            </div>
           </div>
-          <button type="button" id="aisBtnRunVidBatch" class="w-full py-2.5 rounded-xl gold-btn text-xs font-extrabold">🎬 ভিডিও তৈরি / ব্যাচ এজেন্ট চালু করুন (অটো-ডাউনলোড)</button>
-          <div id="aisVidStatus" class="text-[11px] text-emerald-300 min-h-[16px]"></div>
-          <div id="aisVidGallery" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
         <!-- UNIVERSAL SOCIAL MEDIA DIRECT SHARE BAR (v7.0.0: video) -->
         <div class="rounded-2xl bg-black/40 border border-[#FECF43]/35 p-2 space-y-1.5">
           <div class="flex items-center justify-between gap-1.5 flex-wrap">
@@ -16955,7 +17095,49 @@ JSON ফরম্যাট:
       return replies.join('\n\n');
     }
 
+    async function generateFreeFluxImage(prompt, aspect) {
+      let finalPrompt = String(prompt || '').trim();
+      if (!finalPrompt) throw new Error('প্রথমে একটি ছবির প্রম্পট লিখুন।');
+      // If Bengali text is present and a free Gemini API key exists, auto-translate to vivid English image prompt
+      if (/[\u0980-\u09FF]/.test(finalPrompt)) {
+        try {
+          const vKeys = (typeof _getVaultKeys === 'function' ? _getVaultKeys() : []);
+          const gk = vKeys[0] || localStorage.getItem('bm_gemini_api_key') || localStorage.getItem('geminiApiKey') || '';
+          if (gk) {
+            const trRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(gk)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: 'Translate and expand this Bengali image/thumbnail description into a crisp, vivid English AI image prompt (max 45 words, no quotes, no markdown): ' + finalPrompt }] }]
+              })
+            });
+            if (trRes.ok) {
+              const td = await trRes.json().catch(() => ({}));
+              const en = td?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+              if (en && en.length > 5) finalPrompt = en;
+            }
+          }
+        } catch (_) {}
+      }
+      const dims = { '16:9': [1280, 720], '9:16': [720, 1280], '1:1': [1024, 1024], '4:5': [896, 1120] };
+      const [w, h] = dims[aspect] || [1280, 720];
+      const seed = Math.floor(Math.random() * 999999);
+      const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(finalPrompt)}?width=${w}&height=${h}&model=flux&nologo=true&seed=${seed}`;
+      const r = await fetch(url);
+      if (!r.ok) throw new Error(`ফ্রি Flux ইমেজ সার্ভার সাড়া দেয়নি (HTTP ${r.status})`);
+      const blob = await r.blob();
+      return await new Promise((resolve, reject) => {
+        const fr = new FileReader();
+        fr.onload = () => resolve(fr.result);
+        fr.onerror = reject;
+        fr.readAsDataURL(blob);
+      });
+    }
+
     async function generateOneImage(prompt, aspect, engine, refImgs = []) {
+      if (engine === 'free_flux' && (!refImgs || !refImgs.length)) {
+        return await generateFreeFluxImage(prompt, aspect);
+      }
       if (engine === 'openai' && !refImgs.length) {
         const key = _cleanKey(localStorage.getItem('bm_ext_key_openai') || extKeyInp?.value || '');
         if (!key) throw new Error('উপরের ভল্টে ChatGPT (OpenAI) API Key সেভ করুন।');
@@ -18962,6 +19144,769 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
   window.addEventListener('load', () => setTimeout(syncKeyToAndroid, 1200));
   window.addEventListener('storage', syncKeyToAndroid);
   setInterval(syncKeyToAndroid, 6000);
+})();
+</script>
+
+<script>
+(function initGeminiVideoBarV707(){
+  const inp = document.getElementById('aisVidGeminiApiInp');
+  const saveBtn = document.getElementById('aisVidGeminiApiSave');
+  const statusEl = document.getElementById('aisVidGeminiApiStatus');
+  const modeSel = document.getElementById('aisVidMode');
+  const btnT2V = document.getElementById('aisQuickT2V');
+  const btnI2V = document.getElementById('aisQuickI2V');
+  const btnFLF = document.getElementById('aisQuickFLF');
+
+  const syncApiDisplay = () => {
+    try {
+      const k = (localStorage.getItem('bm_gemini_api_key') || localStorage.getItem('geminiApiKey') || document.getElementById('vsFreeApiKey')?.value || '').trim();
+      if (inp && k && !inp.value) inp.value = k;
+      if (statusEl) statusEl.textContent = k ? '✅ Gemini API Key সেভ করা আছে — ভিডিও বানাতে রেডি!' : '⚠️ Gemini API Key বসান অথবা ফ্রি HD মোশন ইঞ্জিন ব্যবহার করুন';
+    } catch (_) {}
+  };
+  setTimeout(syncApiDisplay, 600);
+
+  if (saveBtn && inp) {
+    saveBtn.addEventListener('click', () => {
+      const val = (inp.value || '').trim();
+      if (!val) { if (statusEl) statusEl.textContent = '⚠️ আগে API Key পেস্ট করুন!'; return; }
+      try {
+        localStorage.setItem('bm_gemini_api_key', val);
+        localStorage.setItem('geminiApiKey', val);
+        const mainInp = document.getElementById('vsFreeApiKey');
+        if (mainInp) mainInp.value = val;
+        const aisKey = document.getElementById('aisApiKey');
+        if (aisKey) aisKey.value = val;
+      } catch (_) {}
+      if (statusEl) statusEl.textContent = '✅ Gemini API Key সেভ হয়েছে!';
+      if (typeof showToast === 'function') showToast('✅ Gemini API Key সেভ হয়েছে!');
+    });
+  }
+
+  const updateQuickBtns = (mode) => {
+    const map = { t2v: btnT2V, i2v: btnI2V, flf: btnFLF };
+    Object.entries(map).forEach(([k, b]) => {
+      if (!b) return;
+      if (k === mode) {
+        b.className = 'py-2.5 px-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow';
+      } else {
+        b.className = 'py-2.5 px-2 rounded-xl bg-black/50 border border-white/20 text-white text-[11px] font-extrabold';
+      }
+    });
+  };
+
+  [['t2v', btnT2V], ['i2v', btnI2V], ['flf', btnFLF]].forEach(([m, b]) => {
+    if (!b || !modeSel) return;
+    b.addEventListener('click', () => {
+      modeSel.value = m;
+      modeSel.dispatchEvent(new Event('change', { bubbles: true }));
+      updateQuickBtns(m);
+    });
+  });
+  if (modeSel) {
+    modeSel.addEventListener('change', () => updateQuickBtns(modeSel.value));
+    updateQuickBtns(modeSel.value || 'i2v');
+  }
+})();
+</script>
+
+<script>
+(function initFlowCopyLauncherV708(){
+  const box = document.getElementById('aisFlowPromptBox');
+  const st = document.getElementById('aisFlowCopyStatus');
+  const copyTxt = async (txt) => {
+    try {
+      await navigator.clipboard.writeText(txt);
+      return true;
+    } catch (_) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        return true;
+      } catch (e) { return false; }
+    }
+  };
+  const go = async (url, label) => {
+    const txt = (box?.value || '').trim();
+    if (txt) {
+      await copyTxt(txt);
+      if (st) st.textContent = `✅ প্রম্পট কপি হয়েছে! ${label} খোলা হচ্ছে — ওখানে Paste দিন।`;
+      if (typeof showToast === 'function') showToast(`✅ প্রম্পট কপি হয়েছে — ${label}-এ Paste দিন!`);
+    } else {
+      if (st) st.textContent = `🚀 ${label} খোলা হচ্ছে...`;
+    }
+    window.open(url, '_blank', 'noopener');
+  };
+  document.getElementById('aisBtnCopyOpenGemini')?.addEventListener('click', () => go('https://gemini.google.com/app', 'Gemini'));
+  document.getElementById('aisBtnCopyOpenFlow')?.addEventListener('click', () => go('https://labs.google/fx/tools/flow', 'Google Flow (Veo 3)'));
+  document.getElementById('aisBtnCopyOnlyFlow')?.addEventListener('click', async () => {
+    const txt = (box?.value || '').trim();
+    if (!txt) { if (st) st.textContent = '⚠️ আগে একটি প্রম্পট লিখুন!'; return; }
+    await copyTxt(txt);
+    if (st) st.textContent = '✅ প্রম্পট কপি হয়েছে!';
+    if (typeof showToast === 'function') showToast('✅ প্রম্পট কপি হয়েছে!');
+  });
+})();
+</script>
+
+<script>
+(function initBarakahMateAppBridgeV709(){
+  let extConnected = false;
+  const badge = document.getElementById('bmExtBridgeBadge');
+  const flowStatus = document.getElementById('aisFlowCopyStatus');
+  const imgStatus = document.getElementById('aisImgStatus');
+
+  const setConnected = () => {
+    extConnected = true;
+    if (badge) {
+      badge.className = 'rounded-xl bg-emerald-500/20 border border-emerald-400/60 px-3 py-1.5 text-[11px] font-extrabold text-emerald-200';
+      badge.textContent = '🟢 Barakah Mate v2 কানেক্টেড — অ্যাপ থেকেই অটো কাজ হবে!';
+    }
+  };
+
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || ev.data.source !== 'BARAKAH_MATE_EXT') return;
+    if (ev.data.type === 'BM_EXT_READY') setConnected();
+    if (ev.data.type === 'BM_AUTO_RUN_ACK') {
+      const m = ev.data.ok ? ('✅ ' + (ev.data.message || 'পাঠানো হয়েছে!')) : ('⚠️ ' + (ev.data.message || 'আবার চেষ্টা করুন'));
+      if (flowStatus) flowStatus.textContent = m;
+      if (imgStatus) imgStatus.textContent = m;
+      if (typeof showToast === 'function') showToast(m);
+    }
+  });
+  window.postMessage({ source: 'BARAKAH_APP', type: 'BM_EXT_PING' }, '*');
+
+  const triggerBridge = (target, kind, promptText, fallbackUrl, statusEl) => {
+    const clean = String(promptText || '').trim();
+    if (!clean) { if (statusEl) statusEl.textContent = '⚠️ আগে একটি প্রম্পট লিখুন!'; return; }
+    try { navigator.clipboard?.writeText(clean); } catch (_) {}
+    if (extConnected) {
+      if (statusEl) statusEl.textContent = '⏳ Barakah Mate এক্সটেনশনে প্রম্পট পাঠানো হচ্ছে...';
+      window.postMessage({ source: 'BARAKAH_APP', type: 'BM_AUTO_RUN', target, kind, prompt: clean, autoDownload: true }, '*');
+    } else {
+      if (statusEl) statusEl.textContent = '📋 প্রম্পট কপি হয়েছে — ওপেন করা পেজে Paste দিন (অটো কাজের জন্য Barakah Mate v2 এক্সটেনশন চালু করুন)';
+      window.open(fallbackUrl, '_blank', 'noopener');
+    }
+  };
+
+  document.getElementById('aisBtnBridgeAutoGemini')?.addEventListener('click', () => {
+    const p = document.getElementById('aisFlowPromptBox')?.value || '';
+    triggerBridge('gemini', 'video', p, 'https://gemini.google.com/app', flowStatus);
+  });
+  document.getElementById('aisBtnBridgeAutoFlow')?.addEventListener('click', () => {
+    const p = document.getElementById('aisFlowPromptBox')?.value || '';
+    triggerBridge('flow', 'video', p, 'https://labs.google/fx/tools/flow', flowStatus);
+  });
+  document.getElementById('aisBtnBridgeImgGemini')?.addEventListener('click', () => {
+    const raw = (document.getElementById('aisImgPrompts')?.value || '').trim().split(/\r?\n/)[0] || '';
+    const aspect = document.getElementById('aisImgAspect')?.value || '16:9';
+    const full = raw ? `Create a high quality ${aspect} image / YouTube thumbnail: ${raw}` : '';
+    triggerBridge('gemini', 'image', full, 'https://gemini.google.com/app', imgStatus);
+  });
+})();
+</script>
+
+<script>
+(function initBarakahHubV720(){
+  let selectedAI = 'gemini';
+  let promptMode = 'single'; // 'single' | 'batch'
+  let extConnected = false;
+  let liveTimerId = null;
+  let liveStartMs = 0;
+  let livePct = 0;
+
+  const badge = document.getElementById('bmExtBridgeBadge');
+  const statusEl = document.getElementById('aisFlowCopyStatus');
+  const trackerCard = document.getElementById('bmLiveTrackerCard');
+  const stageText = document.getElementById('bmLiveStageText');
+  const timerEl = document.getElementById('bmLiveTimer');
+  const barEl = document.getElementById('bmLiveBar');
+  const step1 = document.getElementById('bmStep1');
+  const step2 = document.getElementById('bmStep2');
+  const step3 = document.getElementById('bmStep3');
+  const previewWrap = document.getElementById('bmLivePreviewWrap');
+  const previewBox = document.getElementById('bmLivePreviewBox');
+  const peekBtn = document.getElementById('bmPeekTabBtn');
+  const accSel = document.getElementById('bmHubAccountSlot');
+  const nextAccBtn = document.getElementById('bmHubNextAccBtn');
+  const sendMainBtn = document.getElementById('bmHubSendMain');
+  const stopBatchBtn = document.getElementById('bmBatchStopBtn');
+
+  // Credits bar elements
+  const credAccLabel = document.getElementById('bmCreditsAccLabel');
+  const credFlowVal = document.getElementById('bmCredFlowVal');
+  const credMuseVal = document.getElementById('bmCredMuseVal');
+  const credGeminiVal = document.getElementById('bmCredGeminiVal');
+  const credMeta = document.getElementById('bmCreditsMeta');
+  const checkCredBtn = document.getElementById('bmCheckCreditsBtn');
+
+  // Duration elements
+  const durSel = document.getElementById('bmHubDuration');
+  const durActivePill = document.getElementById('bmDurActivePill');
+
+  // Flow Agent elements
+  const flowAgentChk = document.getElementById('bmHubFlowAgent');
+  const flowBatchSel = document.getElementById('bmHubFlowBatchCount');
+  const flowAgentBox = document.getElementById('bmFlowAgentBox');
+
+  // Unlimited Image-to-Video Multi-Image State & Helpers (v7.2.1)
+  let i2vImages = []; // [{ name, dataUrl }]
+  const i2vInput = document.getElementById('bmHubI2vFiles');
+  const i2vAddBtn = document.getElementById('bmHubI2vAddBtn');
+  const i2vClearBtn = document.getElementById('bmHubI2vClearBtn');
+  const i2vCountEl = document.getElementById('bmHubI2vCount');
+  const i2vThumbsEl = document.getElementById('bmHubI2vThumbs');
+  const i2vBoxEl = document.getElementById('bmI2vUploaderBox');
+  const modeSelEl = document.getElementById('bmHubMode');
+
+  function compressImageFile(file, maxDim = 1280) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            let w = img.naturalWidth || img.width || 1024;
+            let h = img.naturalHeight || img.height || 1024;
+            if (Math.max(w, h) > maxDim) {
+              const sc = maxDim / Math.max(w, h);
+              w = Math.round(w * sc);
+              h = Math.round(h * sc);
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve({ name: file.name || 'image.jpg', dataUrl: c.toDataURL('image/jpeg', 0.86) });
+          } catch (_) {
+            resolve({ name: file.name || 'image.jpg', dataUrl: String(reader.result || '') });
+          }
+        };
+        img.onerror = () => resolve({ name: file.name || 'image.jpg', dataUrl: String(reader.result || '') });
+        img.src = String(reader.result || '');
+      };
+      reader.onerror = () => resolve(null);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderI2vThumbs() {
+    if (i2vCountEl) i2vCountEl.textContent = `🖼️ ${i2vImages.length}টি ছবি যুক্ত (আনলিমিটেড)`;
+    if (i2vClearBtn) i2vClearBtn.classList.toggle('hidden', i2vImages.length === 0);
+    if (!i2vThumbsEl) return;
+    if (!i2vImages.length) {
+      i2vThumbsEl.classList.add('hidden');
+      i2vThumbsEl.innerHTML = '';
+      return;
+    }
+    i2vThumbsEl.classList.remove('hidden');
+    i2vThumbsEl.innerHTML = '';
+    i2vImages.forEach((im, idx) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'relative shrink-0 w-14 h-14 rounded-lg overflow-hidden border border-[#FECF43]/70 bg-black';
+      const elImg = document.createElement('img');
+      elImg.src = im.dataUrl;
+      elImg.className = 'w-full h-full object-cover';
+      const tag = document.createElement('span');
+      tag.className = 'absolute bottom-0 left-0 px-1 bg-black/75 text-[9px] font-black text-[#FECF43]';
+      tag.textContent = `#${idx + 1}`;
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'absolute top-0 right-0 w-4 h-4 bg-rose-600 text-white text-[9px] font-black flex items-center justify-center rounded-bl';
+      rm.textContent = '×';
+      rm.addEventListener('click', () => {
+        i2vImages.splice(idx, 1);
+        renderI2vThumbs();
+      });
+      wrap.appendChild(elImg);
+      wrap.appendChild(tag);
+      wrap.appendChild(rm);
+      i2vThumbsEl.appendChild(wrap);
+    });
+  }
+
+  i2vAddBtn?.addEventListener('click', () => i2vInput?.click());
+  i2vClearBtn?.addEventListener('click', () => {
+    i2vImages = [];
+    if (i2vInput) i2vInput.value = '';
+    renderI2vThumbs();
+  });
+  i2vInput?.addEventListener('change', async (e) => {
+    const files = Array.from(e.target?.files || []);
+    if (!files.length) return;
+    if (statusEl) statusEl.textContent = `⏳ ${files.length}টি ছবি প্রস্তুত হচ্ছে...`;
+    for (const f of files) {
+      const item = await compressImageFile(f, 1280);
+      if (item && item.dataUrl) i2vImages.push(item);
+    }
+    if (modeSelEl) modeSelEl.value = 'i2v';
+    renderI2vThumbs();
+    if (statusEl) statusEl.textContent = `✅ মোট ${i2vImages.length}টি ছবি যুক্ত হয়েছে (Image to Video মোড চালু)!`;
+    if (typeof showToast === 'function') showToast(`🖼️ ${i2vImages.length}টি ছবি যুক্ত হয়েছে!`);
+    e.target.value = '';
+  });
+  modeSelEl?.addEventListener('change', () => {
+    if (!i2vBoxEl) return;
+    if (modeSelEl.value === 'i2v') {
+      i2vBoxEl.className = 'rounded-xl bg-emerald-500/20 border-2 border-emerald-300/80 p-2.5 space-y-2 shadow';
+    } else {
+      i2vBoxEl.className = 'rounded-xl bg-emerald-500/10 border border-emerald-400/40 p-2.5 space-y-2';
+    }
+  });
+
+  // Batch prompt elements
+  const tabSingle = document.getElementById('bmPromptTabSingle');
+  const tabBatch = document.getElementById('bmPromptTabBatch');
+  const singleWrap = document.getElementById('bmSinglePromptWrap');
+  const batchWrap = document.getElementById('bmBatchPromptWrap');
+  const batchBox = document.getElementById('bmBatchPromptBox');
+  const batchCountBadge = document.getElementById('bmBatchCountBadge');
+  const batchDelaySel = document.getElementById('bmBatchDelaySel');
+
+  const CREDITS_KEY = 'bm_credits_cache_v720';
+  function loadCreditsCache() {
+    try { return JSON.parse(localStorage.getItem(CREDITS_KEY) || '{}') || {}; } catch (_) { return {}; }
+  }
+  function saveCreditsCache(slot, credits, checkedAt) {
+    try {
+      const map = loadCreditsCache();
+      map[String(slot)] = { credits, checkedAt: checkedAt || Date.now() };
+      localStorage.setItem(CREDITS_KEY, JSON.stringify(map));
+    } catch (_) {}
+  }
+  function renderCreditsForSlot(slot) {
+    const s = Math.max(0, Math.min(19, parseInt(slot, 10) || 0));
+    if (credAccLabel) credAccLabel.textContent = `Account ${s + 1}`;
+    const map = loadCreditsCache();
+    const entry = map[String(s)];
+    if (entry && entry.credits) {
+      if (credFlowVal) credFlowVal.textContent = entry.credits.flow || 'চেক করুন';
+      if (credMuseVal) credMuseVal.textContent = entry.credits.muse || 'চেক করুন';
+      if (credGeminiVal) credGeminiVal.textContent = entry.credits.gemini || 'চেক করুন';
+      const t = entry.checkedAt ? new Date(entry.checkedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+      const mail = entry.credits.email ? ` • ${entry.credits.email}` : '';
+      if (credMeta) credMeta.textContent = `সর্বশেষ চেক: ${t || 'এখনই'}${mail}`;
+    } else {
+      if (credFlowVal) credFlowVal.textContent = 'চেক করুন';
+      if (credMuseVal) credMuseVal.textContent = 'চেক করুন';
+      if (credGeminiVal) credGeminiVal.textContent = 'চেক করুন';
+      if (credMeta) credMeta.textContent = `Account ${s + 1}-এর ক্রেডিট দেখতে উপরে "🔄 ক্রেডিট চেক" চাপুন`;
+    }
+  }
+
+  try {
+    const savedSlot = localStorage.getItem('bm_google_account_slot');
+    if (savedSlot !== null && accSel) accSel.value = savedSlot;
+  } catch (_) {}
+  renderCreditsForSlot(accSel?.value || 0);
+
+  accSel?.addEventListener('change', () => {
+    try { localStorage.setItem('bm_google_account_slot', accSel.value); } catch (_) {}
+    const slot = parseInt(accSel.value, 10) || 0;
+    renderCreditsForSlot(slot);
+    if (statusEl) statusEl.textContent = `👤 Gmail Account ${slot + 1} সিলেক্ট করা হয়েছে।`;
+  });
+  nextAccBtn?.addEventListener('click', () => {
+    if (!accSel) return;
+    const cur = parseInt(accSel.value, 10) || 0;
+    const nxt = (cur + 1) % 20;
+    accSel.value = String(nxt);
+    try { localStorage.setItem('bm_google_account_slot', String(nxt)); } catch (_) {}
+    renderCreditsForSlot(nxt);
+    if (statusEl) statusEl.textContent = `👤 পরের অ্যাকাউন্টে সুইচ হয়েছে: Gmail Account ${nxt + 1}`;
+    if (typeof showToast === 'function') showToast(`👤 Gmail Account ${nxt + 1} সিলেক্ট হয়েছে!`);
+  });
+
+  checkCredBtn?.addEventListener('click', () => {
+    const slot = parseInt(accSel?.value || '0', 10) || 0;
+    if (!extConnected) {
+      if (credMeta) credMeta.textContent = '⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.5 এক্সটেনশন চালু করুন।';
+      if (typeof showToast === 'function') showToast('⚠️ লাইভ ক্রেডিট দেখতে Barakah Mate v3.5 এক্সটেনশন চালু করুন!');
+      return;
+    }
+    if (credMeta) credMeta.textContent = `⏳ Account ${slot + 1}-এর Flow, Muse AI ও Gemini ক্রেডিট চেক হচ্ছে...`;
+    window.postMessage({ source: 'BARAKAH_APP', type: 'BM_CHECK_CREDITS', accountSlot: slot, openMissing: true }, '*');
+  });
+
+  // 1-Click Direct Duration Chips Sync
+  function syncDurChips(val) {
+    document.querySelectorAll('.bm-dur-chip').forEach(btn => {
+      if (btn.dataset.dur === val) {
+        btn.className = 'bm-dur-chip px-2 py-1 rounded-lg bg-[#FECF43] text-[#03262C] text-[10px] font-black shadow';
+      } else {
+        btn.className = 'bm-dur-chip px-2 py-1 rounded-lg bg-black/55 border border-white/20 text-white text-[10px] font-extrabold hover:border-[#FECF43]/60';
+      }
+    });
+    if (durActivePill && durSel) {
+      const opt = durSel.options[durSel.selectedIndex];
+      durActivePill.textContent = `সিলেক্টেড: ${opt ? opt.textContent : val}`;
+    }
+  }
+  document.querySelectorAll('.bm-dur-chip').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const v = btn.dataset.dur || '8 seconds';
+      if (durSel) durSel.value = v;
+      syncDurChips(v);
+    });
+  });
+  durSel?.addEventListener('change', () => syncDurChips(durSel.value));
+  syncDurChips(durSel?.value || '8 seconds');
+
+  // Single vs Multi-Prompt Batch Mode Switch
+  function parseBatchPrompts() {
+    const raw = (batchBox?.value || '').split(/\r?\n/);
+    return raw
+      .map(line => line.trim().replace(/^(?:[0-9০-৯]+[.)\-:]|[-•*])\s*/, '').trim())
+      .filter(Boolean);
+  }
+  function updateBatchCount() {
+    const list = parseBatchPrompts();
+    if (batchCountBadge) batchCountBadge.textContent = `📦 ${list.length}টি প্রম্পট রেডি`;
+  }
+  batchBox?.addEventListener('input', updateBatchCount);
+
+  function setPromptMode(mode) {
+    promptMode = mode;
+    if (mode === 'batch') {
+      tabBatch.className = 'py-2 rounded-xl bg-emerald-400 text-[#03262C] text-[11px] font-black shadow';
+      tabSingle.className = 'py-2 rounded-xl bg-black/50 border border-white/25 text-white text-[11px] font-extrabold';
+      singleWrap?.classList.add('hidden');
+      batchWrap?.classList.remove('hidden');
+      if (sendMainBtn) sendMainBtn.textContent = '🚀 সবগুলো একসাথে তৈরি করো (Batch Queue)';
+      updateBatchCount();
+    } else {
+      tabSingle.className = 'py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow';
+      tabBatch.className = 'py-2 rounded-xl bg-black/50 border border-emerald-400/45 text-emerald-200 text-[11px] font-extrabold';
+      batchWrap?.classList.add('hidden');
+      singleWrap?.classList.remove('hidden');
+      if (sendMainBtn) sendMainBtn.textContent = '🚀 সিলেক্ট করা AI-তে পাঠাও (অটো সেটআপসহ)';
+    }
+  }
+  tabSingle?.addEventListener('click', () => setPromptMode('single'));
+  tabBatch?.addEventListener('click', () => setPromptMode('batch'));
+
+  function getSlotUrl(ai) {
+    const s = parseInt(accSel?.value || '0', 10) || 0;
+    if (ai === 'flow') return `https://labs.google/fx/tools/flow?authuser=${s}`;
+    if (ai === 'muse') return 'https://muse.ai/';
+    return `https://gemini.google.com/u/${s}/app`;
+  }
+
+  const aiNames = { gemini: 'Gemini', flow: 'Google Flow (Veo 3)', muse: 'Muse AI' };
+
+  function fmtSec(ms) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(s / 60);
+    return String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  function setStepStyle(el, state) {
+    if (!el) return;
+    if (state === 'done') el.className = 'py-1 rounded-lg bg-emerald-500/30 border border-emerald-400/60 text-emerald-200 font-black';
+    else if (state === 'active') el.className = 'py-1 rounded-lg bg-[#FECF43]/25 border border-[#FECF43]/70 text-[#FECF43] font-black animate-pulse';
+    else el.className = 'py-1 rounded-lg bg-white/10 text-white/60';
+  }
+
+  function stopLiveTimer() {
+    if (liveTimerId) { clearInterval(liveTimerId); liveTimerId = null; }
+  }
+
+  function startLiveTracker(aiName, labelOverride) {
+    stopLiveTimer();
+    liveStartMs = Date.now();
+    livePct = 15;
+    if (trackerCard) trackerCard.classList.remove('hidden');
+    if (previewWrap) previewWrap.classList.add('hidden');
+    if (previewBox) previewBox.innerHTML = '';
+    if (stageText) stageText.textContent = labelOverride || `⏳ ${aiName}-তে প্রম্পট পাঠানো হচ্ছে...`;
+    if (barEl) barEl.style.width = '15%';
+    if (timerEl) timerEl.textContent = '00:00';
+    setStepStyle(step1, 'active');
+    setStepStyle(step2, 'idle');
+    setStepStyle(step3, 'idle');
+    liveTimerId = setInterval(() => {
+      if (timerEl) timerEl.textContent = fmtSec(Date.now() - liveStartMs);
+      if (livePct >= 60 && livePct < 93) {
+        livePct = Math.min(93, livePct + 1.2);
+        if (barEl) barEl.style.width = Math.round(livePct) + '%';
+      }
+    }, 1000);
+  }
+
+  function updateLiveStage(d) {
+    if (!trackerCard) return;
+    trackerCard.classList.remove('hidden');
+    if (d.text && stageText) stageText.textContent = d.text;
+    if (typeof d.pct === 'number' && d.pct > livePct) {
+      livePct = d.pct;
+      if (barEl) barEl.style.width = Math.min(100, Math.round(livePct)) + '%';
+    }
+    if (d.stage === 'opening' || d.stage === 'sending') {
+      setStepStyle(step1, 'active'); setStepStyle(step2, 'idle'); setStepStyle(step3, 'idle');
+    } else if (d.stage === 'generating') {
+      setStepStyle(step1, 'done'); setStepStyle(step2, 'active'); setStepStyle(step3, 'idle');
+    } else if (d.stage === 'done') {
+      stopLiveTimer();
+      stopBatchBtn?.classList.add('hidden');
+      livePct = 100;
+      if (barEl) barEl.style.width = '100%';
+      setStepStyle(step1, 'done'); setStepStyle(step2, 'done'); setStepStyle(step3, 'done');
+      if (d.mediaUrl && previewWrap && previewBox) {
+        previewWrap.classList.remove('hidden');
+        previewBox.innerHTML = '';
+        if (d.kind === 'video') {
+          const v = document.createElement('video');
+          v.src = d.mediaUrl; v.controls = true; v.playsInline = true;
+          v.className = 'w-full max-h-[300px] rounded-xl';
+          previewBox.appendChild(v);
+        } else {
+          const im = document.createElement('img');
+          im.src = d.mediaUrl; im.alt = 'Generated preview';
+          im.className = 'w-full max-h-[300px] object-contain rounded-xl';
+          previewBox.appendChild(im);
+        }
+      }
+      if (typeof showToast === 'function') showToast('✅ তৈরি সম্পন্ন ও অটো-ডাউনলোড হয়েছে!');
+    } else if (d.stage === 'error') {
+      stopLiveTimer();
+      stopBatchBtn?.classList.add('hidden');
+      if (barEl) barEl.style.width = '100%';
+    }
+  }
+
+  document.querySelectorAll('.bm-ai-pick').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedAI = btn.dataset.bmAi || 'gemini';
+      document.querySelectorAll('.bm-ai-pick').forEach(b => {
+        if (b === btn) b.className = 'bm-ai-pick py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-[11px] font-black shadow';
+        else b.className = 'bm-ai-pick py-2 rounded-xl bg-black/50 border border-white/25 text-white text-[11px] font-extrabold';
+      });
+      if (flowAgentBox) {
+        if (selectedAI === 'flow') {
+          flowAgentBox.className = 'rounded-xl bg-cyan-500/20 border-2 border-cyan-300/80 p-2.5 space-y-2 shadow';
+        } else {
+          flowAgentBox.className = 'rounded-xl bg-cyan-500/10 border border-cyan-400/35 p-2.5 space-y-2 opacity-85';
+        }
+      }
+    });
+  });
+
+  peekBtn?.addEventListener('click', () => {
+    if (extConnected) {
+      window.postMessage({ source: 'BARAKAH_APP', type: 'BM_PEEK_TAB' }, '*');
+    } else {
+      window.open(getSlotUrl(selectedAI), '_blank', 'noopener');
+    }
+  });
+
+  stopBatchBtn?.addEventListener('click', () => {
+    window.postMessage({ source: 'BARAKAH_APP', type: 'BM_BATCH_STOP' }, '*');
+    stopBatchBtn.classList.add('hidden');
+    if (statusEl) statusEl.textContent = '⏹️ ব্যাচ থামানোর নির্দেশ পাঠানো হয়েছে...';
+  });
+
+  window.addEventListener('message', (ev) => {
+    if (!ev.data || ev.data.source !== 'BARAKAH_MATE_EXT') return;
+    if (ev.data.type === 'BM_EXT_READY') {
+      extConnected = true;
+      if (badge) {
+        badge.className = 'rounded-xl bg-emerald-500/20 border border-emerald-400/60 px-3 py-1.5 text-[11px] font-extrabold text-emerald-200';
+        badge.textContent = `🟢 Barakah Mate v${ev.data.version || '3.5'} কানেক্টেড — লাইভ ক্রেডিট, Flow Agent, ব্যাচ কিউ ও অটো-ডাউনলোড চালু!`;
+      }
+    } else if (ev.data.type === 'BM_CREDITS_UPDATE') {
+      const slot = parseInt(ev.data.accountSlot, 10) || 0;
+      saveCreditsCache(slot, ev.data.credits || {}, ev.data.checkedAt || Date.now());
+      const activeSlot = parseInt(accSel?.value || '0', 10) || 0;
+      if (slot === activeSlot) renderCreditsForSlot(slot);
+    } else if (ev.data.type === 'BM_LIVE_PROGRESS') {
+      updateLiveStage(ev.data);
+    } else if (ev.data.type === 'BM_AUTO_RUN_ACK' && ev.data.message) {
+      if (statusEl) statusEl.textContent = ev.data.message;
+    }
+  });
+  window.postMessage({ source: 'BARAKAH_APP', type: 'BM_EXT_PING' }, '*');
+
+  function formatSinglePrompt(rawPrompt) {
+    const raw = String(rawPrompt || '').trim();
+    if (!raw) return '';
+    const mode = document.getElementById('bmHubMode')?.value || 't2v';
+    const ratio = document.getElementById('bmHubRatio')?.value || '9:16';
+    const dur = document.getElementById('bmHubDuration')?.value || '8 seconds';
+    const qual = document.getElementById('bmHubQuality')?.value || '1080p Full HD';
+    if (mode === 'img') {
+      return `Create a ${qual} image (${ratio} aspect ratio). Prompt: ${raw}`;
+    }
+    const extras = [];
+    if (document.getElementById('bmHubStockMode')?.checked) {
+      extras.push('IMPORTANT: Source and assemble royalty-free stock footage clips from Pexels, Pixabay, and Mixkit matching every scene.');
+    }
+    if (document.getElementById('bmHubVoice')?.checked) extras.push('Include natural voiceover narration.');
+    if (document.getElementById('bmHubMusic')?.checked) extras.push('Include soft background music.');
+    if (document.getElementById('bmHubSubs')?.checked) extras.push('Add clean readable subtitles.');
+    const modeTxt = mode === 'i2v' ? 'Animate the attached image into a video' : 'Create a video';
+    return `${modeTxt}. Aspect Ratio: ${ratio}. Quality: ${qual}. Target Duration: ${dur}. ${extras.join(' ')} Prompt: ${raw}`.trim();
+  }
+
+  sendMainBtn?.addEventListener('click', async () => {
+    const kind = (document.getElementById('bmHubMode')?.value === 'img') ? 'image' : 'video';
+    const autoDl = !!document.getElementById('bmHubAutoDl')?.checked;
+    const accountSlot = parseInt(accSel?.value || '0', 10) || 0;
+    const flowAgent = (selectedAI === 'flow') && !!flowAgentChk?.checked;
+    const batchCount = flowAgent ? (parseInt(flowBatchSel?.value || '4', 10) || 4) : 1;
+
+    const delayVal = batchDelaySel?.value || 'auto';
+    const autoAdvanceOnDownload = delayVal === 'auto';
+    const delaySec = autoAdvanceOnDownload ? 60 : (parseInt(delayVal, 10) || 45);
+
+    // Case 1: Multiple Images Uploaded (Unlimited Image-to-Video Auto-Batch!)
+    if (i2vImages.length > 1) {
+      const batchLines = parseBatchPrompts();
+      const singleRaw = (document.getElementById('aisFlowPromptBox')?.value || '').trim();
+      const richItems = i2vImages.map((im, idx) => {
+        const rawP = batchLines[idx] || singleRaw || 'Animate this image with smooth, realistic cinematic camera motion and natural movement.';
+        return {
+          prompt: formatSinglePrompt(rawP),
+          imageDataUrl: im.dataUrl,
+          imageName: im.name
+        };
+      });
+      try { await navigator.clipboard.writeText(richItems.map(x => x.prompt).join('\n\n')); } catch (_) {}
+      if (extConnected) {
+        stopBatchBtn?.classList.remove('hidden');
+        startLiveTracker(aiNames[selectedAI], `🖼️ আনলিমিটেড I2V ব্যাচ (${richItems.length}টি ছবি) — ${aiNames[selectedAI]}...`);
+        if (statusEl) statusEl.textContent = `🖼️ ${richItems.length}টি ছবি একে একে ${aiNames[selectedAI]}-তে অটো Image-to-Video হচ্ছে...`;
+        window.postMessage({
+          source: 'BARAKAH_APP',
+          type: 'BM_BATCH_RUN',
+          target: selectedAI,
+          accountSlot,
+          kind: 'video',
+          items: richItems,
+          autoDownload: autoDl,
+          flowAgent,
+          batchCount,
+          delaySec,
+          autoAdvanceOnDownload
+        }, '*');
+      } else {
+        if (statusEl) statusEl.textContent = `✅ ${richItems.length}টি ছবির প্রম্পট কপি হয়েছে! অটো Image-to-Video ব্যাচের জন্য Barakah Mate v3.5 এক্সটেনশন চালু করুন।`;
+        window.open(getSlotUrl(selectedAI), '_blank', 'noopener');
+      }
+      return;
+    }
+
+    // Case 2: Multi-Prompt Text-to-Video Batch Mode
+    if (promptMode === 'batch') {
+      const items = parseBatchPrompts().map(formatSinglePrompt).filter(Boolean);
+      if (!items.length) {
+        if (statusEl) statusEl.textContent = '⚠️ আগে ব্যাচ বক্সে প্রতি লাইনে ১টি করে প্রম্পট দিন!';
+        return;
+      }
+      try { await navigator.clipboard.writeText(items.join('\n\n')); } catch (_) {}
+      if (extConnected) {
+        stopBatchBtn?.classList.remove('hidden');
+        startLiveTracker(aiNames[selectedAI], `📦 ব্যাচ কিউ শুরু (${items.length}টি প্রম্পট) — ${aiNames[selectedAI]}...`);
+        if (statusEl) statusEl.textContent = `📦 ${items.length}টি প্রম্পট একসাথে ${aiNames[selectedAI]}-তে পাঠানো হচ্ছে...`;
+        window.postMessage({
+          source: 'BARAKAH_APP',
+          type: 'BM_BATCH_RUN',
+          target: selectedAI,
+          accountSlot,
+          kind,
+          prompts: items,
+          autoDownload: autoDl,
+          flowAgent,
+          batchCount,
+          delaySec,
+          autoAdvanceOnDownload
+        }, '*');
+      } else {
+        if (statusEl) statusEl.textContent = `✅ সব ${items.length}টি প্রম্পট কপি হয়েছে! অটো ব্যাচের জন্য Barakah Mate v3.5 এক্সটেনশন চালু করুন।`;
+        window.open(getSlotUrl(selectedAI), '_blank', 'noopener');
+      }
+      return;
+    }
+
+    // Case 3: Single Prompt (Text-to-Video OR 1-Image Image-to-Video)
+    const oneImg = i2vImages.length === 1 ? i2vImages[0] : null;
+    const rawSingle = (document.getElementById('aisFlowPromptBox')?.value || '').trim() || (oneImg ? 'Animate this image with smooth, realistic cinematic motion.' : '');
+    const full = formatSinglePrompt(rawSingle);
+    if (!full) { if (statusEl) statusEl.textContent = '⚠️ আগে বড় বক্সে একটি প্রম্পট লিখুন অথবা ছবি যোগ করুন!'; return; }
+    try { await navigator.clipboard.writeText(full); } catch (_) {}
+    if (extConnected) {
+      if (flowAgent && batchCount > 1) stopBatchBtn?.classList.remove('hidden');
+      const agentNote = flowAgent ? ` (🤖 Flow Agent • ${batchCount}টি ভিডিও)` : (oneImg ? ' (🖼️ Image-to-Video)' : '');
+      startLiveTracker(aiNames[selectedAI], `⏳ ${aiNames[selectedAI]}${agentNote}-এ পাঠানো হচ্ছে...`);
+      if (statusEl) statusEl.textContent = `⏳ ${aiNames[selectedAI]}${agentNote}-এ পূর্ণাঙ্গ প্রম্পট পাঠানো হচ্ছে...`;
+      window.postMessage({
+        source: 'BARAKAH_APP',
+        type: 'BM_AUTO_RUN',
+        target: selectedAI,
+        accountSlot,
+        kind,
+        prompt: full,
+        imageDataUrl: oneImg ? oneImg.dataUrl : '',
+        imageName: oneImg ? oneImg.name : '',
+        autoDownload: autoDl,
+        flowAgent,
+        batchCount
+      }, '*');
+    } else {
+      if (statusEl) statusEl.textContent = `✅ সাইজ, সময় ও কোয়ালিটিসহ প্রম্পট কপি হয়েছে! ${aiNames[selectedAI]} খোলা হচ্ছে — ওখানে Paste দিন।`;
+      if (typeof showToast === 'function') showToast(`✅ প্রম্পট কপি হয়েছে — ${aiNames[selectedAI]}-এ Paste দিন!`);
+      window.open(getSlotUrl(selectedAI), '_blank', 'noopener');
+    }
+  });
+})();
+</script>
+
+<!-- OPTIONAL BUYER LICENSE & ORDER MODAL (v7.2.2 — NON-BLOCKING, TEAM STAYS 100% OPEN!) -->
+<div id="bmOrderLicenseModal" class="hidden fixed inset-0 z-[99999] bg-black/75 flex items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-2xl bg-[#07252E] border-2 border-[#FECF43]/70 p-4 space-y-3 text-white shadow-2xl">
+    <div class="flex items-center justify-between">
+      <div class="text-sm font-black text-[#FECF43]">💎 Barakah Motion Pro — লাইসেন্স ও অর্ডার</div>
+      <button type="button" id="bmCloseOrderLicBtn" class="px-2 py-0.5 rounded-lg bg-white/10 text-xs font-black">✕</button>
+    </div>
+    <div id="bmOptLicBadge" class="rounded-xl bg-emerald-500/15 border border-emerald-400/50 p-2.5 text-[11px] font-bold text-emerald-200">
+      ✅ Barakah Motion Pro চালু আছে (টিম ও প্রো এক্সেস)
+    </div>
+    <div class="space-y-1.5">
+      <div class="text-[11px] font-bold text-amber-200">কাস্টমার লাইসেন্স কী থাকলে এখানে সেভ করুন (ঐচ্ছিক):</div>
+      <input id="bmOptLicInput" type="text" placeholder="BMP-LIFE-..." class="w-full rounded-xl bg-black/60 border border-[#FECF43]/50 px-3 py-2 text-xs font-mono text-white" />
+      <button type="button" id="bmOptLicSaveBtn" class="w-full py-2 rounded-xl bg-[#FECF43] text-[#03262C] text-xs font-black">🔓 লাইসেন্স কী সেভ করুন</button>
+    </div>
+    <a href="https://wa.me/8801932259299?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20%E0%A6%86%E0%A6%AE%E0%A6%BF%20Barakah%20Motion%20Pro%20%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%B8%E0%A7%87%E0%A6%A8%E0%A7%8D%E0%A6%B8%20%E0%A6%A8%E0%A6%BF%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener" class="block w-full text-center py-2.5 rounded-xl bg-[#25D366] text-[#02201A] text-xs font-black">💬 নতুন লাইসেন্স অর্ডার করুন (WhatsApp: 01932259299)</a>
+  </div>
+</div>
+<script>
+(function initOptionalOrderModalV722(){
+  const modal = document.getElementById('bmOrderLicenseModal');
+  const openBtn = document.getElementById('bmOpenOrderLicenseBtn');
+  const closeBtn = document.getElementById('bmCloseOrderLicBtn');
+  const inp = document.getElementById('bmOptLicInput');
+  const saveBtn = document.getElementById('bmOptLicSaveBtn');
+  const badge = document.getElementById('bmOptLicBadge');
+  const LS = 'bm_pro_buyer_license_v722';
+  function refreshBadge() {
+    try {
+      const saved = localStorage.getItem(LS) || '';
+      if (saved && badge) badge.textContent = '✅ অ্যাক্টিভ লাইসেন্স কী: ' + saved;
+    } catch (_) {}
+  }
+  refreshBadge();
+  openBtn?.addEventListener('click', () => { refreshBadge(); modal?.classList.remove('hidden'); });
+  closeBtn?.addEventListener('click', () => modal?.classList.add('hidden'));
+  saveBtn?.addEventListener('click', () => {
+    const val = (inp?.value || '').trim().toUpperCase();
+    if (!val.startsWith('BMP-')) {
+      if (badge) badge.textContent = '⚠️ সঠিক লাইসেন্স কী দিন (BMP- দিয়ে শুরু)';
+      return;
+    }
+    try { localStorage.setItem(LS, val); } catch (_) {}
+    refreshBadge();
+    if (typeof showToast === 'function') showToast('✅ লাইসেন্স কী সেভ হয়েছে!');
+  });
 })();
 </script>
 </body>
