@@ -1,5 +1,5 @@
-/* Barakah Motion v7.0.3 service worker — Network-First + Instant In-App Auto-Update */
-const CACHE = 'barakah-motion-v703.0-ghp';
+/* Barakah Motion v7.0.5 service worker — Network-First + Instant In-App Auto-Update */
+const CACHE = 'barakah-motion-v705.0-ghp';
 const PRECACHE = [
   './',
   './index.html',

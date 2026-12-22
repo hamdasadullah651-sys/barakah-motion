@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./favicon.png" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <title>Barakah Motion v7.0.3</title>
+  <title>Barakah Motion v7.0.5</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@500;700&family=Poppins:wght@500;600;700&display=swap');
@@ -898,7 +898,7 @@
             </div>
             <div class="flex items-center gap-1.5 text-[10px] text-[var(--muted)]">
               <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.0.3</button>
+              <button type="button" id="btnCheckAppUpdate" title="আপডেট চেক করুন" class="hover:text-[#FECF43] underline-offset-2 hover:underline cursor-pointer">Active · v7.0.5</button>
               <span class="text-[9px] text-emerald-300/90 font-semibold truncate">· Dev: Robin Hossain</span>
               <span class="px-1 rounded bg-[#FECF43]/20 text-[#FECF43] font-bold text-[9px]">PRO</span>
             </div>
@@ -12483,7 +12483,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.2.0) ====================
-  const CURRENT_APP_VERSION = '7.0.0';
+  const CURRENT_APP_VERSION = '7.0.5';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -12505,6 +12505,9 @@ JSON ফরম্যাট:
       }
       const data = await res.json();
       if (data && data.version && data.version !== CURRENT_APP_VERSION) {
+        const appliedVer = localStorage.getItem('bm_applied_version') || '';
+        if (!manual && appliedVer === data.version) return;
+        window._bmLatestServerVersion = data.version;
         showUpdateBanner(data.version, data.notes || 'নতুন আপডেট পাওয়া গেছে — এখনই আপডেট করুন!');
         if (manual && typeof showToast === 'function') showToast('🔔 নতুন ভার্সন v' + data.version + ' পাওয়া গেছে!');
       } else if (manual && typeof showToast === 'function') {
@@ -12516,6 +12519,9 @@ JSON ফরম্যাট:
   }
 
   async function applyAppUpdateNow() {
+    try {
+      if (window._bmLatestServerVersion) localStorage.setItem('bm_applied_version', window._bmLatestServerVersion);
+    } catch (_) {}
     const btn = document.getElementById('btnApplyAppUpdate');
     if (btn) { btn.disabled = true; btn.textContent = 'আপডেট হচ্ছে...'; }
     try {
@@ -13743,7 +13749,7 @@ JSON ফরম্যাট:
               .map(x => x[0]).filter(v => v && v.length < 25).slice(0, 30);
             const voiceListStr = availableVoices.length ? availableVoices.join(', ') : 'Puck, Charon, Kore, Fenrir, Aoede, Leda, Orus, Zephyr';
             const prompt = `Listen carefully to this voice sample. Pick the SINGLE closest matching voice name from this exact list: [${voiceListStr}]. Also choose pace from [slow, calm, normal, lively, fast], and write a concise English voice-acting style description (max 18 words) capturing the speaker's gender, age range, pitch, warmth, accent, and energy. Return ONLY valid JSON: {"voice":"...", "pace":"...", "style":"...", "bnSummary":"..."} where bnSummary is a short 1-sentence Bengali description of the speaker's voice.`;
-            const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+            const models = ['gemini-3.8-flash', 'gemini-2.5-flash', 'gemini-3.5-flash', 'gemini-3-flash'];
             let parsed = null;
             let lastErr = '';
             for (const m of models) {
