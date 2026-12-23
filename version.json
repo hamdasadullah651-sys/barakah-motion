@@ -1,5 +1,5 @@
 {
-  "version": "9.1.0",
+  "version": "9.1.3",
   "extensionVersion": "4.3.0",
   "updatedAt": "2026-12-22",
   "features": [
@@ -10,6 +10,7 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "Barakah Motion v9.1.0 Final All-In-One: Direct Auto-Import (Gemini/Flow clips drop straight into Motion Editor!), 3-Tier Account Routing (Premium / Free Google Flow / Free Gemini), 8s Lip-Sync Zero-Cutoff Dialogue Splitter, Stick Story & Viral Online Ads, Course Outline Builder & 1-Click Video Clone!",
-  "releaseDate": "2026-12-22"
+  "notes": "4 Named Class Admins (Abdullah Mahmud, Obaidul Hossain, Azad, Ayatullah) Zero-Click Auto WhatsApp via CallMeBot/Webhook + 1-Click Fallback + Dual Audio Fix + Direct Google Drive Auto-Upload",
+  "releaseDate": "2026-12-22",
+  "updated": "2026-12-23"
 }
