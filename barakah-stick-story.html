@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Barakah Stick Story — নিওন লাইন ও 2D স্টোরি স্টুডিও</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --card: #151923;
+      --card2: #1C2230;
+      --gold: #F5B731;
+      --gold2: #FECF43;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: #F3F4F6;
+      font-family: 'Hind Siliguri', 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #2A3142;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid #0B0D12;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(245, 183, 49, 0.5);
+    }
+    .glass-card {
+      background: linear-gradient(160deg, rgba(25, 30, 42, 0.96), rgba(16, 20, 29, 0.96));
+      border: 1px solid var(--border);
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #F5B731, #FECF43);
+      color: #111318;
+      font-weight: 700;
+    }
+    .gold-btn:active { transform: scale(0.98); }
+  </style>
+</head>
+<body class="min-h-screen bg-[#0B0D12] text-gray-100 flex justify-center">
+  <div id="appShell" class="w-full max-w-[480px] min-h-screen bg-[#0B0D12] flex flex-col relative pb-24 border-x border-white/5">
+
+    <!-- STICKY HEADER -->
+    <header class="sticky top-0 z-30 bg-[#0B0D12]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F5B731] to-[#E11D48] flex items-center justify-center shadow-lg shadow-amber-500/20">
+          <svg class="w-5 h-5 text-[#0B0D12]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="6" r="3"></circle>
+            <path d="M12 9v7M8 12l4-1 4 1M9 21l3-5 3 5"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="text-base font-bold leading-tight text-white flex items-center gap-1.5">
+            Barakah <span class="text-[#F5B731]">Stick Story</span>
+          </div>
+          <div class="text-[10px] text-emerald-400 font-semibold leading-none">Barakah Motion Preview · 100% Live</div>
+        </div>
+      </div>
+      <button type="button" id="btnOpenAiImportTop" class="px-3 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs font-semibold text-[#F5B731] hover:bg-white/10 transition">
+        AI উত্তর বসান
+      </button>
+    </header>
+
+    <!-- TOAST -->
+    <div id="toastBar" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 max-w-[92%] px-4 py-2.5 rounded-2xl bg-[#182232] border border-[#F5B731]/60 text-xs font-semibold text-[#FECF43] shadow-2xl text-center"></div>
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <main id="viewHome" class="p-4 space-y-4">
+      <!-- Hero Create Card -->
+      <section class="glass-card rounded-3xl p-4 space-y-3.5 relative overflow-hidden">
+        <div class="flex items-start justify-between gap-3">
+          <div class="space-y-1">
+            <h1 class="text-2xl font-bold leading-snug text-white">আজ কী ভিডিও<br/>বানাবেন?</h1>
+            <p class="text-xs text-gray-400">শুধু বিষয় লিখুন, বাকিটা ধাপে ধাপে অটো হবে</p>
+          </div>
+          <div class="flex items-center -space-x-2 shrink-0 pt-1">
+            <div class="w-11 h-14 rounded-xl bg-gradient-to-b from-cyan-950 to-slate-900 border border-cyan-400/40 flex items-center justify-center text-[10px] font-bold text-cyan-300 shadow">নিওন</div>
+            <div class="w-11 h-14 rounded-xl bg-gradient-to-b from-amber-950 to-slate-900 border border-amber-400/50 flex items-center justify-center text-[10px] font-bold text-amber-300 shadow">গল্প</div>
+          </div>
+        </div>
+        <button type="button" id="btnHomeNewVideo" class="w-full py-3.5 rounded-2xl gold-btn text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+          <span class="text-lg leading-none">+</span> নতুন ভিডিও বানান
+        </button>
+        <button type="button" id="btnHomePasteAi" class="w-full py-3 rounded-2xl bg-white/5 border border-white/15 text-xs font-bold text-gray-200 hover:bg-white/10 transition">
+          Claude / Gemini-এর উত্তর বসান
+        </button>
+      </section>
+
+      <!-- Quick Resume Last Project -->
+      <section class="glass-card rounded-2xl p-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-950 via-slate-900 to-cyan-950 border border-cyan-400/35 flex items-center justify-center shrink-0">
+            <div class="w-6 h-6 rounded-full border-2 border-rose-400 flex items-center justify-center">
+              <div class="w-2 h-2 rounded-full bg-cyan-300"></div>
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div id="resumeTitle" class="text-sm font-bold text-white truncate">ব্যস্ত / এগোনো</div>
+            <div class="text-[11px] text-gray-400 truncate">শেষ যেটা বানিয়েছেন · লাইভ এডিটর</div>
+          </div>
+        </div>
+        <button type="button" id="btnResumeProject" class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white hover:bg-[#F5B731] hover:text-[#0B0D12] transition shrink-0">
+          খুলুন
+        </button>
+      </section>
+
+      <!-- 6 Ready Video Categories -->
+      <section class="space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-gray-200">তৈরি ভিডিও থেকে নিন</h2>
+          <span class="text-[11px] text-[#F5B731] font-semibold">৬টি ভাইরাল ক্যাটাগরি</span>
+        </div>
+        <div id="homeCategoryGrid" class="grid grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- 4 Styling Shortcuts -->
+      <section class="space-y-2.5 pt-1">
+        <h2 class="text-sm font-bold text-gray-200">সাজানোর জিনিস</h2>
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" data-shortcut="character" class="glass-card rounded-2xl p-3 flex flex-col items-center gap-1.5 hover:border-[#F5B731]/50 transition">
+            <span class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+            </span>
+            <span class="text-[11px] font-semibold text-gray-200">ক্যারেক্টার</span>
+          </button>
+          <button type="button" data-shortcut="neon" class="glass-card rounded-2xl p-3 flex flex-col items-center gap-1.5 hover:border-[#F5B731]/50 transition">
+            <span class="w-10 h-10 rounded-full bg-amber-500/15 border border-amber-400/35 flex items-center justify-center text-amber-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+            </span>
+            <span class="text-[11px] font-semibold text-gray-200">নিওন দৃশ্য</span>
+          </button>
+          <button type="button" data-shortcut="styles" class="glass-card rounded-2xl p-3 flex flex-col items-center gap-1.5 hover:border-[#F5B731]/50 transition">
+            <span class="w-10 h-10 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/35 flex items-center justify-center text-fuchsia-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><circle cx="12" cy="15" r="1"/></svg>
+            </span>
+            <span class="text-[11px] font-semibold text-gray-200">স্টাইল</span>
+          </button>
+          <button type="button" data-shortcut="voice" class="glass-card rounded-2xl p-3 flex flex-col items-center gap-1.5 hover:border-[#F5B731]/50 transition">
+            <span class="w-10 h-10 rounded-full bg-sky-500/15 border border-sky-400/35 flex items-center justify-center text-sky-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg>
+            </span>
+            <span class="text-[11px] font-semibold text-gray-200">ভয়েস</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 2: IDEAS & PROMPT STUDIO (কিতাব) ==================== -->
+    <main id="viewIdeas" class="hidden p-4 space-y-3.5">
+      <!-- Category Strip -->
+      <div id="ideaCatStrip" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Prompt Generator Box -->
+      <section class="glass-card rounded-3xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 id="ideaBoxHeading" class="text-base font-bold text-white">নিওন লাইনের ভিডিও</h2>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#F5B731]/15 text-[#F5B731] font-bold">অটো টেমপ্লেট</span>
+        </div>
+        <div>
+          <label class="text-[11px] text-gray-400 block mb-1">কোন বিষয় বা দুটি পথের তুলনা?</label>
+          <input id="ideaTopicInput" type="text" value="Comfort zone theke ber hote hoy" placeholder="যেমন: ব্যস্ত থাকা বনাম এগোনো..." class="w-full rounded-2xl bg-[#0D1017] border border-white/15 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#F5B731]" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs text-gray-400">একবারে কয়টা?</span>
+          <div id="ideaBatchPills" class="flex gap-1.5">
+            <button type="button" data-batch="1" class="px-3 py-1 rounded-xl bg-[#F5B731] text-[#0B0D12] text-xs font-bold">১টা</button>
+            <button type="button" data-batch="3" class="px-3 py-1 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-semibold">৩টা</button>
+            <button type="button" data-batch="5" class="px-3 py-1 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-semibold">৫টা</button>
+            <button type="button" data-batch="10" class="px-3 py-1 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-semibold">১০টা</button>
+          </div>
+        </div>
+        <button type="button" id="btnGenAiPrompt" class="w-full py-3 rounded-2xl gold-btn text-sm">Claude / Gemini দিয়ে বানান (প্রম্পট কপি)</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btnIdeasPasteAi" class="py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-gray-200">উত্তর বসান</button>
+          <button type="button" id="btnIdeasManual" class="py-2.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-emerald-300">নিজে লিখুন</button>
+        </div>
+      </section>
+
+      <!-- Sub-filter Tags -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 id="ideaListCount" class="text-sm font-bold text-gray-200">তৈরি আইডিয়া</h3>
+          <span class="text-[11px] text-gray-400">যেকোনো কার্ডে চাপলেই এডিটর খুলবে</span>
+        </div>
+        <div id="ideaSubFilterBar" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Template Grid -->
+      <div id="ideaTemplateGrid" class="grid grid-cols-2 gap-2.5"></div>
+    </main>
+
+    <!-- ==================== VIEW 3: 2D CHARACTER & STYLE BUILDER (স্টাইল) ==================== -->
+    <main id="viewCharacter" class="hidden p-4 space-y-3.5">
+      <!-- Top Bar -->
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 id="charHeaderTitle" class="text-lg font-bold text-white">ক্যারেক্টার মেকার · ছেলে</h2>
+          <p class="text-[11px] text-gray-400">প্রতিটি ক্যারেক্টারের পোশাক, মাপ ও ভাব আলাদা</p>
+        </div>
+        <button type="button" id="btnCharDone" class="px-4 py-2 rounded-2xl gold-btn text-xs shadow">✓ হয়েছে</button>
+      </div>
+
+      <!-- Character Cast Row -->
+      <div id="charCastRow" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Live Character Preview + Side Action Buttons -->
+      <div class="glass-card rounded-3xl p-3 flex items-center gap-3">
+        <div class="relative flex-1 bg-[#0C0F16] rounded-2xl border border-white/10 overflow-hidden flex items-center justify-center">
+          <canvas id="charCanvas" width="320" height="300" class="w-full max-w-[300px] h-auto touch-none"></canvas>
+          <span id="drawModeHint" class="hidden absolute top-2 left-2 px-2 py-0.5 rounded-lg bg-[#F5B731] text-[#0B0D12] text-[10px] font-bold">আঙুল দিয়ে আঁকুন</span>
+        </div>
+        <div class="flex flex-col gap-2 shrink-0">
+          <button type="button" id="btnCharPlayToggle" class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white text-sm font-bold" title="অ্যানিমেশন চালু/বন্ধ">⏸</button>
+          <button type="button" id="btnCharReset" class="w-11 h-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-white text-sm font-bold" title="রিসেট">↺</button>
+          <button type="button" id="btnCharRandom" class="w-11 py-2.5 rounded-2xl gold-btn flex flex-col items-center justify-center text-[9px] leading-tight shadow" title="অটো মিশ্রণ">
+            <span class="text-sm">⇄</span>
+            <span>অটো</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Emotion / Pose Strip -->
+      <div id="charEmotionBar" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+      <!-- Character Sub-Tabs -->
+      <div id="charSubTabBar" class="flex gap-1.5 overflow-x-auto no-scrollbar border-b border-white/10 pb-2">
+        <button type="button" data-ctab="type" class="px-3 py-1.5 rounded-xl bg-[#F5B731] text-[#0B0D12] text-xs font-bold shrink-0">ধরন</button>
+        <button type="button" data-ctab="outfit" class="px-3 py-1.5 rounded-xl bg-white/5 text-gray-300 text-xs font-semibold shrink-0">পোশাক ও রং</button>
+        <button type="button" data-ctab="measure" class="px-3 py-1.5 rounded-xl bg-white/5 text-gray-300 text-xs font-semibold shrink-0">মাপ</button>
+        <button type="button" data-ctab="draw" class="px-3 py-1.5 rounded-xl bg-white/5 text-gray-300 text-xs font-semibold shrink-0">আঁকা</button>
+        <button type="button" data-ctab="styles" class="px-3 py-1.5 rounded-xl bg-white/5 text-gray-300 text-xs font-semibold shrink-0">আমার স্টাইল</button>
+      </div>
+
+      <!-- Sub-tab Panels -->
+      <section id="charPanelType" class="glass-card rounded-2xl p-3.5 space-y-2.5">
+        <div class="text-xs font-bold text-gray-300">কী ধরনের ক্যারেক্টার?</div>
+        <div id="charSpeciesGrid" class="grid grid-cols-4 gap-2"></div>
+      </section>
+
+      <section id="charPanelOutfit" class="hidden glass-card rounded-2xl p-3.5 space-y-3">
+        <div class="text-xs font-bold text-gray-300">পোশাক বাছুন</div>
+        <div id="charOutfitGrid" class="grid grid-cols-4 gap-2"></div>
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div>
+            <div class="text-[11px] text-gray-400 mb-1.5">জামার রং</div>
+            <div id="charOutfitColors" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div>
+            <div class="text-[11px] text-gray-400 mb-1.5">ত্বক / গায়ের রং</div>
+            <div id="charSkinColors" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="charPanelMeasure" class="hidden glass-card rounded-2xl p-3.5 space-y-3">
+        <div id="charSlidersWrap" class="space-y-2.5"></div>
+      </section>
+
+      <section id="charPanelDraw" class="hidden glass-card rounded-2xl p-3.5 space-y-2.5">
+        <div class="text-xs text-gray-300">উপরের ক্যারেক্টারের ওপর আঙুল বা মাউস দিয়ে নিজের মতো আঁকুন!</div>
+        <div class="flex items-center gap-2">
+          <div id="drawColorSwatches" class="flex gap-1.5 flex-1"></div>
+          <button type="button" id="btnClearCharDraw" class="px-3 py-1.5 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold">মোছা</button>
+        </div>
+      </section>
+
+      <section id="charPanelStyles" class="hidden glass-card rounded-2xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-bold text-gray-200">আমার সেভ করা স্টাইল</div>
+          <button type="button" id="btnSaveCurrentStyle" class="px-3 py-1 rounded-xl gold-btn text-[11px]">+ স্টাইল সেভ করুন</button>
+        </div>
+        <div id="savedStylesGrid" class="grid grid-cols-2 gap-2"></div>
+      </section>
+    </main>
+
+    <!-- ==================== VIEW 4: LIVE VIDEO EDITOR (সহজ + Advance) ==================== -->
+    <main id="viewEditor" class="hidden p-3.5 space-y-3">
+      <!-- Editor Top Bar -->
+      <div class="flex items-center justify-between gap-2">
+        <button type="button" id="btnEditorBack" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-gray-200">‹ ফিরে যান</button>
+        <div id="editorProjectTitle" class="text-sm font-bold text-white truncate flex-1 text-center">ব্যস্ত / এগোনো</div>
+        <div class="flex bg-[#161B26] rounded-full p-0.5 border border-white/10 shrink-0">
+          <button type="button" id="btnModeEasy" class="px-3 py-1 rounded-full bg-[#F5B731] text-[#0B0D12] text-[11px] font-bold">সহজ</button>
+          <button type="button" id="btnModeAdv" class="px-3 py-1 rounded-full text-gray-300 text-[11px] font-semibold">Advance</button>
+        </div>
+      </div>
+
+      <!-- 9:16 Live Video Canvas -->
+      <div class="relative mx-auto w-full max-w-[330px] aspect-[9/16] rounded-3xl overflow-hidden bg-[#060910] border border-white/15 shadow-2xl">
+        <canvas id="videoCanvas" width="540" height="960" class="w-full h-full block"></canvas>
+        <div id="exportProgressOverlay" class="hidden absolute inset-0 bg-black/80 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center gap-3">
+          <div class="w-10 h-10 rounded-full border-4 border-[#F5B731]/30 border-t-[#F5B731] animate-spin"></div>
+          <div class="text-sm font-bold text-[#FECF43]">ভিডিও রেন্ডার হচ্ছে...</div>
+          <div id="exportProgressText" class="text-xs text-gray-300">০%</div>
+        </div>
+      </div>
+
+      <!-- Playback Bar -->
+      <div class="flex items-center gap-2.5 px-1">
+        <button type="button" id="btnVideoPlay" class="w-10 h-10 rounded-2xl gold-btn flex items-center justify-center text-base shrink-0 shadow">▶</button>
+        <input id="videoScrubber" type="range" min="0" max="1000" value="0" class="flex-1" />
+        <span id="videoTimeLabel" class="text-xs font-mono text-gray-300 w-12 text-right shrink-0">0.0 সে.</span>
+      </div>
+
+      <!-- EASY MODE TOOLBAR -->
+      <section id="editorEasyPanel" class="space-y-3">
+        <div class="grid grid-cols-4 gap-2">
+          <button type="button" id="btnToolText" class="glass-card rounded-2xl py-2.5 flex flex-col items-center gap-1 hover:border-[#F5B731]/60 transition">
+            <span class="text-base">✎</span>
+            <span class="text-[11px] font-bold text-gray-200">লেখা</span>
+          </button>
+          <button type="button" id="btnToolHead" class="glass-card rounded-2xl py-2.5 flex flex-col items-center gap-1 hover:border-[#F5B731]/60 transition">
+            <span class="text-base">◉</span>
+            <span class="text-[11px] font-bold text-gray-200">মাথা</span>
+          </button>
+          <button type="button" id="btnToolVoice" class="glass-card rounded-2xl py-2.5 flex flex-col items-center gap-1 hover:border-[#F5B731]/60 transition">
+            <span id="toolVoiceIcon" class="text-base text-emerald-400">♪</span>
+            <span id="toolVoiceLabel" class="text-[11px] font-bold text-emerald-300">মিউজিক ON</span>
+          </button>
+          <button type="button" id="btnToolColor" class="glass-card rounded-2xl py-2.5 flex flex-col items-center gap-1 hover:border-[#F5B731]/60 transition">
+            <span class="text-base text-[#F5B731]">◐</span>
+            <span class="text-[11px] font-bold text-gray-200">রং</span>
+          </button>
+        </div>
+
+        <!-- Inline Quick Sub-Sheet (Text / Head / Color) -->
+        <div id="editorSubSheet" class="hidden glass-card rounded-3xl p-3.5 space-y-3 border-[#F5B731]/40">
+          <!-- Text Sheet -->
+          <div id="sheetText" class="hidden space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span id="textStepTitle" class="text-xs font-bold text-[#F5B731]">ভুল পথ</span>
+              <span id="textStepCounter" class="text-[11px] text-gray-400">১ / ৫</span>
+            </div>
+            <input id="textStepInput" type="text" class="w-full rounded-xl bg-[#0D1017] border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#F5B731]" />
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnTextPrev" class="py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-gray-200">‹ আগেরটা</button>
+              <button type="button" id="btnTextNext" class="py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-bold text-gray-200">পরবর্তী ›</button>
+            </div>
+            <button type="button" id="btnSheetClose1" class="w-full py-2.5 rounded-xl gold-btn text-xs">✓ হয়েছে</button>
+          </div>
+
+          <!-- Head Sheet -->
+          <div id="sheetHead" class="hidden space-y-2.5">
+            <div class="text-xs font-bold text-[#F5B731]">মাথা কেমন হবে?</div>
+            <div id="headStylePills" class="flex flex-wrap gap-2"></div>
+            <button type="button" id="btnSheetClose2" class="w-full py-2.5 rounded-xl gold-btn text-xs">✓ হয়েছে</button>
+          </div>
+
+          <!-- Color Theme Sheet -->
+          <div id="sheetColor" class="hidden space-y-2.5">
+            <div class="text-xs font-bold text-[#F5B731]">নিওন রঙের থিম বাছুন</div>
+            <div id="colorThemePills" class="grid grid-cols-2 gap-2"></div>
+            <button type="button" id="btnSheetClose3" class="w-full py-2.5 rounded-xl gold-btn text-xs">✓ হয়েছে</button>
+          </div>
+        </div>
+
+        <!-- Big Gold Save Video Button -->
+        <button type="button" id="btnExportVideo" class="w-full py-3.5 rounded-2xl gold-btn text-sm shadow-lg shadow-amber-500/20">
+          ⬇ ভিডিও সেভ করুন (MP4 / WebM)
+        </button>
+      </section>
+
+      <!-- ADVANCE MODE PANEL -->
+      <section id="editorAdvPanel" class="hidden glass-card rounded-3xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="text-xs font-bold text-[#F5B731]">নিওন দৃশ্য টেমপ্লেট বাছুন (Advance)</div>
+          <span class="text-[10px] text-emerald-300 font-semibold">লাইভ প্রিভিউ</span>
+        </div>
+        <div id="advSceneGrid" class="grid grid-cols-3 gap-2"></div>
+        <div class="space-y-2 pt-2 border-t border-white/10">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-gray-400">উপরের বড় লেখা</label>
+              <input id="advTopBig" type="text" class="w-full mt-0.5 rounded-xl bg-[#0D1017] border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-gray-400">উপরের ছোট লেখা</label>
+              <input id="advTopSub" type="text" class="w-full mt-0.5 rounded-xl bg-[#0D1017] border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-gray-400">নিচের বড় লেখা</label>
+              <input id="advBotBig" type="text" class="w-full mt-0.5 rounded-xl bg-[#0D1017] border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-gray-400">নিচের ছোট লেখা</label>
+              <input id="advBotSub" type="text" class="w-full mt-0.5 rounded-xl bg-[#0D1017] border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[10px] text-gray-400">শেষের মূল মেসেজ লাইন</label>
+            <input id="advEndLine" type="text" class="w-full mt-0.5 rounded-xl bg-[#0D1017] border border-white/15 px-2.5 py-1.5 text-xs text-white" />
+          </div>
+        </div>
+        <button type="button" id="btnAdvExportVideo" class="w-full py-3 rounded-2xl gold-btn text-sm">⬇ ভিডিও সেভ করুন</button>
+      </section>
+    </main>
+
+    <!-- ==================== MODAL: PASTE CLAUDE / GEMINI OUTPUT ==================== -->
+    <div id="aiPasteModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+      <div class="w-full max-w-[440px] glass-card rounded-3xl p-4 space-y-3 border-[#F5B731]/50">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-[#F5B731]">Claude / Gemini-এর উত্তর বসান</h3>
+          <button type="button" id="btnCloseAiModal" class="px-2.5 py-1 rounded-lg bg-white/10 text-xs text-gray-300">✕</button>
+        </div>
+        <p class="text-[11px] text-gray-400 leading-relaxed">প্রতি লাইনে লিখুন: (১) ভুল পথ, (২) ভুল ছোট লাইন, (৩) ঠিক পথ, (৪) ঠিক ছোট লাইন, (৫) শেষের লাইন — অথবা JSON পেস্ট করুন:</p>
+        <textarea id="aiPasteTextarea" rows="5" placeholder="ব্যস্ত&#10;সারাদিন দৌড়&#10;এগোনো&#10;রোজ একটু পথ&#10;ব্যস্ত থাকা মানে এগোনো না" class="w-full rounded-2xl bg-[#0B0D12] border border-white/15 p-3 text-xs text-white focus:outline-none focus:border-[#F5B731]"></textarea>
+        <button type="button" id="btnApplyAiPaste" class="w-full py-3 rounded-2xl gold-btn text-xs">ভিডিও এডিটরে বসিয়ে চালান →</button>
+      </div>
+    </div>
+
+    <!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-[#0F131C]/95 backdrop-blur-md border-t border-white/10 px-3 py-2 flex items-center justify-around">
+      <button type="button" data-nav="home" class="nav-item flex flex-col items-center gap-0.5 text-[#F5B731]">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span class="text-[10px] font-bold">হোম</span>
+      </button>
+      <button type="button" data-nav="ideas" class="nav-item flex flex-col items-center gap-0.5 text-gray-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v12H7l-3 3V5z"/></svg>
+        <span class="text-[10px] font-semibold">কিতাব</span>
+      </button>
+      <button type="button" id="btnNavPlus" class="-mt-7 w-14 h-14 rounded-full gold-btn shadow-xl shadow-amber-500/30 flex items-center justify-center text-2xl font-bold border-4 border-[#0B0D12]">+</button>
+      <button type="button" data-nav="character" class="nav-item flex flex-col items-center gap-0.5 text-gray-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20a6 6 0 0 1 12 0"/></svg>
+        <span class="text-[10px] font-semibold">স্টাইল</span>
+      </button>
+      <button type="button" data-nav="editor" class="nav-item flex flex-col items-center gap-0.5 text-gray-400">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3V9z"/></svg>
+        <span class="text-[10px] font-semibold">ভিডিও</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // ==================== DATA CATALOG ====================
+    const CATEGORIES = [
+      { id: 'life',   name: 'জীবনের গল্প',  count: '২০০', grad: 'from-fuchsia-950/90 to-slate-900', accent: '#F472B6', sub: 'তুলনা ও মোটিভেশন' },
+      { id: 'comedy', name: 'কৌতুক',         count: '১০০', grad: 'from-amber-950/90 to-slate-900',   accent: '#FBBF24', sub: 'মজার 2D সংলাপ' },
+      { id: 'ad',     name: 'পণ্যের বিজ্ঞাপন', count: '৬০',  grad: 'from-orange-950/90 to-slate-900',  accent: '#FB923C', sub: 'প্রোমো ও সেলস' },
+      { id: 'riddle', name: 'কে দোষী? ধাঁধা', count: '৬০',  grad: 'from-emerald-950/90 to-slate-900', accent: '#34D399', sub: '৮ সে. কাউন্টডাউন' },
+      { id: 'chat',   name: 'চ্যাটের গল্প',   count: '৮০',  grad: 'from-sky-950/90 to-slate-900',     accent: '#38BDF8', sub: 'ইনবক্স নাটক' },
+      { id: 'neon',   name: 'নিওন লাইন',     count: '১০০', grad: 'from-cyan-950/90 to-indigo-950',   accent: '#22D3EE', sub: 'ভাইরাল নিওন শর্টস' },
+    ];
+
+    const TEMPLATES = [
+
+  { id:'ad-showroom', cat:'ad', title:'শোরুম ও দোকান প্রমো অ্যাড', badge:'শোরুম', steps:['নতুন কালেকশন খুঁজছেন?','সরাসরি আমাদের শোরুমে চলে আসুন!','বেস্ট কোয়ালিটি + সেরা দাম','আজই ভিজিট করুন — স্পেশাল ডিসকাউন্ট!','ঠিকানা ও কল করতে ইনবক্স করুন'] },
+  { id:'ad-course', cat:'ad', title:'কোর্স ভর্তি ও টিউটোরিয়াল অ্যাড', badge:'কোর্স', steps:['ঘরে বসে প্রফেশনাল স্কিল শিখতে চান?','আমাদের লাইভ কোর্সে থাকছে A-to-Z গাইড','প্র্যাকটিক্যাল প্রজেক্ট + লাইফটাইম সাপোর্ট','সীমিত সময়ের অফার — আজই ভর্তি হোন!','কমেন্টে লিখুন Agree বা হোয়াটসঅ্যাপ করুন'] },
+  { id:'ad-ecom', cat:'ad', title:'ই-কমার্স ও অর্গানিক প্রোডাক্ট সেলস', badge:'সেলস', steps:['খাঁটি প্রোডাক্ট নিয়ে আর চিন্তা নেই!','১০০% অরিজিনাল ও ল্যাব টেস্টেড','হাজারো সন্তুষ্ট কাস্টমারের রিভিউ','ক্যাশ অন ডেলিভারি — সারা বাংলাদেশে!','এখনই অর্ডার করতে কল/ইনবক্স করুন'] },
+  { id:'ad-food', cat:'ad', title:'রেস্টুরেন্ট ও ফুড ডেলিভারি অ্যাড', badge:'ফুড', steps:['আজ রাতে স্পেশাল কিছু খেতে চান?','গরম গরম জিভে জল আনা স্বাদ!','ফ্যামিলি কম্বোতে পাচ্ছেন ২০% ছাড়','মাত্র ৩০ মিনিটে হোম ডেলিভারি','এখনই অর্ডার করুন!'] },
+
+      // NEON LINE (10 rich templates)
+      { id: 'n1', cat: 'neon', tag: 'ঘুরন্ত চাকা', scene: 'wheel', title: 'ব্যস্ত / এগোনো', topBig: 'ব্যস্ত', topSub: 'সারাদিন দৌড়', botBig: 'এগোনো', botSub: 'রোজ একটু পথ', endLine: 'ব্যস্ত থাকা মানে এগোনো না', theme: 0 },
+      { id: 'n2', cat: 'neon', tag: 'শিকড় ও ঝড়', scene: 'roots', title: 'অহংকার / আত্মবিশ্বাস', topBig: 'অহংকার', topSub: 'উপরে বড়, শিকড় নেই', botBig: 'আত্মবিশ্বাস', botSub: 'শিকড় গভীরে', endLine: 'ঝড়ে টিকে থাকে গভীর শিকড়', theme: 1 },
+      { id: 'n3', cat: 'neon', tag: 'জীবনের লাইন', scene: 'curve', title: 'একটা খারাপ দিন', topBig: 'খারাপ দিন', topSub: 'থেমে যেও না', botBig: 'পুরো জীবন না', botSub: 'সামনেই উঁচু পথ', endLine: 'একটা খারাপ দিন মানেই শেষ না', theme: 0 },
+      { id: 'n4', cat: 'neon', tag: 'রকেট আর মই', scene: 'ladder', title: 'জোশ / নিয়ম', topBig: 'হঠাৎ জোশ', topSub: '২ দিনেই শেষ', botBig: 'প্রতিদিনের নিয়ম', botSub: 'ধীরে কিন্তু নিশ্চিত', endLine: 'নিয়মই একদিন শীর্ষে নেয়', theme: 2 },
+      { id: 'n5', cat: 'neon', tag: 'বরফের পাহাড়', scene: 'iceberg', title: 'সবাই যা দেখে', topBig: 'সাফল্য', topSub: 'সবাই যেটুকু দেখে', botBig: 'পরিশ্রম', botSub: 'রাত জাগা লড়াই', endLine: 'সফলতার নিচে থাকে অদেখা পরিশ্রম', theme: 3 },
+      { id: 'n6', cat: 'neon', tag: 'তারা জোড়া', scene: 'stars', title: 'কিছুই হচ্ছে না', topBig: 'ধৈর্য ধরো', topSub: 'প্রতিটা বিন্দু জমছে', botBig: 'এবার দেখা যাচ্ছে', botSub: 'স্বপ্ন পূর্ণ হচ্ছে', endLine: 'ছোট চেষ্টাই একদিন বড় আলো হয়', theme: 1 },
+      { id: 'n7', cat: 'neon', tag: 'সেতু বানানো', scene: 'bridge', title: 'একবারে পার / শুরু করা', topBig: 'ভয় পাওয়া', topSub: 'দূরে দাঁড়িয়ে ভাবা', botBig: 'শুরু করা', botSub: 'একটা করে ধাপ', endLine: 'শুরু করলেই পথ তৈরি হয়', theme: 0 },
+      { id: 'n8', cat: 'neon', tag: 'বড় ঢেউ', scene: 'wave', title: 'বদলের ভয় / বদলে যাওয়া', topBig: 'ভয় পেয়ে থামা', topSub: 'ঢেউয়ে ডুবে যাওয়া', botBig: 'নিজেকে বদলানো', botSub: 'ঢেউয়ের উপর চলা', endLine: 'বদলে যাওয়াই টিকে থাকার শক্তি', theme: 3 },
+      // LIFE STORY
+      { id: 'l1', cat: 'life', tag: 'অভ্যাস ও কাজ', scene: 'split', title: 'হীরা খুঁড়ে কাকে পাবে?', topBig: 'থেমে যেও না', topSub: 'আর এক কোপ বাকি', botBig: 'ধৈর্যশীল মানুষ', botSub: 'শেষ পর্যন্ত লড়ে', endLine: 'সফলতার ঠিক আগেই অনেকে থেমে যায়', theme: 1 },
+      { id: 'l2', cat: 'life', tag: 'অভ্যাস ও কাজ', scene: 'ladder', title: 'দুজনের স্বপ্ন এক', topBig: 'কিছুই শুরু না করা', topSub: 'শুধু ভাবনা', botBig: 'রোজ ১% উন্নতি', botSub: 'ছোট পদক্ষেপ', endLine: 'শুরুটা ছোট হলেও নিয়মিত থাকো', theme: 2 },
+      { id: 'l3', cat: 'life', tag: 'টাকা', scene: 'wheel', title: 'একই আয় দুই অভ্যাস', topBig: 'অহেতুক খরচ', topSub: 'মাস শেষে শূন্য', botBig: 'সঞ্চয় ও দক্ষতা', botSub: 'নিশ্চিন্ত ভবিষ্যৎ', endLine: 'আয়ের চেয়ে অভ্যাস বেশি জরুরি', theme: 1 },
+      // RIDDLE
+      { id: 'r1', cat: 'riddle', tag: 'থানা', scene: 'riddle', title: 'ঠিক তখনই চাবি চুরি', topBig: 'কে মিথ্যা বলছে?', topSub: '১. রাজু · ২. বাবু · ৩. রবি', botBig: 'কমেন্টে উত্তর দিন', botSub: 'সময় মাত্র ৮ সেকেন্ড!', endLine: 'উত্তর: ২ নং বাবু (হাতে কাদা ছিল)', theme: 1 },
+      { id: 'r2', cat: 'riddle', tag: 'ক্লাসরুম', scene: 'riddle', title: 'স্যারের চশমা গায়েব', topBig: 'চশমা কে নিল?', topSub: '১. তনু · ২. মনু · ৩. রনু', botBig: 'ভালো করে দেখুন', botSub: 'সময় মাত্র ৮ সেকেন্ড!', endLine: 'উত্তর: ৩ নং রনু (পকেটে চশমার ডাঁট)', theme: 2 },
+      // CHAT STORY
+      { id: 'c1', cat: 'chat', tag: 'বাসার ঘর', scene: 'chat', title: 'বাবা: ওয়াইফাই বন্ধ', topBig: 'বাবা: পড়াশোনা কেমন?', topSub: 'ছেলে: দারুণ চলছে বাবা!', botBig: 'বাবা: ওয়াইফাই বন্ধ করলাম', botSub: 'ছেলে: এখনই পড়তে বসছি!', endLine: 'বাবার বুদ্ধি সবার সেরা!', theme: 3 },
+      { id: 'c2', cat: 'chat', tag: 'চায়ের দোকান', scene: 'chat', title: 'বন্ধু: ধার শোধ', topBig: 'বন্ধু: টাকাটা দিবি কবে?', topSub: 'আমি: কালকেই পাঠাচ্ছি!', botBig: 'বন্ধু: তোর কাল তো আসে না', botSub: 'আমি: এবার সত্যি বিকাশ করছি!', endLine: 'ধার নিলে সময়মতো শোধ করুন', theme: 0 },
+      // COMEDY & AD
+      { id: 'k1', cat: 'comedy', tag: 'মজার সংলাপ', scene: 'split', title: 'ডায়েট বনাম বিরিয়ানি', topBig: 'সকালে: আজ ডায়েট', topSub: 'শুধু সালাদ খাব', botBig: 'রাতে: কাচ্চি বিরিয়ানি', botSub: 'কাল থেকে পাকা ডায়েট!', endLine: 'বাঙালির ডায়েট সবসময় কাল থেকে', theme: 0 },
+      { id: 'a1', cat: 'ad', tag: 'প্রোমো', scene: 'stars', title: 'খাঁটি মধুর বিজ্ঞাপন', topBig: 'ভেজাল মধু নয়', topSub: 'সুস্থ থাকুন প্রতিদিন', botBig: '১০০% খাঁটি সুন্দরবন মধু', botSub: 'অর্ডার করুন ইনবক্সে', endLine: 'আজই অর্ডার করুন — ক্যাশ অন ডেলিভারি', theme: 1 },
+    ];
+
+    const NEON_SCENES = [
+      { id: 'wheel',   name: 'ঘুরন্ত চাকা' },
+      { id: 'roots',   name: 'শিকড় ও ঝড়' },
+      { id: 'curve',   name: 'জীবনের লাইন' },
+      { id: 'ladder',  name: 'রকেট আর মই' },
+      { id: 'iceberg', name: 'বরফের পাহাড়' },
+      { id: 'stars',   name: 'তারা জোড়া' },
+      { id: 'bridge',  name: 'সেতু বানানো' },
+      { id: 'wave',    name: 'বড় ঢেউ' },
+      { id: 'riddle',  name: 'কে দোষী ধাঁধা' },
+      { id: 'chat',    name: 'চ্যাটের গল্প' },
+      { id: 'split',   name: 'তুলনা গল্প' },
+    ];
+
+    const COLOR_THEMES = [
+      { name: 'কোরাল + নিওন সায়ান', top: '#FB7185', bot: '#38BDF8', bg1: '#060B14', bg2: '#0B1626' },
+      { name: 'গোল্ড + এমারেল্ড',   top: '#FBBF24', bot: '#34D399', bg1: '#07120F', bg2: '#0D221D' },
+      { name: 'ভায়োলেট + অ্যাম্বার', top: '#C084FC', bot: '#F59E0B', bg1: '#10081B', bg2: '#1D1030' },
+      { name: 'রোজ + স্কাই ব্লু',    top: '#F43F5E', bot: '#22D3EE', bg1: '#090D16', bg2: '#131C2E' },
+    ];
+
+    const HEAD_STYLES = [
+      { id: 'auto',  label: 'অটো' },
+      { id: 'orb',   label: 'আলোর বল' },
+      { id: 'ring',  label: 'গোল রিং' },
+      { id: 'dot',   label: 'ডট' },
+      { id: 'eyes',  label: 'চোখের মতো' },
+      { id: 'one',   label: 'এক চোখ' },
+    ];
+
+    const CAST_DEFAULTS = [
+      { id: 'boy',   name: 'ছেলে',  gender: 'm', species: 'human', outfit: 'panjabi', outfitColor: '#2563EB', skin: '#FCD5B5', emotion: 'stand', height: 68, legLen: 55, bodyLen: 50, armLen: 50, bodyW: 45, limbW: 45, belly: 20, headSize: 55, strokes: [] },
+      { id: 'girl',  name: 'মেয়ে',  gender: 'f', species: 'human', outfit: 'frock',   outfitColor: '#EC4899', skin: '#FCD5B5', emotion: 'walk',  height: 62, legLen: 52, bodyLen: 48, armLen: 48, bodyW: 42, limbW: 42, belly: 15, headSize: 54, strokes: [] },
+      { id: 'dad',   name: 'বাবা',  gender: 'm', species: 'human', outfit: 'shirt',   outfitColor: '#0D9488', skin: '#E9B996', emotion: 'stand', height: 76, legLen: 58, bodyLen: 56, armLen: 54, bodyW: 58, limbW: 50, belly: 50, headSize: 55, strokes: [] },
+      { id: 'mom',   name: 'মা',    gender: 'f', species: 'human', outfit: 'saree',   outfitColor: '#9333EA', skin: '#F4C5A3', emotion: 'happy', height: 66, legLen: 52, bodyLen: 50, armLen: 48, bodyW: 52, limbW: 45, belly: 30, headSize: 54, strokes: [] },
+      { id: 'kid',   name: 'খোকা',  gender: 'm', species: 'human', outfit: 'shirt',   outfitColor: '#F59E0B', skin: '#FCD5B5', emotion: 'happy', height: 42, legLen: 45, bodyLen: 42, armLen: 45, bodyW: 45, limbW: 48, belly: 25, headSize: 68, strokes: [] },
+      { id: 'dada',  name: 'দাদা',  gender: 'm', species: 'human', outfit: 'lungi',   outfitColor: '#059669', skin: '#E5B48E', emotion: 'walk',  height: 64, legLen: 50, bodyLen: 50, armLen: 48, bodyW: 48, limbW: 42, belly: 40, headSize: 56, strokes: [], beard: true },
+    ];
+
+    const SLIDER_SPECS = [
+      { key: 'height',   label: 'উচ্চতা',      min: 20, max: 100 },
+      { key: 'legLen',   label: 'পা লম্বা',    min: 20, max: 100 },
+      { key: 'bodyLen',  label: 'শরীর লম্বা',  min: 20, max: 100 },
+      { key: 'armLen',   label: 'হাত লম্বা',   min: 20, max: 100 },
+      { key: 'bodyW',    label: 'শরীর মোটা',   min: 15, max: 100 },
+      { key: 'limbW',    label: 'হাত-পা মোটা', min: 15, max: 100 },
+      { key: 'belly',    label: 'ভুঁড়ি',       min: 0,  max: 100 },
+      { key: 'headSize', label: 'মাথা বড়-ছোট', min: 30, max: 95  },
+    ];
+
+    // ==================== APP STATE ====================
+    let activeNav = 'home';
+    let activeIdeaCat = 'neon';
+    let activeIdeaTag = 'সব';
+    let ideaBatchCount = 1;
+
+    let castList = CAST_DEFAULTS.map(c => ({ ...c, strokes: [] }));
+    let activeCharId = 'boy';
+    let activeCharSubTab = 'type';
+    let charAnimPlaying = true;
+    let charDrawColor = '#F5B731';
+    let isDrawing = false;
+    let savedStyles = [
+      { id: 'st1', name: 'স্টাইল ১ · ক্লাসিক নিওন', theme: 0, head: 'auto' },
+      { id: 'st2', name: 'স্টাইল ২ · গোল্ড স্টোরি', theme: 1, head: 'eyes' },
+    ];
+
+    let project = { ...TEMPLATES[0], headStyle: 'auto', musicOn: true, duration: 7.5 };
+    let editorMode = 'easy';
+    let activeSubSheet = '';
+    let activeTextStep = 0;
+    let videoPlaying = false;
+    let videoTime = 2.2;
+    let lastFrameTs = 0;
+    let rafId = null;
+
+    // Web Audio synth beat
+    let audioCtx = null;
+    let beatTimer = null;
+    let beatStep = 0;
+    let masterDest = null;
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem('bm_stick_preview_v1');
+        if (raw) {
+          const d = JSON.parse(raw);
+          if (d.project) project = { ...project, ...d.project };
+          if (Array.isArray(d.savedStyles) && d.savedStyles.length) savedStyles = d.savedStyles;
+        }
+      } catch (e) {}
+    }
+    function persistState() {
+      try {
+        localStorage.setItem('bm_stick_preview_v1', JSON.stringify({ project, savedStyles }));
+      } catch (e) {}
+    }
+    loadSavedState();
+
+    // ==================== TOAST ====================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBar');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // ==================== WEB AUDIO BEAT ENGINE ====================
+    function ensureAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+        masterDest = audioCtx.createMediaStreamDestination();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playBeatTick() {
+      if (!project.musicOn || !audioCtx) return;
+      const now = audioCtx.currentTime;
+      const notes = [261.63, 311.13, 392.0, 311.13, 293.66, 349.23, 440.0, 349.23];
+      const freq = notes[beatStep % notes.length];
+
+      // Pluck synth
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.09, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      if (masterDest) gain.connect(masterDest);
+      osc.start(now);
+      osc.stop(now + 0.25);
+
+      // Soft kick on even steps
+      if (beatStep % 2 === 0) {
+        const kOsc = audioCtx.createOscillator();
+        const kGain = audioCtx.createGain();
+        kOsc.type = 'sine';
+        kOsc.frequency.setValueAtTime(115, now);
+        kOsc.frequency.exponentialRampToValueAtTime(42, now + 0.12);
+        kGain.gain.setValueAtTime(0.14, now);
+        kGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+        kOsc.connect(kGain);
+        kGain.connect(audioCtx.destination);
+        if (masterDest) kGain.connect(masterDest);
+        kOsc.start(now);
+        kOsc.stop(now + 0.15);
+      }
+      beatStep++;
+    }
+
+    function startBeat() {
+      stopBeat();
+      if (!project.musicOn) return;
+      ensureAudio();
+      playBeatTick();
+      beatTimer = setInterval(playBeatTick, 360);
+    }
+    function stopBeat() {
+      if (beatTimer) { clearInterval(beatTimer); beatTimer = null; }
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchNav(tab) {
+      activeNav = tab;
+      ['home', 'ideas', 'character', 'editor'].forEach(k => {
+        const el = document.getElementById('view' + k.charAt(0).toUpperCase() + k.slice(1));
+        if (el) el.classList.toggle('hidden', k !== tab);
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const isOn = btn.dataset.nav === tab;
+        btn.classList.toggle('text-[#F5B731]', isOn);
+        btn.classList.toggle('text-gray-400', !isOn);
+      });
+      if (tab !== 'editor' && videoPlaying) {
+        videoPlaying = false;
+        stopBeat();
+        updatePlayButton();
+      }
+      if (tab === 'ideas') renderIdeasView();
+      if (tab === 'character') renderCharacterView();
+      if (tab === 'editor') renderEditorUI();
+      if (tab === 'home') {
+        document.getElementById('resumeTitle').textContent = project.title || (project.topBig + ' / ' + project.botBig);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // ==================== HOME RENDER ====================
+    function renderHomeCategories() {
+      const grid = document.getElementById('homeCategoryGrid');
+      grid.innerHTML = CATEGORIES.map(c => `
+        <button type="button" data-open-cat="${c.id}" class="relative text-left rounded-2xl p-3.5 h-32 bg-gradient-to-br ${c.grad} border border-white/10 hover:border-[#F5B731]/60 transition flex flex-col justify-between overflow-hidden shadow-lg">
+          <div class="flex items-center justify-between w-full">
+            <span class="w-8 h-8 rounded-xl bg-black/35 border border-white/15 flex items-center justify-center" style="color:${c.accent}">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="7" r="3"/><path d="M12 10v6M8 13l4-1 4 1M9 21l3-5 3 5"/></svg>
+            </span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-[#0B0D12]" style="background:${c.accent}">${c.count}</span>
+          </div>
+          <div>
+            <div class="text-sm font-bold text-white leading-tight">${c.name}</div>
+            <div class="text-[10px] text-gray-300/80">${c.sub}</div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    // ==================== IDEAS VIEW ====================
+    function renderIdeasView() {
+      const strip = document.getElementById('ideaCatStrip');
+      strip.innerHTML = CATEGORIES.map(c => `
+        <button type="button" data-idea-cat="${c.id}" class="px-3.5 py-2 rounded-2xl text-xs font-bold shrink-0 border transition ${activeIdeaCat === c.id ? 'bg-[#F5B731] text-[#0B0D12] border-[#F5B731]' : 'bg-[#151923] text-gray-300 border-white/10'}">
+          ${c.name}
+        </button>
+      `).join('');
+
+      const catObj = CATEGORIES.find(c => c.id === activeIdeaCat) || CATEGORIES[0];
+      document.getElementById('ideaBoxHeading').textContent = catObj.name + '-এর ভিডিও';
+
+      const catItems = TEMPLATES.filter(t => t.cat === activeIdeaCat);
+      const tags = ['সব', ...Array.from(new Set(catItems.map(t => t.tag)))];
+      if (!tags.includes(activeIdeaTag)) activeIdeaTag = 'সব';
+
+      document.getElementById('ideaSubFilterBar').innerHTML = tags.map(tg => `
+        <button type="button" data-idea-tag="${tg}" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 border transition ${activeIdeaTag === tg ? 'bg-[#F5B731] text-[#0B0D12] border-[#F5B731]' : 'bg-[#151923] text-gray-300 border-white/10'}">
+          ${tg}
+        </button>
+      `).join('');
+
+      const shown = activeIdeaTag === 'সব' ? catItems : catItems.filter(t => t.tag === activeIdeaTag);
+      document.getElementById('ideaListCount').textContent = `${shown.length}টি রেডি টেমপ্লেট (${catObj.name})`;
+
+      document.getElementById('ideaTemplateGrid').innerHTML = shown.map((t, i) => {
+        const th = COLOR_THEMES[t.theme || 0];
+        return `
+          <button type="button" data-pick-tpl="${t.id}" class="glass-card rounded-2xl overflow-hidden text-left hover:border-[#F5B731] transition flex flex-col">
+            <div class="h-28 p-2.5 flex flex-col justify-between relative" style="background:linear-gradient(180deg, ${th.bg1}, ${th.bg2})">
+              <div class="text-center">
+                <div class="text-[11px] font-bold" style="color:${th.top}">${t.topBig}</div>
+                <div class="text-[9px] text-gray-400 truncate">${t.topSub}</div>
+              </div>
+              <div class="h-px w-full bg-white/15"></div>
+              <div class="text-center">
+                <div class="text-[11px] font-bold" style="color:${th.bot}">${t.botBig}</div>
+                <div class="text-[9px] text-gray-400 truncate">${t.botSub}</div>
+              </div>
+            </div>
+            <div class="p-2.5 bg-[#151923]">
+              <div class="text-xs font-bold text-white truncate">${i + 1}. ${t.title}</div>
+              <div class="text-[10px] text-[#F5B731] mt-0.5">${t.tag}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // ==================== 2D CHARACTER BUILDER ====================
+    function getActiveChar() {
+      return castList.find(c => c.id === activeCharId) || castList[0];
+    }
+
+    function renderCharacterView() {
+      const ch = getActiveChar();
+      document.getElementById('charHeaderTitle').textContent = 'ক্যারেক্টার মেকার · ' + ch.name;
+
+      // Cast Row
+      const castRow = document.getElementById('charCastRow');
+      castRow.innerHTML = castList.map(c => `
+        <button type="button" data-char-id="${c.id}" class="flex flex-col items-center gap-1 shrink-0">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center border-2 transition ${c.id === activeCharId ? 'border-[#F5B731] bg-[#F5B731]/15' : 'border-white/10 bg-[#151923]'}">
+            <span class="w-6 h-6 rounded-full border-2 border-black/30" style="background:${c.outfitColor}"></span>
+          </div>
+          <span class="text-[10px] font-bold ${c.id === activeCharId ? 'text-[#F5B731]' : 'text-gray-400'}">${c.name}</span>
+        </button>
+      `).join('') + `
+        <button type="button" id="btnAddNewCast" class="flex flex-col items-center gap-1 shrink-0">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center border-2 border-dashed border-white/25 bg-white/5 text-lg font-bold text-[#F5B731]">+</div>
+          <span class="text-[10px] font-bold text-gray-400">নতুন</span>
+        </button>
+      `;
+
+      // Emotions
+      const emos = [
+        { id: 'stand', label: 'দাঁড়ানো' },
+        { id: 'walk',  label: 'হাঁটা' },
+        { id: 'pain',  label: 'কষ্ট' },
+        { id: 'sad',   label: 'দুঃখ' },
+        { id: 'shock', label: 'অবাক' },
+        { id: 'happy', label: 'খুশি' },
+      ];
+      document.getElementById('charEmotionBar').innerHTML = emos.map(e => `
+        <button type="button" data-char-emo="${e.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 transition ${ch.emotion === e.id ? 'bg-[#F5B731] text-[#0B0D12]' : 'bg-[#151923] text-gray-300 border border-white/10'}">${e.label}</button>
+      `).join('');
+
+      // Sub-tab visibility
+      ['type', 'outfit', 'measure', 'draw', 'styles'].forEach(t => {
+        const panel = document.getElementById('charPanel' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (panel) panel.classList.toggle('hidden', t !== activeCharSubTab);
+      });
+      document.querySelectorAll('[data-ctab]').forEach(b => {
+        const on = b.dataset.ctab === activeCharSubTab;
+        b.className = on
+          ? 'px-3 py-1.5 rounded-xl bg-[#F5B731] text-[#0B0D12] text-xs font-bold shrink-0'
+          : 'px-3 py-1.5 rounded-xl bg-white/5 text-gray-300 text-xs font-semibold shrink-0';
+      });
+      document.getElementById('drawModeHint').classList.toggle('hidden', activeCharSubTab !== 'draw');
+
+      // Species
+      const species = [
+        { id: 'human', label: 'মানুষ' },
+        { id: 'cat',   label: 'বিড়াল' },
+        { id: 'dog',   label: 'কুকুর' },
+        { id: 'robot', label: 'রোবট' },
+      ];
+      document.getElementById('charSpeciesGrid').innerHTML = species.map(s => `
+        <button type="button" data-char-sp="${s.id}" class="py-2.5 rounded-xl text-xs font-bold border transition ${ch.species === s.id ? 'bg-[#F5B731]/20 border-[#F5B731] text-[#F5B731]' : 'bg-white/5 border-white/10 text-gray-300'}">${s.label}</button>
+      `).join('');
+
+      // Outfits
+      const outfits = ch.gender === 'f'
+        ? [{ id: 'frock', label: 'ফ্রক' }, { id: 'saree', label: 'শাড়ি' }, { id: 'kurti', label: 'কুর্তি' }, { id: 'none', label: 'সাধারণ' }]
+        : [{ id: 'none', label: 'খালি' }, { id: 'shirt', label: 'শার্ট-প্যান্ট' }, { id: 'panjabi', label: 'পাঞ্জাবি' }, { id: 'lungi', label: 'লুঙ্গি' }];
+      document.getElementById('charOutfitGrid').innerHTML = outfits.map(o => `
+        <button type="button" data-char-outfit="${o.id}" class="py-2.5 rounded-xl text-xs font-bold border transition ${ch.outfit === o.id ? 'bg-[#F5B731]/20 border-[#F5B731] text-[#F5B731]' : 'bg-white/5 border-white/10 text-gray-300'}">${o.label}</button>
+      `).join('');
+
+      // Colors
+      const oColors = ['#2563EB', '#EC4899', '#10B981', '#F59E0B', '#9333EA', '#EF4444', '#0EA5E9', '#E5E7EB'];
+      document.getElementById('charOutfitColors').innerHTML = oColors.map(col => `
+        <button type="button" data-char-ocol="${col}" class="w-7 h-7 rounded-full border-2 ${ch.outfitColor === col ? 'border-white scale-110' : 'border-transparent'}" style="background:${col}"></button>
+      `).join('');
+      const sColors = ['#FCD5B5', '#F4C5A3', '#E5B48E', '#C68642', '#8D5524', '#A7F3D0'];
+      document.getElementById('charSkinColors').innerHTML = sColors.map(col => `
+        <button type="button" data-char-scol="${col}" class="w-7 h-7 rounded-full border-2 ${ch.skin === col ? 'border-white scale-110' : 'border-transparent'}" style="background:${col}"></button>
+      `).join('');
+
+      // Sliders
+      document.getElementById('charSlidersWrap').innerHTML = SLIDER_SPECS.map(sp => `
+        <div class="space-y-1">
+          <div class="flex justify-between text-xs">
+            <span class="text-gray-200 font-semibold">${sp.label}</span>
+            <span class="text-[#F5B731] font-mono font-bold">${ch[sp.key]}%</span>
+          </div>
+          <input type="range" data-char-slider="${sp.key}" min="${sp.min}" max="${sp.max}" value="${ch[sp.key]}" class="w-full" />
+        </div>
+      `).join('');
+
+      // Draw Swatches
+      const dColors = ['#F5B731', '#38BDF8', '#F43F5E', '#10B981', '#FFFFFF', '#111827'];
+      document.getElementById('drawColorSwatches').innerHTML = dColors.map(col => `
+        <button type="button" data-draw-col="${col}" class="w-7 h-7 rounded-full border-2 ${charDrawColor === col ? 'border-[#F5B731] scale-110' : 'border-white/20'}" style="background:${col}"></button>
+      `).join('');
+
+      // Saved Styles
+      document.getElementById('savedStylesGrid').innerHTML = savedStyles.map(st => {
+        const th = COLOR_THEMES[st.theme || 0];
+        return `
+          <div class="rounded-2xl p-3 border border-white/10 space-y-2" style="background:linear-gradient(150deg, ${th.bg1}, ${th.bg2})">
+            <div class="text-xs font-bold text-white truncate">${st.name}</div>
+            <div class="flex gap-1.5">
+              <button type="button" data-use-style="${st.id}" class="flex-1 py-1.5 rounded-lg gold-btn text-[11px]">ব্যবহার করুন</button>
+              <button type="button" data-del-style="${st.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-[11px] font-bold">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function drawCharacterOnCanvas(ctx, ch, cx, groundY, scale, tSec) {
+      ctx.save();
+      const hScale = (0.65 + (ch.height / 100) * 0.6) * scale;
+      const legH = (32 + (ch.legLen / 100) * 42) * hScale;
+      const bodyH = (36 + (ch.bodyLen / 100) * 38) * hScale;
+      const armL = (26 + (ch.armLen / 100) * 32) * hScale;
+      const bodyW = (18 + (ch.bodyW / 100) * 28) * hScale;
+      const limbW = Math.max(3, (3 + (ch.limbW / 100) * 8) * hScale);
+      const headR = (16 + (ch.headSize / 100) * 22) * hScale;
+      const bellyR = (ch.belly / 100) * 14 * hScale;
+
+      const walkCycle = (ch.emotion === 'walk' && charAnimPlaying) ? Math.sin(tSec * 7) : 0;
+      const bob = charAnimPlaying ? Math.abs(walkCycle) * 6 * scale + Math.sin(tSec * 3) * 2 * scale : 0;
+
+      const hipY = groundY - legH - bob;
+      const shY = hipY - bodyH;
+      const headY = shY - headR - 4 * scale;
+
+      // Ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.45)';
+      ctx.beginPath();
+      ctx.ellipse(cx, groundY + 4 * scale, bodyW * 0.9, 6 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Legs
+      ctx.strokeStyle = '#1E293B';
+      ctx.lineWidth = limbW;
+      ctx.lineCap = 'round';
+      const lSwing = walkCycle * 18 * scale;
+      ctx.beginPath();
+      ctx.moveTo(cx - bodyW * 0.25, hipY);
+      ctx.lineTo(cx - bodyW * 0.25 - lSwing, groundY);
+      ctx.moveTo(cx + bodyW * 0.25, hipY);
+      ctx.lineTo(cx + bodyW * 0.25 + lSwing, groundY);
+      ctx.stroke();
+
+      // Shoes
+      ctx.fillStyle = '#F5B731';
+      ctx.beginPath();
+      ctx.ellipse(cx - bodyW * 0.25 - lSwing + 4 * scale, groundY, 8 * scale, 4 * scale, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx + bodyW * 0.25 + lSwing + 4 * scale, groundY, 8 * scale, 4 * scale, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Torso / Outfit
+      ctx.fillStyle = ch.outfit === 'none' ? ch.skin : ch.outfitColor;
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.5 * scale;
+      ctx.beginPath();
+      if (ch.outfit === 'frock' || ch.outfit === 'saree') {
+        ctx.moveTo(cx - bodyW * 0.55, shY);
+        ctx.lineTo(cx + bodyW * 0.55, shY);
+        ctx.lineTo(cx + bodyW * 0.95, hipY + legH * 0.35);
+        ctx.lineTo(cx - bodyW * 0.95, hipY + legH * 0.35);
+        ctx.closePath();
+      } else {
+        ctx.roundRect(cx - bodyW * 0.55 - bellyR * 0.3, shY, bodyW * 1.1 + bellyR * 0.6, bodyH + (ch.outfit === 'panjabi' ? legH * 0.25 : 0), 10 * scale);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      // Lungi pattern
+      if (ch.outfit === 'lungi') {
+        ctx.fillStyle = '#1E3A8A';
+        ctx.fillRect(cx - bodyW * 0.58, hipY - 4 * scale, bodyW * 1.16, legH * 0.72);
+        ctx.strokeStyle = '#93C5FD';
+        ctx.lineWidth = 1.5 * scale;
+        ctx.beginPath();
+        ctx.moveTo(cx - bodyW * 0.58, hipY + legH * 0.25);
+        ctx.lineTo(cx + bodyW * 0.58, hipY + legH * 0.25);
+        ctx.moveTo(cx, hipY - 4 * scale);
+        ctx.lineTo(cx, hipY + legH * 0.68);
+        ctx.stroke();
+      }
+
+      // Arms
+      ctx.strokeStyle = ch.skin;
+      ctx.lineWidth = limbW * 0.88;
+      const aSwing = -walkCycle * 15 * scale;
+      const raise = ch.emotion === 'happy' || ch.emotion === 'shock' ? -armL * 0.75 : armL * 0.55;
+      ctx.beginPath();
+      ctx.moveTo(cx - bodyW * 0.55, shY + 6 * scale);
+      ctx.lineTo(cx - bodyW * 0.55 - armL * 0.5 + aSwing, shY + 8 * scale + raise);
+      ctx.moveTo(cx + bodyW * 0.55, shY + 6 * scale);
+      ctx.lineTo(cx + bodyW * 0.55 + armL * 0.5 - aSwing, shY + 8 * scale + raise);
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = ch.species === 'robot' ? '#94A3B8' : ch.skin;
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.5 * scale;
+      ctx.beginPath();
+      if (ch.species === 'robot') {
+        ctx.roundRect(cx - headR, headY - headR, headR * 2, headR * 2, 8 * scale);
+      } else {
+        ctx.arc(cx, headY, headR, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      ctx.stroke();
+
+      // Animal ears / Robot antenna
+      if (ch.species === 'cat' || ch.species === 'dog') {
+        ctx.fillStyle = ch.skin;
+        ctx.beginPath();
+        ctx.moveTo(cx - headR * 0.75, headY - headR * 0.5);
+        ctx.lineTo(cx - headR * 0.95, headY - headR * 1.3);
+        ctx.lineTo(cx - headR * 0.25, headY - headR * 0.85);
+        ctx.closePath();
+        ctx.moveTo(cx + headR * 0.75, headY - headR * 0.5);
+        ctx.lineTo(cx + headR * 0.95, headY - headR * 1.3);
+        ctx.lineTo(cx + headR * 0.25, headY - headR * 0.85);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      } else if (ch.species === 'robot') {
+        ctx.strokeStyle = '#F5B731';
+        ctx.beginPath();
+        ctx.moveTo(cx, headY - headR);
+        ctx.lineTo(cx, headY - headR - 12 * scale);
+        ctx.stroke();
+        ctx.fillStyle = '#F5B731';
+        ctx.beginPath();
+        ctx.arc(cx, headY - headR - 14 * scale, 4 * scale, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // Hair / Cap
+        ctx.fillStyle = ch.beard ? '#E5E7EB' : '#1E293B';
+        ctx.beginPath();
+        ctx.arc(cx, headY - headR * 0.12, headR * 1.02, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.fill();
+      }
+
+      // Beard for Dada
+      if (ch.beard) {
+        ctx.fillStyle = '#F1F5F9';
+        ctx.beginPath();
+        ctx.arc(cx, headY + headR * 0.2, headR * 0.85, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.fill();
+      }
+
+      // Eyes
+      ctx.fillStyle = '#0F172A';
+      const eyeY = headY - headR * 0.1;
+      const eyeX = headR * 0.34;
+      const eyeR = ch.emotion === 'shock' ? 4.5 * scale : 3.2 * scale;
+      ctx.beginPath();
+      ctx.arc(cx - eyeX, eyeY, eyeR, 0, Math.PI * 2);
+      ctx.arc(cx + eyeX, eyeY, eyeR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Mouth based on emotion
+      ctx.strokeStyle = '#0F172A';
+      ctx.lineWidth = 2.5 * scale;
+      ctx.beginPath();
+      if (ch.emotion === 'happy') {
+        ctx.arc(cx, headY + headR * 0.2, headR * 0.32, 0.1 * Math.PI, 0.9 * Math.PI);
+      } else if (ch.emotion === 'sad' || ch.emotion === 'pain') {
+        ctx.arc(cx, headY + headR * 0.55, headR * 0.28, 1.15 * Math.PI, 1.85 * Math.PI);
+      } else if (ch.emotion === 'shock') {
+        ctx.arc(cx, headY + headR * 0.35, headR * 0.18, 0, Math.PI * 2);
+      } else {
+        ctx.moveTo(cx - headR * 0.22, headY + headR * 0.32);
+        ctx.lineTo(cx + headR * 0.22, headY + headR * 0.32);
+      }
+      ctx.stroke();
+
+      // User freehand strokes
+      if (ch.strokes && ch.strokes.length) {
+        ch.strokes.forEach(st => {
+          if (st.pts.length < 2) return;
+          ctx.strokeStyle = st.color;
+          ctx.lineWidth = 4;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(st.pts[0].x, st.pts[0].y);
+          for (let i = 1; i < st.pts.length; i++) ctx.lineTo(st.pts[i].x, st.pts[i].y);
+          ctx.stroke();
+        });
+      }
+      ctx.restore();
+    }
+
+    // ==================== NEON LINE & STICK STORY CANVAS RENDERER ====================
+    function drawStickHead(ctx, x, y, r, color, style) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 16;
+      ctx.lineWidth = 4;
+
+      if (style === 'orb') {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (style === 'ring') {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (style === 'dot') {
+        ctx.beginPath();
+        ctx.arc(x, y, r * 0.55, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (style === 'eyes') {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#060910';
+        ctx.beginPath();
+        ctx.arc(x - r * 0.32, y - 1, r * 0.22, 0, Math.PI * 2);
+        ctx.arc(x + r * 0.32, y - 1, r * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (style === 'one') {
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, r * 0.36, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // auto glowing solid + soft halo
+        ctx.beginPath();
+        ctx.arc(x, y, r * 0.92, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawNeonStickman(ctx, x, footY, scale, color, phase, headStyle) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.shadowColor = color;
+      ctx.shadowBlur = 14;
+      ctx.lineWidth = 4.5 * scale;
+      ctx.lineCap = 'round';
+
+      const legH = 44 * scale;
+      const bodyH = 42 * scale;
+      const headR = 12 * scale;
+      const hipY = footY - legH;
+      const shY = hipY - bodyH;
+      const swing = Math.sin(phase) * 20 * scale;
+
+      // Legs
+      ctx.beginPath();
+      ctx.moveTo(x, hipY);
+      ctx.lineTo(x - swing, footY);
+      ctx.moveTo(x, hipY);
+      ctx.lineTo(x + swing, footY);
+      // Body
+      ctx.moveTo(x, hipY);
+      ctx.lineTo(x, shY);
+      // Arms
+      ctx.moveTo(x, shY + 6 * scale);
+      ctx.lineTo(x - swing * 0.85, shY + 32 * scale);
+      ctx.moveTo(x, shY + 6 * scale);
+      ctx.lineTo(x + swing * 0.85, shY + 32 * scale);
+      ctx.stroke();
+
+      drawStickHead(ctx, x, shY - headR - 4 * scale, headR, color, headStyle);
+      ctx.restore();
+    }
+
+    function renderVideoFrame(tSec) {
+      const canvas = document.getElementById('videoCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+      const th = COLOR_THEMES[project.theme || 0];
+      const prog = Math.min(1, Math.max(0, tSec / project.duration));
+
+      // Background gradient
+      const bg = ctx.createLinearGradient(0, 0, 0, H);
+      bg.addColorStop(0, th.bg1);
+      bg.addColorStop(1, th.bg2);
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle starfield dust
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      for (let i = 0; i < 36; i++) {
+        const sx = ((i * 137) % W);
+        const sy = ((i * 251 + tSec * 12) % H);
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+
+      const midY = H * 0.48;
+      // Split divider line
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(32, midY);
+      ctx.lineTo(W - 32, midY);
+      ctx.stroke();
+
+      // Top Label
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.shadowColor = th.top;
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = th.top;
+      ctx.font = '700 34px "Hind Siliguri", sans-serif';
+      ctx.fillText(project.topBig || '', W / 2, 82);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = '600 18px "Hind Siliguri", sans-serif';
+      ctx.fillText(project.topSub || '', W / 2, 114);
+
+      // Bottom Label
+      ctx.shadowColor = th.bot;
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = th.bot;
+      ctx.font = '700 34px "Hind Siliguri", sans-serif';
+      ctx.fillText(project.botBig || '', W / 2, midY + 72);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = 'rgba(255,255,255,0.72)';
+      ctx.font = '600 18px "Hind Siliguri", sans-serif';
+      ctx.fillText(project.botSub || '', W / 2, midY + 104);
+      ctx.restore();
+
+      const sc = project.scene || 'wheel';
+      const hs = project.headStyle || 'auto';
+
+      if (sc === 'wheel') {
+        // TOP: Hamster wheel spinning fast, stickman stuck in place
+        const wx = W / 2, wy = 285, wr = 118;
+        ctx.save();
+        ctx.strokeStyle = th.top;
+        ctx.shadowColor = th.top;
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.arc(wx, wy, wr, 0, Math.PI * 2);
+        ctx.stroke();
+        // Spokes
+        ctx.lineWidth = 1.6;
+        ctx.globalAlpha = 0.45;
+        for (let a = 0; a < 8; a++) {
+          const ang = (a * Math.PI / 4) + tSec * 3.8;
+          ctx.beginPath();
+          ctx.moveTo(wx, wy);
+          ctx.lineTo(wx + Math.cos(ang) * wr, wy + Math.sin(ang) * wr);
+          ctx.stroke();
+        }
+        ctx.restore();
+        drawNeonStickman(ctx, wx, wy + wr - 8, 0.95, th.top, tSec * 12, hs);
+
+        // BOTTOM: Steady progress line with milestone dots & glowing flag
+        const gy = H - 145;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(56, gy);
+        ctx.lineTo(W - 56, gy);
+        ctx.stroke();
+
+        const walkX = 84 + prog * (W - 210);
+        // Illuminated progress trail
+        ctx.strokeStyle = th.bot;
+        ctx.shadowColor = th.bot;
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(56, gy);
+        ctx.lineTo(walkX, gy);
+        ctx.stroke();
+
+        // Milestone dots
+        for (let m = 0; m < 6; m++) {
+          const mx = 84 + m * 72;
+          ctx.fillStyle = walkX >= mx ? th.bot : 'rgba(255,255,255,0.3)';
+          ctx.beginPath();
+          ctx.arc(mx, gy, 5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Goal Flag
+        const fx = W - 88;
+        ctx.strokeStyle = th.bot;
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(fx, gy);
+        ctx.lineTo(fx, gy - 78);
+        ctx.stroke();
+        ctx.fillStyle = th.bot;
+        ctx.beginPath();
+        ctx.moveTo(fx, gy - 78);
+        ctx.lineTo(fx + 36, gy - 62);
+        ctx.lineTo(fx, gy - 46);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        drawNeonStickman(ctx, walkX, gy - 2, 1.05, th.bot, tSec * 7.5, hs);
+
+      } else if (sc === 'roots') {
+        // Neon Trees: Shallow vs Deep Roots
+        const drawTree = (cx, baseY, col, deep) => {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 14;
+          ctx.lineWidth = 5;
+          const sway = Math.sin(tSec * 3.5) * (deep ? 4 : 18);
+          ctx.beginPath();
+          ctx.moveTo(cx, baseY);
+          ctx.quadraticCurveTo(cx + sway * 0.5, baseY - 60, cx + sway, baseY - 115);
+          ctx.stroke();
+          // Branches
+          for (let b = -2; b <= 2; b++) {
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + sway, baseY - 115);
+            ctx.lineTo(cx + sway + b * 28, baseY - 155 + Math.abs(b) * 10);
+            ctx.stroke();
+          }
+          // Roots
+          const rootDepth = deep ? 85 * Math.min(1, prog * 1.4 + 0.2) : 20;
+          for (let r = -2; r <= 2; r++) {
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(cx, baseY);
+            ctx.lineTo(cx + r * 24, baseY + rootDepth);
+            ctx.stroke();
+          }
+          ctx.restore();
+        };
+        drawTree(W / 2, 330, th.top, false);
+        drawTree(W / 2, H - 220, th.bot, true);
+
+      } else if (sc === 'curve') {
+        // Neon Rollercoaster Life Line
+        const drawCurve = (yBase, col, rising) => {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.shadowColor = col;
+          ctx.shadowBlur = 16;
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          for (let px = 50; px <= W - 50; px += 8) {
+            const u = (px - 50) / (W - 100);
+            const y = rising
+              ? yBase + Math.sin(u * Math.PI * 2.2) * 45 - u * 95
+              : yBase + Math.sin(u * Math.PI * 2) * 30 + u * 45;
+            if (px === 50) ctx.moveTo(px, y);
+            else ctx.lineTo(px, y);
+          }
+          ctx.stroke();
+          const dotX = 50 + prog * (W - 100);
+          const u = prog;
+          const dotY = rising
+            ? yBase + Math.sin(u * Math.PI * 2.2) * 45 - u * 95
+            : yBase + Math.sin(u * Math.PI * 2) * 30 + u * 45;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.beginPath();
+          ctx.arc(dotX, dotY, 10, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+        drawCurve(270, th.top, false);
+        drawCurve(H - 190, th.bot, true);
+
+      } else if (sc === 'ladder' || sc === 'bridge') {
+        // Top stuck / Bottom climbing glowing steps
+        drawNeonStickman(ctx, W / 2, 380, 1.0, th.top, tSec * 2, hs);
+        ctx.save();
+        ctx.strokeStyle = th.bot;
+        ctx.shadowColor = th.bot;
+        ctx.shadowBlur = 14;
+        ctx.lineWidth = 4;
+        for (let s = 0; s < 6; s++) {
+          const sx = 80 + s * 68;
+          const sy = H - 140 - (sc === 'ladder' ? s * 32 : 0);
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.lineTo(sx + 52, sy);
+          ctx.stroke();
+        }
+        ctx.restore();
+        const cx = 100 + prog * 340;
+        const cy = H - 142 - (sc === 'ladder' ? prog * 165 : 0);
+        drawNeonStickman(ctx, cx, cy, 1.0, th.bot, tSec * 8, hs);
+
+      } else if (sc === 'stars') {
+        // Glowing Constellation Heart forming over time
+        const pts = [];
+        for (let i = 0; i < 16; i++) {
+          const a = (i / 16) * Math.PI * 2;
+          const hx = 16 * Math.pow(Math.sin(a), 3);
+          const hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
+          pts.push({ x: W / 2 + hx * 8.5, y: H * 0.72 + hy * 8.5 });
+        }
+        const vis = Math.max(2, Math.floor(prog * pts.length) + 1);
+        ctx.save();
+        ctx.strokeStyle = th.bot;
+        ctx.shadowColor = th.bot;
+        ctx.shadowBlur = 18;
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        for (let i = 0; i < vis; i++) {
+          const p = pts[i % pts.length];
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+        pts.slice(0, vis).forEach(p => {
+          ctx.fillStyle = '#FECF43';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+        drawNeonStickman(ctx, W / 2, 370, 0.95, th.top, tSec * 4, hs);
+
+      } else if (sc === 'riddle') {
+        // 3 Cast Characters + 8s Countdown Ring
+        const rem = Math.max(0, Math.ceil(8 - prog * 8));
+        ctx.save();
+        ctx.strokeStyle = '#F5B731';
+        ctx.shadowColor = '#F5B731';
+        ctx.shadowBlur = 16;
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.arc(W / 2, 260, 56, -Math.PI / 2, -Math.PI / 2 + (1 - prog) * Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.textAlign = 'center';
+        ctx.font = '700 44px "Inter", sans-serif';
+        ctx.fillText(String(rem), W / 2, 275);
+        ctx.restore();
+
+        [0, 1, 2].forEach(i => {
+          const ch = castList[i] || castList[0];
+          drawCharacterOnCanvas(ctx, ch, 120 + i * 150, H - 155, 0.78, tSec);
+        });
+
+      } else if (sc === 'chat') {
+        // Animated Chat Bubbles + Active Character
+        const drawBubble = (txt, y, right, col) => {
+          ctx.save();
+          ctx.fillStyle = col;
+          const bw = 340, bh = 62;
+          const bx = right ? W - bw - 36 : 36;
+          ctx.beginPath();
+          ctx.roundRect(bx, y, bw, bh, 18);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = '600 20px "Hind Siliguri", sans-serif';
+          ctx.fillText(txt, bx + 18, y + 38);
+          ctx.restore();
+        };
+        drawBubble(project.topBig, 165, false, '#1E293B');
+        if (prog > 0.22) drawBubble(project.topSub, 245, true, '#0284C7');
+        if (prog > 0.48) drawBubble(project.botBig, midY + 130, false, '#1E293B');
+        if (prog > 0.72) drawBubble(project.botSub, midY + 210, true, '#059669');
+        drawCharacterOnCanvas(ctx, getActiveChar(), W - 110, H - 90, 0.65, tSec);
+
+      } else {
+        // Iceberg / Wave / Split 2D Characters
+        drawCharacterOnCanvas(ctx, castList[0], W / 2, 395, 0.95, tSec);
+        drawCharacterOnCanvas(ctx, castList[1] || castList[0], W / 2, H - 135, 0.95, tSec);
+      }
+
+      // Ending Punchline Banner (appears in final 35% of video)
+      if (project.endLine && prog > 0.62) {
+        const alpha = Math.min(1, (prog - 0.62) / 0.15);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = 'rgba(11, 13, 18, 0.88)';
+        ctx.strokeStyle = '#F5B731';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(36, midY - 38, W - 72, 76, 20);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#FECF43';
+        ctx.textAlign = 'center';
+        ctx.font = '700 24px "Hind Siliguri", sans-serif';
+        ctx.fillText(project.endLine, W / 2, midY + 8);
+        ctx.restore();
+      }
+    }
+
+    // ==================== EDITOR UI SYNC ====================
+    const TEXT_STEPS = [
+      { key: 'topBig',  label: 'ভুল পথ / উপরের বড় লেখা' },
+      { key: 'topSub',  label: 'ভুল পথের ছোট লাইন' },
+      { key: 'botBig',  label: 'ঠিক পথ / নিচের বড় লেখা' },
+      { key: 'botSub',  label: 'ঠিক পথের ছোট লাইন' },
+      { key: 'endLine', label: 'শেষের মূল লাইন' },
+    ];
+
+    function updatePlayButton() {
+      document.getElementById('btnVideoPlay').textContent = videoPlaying ? '⏸' : '▶';
+    }
+
+    function renderEditorUI() {
+      document.getElementById('editorProjectTitle').textContent = project.title || (project.topBig + ' / ' + project.botBig);
+      document.getElementById('btnModeEasy').className = editorMode === 'easy'
+        ? 'px-3 py-1 rounded-full bg-[#F5B731] text-[#0B0D12] text-[11px] font-bold'
+        : 'px-3 py-1 rounded-full text-gray-300 text-[11px] font-semibold';
+      document.getElementById('btnModeAdv').className = editorMode === 'adv'
+        ? 'px-3 py-1 rounded-full bg-[#F5B731] text-[#0B0D12] text-[11px] font-bold'
+        : 'px-3 py-1 rounded-full text-gray-300 text-[11px] font-semibold';
+
+      document.getElementById('editorEasyPanel').classList.toggle('hidden', editorMode !== 'easy');
+      document.getElementById('editorAdvPanel').classList.toggle('hidden', editorMode !== 'adv');
+
+      // Music button label
+      document.getElementById('toolVoiceLabel').textContent = project.musicOn ? 'মিউজিক ON' : 'মিউজিক OFF';
+      document.getElementById('toolVoiceLabel').className = project.musicOn ? 'text-[11px] font-bold text-emerald-300' : 'text-[11px] font-bold text-gray-400';
+
+      // Sub-sheet
+      const subBox = document.getElementById('editorSubSheet');
+      subBox.classList.toggle('hidden', !activeSubSheet);
+      ['Text', 'Head', 'Color'].forEach(nm => {
+        document.getElementById('sheet' + nm).classList.toggle('hidden', activeSubSheet !== nm.toLowerCase());
+      });
+
+      if (activeSubSheet === 'text') {
+        const st = TEXT_STEPS[activeTextStep];
+        document.getElementById('textStepTitle').textContent = st.label;
+        document.getElementById('textStepCounter').textContent = `${activeTextStep + 1} / ${TEXT_STEPS.length}`;
+        document.getElementById('textStepInput').value = project[st.key] || '';
+      }
+
+      document.getElementById('headStylePills').innerHTML = HEAD_STYLES.map(h => `
+        <button type="button" data-pick-head="${h.id}" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${project.headStyle === h.id ? 'bg-[#F5B731] text-[#0B0D12] border-[#F5B731]' : 'bg-white/5 text-gray-200 border-white/15'}">${h.label}</button>
+      `).join('');
+
+      document.getElementById('colorThemePills').innerHTML = COLOR_THEMES.map((ct, i) => `
+        <button type="button" data-pick-theme="${i}" class="p-2.5 rounded-xl text-left border transition ${project.theme === i ? 'border-[#F5B731] bg-[#F5B731]/15' : 'border-white/10 bg-white/5'}">
+          <div class="flex gap-1.5 mb-1">
+            <span class="w-4 h-4 rounded-full" style="background:${ct.top}"></span>
+            <span class="w-4 h-4 rounded-full" style="background:${ct.bot}"></span>
+          </div>
+          <div class="text-[11px] font-bold text-white">${ct.name}</div>
+        </button>
+      `).join('');
+
+      // Advance panel sync
+      document.getElementById('advSceneGrid').innerHTML = NEON_SCENES.map(ns => `
+        <button type="button" data-adv-scene="${ns.id}" class="py-2.5 px-2 rounded-xl text-[11px] font-bold border transition ${project.scene === ns.id ? 'bg-[#F5B731] text-[#0B0D12] border-[#F5B731]' : 'bg-white/5 text-gray-200 border-white/10'}">${ns.name}</button>
+      `).join('');
+      document.getElementById('advTopBig').value = project.topBig || '';
+      document.getElementById('advTopSub').value = project.topSub || '';
+      document.getElementById('advBotBig').value = project.botBig || '';
+      document.getElementById('advBotSub').value = project.botSub || '';
+      document.getElementById('advEndLine').value = project.endLine || '';
+
+      renderVideoFrame(videoTime);
+    }
+
+    // ==================== REAL VIDEO EXPORT (MediaRecorder) ====================
+    function exportLiveVideo() {
+      const canvas = document.getElementById('videoCanvas');
+      if (!canvas || !canvas.captureStream || !window.MediaRecorder) {
+        showToast('এই ব্রাউজারে সরাসরি ভিডিও এক্সপোর্ট সাপোর্ট করছে না।');
+        return;
+      }
+      const overlay = document.getElementById('exportProgressOverlay');
+      const progTxt = document.getElementById('exportProgressText');
+      overlay.classList.remove('hidden');
+
+      videoPlaying = false;
+      stopBeat();
+      videoTime = 0;
+
+      const stream = canvas.captureStream(30);
+      if (project.musicOn) {
+        ensureAudio();
+        if (masterDest && masterDest.stream.getAudioTracks().length) {
+          masterDest.stream.getAudioTracks().forEach(t => stream.addTrack(t));
+        }
+      }
+
+      const mimes = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+      const mime = mimes.find(m => MediaRecorder.isTypeSupported(m)) || '';
+      const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 2500000 } : undefined);
+      const chunks = [];
+      rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => {
+        stopBeat();
+        overlay.classList.add('hidden');
+        const blob = new Blob(chunks, { type: mime || 'video/webm' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Barakah-Stick-Story-' + Date.now() + '.webm';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1500);
+        showToast('✅ ভিডিও ডাউনলোড হয়ে গেছে!');
+      };
+
+      rec.start();
+      if (project.musicOn) startBeat();
+      const startMs = performance.now();
+      const totalMs = project.duration * 1000;
+
+      function stepExport(now) {
+        const elapsed = now - startMs;
+        videoTime = Math.min(project.duration, elapsed / 1000);
+        renderVideoFrame(videoTime);
+        const pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
+        progTxt.textContent = pct + '%';
+        if (elapsed < totalMs) {
+          requestAnimationFrame(stepExport);
+        } else {
+          rec.stop();
+        }
+      }
+      requestAnimationFrame(stepExport);
+    }
+
+    // ==================== MAIN ANIMATION LOOP ====================
+    function mainLoop(ts) {
+      if (!lastFrameTs) lastFrameTs = ts;
+      const dt = Math.min(0.05, (ts - lastFrameTs) / 1000);
+      lastFrameTs = ts;
+
+      if (activeNav === 'character') {
+        const cc = document.getElementById('charCanvas');
+        if (cc) {
+          const ctx = cc.getContext('2d');
+          ctx.clearRect(0, 0, cc.width, cc.height);
+          const bg = ctx.createRadialGradient(160, 140, 20, 160, 150, 170);
+          bg.addColorStop(0, '#1B2335');
+          bg.addColorStop(1, '#0C0F16');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, cc.width, cc.height);
+          drawCharacterOnCanvas(ctx, getActiveChar(), 160, 260, 1.05, ts / 1000);
+        }
+      } else if (activeNav === 'editor') {
+        if (videoPlaying) {
+          videoTime += dt;
+          if (videoTime >= project.duration) videoTime = 0;
+          document.getElementById('videoScrubber').value = String(Math.round((videoTime / project.duration) * 1000));
+          document.getElementById('videoTimeLabel').textContent = videoTime.toFixed(1) + ' সে.';
+          renderVideoFrame(videoTime);
+        }
+      }
+      rafId = requestAnimationFrame(mainLoop);
+    }
+
+    // ==================== EVENT WIRING ====================
+    // Bottom nav
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => switchNav(btn.dataset.nav));
+    });
+    document.getElementById('btnNavPlus').addEventListener('click', () => switchNav('ideas'));
+    document.getElementById('btnHomeNewVideo').addEventListener('click', () => switchNav('ideas'));
+    document.getElementById('btnResumeProject').addEventListener('click', () => switchNav('editor'));
+
+    // AI Paste Modal
+    const openAiModal = () => document.getElementById('aiPasteModal').classList.remove('hidden');
+    document.getElementById('btnOpenAiImportTop').addEventListener('click', openAiModal);
+    document.getElementById('btnHomePasteAi').addEventListener('click', openAiModal);
+    document.getElementById('btnIdeasPasteAi').addEventListener('click', openAiModal);
+    document.getElementById('btnCloseAiModal').addEventListener('click', () => document.getElementById('aiPasteModal').classList.add('hidden'));
+    document.getElementById('btnApplyAiPaste').addEventListener('click', () => {
+      const raw = document.getElementById('aiPasteTextarea').value.trim();
+      if (!raw) { showToast('আগে লেখা বা JSON পেস্ট করুন'); return; }
+      try {
+        const obj = JSON.parse(raw);
+        project.topBig = obj.topBig || project.topBig;
+        project.topSub = obj.topSub || project.topSub;
+        project.botBig = obj.botBig || project.botBig;
+        project.botSub = obj.botSub || project.botSub;
+        project.endLine = obj.endLine || project.endLine;
+      } catch (e) {
+        const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        if (lines[0]) project.topBig = lines[0];
+        if (lines[1]) project.topSub = lines[1];
+        if (lines[2]) project.botBig = lines[2];
+        if (lines[3]) project.botSub = lines[3];
+        if (lines[4]) project.endLine = lines[4];
+      }
+      project.title = project.topBig + ' / ' + project.botBig;
+      persistState();
+      document.getElementById('aiPasteModal').classList.add('hidden');
+      showToast('✅ উত্তর ভিডিও এডিটরে বসে গেছে!');
+      switchNav('editor');
+    });
+
+    // Home category cards & shortcuts
+    document.getElementById('homeCategoryGrid').addEventListener('click', e => {
+      const btn = e.target.closest('[data-open-cat]');
+      if (!btn) return;
+      activeIdeaCat = btn.dataset.openCat;
+      activeIdeaTag = 'সব';
+      switchNav('ideas');
+    });
+    document.querySelectorAll('[data-shortcut]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sc = btn.dataset.shortcut;
+        if (sc === 'character') { activeCharSubTab = 'outfit'; switchNav('character'); }
+        else if (sc === 'styles') { activeCharSubTab = 'styles'; switchNav('character'); }
+        else if (sc === 'neon') { editorMode = 'adv'; switchNav('editor'); }
+        else if (sc === 'voice') { editorMode = 'easy'; switchNav('editor'); showToast('নিচের মিউজিক/ভয়েস বাটনে ট্যাপ করুন'); }
+      });
+    });
+
+    // Ideas events
+    document.getElementById('ideaCatStrip').addEventListener('click', e => {
+      const b = e.target.closest('[data-idea-cat]');
+      if (!b) return;
+      activeIdeaCat = b.dataset.ideaCat;
+      activeIdeaTag = 'সব';
+      renderIdeasView();
+    });
+    document.getElementById('ideaSubFilterBar').addEventListener('click', e => {
+      const b = e.target.closest('[data-idea-tag]');
+      if (!b) return;
+      activeIdeaTag = b.dataset.ideaTag;
+      renderIdeasView();
+    });
+    document.getElementById('ideaBatchPills').addEventListener('click', e => {
+      const b = e.target.closest('[data-batch]');
+      if (!b) return;
+      ideaBatchCount = parseInt(b.dataset.batch, 10);
+      document.querySelectorAll('[data-batch]').forEach(x => {
+        const on = parseInt(x.dataset.batch, 10) === ideaBatchCount;
+        x.className = on
+          ? 'px-3 py-1 rounded-xl bg-[#F5B731] text-[#0B0D12] text-xs font-bold'
+          : 'px-3 py-1 rounded-xl bg-white/5 border border-white/10 text-gray-300 text-xs font-semibold';
+      });
+    });
+    document.getElementById('btnGenAiPrompt').addEventListener('click', () => {
+      const topic = document.getElementById('ideaTopicInput').value.trim() || 'জীবনের উন্নতি';
+      const promptTxt = `বাংলায় ${ideaBatchCount}টি ভাইরাল নিওন লাইন শর্টস স্ক্রিপ্ট লিখুন (বিষয়: "${topic}")। প্রতিটির জন্য ঠিক ৫ লাইনে দিন:\n১) ভুল পথ (২ শব্দ)\n২) ভুল ছোট লাইন\n৩) ঠিক পথ (২ শব্দ)\n৪) ঠিক ছোট লাইন\n৫) শেষের শক্তিশালী মেসেজ লাইন`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptTxt).catch(() => {});
+      }
+      showToast('📋 প্রম্পট কপি হয়েছে! Claude বা Gemini-এ পেস্ট করে উত্তর আনুন');
+    });
+    document.getElementById('btnIdeasManual').addEventListener('click', () => {
+      const topic = document.getElementById('ideaTopicInput').value.trim();
+      if (topic) project.endLine = topic;
+      editorMode = 'easy';
+      activeSubSheet = 'text';
+      activeTextStep = 0;
+      switchNav('editor');
+    });
+    document.getElementById('ideaTemplateGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-pick-tpl]');
+      if (!b) return;
+      const tpl = TEMPLATES.find(t => t.id === b.dataset.pickTpl);
+      if (!tpl) return;
+      project = { ...project, ...tpl };
+      videoTime = 2.0;
+      persistState();
+      switchNav('editor');
+      showToast('✅ টেমপ্লেট লোড হয়েছে — এখন এডিট বা প্লে করুন!');
+    });
+
+    // Character builder events
+    document.getElementById('btnCharDone').addEventListener('click', () => {
+      showToast('✅ ক্যারেক্টার সেভ হয়েছে!');
+      switchNav('editor');
+    });
+    document.getElementById('charCastRow').addEventListener('click', e => {
+      const addBtn = e.target.closest('#btnAddNewCast');
+      if (addBtn) {
+        const nid = 'custom_' + Date.now();
+        castList.push({ ...CAST_DEFAULTS[0], id: nid, name: 'নতুন ' + (castList.length + 1), outfitColor: '#F43F5E', strokes: [] });
+        activeCharId = nid;
+        renderCharacterView();
+        showToast('নতুন ক্যারেক্টার যোগ হয়েছে!');
+        return;
+      }
+      const b = e.target.closest('[data-char-id]');
+      if (!b) return;
+      activeCharId = b.dataset.charId;
+      renderCharacterView();
+    });
+    document.getElementById('charEmotionBar').addEventListener('click', e => {
+      const b = e.target.closest('[data-char-emo]');
+      if (!b) return;
+      getActiveChar().emotion = b.dataset.charEmo;
+      renderCharacterView();
+    });
+    document.getElementById('charSubTabBar').addEventListener('click', e => {
+      const b = e.target.closest('[data-ctab]');
+      if (!b) return;
+      activeCharSubTab = b.dataset.ctab;
+      renderCharacterView();
+    });
+    document.getElementById('charSpeciesGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-char-sp]');
+      if (!b) return;
+      getActiveChar().species = b.dataset.charSp;
+      renderCharacterView();
+    });
+    document.getElementById('charOutfitGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-char-outfit]');
+      if (!b) return;
+      getActiveChar().outfit = b.dataset.charOutfit;
+      renderCharacterView();
+    });
+    document.getElementById('charOutfitColors').addEventListener('click', e => {
+      const b = e.target.closest('[data-char-ocol]');
+      if (!b) return;
+      getActiveChar().outfitColor = b.dataset.charOcol;
+      renderCharacterView();
+    });
+    document.getElementById('charSkinColors').addEventListener('click', e => {
+      const b = e.target.closest('[data-char-scol]');
+      if (!b) return;
+      getActiveChar().skin = b.dataset.charScol;
+      renderCharacterView();
+    });
+    document.getElementById('charSlidersWrap').addEventListener('input', e => {
+      const inp = e.target.closest('[data-char-slider]');
+      if (!inp) return;
+      const ch = getActiveChar();
+      ch[inp.dataset.charSlider] = parseInt(inp.value, 10);
+      inp.previousElementSibling.lastElementChild.textContent = inp.value + '%';
+    });
+    document.getElementById('btnCharPlayToggle').addEventListener('click', () => {
+      charAnimPlaying = !charAnimPlaying;
+      document.getElementById('btnCharPlayToggle').textContent = charAnimPlaying ? '⏸' : '▶';
+    });
+    document.getElementById('btnCharReset').addEventListener('click', () => {
+      const idx = castList.findIndex(c => c.id === activeCharId);
+      const def = CAST_DEFAULTS.find(c => c.id === activeCharId) || CAST_DEFAULTS[0];
+      if (idx >= 0) castList[idx] = { ...def, id: activeCharId, name: castList[idx].name, strokes: [] };
+      renderCharacterView();
+      showToast('ক্যারেক্টার রিসেট হয়েছে');
+    });
+    document.getElementById('btnCharRandom').addEventListener('click', () => {
+      const ch = getActiveChar();
+      const sps = ['human', 'cat', 'dog', 'robot'];
+      const ems = ['stand', 'walk', 'pain', 'sad', 'shock', 'happy'];
+      const cols = ['#2563EB', '#EC4899', '#10B981', '#F59E0B', '#9333EA', '#EF4444', '#0EA5E9'];
+      const ofs = ch.gender === 'f' ? ['frock', 'saree', 'kurti'] : ['shirt', 'panjabi', 'lungi'];
+      ch.species = sps[Math.floor(Math.random() * sps.length)];
+      ch.emotion = ems[Math.floor(Math.random() * ems.length)];
+      ch.outfit = ofs[Math.floor(Math.random() * ofs.length)];
+      ch.outfitColor = cols[Math.floor(Math.random() * cols.length)];
+      ch.height = 45 + Math.floor(Math.random() * 45);
+      ch.headSize = 42 + Math.floor(Math.random() * 35);
+      ch.belly = Math.floor(Math.random() * 65);
+      renderCharacterView();
+      showToast('✨ অটো মিশ্রণ তৈরি হয়েছে!');
+    });
+
+    // Freehand draw on character canvas
+    const charCanvas = document.getElementById('charCanvas');
+    function getCanvasPt(ev) {
+      const r = charCanvas.getBoundingClientRect();
+      const cx = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      const cy = (ev.touches ? ev.touches[0].clientY : ev.clientY) - r.top;
+      return { x: cx * (charCanvas.width / r.width), y: cy * (charCanvas.height / r.height) };
+    }
+    const startDraw = ev => {
+      if (activeCharSubTab !== 'draw') return;
+      isDrawing = true;
+      getActiveChar().strokes.push({ color: charDrawColor, pts: [getCanvasPt(ev)] });
+    };
+    const moveDraw = ev => {
+      if (!isDrawing || activeCharSubTab !== 'draw') return;
+      const st = getActiveChar().strokes;
+      if (st.length) st[st.length - 1].pts.push(getCanvasPt(ev));
+    };
+    const endDraw = () => { isDrawing = false; };
+    charCanvas.addEventListener('mousedown', startDraw);
+    charCanvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    charCanvas.addEventListener('touchstart', startDraw, { passive: true });
+    charCanvas.addEventListener('touchmove', moveDraw, { passive: true });
+    window.addEventListener('touchend', endDraw);
+
+    document.getElementById('drawColorSwatches').addEventListener('click', e => {
+      const b = e.target.closest('[data-draw-col]');
+      if (!b) return;
+      charDrawColor = b.dataset.drawCol;
+      renderCharacterView();
+    });
+    document.getElementById('btnClearCharDraw').addEventListener('click', () => {
+      getActiveChar().strokes = [];
+      showToast('আঁকা মুছে ফেলা হয়েছে');
+    });
+    document.getElementById('btnSaveCurrentStyle').addEventListener('click', () => {
+      savedStyles.push({ id: 'st_' + Date.now(), name: 'স্টাইল ' + (savedStyles.length + 1), theme: project.theme, head: project.headStyle });
+      persistState();
+      renderCharacterView();
+      showToast('✅ নতুন স্টাইল সেভ হয়েছে!');
+    });
+    document.getElementById('savedStylesGrid').addEventListener('click', e => {
+      const use = e.target.closest('[data-use-style]');
+      if (use) {
+        const st = savedStyles.find(x => x.id === use.dataset.useStyle);
+        if (st) { project.theme = st.theme; project.headStyle = st.head; persistState(); showToast('✅ স্টাইল চালু হয়েছে!'); switchNav('editor'); }
+        return;
+      }
+      const del = e.target.closest('[data-del-style]');
+      if (del) {
+        savedStyles = savedStyles.filter(x => x.id !== del.dataset.delStyle);
+        persistState();
+        renderCharacterView();
+      }
+    });
+
+    // Editor events
+    document.getElementById('btnEditorBack').addEventListener('click', () => switchNav('ideas'));
+    document.getElementById('btnModeEasy').addEventListener('click', () => { editorMode = 'easy'; renderEditorUI(); });
+    document.getElementById('btnModeAdv').addEventListener('click', () => { editorMode = 'adv'; activeSubSheet = ''; renderEditorUI(); });
+
+    document.getElementById('btnVideoPlay').addEventListener('click', () => {
+      videoPlaying = !videoPlaying;
+      updatePlayButton();
+      if (videoPlaying) startBeat();
+      else stopBeat();
+    });
+    document.getElementById('videoScrubber').addEventListener('input', e => {
+      videoTime = (parseInt(e.target.value, 10) / 1000) * project.duration;
+      document.getElementById('videoTimeLabel').textContent = videoTime.toFixed(1) + ' সে.';
+      renderVideoFrame(videoTime);
+    });
+
+    document.getElementById('btnToolText').addEventListener('click', () => { activeSubSheet = activeSubSheet === 'text' ? '' : 'text'; renderEditorUI(); });
+    document.getElementById('btnToolHead').addEventListener('click', () => { activeSubSheet = activeSubSheet === 'head' ? '' : 'head'; renderEditorUI(); });
+    document.getElementById('btnToolColor').addEventListener('click', () => { activeSubSheet = activeSubSheet === 'color' ? '' : 'color'; renderEditorUI(); });
+    document.getElementById('btnToolVoice').addEventListener('click', () => {
+      project.musicOn = !project.musicOn;
+      if (videoPlaying) { if (project.musicOn) startBeat(); else stopBeat(); }
+      persistState();
+      renderEditorUI();
+    });
+
+    const closeSheet = () => { activeSubSheet = ''; renderEditorUI(); };
+    document.getElementById('btnSheetClose1').addEventListener('click', closeSheet);
+    document.getElementById('btnSheetClose2').addEventListener('click', closeSheet);
+    document.getElementById('btnSheetClose3').addEventListener('click', closeSheet);
+
+    document.getElementById('textStepInput').addEventListener('input', e => {
+      project[TEXT_STEPS[activeTextStep].key] = e.target.value;
+      project.title = (project.topBig || '') + ' / ' + (project.botBig || '');
+      persistState();
+      renderVideoFrame(videoTime);
+    });
+    document.getElementById('btnTextPrev').addEventListener('click', () => {
+      activeTextStep = (activeTextStep - 1 + TEXT_STEPS.length) % TEXT_STEPS.length;
+      renderEditorUI();
+    });
+    document.getElementById('btnTextNext').addEventListener('click', () => {
+      activeTextStep = (activeTextStep + 1) % TEXT_STEPS.length;
+      renderEditorUI();
+    });
+
+    document.getElementById('headStylePills').addEventListener('click', e => {
+      const b = e.target.closest('[data-pick-head]');
+      if (!b) return;
+      project.headStyle = b.dataset.pickHead;
+      persistState();
+      renderEditorUI();
+    });
+    document.getElementById('colorThemePills').addEventListener('click', e => {
+      const b = e.target.closest('[data-pick-theme]');
+      if (!b) return;
+      project.theme = parseInt(b.dataset.pickTheme, 10);
+      persistState();
+      renderEditorUI();
+    });
+
+    // Advance mode inputs
+    document.getElementById('advSceneGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-adv-scene]');
+      if (!b) return;
+      project.scene = b.dataset.advScene;
+      persistState();
+      renderEditorUI();
+    });
+    [
+      ['advTopBig', 'topBig'],
+      ['advTopSub', 'topSub'],
+      ['advBotBig', 'botBig'],
+      ['advBotSub', 'botSub'],
+      ['advEndLine', 'endLine'],
+    ].forEach(([id, key]) => {
+      document.getElementById(id).addEventListener('input', e => {
+        project[key] = e.target.value;
+        project.title = (project.topBig || '') + ' / ' + (project.botBig || '');
+        persistState();
+        renderVideoFrame(videoTime);
+      });
+    });
+
+    document.getElementById('btnExportVideo').addEventListener('click', exportLiveVideo);
+    document.getElementById('btnAdvExportVideo').addEventListener('click', exportLiveVideo);
+
+    // Init
+    renderHomeCategories();
+    renderIdeasView();
+    renderCharacterView();
+    renderEditorUI();
+    switchNav('home');
+    rafId = requestAnimationFrame(mainLoop);
+  })();
+  </script>
+</body>
+</html>
