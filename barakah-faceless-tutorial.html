@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barakah Faceless Tutorial Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#03262C;color:#fff;font:15px 'Hind Siliguri',sans-serif;padding:12px;max-width:520px;margin:auto}
+textarea,input{width:100%;box-sizing:border-box;background:#01181C;color:#fff;border:1px solid #1FA79A;border-radius:10px;padding:8px;font:inherit}
+button{background:#FECF43;color:#03262C;border:0;border-radius:10px;padding:10px 12px;font:700 14px 'Hind Siliguri',sans-serif;margin:4px 4px 4px 0}
+canvas{width:100%;max-width:320px;display:block;margin:8px auto;border-radius:14px}
+a{color:#FECF43}label{display:block;margin-top:8px}
+</style></head><body>
+<a href="./">← অ্যাপে ফিরুন</a>
+<h3>🎓 ফেসলেস টিউটোরিয়াল ভিডিও</h3>
+<label>পেজ / ব্র্যান্ডের নাম<input id="brand" value="Barakah Digital Team"></label>
+<label>দৃশ্য (এক লাইনে এক দৃশ্য): ধরন | ব্যাজ | শিরোনাম | নীল লাইন | ক্যাপশন | আইটেম (কমা দিয়ে)<br><small>ধরন: hook, chat, voice, files, timeline, grid, follow</small>
+<textarea id="src" rows="9"></textarea></label>
+<label>ভয়েসওভার (ঐচ্ছিক)<input id="voice" type="file" accept="audio/*"></label>
+<div><button id="play">▶ প্রিভিউ</button><button id="rec">⬇ ভিডিও বানান</button><button id="ai">📋 AI দিয়ে দৃশ্য লেখার প্রম্পট</button></div>
+<div id="st">ভিডিও বানানোর সময় এই পেজ খোলা রাখুন।</div>
+<canvas id="c" width="720" height="1280"></canvas>
+<script>
+const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),F="'Hind Siliguri',sans-serif";
+$('src').value=`hook|AI মোশন ভিডিও|AI দিয়ে বানান|Professional Video|মনোযোগ দিয়ে দেখুন।|ChatGPT,Claude,Gemini,Voice
+chat|ধাপ ০১ · স্ক্রিপ্ট|AI দিয়ে লিখুন|Hook-সহ স্ক্রিপ্ট|আপনার টপিক অনুযায়ী স্ক্রিপ্ট নিন।|এই টপিকে ১ মিনিটের রিল স্ক্রিপ্ট দাও
+voice|ধাপ ০২ · ভয়েস|এবার তৈরি করুন|নিজের ভয়েসওভার|পরিষ্কার ভয়েস রেকর্ড করুন।|ভয়েস তৈরি
+files|ধাপ ০৩ · অ্যাসেট|সব ফাইল দিন|একসাথে|স্ক্রিপ্ট, ভয়েস আর লোগো দিন।|script.txt,voiceover.mp3,logo.png,assets
+timeline|ধাপ ০৪ · সিঙ্ক|প্রতিটি সেকেন্ড মিলিয়ে|Voice-এ Sync হবে|কথার সাথে অ্যানিমেশন মিলবে।|
+grid|যা যা থাকবে|Motion, Effects|সাথে মানানসই SFX|সব একসাথে ভিডিওতে থাকবে।|Text Animation,Motion Graphics,Interactive,Visual Effects
+follow|ফলো করুন|আরও টিপস পেতে|পেজটি ফলো করুন|পেজটি ফলো করুন।|`;
+const parse=()=>$('src').value.split('\n').filter(l=>l.trim()).map(l=>{const p=l.split('|').map(x=>x.trim());return{type:p[0],badge:p[1]||'',t1:p[2]||'',t2:p[3]||'',cap:p[4]||'',items:(p[5]||'').split(',').filter(Boolean)}});
+const ease=x=>{x=Math.max(0,Math.min(1,x));const s=1.7;x-=1;return x*x*((s+1)*x+s)+1};
+function box(x,y,w,h,r,fill){g.fillStyle=fill;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+function text(s,x,y,size,color,max=640,align='left'){g.font=`700 ${size}px ${F}`;const w=g.measureText(s).width;if(w>max)g.font=`700 ${size*max/w}px ${F}`;g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y);return Math.min(w,max)}
+function pop(t,d,x,y,fn){const k=ease((t-d)*2.5);if(t<d)return;g.save();g.translate(x,y);g.scale(k,k);g.translate(-x,-y);fn();g.restore()}
+function wave(x,y,w,t,color){g.fillStyle=color;for(let i=0;i<w/10;i++){const h=8+Math.abs(Math.sin(i*.7+t*7)*Math.sin(i*.23))*60;g.fillRect(x+i*10,y-h/2,6,h)}}
+const card={
+ hook(s,t){pop(t,.2,360,690,()=>{box(245,480,230,430,34,'#111322');box(253,488,214,414,28,'#fff');text('Smooth',272,540,30,'#111');text('Animation',272,580,28,'#6d28d9');for(let i=0;i<5;i++){const h=30+Math.abs(Math.sin(t*3+i))*90;box(278+i*34,800-h,24,h,6,'#a78bfa')}});s.items.slice(0,4).forEach((n,i)=>{const x=i%2?600:120,y=560+(i>1?220:0)+Math.sin(t*2+i)*10;pop(t,.4+i*.15,x,y,()=>{box(x-62,y-35,124,70,18,'#fff');text(n,x,y,22,'#111',110,'center')})})},
+ chat(s,t){box(50,450,620,450,24,'#fff');pop(t,.2,500,530,()=>{box(200,490,440,90,22,'#0b57d0');text(s.items[0]||s.cap,420,535,26,'#fff',410,'center')});if(t>.9){text('script.txt',80,630,28,'#0b57d0');for(let i=0;i<5;i++){const w=Math.max(0,Math.min(1,(t-1-i*.35)*1.6))*(i%2?440:540);box(80,670+i*44,w,18,9,i?'#dbe3f5':'#fde68a')}}},
+ voice(s,t){box(50,450,620,450,24,'#0d1022');g.fillStyle='rgba(239,68,68,.25)';g.beginPath();g.arc(360,590,80+Math.sin(t*6)*14,0,7);g.fill();g.fillStyle='#ef4444';g.beginPath();g.arc(360,590,58,0,7);g.fill();text('🎙️',360,590,54,'#fff',90,'center');wave(80,740,560,t,'#f43f5e');text(t>2?'✓ '+(s.items[0]||'তৈরি'):'● রেকর্ডিং…',360,840,32,t>2?'#22c55e':'#fff',560,'center')},
+ files(s,t){box(50,450,620,450,24,'#fff');box(80,480,560,130,20,'#eef4ff');text('📂 ফাইল যোগ হচ্ছে',360,545,32,'#0b57d0',520,'center');s.items.slice(0,4).forEach((n,i)=>{const y=640+i*62;pop(t,.4+i*.45,360,y+25,()=>{box(80,y,560,52,12,'#f1f5f9');text('📄 '+n,100,y+27,26,'#111',450);text('✓',610,y+27,30,'#16a34a',30,'right')})})},
+ timeline(s,t){box(50,450,620,450,24,'#0d1022');wave(80,520,560,t,'#8b5cf6');['#2563eb','#db2777','#facc15'].forEach((col,r)=>{for(let i=0;i<4;i++)pop(t,.3+i*.5+r*.1,130+i*140,640+r*90,()=>box(80+i*140,605+r*90,r==2?60:128,70,10,col))});box(80+(t*140)%560,480,5,390,2,'#ef4444')},
+ grid(s,t){s.items.slice(0,4).forEach((n,i)=>{const x=50+(i%2)*318,y=450+(i>1?232:0);pop(t,.2+i*.35,x+151,y+108,()=>{box(x,y,302,216,22,'#fff');text(n,x+151,y+38,26,'#111',270,'center');g.save();g.translate(x+151,y+135);g.rotate(t*1.5+i);box(-35,-35,70,70,i*12,['#2563eb','#db2777','#16a34a','#f59e0b'][i]);g.restore()})})},
+ follow(s,t){pop(t,.2,360,690,()=>{box(80,500,560,390,30,'#fff');box(80,500,560,130,30,'#4f2be8');g.fillStyle='#7c3aed';g.beginPath();g.arc(360,630,62,0,7);g.fill();text($('brand').value[0]||'B',360,632,58,'#fff',90,'center');text($('brand').value,360,735,38,'#111',520,'center');box(230,790,260,66,33,t>1.5?'#16a34a':'#0b57d0');text(t>1.5?'✓ Following':'+ Follow',360,824,30,'#fff',240,'center')})}
+};
+function draw(s,t){
+ g.fillStyle='#f6f7ff';g.fillRect(0,0,720,1280);
+ [[80,520,'99,130,246'],[660,1150,'139,92,246']].forEach(([x,y,col],i)=>{const r=g.createRadialGradient(x,y+Math.sin(t+i)*30,0,x,y,520);r.addColorStop(0,`rgba(${col},.45)`);r.addColorStop(1,`rgba(${col},0)`);g.fillStyle=r;g.fillRect(0,0,720,1280)});
+ box(40,70,56,56,16,'#6d28d9');text($('brand').value[0]||'B',68,100,34,'#fff',40,'center');text($('brand').value,110,100,34,'#141033',360);box(500,76,180,46,23,'#fff');text('✦ AI টিপস',590,101,24,'#c026d3',150,'center');
+ pop(t,0,150,205,()=>{g.font=`700 24px ${F}`;box(50,182,Math.min(560,g.measureText(s.badge).width+44),46,23,'#111322');text(s.badge,72,206,24,'#fff',516)});
+ pop(t,.1,260,280,()=>text(s.t1,50,282,58,'#0b0b18',620));
+ pop(t,.25,260,365,()=>{g.font=`700 52px ${F}`;box(50,322,Math.min(640,g.measureText(s.t2).width+36),84,8,'#0b57d0');text(s.t2,68,366,52,'#fff',604)});
+ (card[s.type]||card.grid)(s,t);
+ if(s.cap){g.font=`700 34px ${F}`;const w=Math.min(660,g.measureText(s.cap).width+44);pop(t,.3,360,1010,()=>{box(360-w/2,978,w,66,14,'#111322');text(s.cap,360,1012,34,'#fff',w-30,'center')})}
+}
+let run=0;
+function beep(ac,out,at,from,to){const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(from,at);o.frequency.exponentialRampToValueAtTime(to,at+.18);v.gain.setValueAtTime(.12,at);v.gain.exponentialRampToValueAtTime(.001,at+.2);o.connect(v);v.connect(out);o.start(at);o.stop(at+.22)}
+async function start(record){
+ const sc=parse();if(!sc.length)return;const id=++run;
+ await Promise.all([500,700].map(w=>document.fonts.load(`${w} 40px "Hind Siliguri"`,'বাংলা'))).catch(()=>{});
+ const ac=new AudioContext(),dest=ac.createMediaStreamDestination(),out=ac.createGain();out.connect(dest);out.connect(ac.destination);await ac.resume();
+ let voice=null;const f=$('voice').files[0];
+ if(f){try{voice=await ac.decodeAudioData(await f.arrayBuffer())}catch{$('st').textContent='⚠️ অডিও ফাইলটি পড়া যায়নি।';ac.close();return}}
+ const weight=sc.map(s=>Math.max(10,s.cap.length)),sum=weight.reduce((a,b)=>a+b,0),dur=weight.map(w=>voice?voice.duration*w/sum:4);
+ const total=dur.reduce((a,b)=>a+b,0),t0=ac.currentTime+.15;let at=t0;
+ dur.forEach(d=>{beep(ac,out,at,900,180);beep(ac,out,at+.3,400,1100);at+=d});
+ if(voice){const n=ac.createBufferSource();n.buffer=voice;n.connect(out);n.start(t0)}
+ let mr=null,chunks=[];
+ if(record){
+  const stream=c.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const mime=['video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
+  mr=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5e6});mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  mr.onstop=()=>{if(id!==run){$('st').textContent='বাতিল হয়েছে।';return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:mime}));a.download='barakah-tutorial.'+(mime.includes('mp4')?'mp4':'webm');a.textContent='⬇ ভিডিও সেভ করুন';$('st').replaceChildren(a);a.click()};
+  mr.start(1000);
+ }
+ const frame=()=>{
+  let t=Math.max(0,ac.currentTime-t0),i=0;
+  if(id!==run||t>=total){if(mr&&mr.state!=='inactive')mr.stop();ac.close();return}
+  if(mr)$('st').textContent=`⏺ তৈরি হচ্ছে ${Math.round(t/total*100)}%`;
+  while(t>=dur[i]){t-=dur[i];i++}
+  draw(sc[i],t);requestAnimationFrame(frame);
+ };frame();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&run){run++;$('st').textContent='পেজ ছেড়ে যাওয়ায় থেমে গেছে — আবার চাপুন।'}});
+$('play').onclick=()=>start(false);$('rec').onclick=()=>start(true);
+$('ai').onclick=async()=>{const p='আমার টপিক: [এখানে লিখুন]\nএই টপিকে বাংলা ফেসলেস টিউটোরিয়াল রিলের ৭টি দৃশ্য লেখো। প্রতি দৃশ্য এক লাইনে, শুধু এই ফরম্যাটে: ধরন|ব্যাজ|শিরোনাম|নীল লাইন|ক্যাপশন|আইটেম১,আইটেম২\nধরন: hook, chat, voice, files, timeline, grid, follow। শিরোনাম ছোট রাখো। প্রথম দৃশ্য hook, শেষ দৃশ্য follow। অন্য কোনো লেখা দিও না।';try{await navigator.clipboard.writeText(p);$('st').textContent='✅ প্রম্পট কপি হয়েছে — AI-তে পেস্ট করুন।'}catch{prompt('কপি করুন',p)}};
+draw(parse()[0],2);document.fonts.ready.then(()=>{if(!run)draw(parse()[0],2)});
+</script></body></html>

@@ -1,6 +1,37 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
+<script>
+/* Barakah: keep recorders healthy across app switching */
+(function () {
+  var Native = window.MediaRecorder, live = new Set();
+  if (!Native) return;
+  window.MediaRecorder = class extends Native {
+    constructor(stream, opts) {
+      super(stream, opts);
+      var rec = this;
+      live.add(rec);
+      this.addEventListener('stop', function () { live.delete(rec); });
+      (stream.getAudioTracks ? stream.getAudioTracks() : []).forEach(function (t) {
+        t.addEventListener('ended', function () { if (rec.state !== 'inactive') rec.stop(); });
+      });
+    }
+  };
+  function sync() {
+    live.forEach(function (r) {
+      if (r.state === 'inactive') return;
+      var tracks = r.stream.getTracks();
+      try {
+        if (tracks.length && tracks.every(function (t) { return t.readyState === 'ended'; })) r.stop();
+        else if (r.state === 'recording') r.requestData();
+      } catch (_) {}
+    });
+    if (!document.hidden) window.postMessage({ source: 'BARAKAH_APP', type: 'BM_EXT_PING' }, '*');
+  }
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('pageshow', sync);
+})();
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#03262C" />
@@ -1036,6 +1067,10 @@
       </div>
 
       <section id="viewHome" class="space-y-3">
+<div style="margin:10px 0;padding:12px;border-radius:14px;border:1px solid #FECF43;background:#03262C;color:#fff">
+<a href="./barakah-faceless-tutorial.html" style="display:block;text-align:center;background:#FECF43;color:#03262C;font-weight:900;padding:11px;border-radius:10px">🎓 ফেসলেস টিউটোরিয়াল ভিডিও বানান</a>
+<details style="margin-top:8px;font-size:13px"><summary style="cursor:pointer;font-weight:800">❓ কোন কাজে কোন বাটন?</summary>
+<p>🎓 ধাপে ধাপে টিউটোরিয়াল → উপরের হলুদ বাটন<br>⚡ এক ক্লিকে AI ভিডিও → অটো ভিডিও<br>✨ রেডি ফর্ম, ভয়েস, থাম্বনেইল → Gemini<br>🟣 স্ক্রিপ্ট ও বড় লেখা → Claude<br>🎬 ভিডিও সাজানো ও ডাউনলোড → এডিটর<br>🎨 স্টাইল বদলানো → Look</p></details></div>
 
         <!-- BARAKAH v2.1 Pro: STICK STORY + AI AUTO-EDIT / COURSE / VIDEO CLONE STUDIO LAUNCHERS -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1869,7 +1904,7 @@
         </div>
         <div class="grid grid-cols-3 gap-1.5 w-full">
           <button id="btnEditMode" type="button" class="text-[11px] font-bold py-2 px-1.5 rounded-xl bg-black/80 text-[#FECF43] border border-[#FECF43] truncate">✏️ Edit চালু</button>
-          <button id="btnQuickLooks" type="button" class="text-[11px] font-bold py-2 px-1.5 rounded-xl bg-[#042429]/90 text-[#5EEAD4] border border-[#1FA79A] truncate">🎨 ৪৩০+ লুক</button>
+          <button id="btnQuickLooks" type="button" class="text-[11px] font-bold py-2 px-1.5 rounded-xl bg-[#042429]/90 text-[#5EEAD4] border border-[#1FA79A] truncate">🎨 ৬১৬ লুক</button>
           <button id="btnAutoMatchTop" type="button" class="text-[11px] font-bold py-2 px-1.5 rounded-xl bg-[#FECF43] text-[#03262C] border border-[#FECF43] truncate">⚡ অটো ম্যাচ</button>
         </div>
 
@@ -2901,7 +2936,7 @@
           <!-- 1-Line Extension Status + Direct Download Link -->
           <div class="space-y-1.5">
             <div id="bmExtBridgeBadge" class="rounded-xl bg-black/50 border border-white/20 px-3 py-2 text-[11px] font-bold text-amber-200">
-              ⚪ এক্সটেনশন ছাড়াই চলবে — আর অটো-ভিডিও ও অটো-জিমেইল সুইচের জন্য Barakah Mate v4.6.0 Pro চালু রাখো!
+              ⚪ এক্সটেনশন ছাড়াই চলবে — আর অটো-ভিডিও ও অটো-জিমেইল সুইচের জন্য Barakah Mate v4.9.2 Pro চালু রাখো!
             </div>
             <!-- v2.1 Pro Clean Studio Quick-Switch Bar (Zero Clutter) -->
             <div class="grid grid-cols-2 gap-2 mt-2.5">
@@ -2912,7 +2947,7 @@
             <div id="bmPanelAutoMain">
 
             <a href="https://drive.google.com/file/d/17xVT4w2WRNXIs60pgXw5jfgCVMGembbe/view?usp=drivesdk" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-[10px] font-extrabold text-emerald-300 underline">
-              📥 Barakah Mate v4.6.0 Pro এক্সটেনশন ডাউনলোড (Google Drive) ↗
+              📥 Barakah Mate v4.9.2 Pro এক্সটেনশন ডাউনলোড (Google Drive) ↗
             </a>
           </div>
 
@@ -3666,7 +3701,8 @@
                     <button type="button" id="bm927CloseSpinnerBtn" class="px-2 py-1 rounded-lg text-[10px] font-black text-rose-200 bg-rose-950/70 border border-rose-400/40">✕</button>
                   </div>
                 </div>
-                <div class="bm927-prog-track"><div id="bm927ProgBar" class="bm927-prog-bar"></div></div>
+                <div id="bmLiveAcct" class="mt-1 text-[10px] font-bold text-cyan-200 break-all"></div>
+                  <div class="bm927-prog-track"><div id="bm927ProgBar" class="bm927-prog-bar"></div></div>
                 <div class="flex items-center justify-between gap-1.5 mt-2 flex-wrap">
                   <div class="flex items-center gap-1 text-[9.5px] font-bold">
                     <span id="bm927St1" class="px-2 py-0.5 rounded-full bg-emerald-500/25 border border-emerald-400/50 text-emerald-200">✓ পাঠানো হয়েছে</span>
@@ -4298,7 +4334,7 @@
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
               <div class="text-base font-black text-violet-200">🟣 Claude AI স্টুডিও (অটো-অ্যাকাউন্ট সুইচ + ডেটা হ্যান্ডঅফ!)</div>
-              <div class="text-[11px] text-white/85">৫-ঘণ্টার লিমিট শেষ হলেই Barakah Mate v4.3.0 নিজে পরের জিমেইলে লগইন করে আগের সব ডেটা ও প্রোগ্রেস নিয়ে সেখান থেকেই কাজ চালিয়ে যাবে!</div>
+              <div class="text-[11px] text-white/85">৫-ঘণ্টার লিমিট শেষ হলেই Barakah Mate v4.9.2 নিজে পরের জিমেইলে লগইন করে আগের সব ডেটা ও প্রোগ্রেস নিয়ে সেখান থেকেই কাজ চালিয়ে যাবে!</div>
             </div>
             <span class="px-2.5 py-1 rounded-full bg-violet-500/25 border border-violet-400/50 text-[10px] font-black text-violet-200">v2.1 Pro • Claude Pro</span>
           </div>
@@ -4364,7 +4400,7 @@
                 <span class="text-[10px] font-black text-fuchsia-200 leading-tight">🔄 লিমিট শেষ হলেই অটো পরের জিমেইল + ডেটা হ্যান্ডঅফ!</span>
               </label>
             </div>
-            <div class="text-[10px] text-violet-200/85">💡 <b>যেভাবে কাজ করে:</b> Claude-এ ৫-ঘণ্টার লিমিট আসলেই Barakah Mate v4.3.0 প্রোগ্রেস ও ডেটা কপি করে পরের জিমেইলে অটো লগইন করবে এবং ঠিক যেখানে থেমেছিল সেখান থেকেই কাজ শেষ করে অটো ডাউনলোড করবে!</div>
+            <div class="text-[10px] text-violet-200/85">💡 <b>যেভাবে কাজ করে:</b> Claude-এ ৫-ঘণ্টার লিমিট আসলেই Barakah Mate v4.9.2 প্রোগ্রেস ও ডেটা কপি করে পরের জিমেইলে অটো লগইন করবে এবং ঠিক যেখানে থেমেছিল সেখান থেকেই কাজ শেষ করে অটো ডাউনলোড করবে!</div>
           </div>
 
           <!-- Clean 4-Tab Pill Bar Inside Claude Studio (With Unlimited File/Skill/Font Vault!) -->
@@ -4450,7 +4486,7 @@
           <!-- Claude Sub-Panel 2: Dedicated Claude 2D Horror Remotion + Multi-Account Handoff -->
           <div id="bmClPanelHorror" class="hidden space-y-3 rounded-2xl bg-black/50 border border-rose-400/45 p-3.5">
             <div class="text-sm font-black text-rose-300">👻 Claude ২ডি হরর Remotion প্রজেক্ট (অটো ৫-ঘণ্টা লিমিট হ্যান্ডঅফ!)</div>
-            <div class="text-[10px] text-white/80">EDITING_ROADMAP.md + SCENES.md + PROGRESS.md + ZIP অটোমেটিক তৈরি হবে, আর ৫-ঘণ্টা লিমিট শেষ হলেই Barakah Mate v4.3.0 নিজে পরের জিমেইলে ডেটা নিয়ে বাকি কাজ শেষ করবে!</div>
+            <div class="text-[10px] text-white/80">EDITING_ROADMAP.md + SCENES.md + PROGRESS.md + ZIP অটোমেটিক তৈরি হবে, আর ৫-ঘণ্টা লিমিট শেষ হলেই Barakah Mate v4.9.2 নিজে পরের জিমেইলে ডেটা নিয়ে বাকি কাজ শেষ করবে!</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <input id="bmClHrTitle" type="text" placeholder="হরর টাইটেল (খালি রাখলে ১০ ভাইরাল আইডিয়া দেবে)..." class="sm:col-span-2 rounded-xl bg-black/65 border border-white/25 text-white text-[11px] px-3 py-2" />
               <select id="bmClHrDur" class="rounded-xl bg-black/65 border border-white/25 text-white text-[11px] font-bold px-2.5 py-2">
@@ -14435,7 +14471,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.3.0) ====================
-  const CURRENT_APP_VERSION = '2.1.0';
+  const CURRENT_APP_VERSION = '2.2.0';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -18327,6 +18363,12 @@ JSON ফরম্যাট:
       launch();
     }
 
+    outBox?.addEventListener('input', () => {
+      if (vwRecording) { vwFinalRaw = outBox.value ? outBox.value + ' ' : ''; vwLastInterim = ''; }
+    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && vwRecording) vwLastActivity = 0; });
+    window.addEventListener('pageshow', () => { if (vwRecording) vwLastActivity = 0; });
+
     mainMicBtn?.addEventListener('click', () => vwRecording ? stopVoiceWriterRec() : startVoiceWriterRec());
     floatRecBtn?.addEventListener('click', () => vwRecording ? stopVoiceWriterRec() : startVoiceWriterRec());
     document.getElementById('vwBtnRefineNow')?.addEventListener('click', () => runAiRefineText(outBox?.value || vwFinalRaw));
@@ -18754,6 +18796,7 @@ JSON ফরম্যাট:
         if (inp) inp.value = (inp.value ? inp.value + ' ' : '') + ev.results[0][0].transcript;
       };
       r.onend = () => { if (btn) btn.textContent = '🎙️'; };
+      r.onerror = () => { if (btn) btn.textContent = '🎙️'; };
       r.start();
     });
 
@@ -23104,8 +23147,9 @@ WORKFLOW:
 
   function dispatchMasterPrompt(targetEngine, geminiModel) {
     if (!mpOut) return;
-    const text = mpOut.value.trim();
+    let text = mpOut.value.trim();
     if (!text) return;
+    text += '\n\nMOTION DIRECTION: real moving video, no static slides or phone-frame text cards; camera move or new shot every 2-3s; 3D/CGI B-roll acting out each line; kinetic Bangla typography with spring pop; spring/zoom transitions; whoosh, pop, riser and impact SFX.';
     try { navigator.clipboard.writeText(text).catch(() => {}); } catch (_) {}
     const slot = parseInt(document.getElementById('bmGtAccountSlot')?.value || document.getElementById('bmHubAccountSlot')?.value || '0', 10) || 0;
     const isGeminiTask = (targetEngine === 'gemini');
@@ -23860,7 +23904,7 @@ INSTRUCTIONS:
     { btn: document.getElementById('bmClTabCustom'), panel: document.getElementById('bmClPanelCustom') }
   ]);
 
-  // Dedicated Claude Dispatcher (passes claudeAutoHandoff + slot + maxAccounts to Barakah Mate v4.6.0 Pro!)
+  // Dedicated Claude Dispatcher (passes claudeAutoHandoff + slot + maxAccounts to Barakah Mate v4.9.2 Pro!)
   function bmDispatchClaudeV8(promptText, statusEl, label) {
     const text = (promptText || '').trim();
     if (!text) { if (statusEl) statusEl.textContent = '⚠️ আগে প্রম্পট লিখো!'; return; }
@@ -24538,6 +24582,13 @@ INSTRUCTIONS:
   renderJobHistory();
 
   window.addEventListener('message', (ev) => {
+    if (ev.data?.source === 'BARAKAH_APP' && ev.data.type === 'BM_JOB_STATUS' && bmJobHistory[0] && bmJobHistory[0].status !== ev.data.status) {
+      bmJobHistory[0].status = ev.data.status;
+      saveJobHistory();
+      renderJobHistory();
+    }
+  });
+  window.addEventListener('message', (ev) => {
     if (!ev || !ev.data || ev.data.source !== 'BARAKAH_MATE_EXT') return;
     if (ev.data.type === 'BM_EXT_READY') {
       updateAllExtBadges(true, ev.data.version || '4.3.0');
@@ -24591,7 +24642,7 @@ INSTRUCTIONS:
         });
         // Also update the latest job in History with the exact full email!
         if (typeof bmJobHistory !== 'undefined' && Array.isArray(bmJobHistory) && bmJobHistory.length > 0) {
-          if (!bmJobHistory[0].gmail.includes('@')) {
+          if (!bmJobHistory[0].gmail.includes('@') && bmJobHistory[0].gmail.includes(`(u/${ev.data.slot})`)) {
             bmJobHistory[0].gmail = `${em} (${bmJobHistory[0].gmail})`;
             if (typeof saveJobHistory === 'function') saveJobHistory();
             if (typeof renderJobHistory === 'function') renderJobHistory();
@@ -24902,8 +24953,8 @@ INSTRUCTIONS:
       if (box) {
         box.classList.remove('hidden');
         box.textContent = payload.accountTier === 'premium'
-          ? '🚀 Barakah Mate v4.6.0 Pro-এ প্রিমিয়াম পাইপলাইন পাঠানো হচ্ছে: (১) আগে ফেসক্যাম → (২) মাল্টি-জিমেইল CGI বি-রোল → (৩) অটো-ডাউনলোড ও মোশন এডিটর!'
-          : '⚡ Barakah Mate v4.6.0 Pro-এ ফ্রি/স্লো অ্যাকাউন্ট ফেসলেস AI এজেন্ট পাইপলাইন পাঠানো হচ্ছে...';
+          ? '🚀 Barakah Mate v4.9.2 Pro-এ প্রিমিয়াম পাইপলাইন পাঠানো হচ্ছে: (১) আগে ফেসক্যাম → (২) মাল্টি-জিমেইল CGI বি-রোল → (৩) অটো-ডাউনলোড ও মোশন এডিটর!'
+          : '⚡ Barakah Mate v4.9.2 Pro-এ ফ্রি/স্লো অ্যাকাউন্ট ফেসলেস AI এজেন্ট পাইপলাইন পাঠানো হচ্ছে...';
       }
       window.postMessage({ source: 'BARAKAH_APP', type: 'BM_PIPELINE_RUN', payload }, '*');
       window.BM9_loadCourseToEditor(true);
@@ -25049,7 +25100,7 @@ INSTRUCTIONS:
       }
     };
 
-    // Listen for Barakah Mate v4.6.0 Pro Pipeline Progress
+    // Listen for Barakah Mate v4.9.2 Pro Pipeline Progress
     window.addEventListener('message', (ev) => {
       if (!ev.data || ev.data.source !== 'BARAKAH_MATE_EXT') return;
       if (ev.data.type === 'BM_PIPELINE_PROGRESS' || ev.data.type === 'BM_PIPELINE_COMPLETE') {
@@ -25386,7 +25437,7 @@ INSTRUCTIONS:
         box.classList.remove('hidden');
         box.textContent = tier === 'free'
           ? '⚡ ফ্রি Gemini মোড চালু! ফেসলেস ছবি/স্ক্রিপ্ট তৈরি হয়ে সরাসরি এডিটরে আসবে।'
-          : `🚀 Barakah Mate v4.6.0 Pro চালু! (${tier === 'freeflow' ? 'ফ্রি Google Flow + অটো জিমেইল সুইচ' : 'প্রিমিয়াম Gemini/Flow'}) — ৮ সে. একুরেট লিপ-সিঙ্ক ফেসক্যাম ও বি-রোল তৈরি হয়ে সরাসরি এডিটরে অটো-ইম্পোর্ট হবে!`;
+          : `🚀 Barakah Mate v4.9.2 Pro চালু! (${tier === 'freeflow' ? 'ফ্রি Google Flow + অটো জিমেইল সুইচ' : 'প্রিমিয়াম Gemini/Flow'}) — ৮ সে. একুরেট লিপ-সিঙ্ক ফেসক্যাম ও বি-রোল তৈরি হয়ে সরাসরি এডিটরে অটো-ইম্পোর্ট হবে!`;
       }
       window.postMessage({ source: 'BARAKAH_APP', type: 'BM_PIPELINE_RUN', payload }, '*');
       if (typeof window.BM9_loadCourseToEditor === 'function') window.BM9_loadCourseToEditor(true);
@@ -26137,7 +26188,7 @@ INSTRUCTIONS:
           try { speechRec.start(); } catch {}
         }
       };
-      speechRec.onerror = () => {};
+      speechRec.onerror = (e) => { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') isListening = false; };
       speechRec.start();
     } catch {}
   }
@@ -27289,6 +27340,19 @@ ${bm920Selected.hook}`;
     return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
   }
 
+  const BM_MOTION_SPEC = `
+MOTION DIRECTION (mandatory, overrides any static-slide habit):
+- Make real moving video. Never a slideshow, never text cards inside a phone mockup (show a phone only for a real app demo, max 1 shot).
+- Every 2-3 seconds: a new shot or a clear camera move (push-in, pull-out, whip pan, orbit, parallax). Something is always moving.
+- Each scene: cinematic 3D/CGI or richly layered animated B-roll that acts out the spoken line; foreground, subject and background depth; consistent characters and palette.
+- Typography: Alight Motion style kinetic Bangla, 2-5 words at a time, word-by-word pop with spring overshoot, keyword in gold, big headline + small support line, inside safe margins.
+- Transitions: spring physics, match cut, zoom-through, light sweep. Motion blur and soft glow.
+- Sound: whoosh on transitions, pop on words, riser before the reveal, deep impact on the key message, ducked music under the voice.
+- First 2 seconds: the strongest visual and hook. End: clear payoff and CTA.
+- Respect the category rules above (for faceless or Islamic topics show no faces).
+- Before rendering, list a short shot table (time, visual, camera, on-screen Bangla text, SFX). Then render. If one render cannot cover the full duration, deliver consecutive 8-10s clips in order with the same style; do not replace them with static frames.
+- Spell Bangla text exactly; if the video model cannot, leave clean space and give the captions as SRT.`;
+
   function buildFinalPrompt() {
     const topic = (customInp?.value || '').trim() || (selectedIdea ? selectedIdea.t : '');
     const hook = (customInp?.value || '').trim() ? '' : (selectedIdea ? selectedIdea.h : '');
@@ -27306,7 +27370,8 @@ ${bm920Selected.hook}`;
       `INSTRUCTIONS: Do NOT ask me to pick ideas—I have ALREADY selected the exact topic above! Immediately generate:`,
       `1) Complete scene-by-scene Bengali voiceover script with timing.`,
       `2) Consistent visual keyframes / 2D-3D animation clips & natural Bangladeshi Bengali voiceover audio.`,
-      `3) Render & provide the final downloadable MP4 video directly.`
+      `3) Render & provide the final downloadable MP4 video directly.`,
+      BM_MOTION_SPEC
     ].filter(Boolean).join('\n');
   }
 
@@ -27616,6 +27681,18 @@ ${bm920Selected.hook}`;
     return toBn(m) + ':' + toBn(s < 10 ? '0' + s : s);
   }
 
+  var acct = { slot: 0, email: '', name: '' }, lastPct = 0;
+  function drawAcct() {
+    var el = document.getElementById('bmLiveAcct');
+    if (el) el.textContent = '📧 ' + (acct.name || ('Gmail স্লট #' + (acct.slot + 1))) + (acct.email ? ' • ' + acct.email : '') + ' • ' + lastPct + '%';
+  }
+  function markJob(status) {
+    try {
+      var list = JSON.parse(localStorage.getItem('bm_job_history_v840') || '[]');
+      if (list[0]) window.postMessage({ source: 'BARAKAH_APP', type: 'BM_JOB_STATUS', status: status }, '*');
+    } catch (_) {}
+  }
+
   function startSpinner(title) {
     var card = document.getElementById('bm927LiveSpinnerCard');
     var ring = document.getElementById('bm927SpinRing');
@@ -27625,6 +27702,9 @@ ${bm920Selected.hook}`;
     var st3 = document.getElementById('bm927St3');
     if (!card) return;
     card.classList.remove('hidden');
+    var oldFeed = document.getElementById('bm928LiveFeedBox');
+    if (oldFeed) { oldFeed.textContent = ''; oldFeed.classList.add('hidden'); }
+    lastPct = 18; drawAcct();
     if (ring) { ring.classList.remove('done'); ring.textContent = ''; }
     if (tEl) tEl.textContent = title || '🎬 জেমিনিতে ভিডিও তৈরি হচ্ছে...';
     if (sEl) sEl.textContent = 'অ্যাপের ভেতরেই থাকো — তৈরি হলেই অটো ডাউনলোড হবে';
@@ -27686,10 +27766,11 @@ ${bm920Selected.hook}`;
     }
   });
 
-  // Listen for live 5-second progress & auto-download completion from Barakah Mate v4.8.6 Pro
+  // Listen for live 5-second progress & auto-download completion from Barakah Mate v4.9.2 Pro
   window.addEventListener('message', function(ev) {
     var d = ev && ev.data;
     if (d && d.source === 'BARAKAH_APP' && (d.type === 'BM_AUTO_RUN' || d.type === 'BM_BATCH_RUN')) {
+      acct = { slot: parseInt(d.accountSlot, 10) || 0, email: '', name: d.target === 'claude' ? 'Claude AI' : '' };
       startSpinner(d.target === 'claude' ? '🟣 Claude-এ কাজ চলছে...' : (d.preferProAccount ? '💎 Gemini Pro-তে অটো ভিডিও তৈরি হচ্ছে...' : '🚀 Gemini Free-তে অটো ভিডিও তৈরি হচ্ছে...'));
       return;
     }
@@ -27698,7 +27779,12 @@ ${bm920Selected.hook}`;
       var peek = document.getElementById('bm927PeekTabBtn');
       if (peek) { peek.href = d.url; peek.classList.remove('hidden'); }
     }
+    if (d.type === 'BM_ACCOUNT_SWITCHED') { acct = { slot: d.accountSlot || 0, email: '', name: '' }; drawAcct(); }
+    if (d.type === 'BM_ACTIVE_EMAIL' && d.email && d.slot === acct.slot && d.target !== 'claude') { acct.email = d.email; drawAcct(); }
     if (d.type === 'BM_LIVE_PROGRESS') {
+      if (d.targetName) acct.name = d.targetName;
+      if (d.stage === 'done' || d.downloaded) lastPct = 100; else if (d.pct > 0) lastPct = Math.round(d.pct);
+      drawAcct();
       var card = document.getElementById('bm927LiveSpinnerCard');
       if (card && card.classList.contains('hidden')) startSpinner();
       var bar = document.getElementById('bm927ProgBar');
@@ -27714,11 +27800,22 @@ ${bm920Selected.hook}`;
       }
       if (d.downloaded || d.stage === 'done') {
         finishSpinner(d.text);
+        if (!d.downloaded && acct.name === 'Claude AI') {
+          document.getElementById('bm927LiveTitle').textContent = '✅ Claude-এর কাজ শেষ';
+          document.getElementById('bm927St3').textContent = '✅ সম্পন্ন';
+        }
+        markJob('✅ সম্পন্ন');
         var edBtn = document.getElementById('bm928OpenEditorBtn');
-        if (edBtn) edBtn.classList.remove('hidden');
+        if (edBtn && d.downloaded !== false) edBtn.classList.remove('hidden');
       } else {
         if (typeof d.pct === 'number' && bar) bar.style.width = Math.max(15, Math.min(95, d.pct)) + '%';
         if (d.text && sEl) sEl.textContent = d.text;
+        if (d.stage === 'error') {
+          if (timerId) { clearInterval(timerId); timerId = null; }
+          var tErr = document.getElementById('bm927LiveTitle');
+          if (tErr) tErr.textContent = '⚠️ কাজটি আটকে গেছে';
+          markJob('⚠️ ব্যর্থ');
+        }
       }
     }
   });

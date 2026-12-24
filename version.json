@@ -1,6 +1,6 @@
 {
-  "version": "2.1.0",
-  "extensionVersion": "4.8.8",
+  "version": "2.2.0",
+  "extensionVersion": "4.9.2",
   "updatedAt": "2026-12-24",
   "features": [
     "Auto Account Switcher (2-20 Gmail auto-rotation on 0 credits / limit)",
@@ -10,8 +10,8 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "Barakah Motion v2.1 Pro: Live Spinning Clock & Gemini Scene Feed placed right inside Step 3 above Run buttons + synced with Barakah Mate v4.8.8 Pro auto-return.",
-  "releaseDate": "2026-12-22",
+  "notes": "নতুন ফেসলেস টিউটোরিয়াল স্টুডিও, বাটন গাইড, ভার্সন ও লুক সংখ্যা ঠিক করা হয়েছে।",
+  "releaseDate": "2026-12-24",
   "updated": "2026-12-24",
   "displayVersion": "v2.1 Pro"
 }
