@@ -1,7 +1,7 @@
 {
-  "version": "2.0.0",
-  "extensionVersion": "4.3.0",
-  "updatedAt": "2026-12-22",
+  "version": "2.1.0",
+  "extensionVersion": "4.8.8",
+  "updatedAt": "2026-12-24",
   "features": [
     "Auto Account Switcher (2-20 Gmail auto-rotation on 0 credits / limit)",
     "Unlimited Image-to-Video Auto Batch",
@@ -10,8 +10,8 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "Barakah Motion v2.0 Pro: Clean stable production release with 3D AI Studio, Top Serial Quick-Tool Bar, Live Spinning Clock & Gemini Scene Feed, and Barakah Mate v4.8.7 Pro sync.",
+  "notes": "Barakah Motion v2.1 Pro: Live Spinning Clock & Gemini Scene Feed placed right inside Step 3 above Run buttons + synced with Barakah Mate v4.8.8 Pro auto-return.",
   "releaseDate": "2026-12-22",
-  "updated": "2026-12-23",
-  "displayVersion": "v2.0 Pro"
+  "updated": "2026-12-24",
+  "displayVersion": "v2.1 Pro"
 }
