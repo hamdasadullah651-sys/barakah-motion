@@ -26285,9 +26285,9 @@ INSTRUCTIONS:
         ].join('\n');
         prevBox.classList.toggle('hidden');
       }
-    } else if (t.id === 'crStartRecBtn' || t.id === 'crBtnStartRecord' || (t.textContent && t.textContent.includes('ক্লাস রেকর্ড শুরু'))) {
+    } else if (t.closest && (t.closest('#crStartScreenBtn') || t.closest('#crStartCamBtn') || t.closest('#crStartRecBtn') || t.closest('#crBtnStartRecord'))) {
       startAutoClassSummaryListener();
-    } else if (t.id === 'crStopRecBtn' || t.id === 'crBtnStopRecord' || (t.textContent && t.textContent.includes('রেকর্ড বন্ধ'))) {
+    } else if (t.closest && (t.closest('#crStopBtn') || t.closest('#crStopRecBtn') || t.closest('#crBtnStopRecord'))) {
       stopAutoClassSummaryListener();
     }
   });

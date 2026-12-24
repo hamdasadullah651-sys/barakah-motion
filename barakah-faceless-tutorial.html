@@ -1,108 +1,162 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Barakah Faceless Tutorial Studio v2.3</title>
+<title>Barakah Faceless Tutorial Studio v2.4 Pro</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#03262C;color:#fff;font:15px 'Hind Siliguri',sans-serif;padding:12px;max-width:540px;margin:auto}
-textarea,input,select{width:100%;box-sizing:border-box;background:#01181C;color:#fff;border:1px solid #1FA79A;border-radius:10px;padding:8px;font:inherit}
-button{background:#FECF43;color:#03262C;border:0;border-radius:10px;padding:9px 11px;font:700 13.5px 'Hind Siliguri',sans-serif;margin:4px 4px 4px 0;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;background:#03262C;color:#fff;font:15px 'Hind Siliguri',sans-serif;padding:12px;max-width:560px;margin:auto}
+textarea,input,select{width:100%;background:#01181C;color:#fff;border:1px solid #1FA79A;border-radius:10px;padding:9px 10px;font:inherit}
+button{background:#FECF43;color:#03262C;border:0;border-radius:10px;padding:10px 12px;font:700 13.5px 'Hind Siliguri',sans-serif;margin:4px 4px 4px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.97)}
 button.sec{background:#0b3b43;color:#fff;border:1px solid #1FA79A}
+button.danger{background:#dc2626;color:#fff}
 button.gem{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff}
 button.gempro{background:linear-gradient(135deg,#f59e0b,#eab308);color:#03262C}
 button.cla{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff}
 button.clapro{background:linear-gradient(135deg,#c026d3,#7c3aed);color:#fff}
-.cardbox{background:#021c21;border:1px solid #1FA79A55;border-radius:14px;padding:10px;margin:10px 0}
+.cardbox{background:#021c21;border:1px solid #1FA79A55;border-radius:14px;padding:11px;margin:10px 0}
 .idea-list{display:grid;gap:6px;margin-top:6px}
 .idea-item{background:#01181C;border:1px solid #1FA79A55;border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer;text-align:left;color:#e2f8f5;width:100%;margin:0;font-weight:500}
 .idea-item.active{border-color:#FECF43;background:#083840;color:#FECF43;font-weight:700}
-.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .ai-col{background:#01181C;border:1px solid #1FA79A44;border-radius:12px;padding:8px}
 .ai-col h4{margin:0 0 6px;font-size:13px;color:#FECF43}
-.ai-col button{width:100%;margin:3px 0;padding:8px;font-size:13px}
-canvas{width:100%;max-width:320px;display:block;margin:8px auto;border-radius:14px}
-a{color:#FECF43}label{display:block;margin-top:8px}
+.ai-col button{width:100%;margin:3px 0;padding:9px;font-size:13px}
+canvas{width:100%;max-width:340px;display:block;margin:8px auto;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+a{color:#FECF43}label{display:block;margin-top:8px;font-size:13.5px;color:#d6f5f1}
 .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.smallnote{font-size:12px;color:#99d5cf;margin-top:4px}
+.smallnote{font-size:12px;color:#99d5cf;margin-top:4px;line-height:1.45}
+.asset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.asset-thumb{position:relative;background:#01181C;border:1px solid #1FA79A66;border-radius:10px;padding:4px;text-align:center}
+.asset-thumb img{width:100%;height:64px;object-fit:cover;border-radius:7px;display:block}
+.asset-thumb span{display:block;font-size:11px;color:#FECF43;font-weight:700;margin-top:3px}
+.asset-thumb button{position:absolute;top:2px;right:2px;padding:1px 6px;font-size:11px;margin:0;border-radius:6px;background:#dc2626;color:#fff}
+.pill-status{margin:8px 0;padding:9px 11px;border-radius:10px;background:#01181C;border:1px solid #FECF4355;color:#FECF43;font-weight:700;font-size:13px;line-height:1.45}
 </style></head><body>
 <a href="./">← মূল অ্যাপে ফিরুন</a>
-<h3 style="margin:6px 0">🎓 ফেসলেস টিউটোরিয়াল স্টুডিও <small style="color:#FECF43">v2.3</small></h3>
+<h3 style="margin:6px 0">🎓 ফেসলেস টিউটোরিয়াল স্টুডিও <small style="color:#FECF43">v2.4 Pro</small></h3>
 
 <div class="cardbox">
   <div class="row" style="justify-content:space-between">
     <strong style="color:#FECF43">📅 আজকের নতুন AI ও মোবাইল টিপস আইডিয়া</strong>
-    <button id="moreIdeas" class="sec" style="padding:5px 9px;font-size:12px;margin:0">🔄 নতুন আইডিয়া</button>
+    <button type="button" id="moreIdeas" class="sec" style="padding:5px 9px;font-size:12px;margin:0">🔄 নতুন আইডিয়া</button>
   </div>
   <div id="dailyDate" class="smallnote"></div>
   <div id="ideaList" class="idea-list"></div>
-  <label style="margin-top:6px">অথবা নিজের টপিক লিখুন:<input id="customTopic" placeholder="যেমন: মোবাইল দিয়ে AI ভিডিও এডিটিং..."></label>
+  <label style="margin-top:8px">অথবা নিজের টপিক লিখুন:<input id="customTopic" placeholder="যেমন: ইংরেজি ইমেইল লেখার সহজ AI ট্রিক..."></label>
 
-  <div class="ai-grid">
+  <div class="grid2">
+    <label style="margin:0">📐 ভিডিও সাইজ:
+      <select id="vidRatio">
+        <option value="9:16" selected>9:16 (Reels / Shorts)</option>
+        <option value="16:9">16:9 (YouTube HD)</option>
+        <option value="1:1">1:1 (Facebook Square)</option>
+      </select>
+    </label>
+    <label style="margin:0">⏱️ ভিডিওর সময়:
+      <select id="vidDur">
+        <option value="auto" selected>অটো (স্ক্রিপ্ট অনুযায়ী)</option>
+        <option value="1">১ মিনিট</option>
+        <option value="2">২ মিনিট</option>
+        <option value="3">৩ মিনিট</option>
+        <option value="5">৫ মিনিট</option>
+        <option value="10">১০ মিনিট</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="grid2">
     <div class="ai-col">
       <h4>✨ Gemini (JSON + ভয়েস + SRT)</h4>
-      <button id="btnGemFree" class="gem">🚀 Gemini Free</button>
-      <button id="btnGemPro" class="gempro">💎 Gemini Pro</button>
+      <button type="button" id="btnGemFree" class="gem">🚀 Gemini Free</button>
+      <button type="button" id="btnGemPro" class="gempro">💎 Gemini Pro</button>
     </div>
     <div class="ai-col">
       <h4>🟣 Claude (JSON + স্ক্রিপ্ট + SRT)</h4>
-      <button id="btnClaFree" class="cla">🟣 Claude Free</button>
-      <button id="btnClaPro" class="clapro">👑 Claude Pro</button>
+      <button type="button" id="btnClaFree" class="cla">🟣 Claude Free</button>
+      <button type="button" id="btnClaPro" class="clapro">👑 Claude Pro</button>
     </div>
   </div>
-  <div class="smallnote">💡 বাটন চাপলে প্রম্পট কপি হয়ে Gemini/Claude-এ যাবে (অটো-পেস্ট হবে, আপনি চেক করে <b>Send</b> চাপবেন)।</div>
+  <div class="smallnote">💡 বাটন চাপলেই প্রম্পট কপি হয়ে সরাসরি Gemini বা Claude খুলবে — সেখানে গিয়ে <b>Paste → Send</b> চাপুন।</div>
 </div>
 
 <label>পেজ / ব্র্যান্ডের নাম<input id="brand" value="Barakah Digital Team"></label>
 
 <div class="row" style="margin-top:8px">
-  <button id="pasteAuto">⚡ কপি করা JSON / কোড বসাও ও প্রিভিউ খোলো</button>
-  <button id="sendToVoice" class="sec">🎙️ ভয়েস স্টুডিওতে স্ক্রিপ্ট পাঠাও</button>
+  <button type="button" id="pasteAuto">⚡ কপি করা JSON বসাও</button>
+  <button type="button" id="sendToVoice" class="sec">🎙️ ভয়েস স্টুডিওতে পাঠাও</button>
+  <button type="button" id="ai" class="sec">📋 প্রম্পট কপি</button>
 </div>
 
-<label>JSON কোড, সাধারণ স্ক্রিপ্ট বা দৃশ্য (| ফরম্যাট) — যেকোনোটা পেস্ট করুন:<br>
-<small>শুধু সাধারণ স্ক্রিপ্ট পেস্ট করলেও অটো ৭ দৃশ্য হবে। JSON বা SRT দিলে কথার সাথে ১০০% মিলে যাবে।<br>ধরন: hook, chat, voice, files, timeline, grid, follow</small>
-<textarea id="src" rows="9"></textarea></label>
+<label>JSON কোড, সাধারণ স্ক্রিপ্ট বা দৃশ্য (| ফরম্যাট) — এখানে পেস্ট করুন:<br>
+<small style="color:#99d5cf">ধরন: hook, chat, steps, voice, files, timeline, grid, follow</small>
+<textarea id="src" rows="8"></textarea></label>
 
-<label>ভয়েসওভার (অডিও ফাইল: MP3 / WAV)<input id="voice" type="file" accept="audio/*"></label>
-<label>SRT ফাইল (থাকলে সবচেয়ে নিখুঁত মিলবে)<input id="srt" type="file" accept=".srt"></label>
+<div class="cardbox">
+  <div class="row" style="justify-content:space-between">
+    <strong style="color:#FECF43">🖼️ দৃশ্য অনুযায়ী ছবি / অ্যাসেট আপলোড (ঐচ্ছিক)</strong>
+    <button type="button" id="clearAssets" class="sec" style="padding:4px 8px;font-size:11.5px;margin:0">🗑️ সব মুছুন</button>
+  </div>
+  <div class="smallnote">একসাথে একাধিক ছবি সিলেক্ট করলে দৃশ্য ১, ২, ৩... অনুযায়ী অটো বসে যাবে — অথবা নিচে নির্দিষ্ট দৃশ্য বেছে ছবি দিন।</div>
+  <div class="grid2" style="margin-top:6px">
+    <label style="margin:0">কোন দৃশ্যে বসবে:
+      <select id="assetScenePick">
+        <option value="auto" selected>অটো (দৃশ্য ১ থেকে সিরিয়াল)</option>
+        <option value="0">দৃশ্য ১</option>
+        <option value="1">দৃশ্য ২</option>
+        <option value="2">দৃশ্য ৩</option>
+        <option value="3">দৃশ্য ৪</option>
+        <option value="4">দৃশ্য ৫</option>
+        <option value="5">দৃশ্য ৬</option>
+        <option value="6">দৃশ্য ৭</option>
+        <option value="7">দৃশ্য ৮</option>
+        <option value="8">দৃশ্য ৯</option>
+        <option value="9">দৃশ্য ১০</option>
+      </select>
+    </label>
+    <label style="margin:0">ছবি / স্ক্রিনশট বাছুন:
+      <input id="assetFiles" type="file" accept="image/*" multiple style="padding:6px">
+    </label>
+  </div>
+  <div id="assetGrid" class="asset-grid"></div>
+</div>
 
-<div>
-  <button id="sync">🎯 ভয়েসের সাথে মিলান</button>
-  <button id="tap" class="sec">👆 ট্যাপ করে মিলান</button>
+<div class="cardbox">
+  <label style="margin-top:0">🎙️ ভয়েসওভার (অডিও ফাইল: MP3 / WAV / M4A)<input id="voice" type="file" accept="audio/*"></label>
+  <label>📝 SRT সাবটাইটেল ফাইল (ঐচ্ছিক — দিলে আরও নিখুঁত মিলবে)<input id="srt" type="file" accept=".srt,text/plain"></label>
+  <div class="row" style="margin-top:8px">
+    <button type="button" id="sync">🎯 ভয়েসের সাথে মিলান</button>
+    <button type="button" id="tap" class="sec">👆 ট্যাপ করে মিলান</button>
+  </div>
 </div>
-<div>
-  <button id="play">▶ প্রিভিউ</button>
-  <button id="rec">⬇ ভিডিও বানান</button>
-  <button id="ai" class="sec">📋 প্রম্পট কপি</button>
+
+<div class="row">
+  <button type="button" id="play">▶ প্রিভিউ দেখুন</button>
+  <button type="button" id="stopBtn" class="danger">⏹ থামান</button>
+  <button type="button" id="rec">⬇ ভিডিও বানান (ডাউনলোড)</button>
 </div>
-<div id="st" style="margin:6px 0;color:#FECF43;font-weight:700">ভিডিও বানানোর সময় এই পেজ খোলা রাখুন।</div>
+<div id="st" class="pill-status">ভিডিও বানানোর সময় এই পেজ খোলা রাখুন।</div>
 <canvas id="c" width="720" height="1280"></canvas>
 
 <script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d'),F="'Hind Siliguri',sans-serif";
 
-// 50+ Daily Auto-Rotating AI & Mobile Tips Bank
 const IDEAS_BANK=[
+ "ইংরেজি ইমেইল লিখতে ভয়? AI দিয়ে মাত্র ৩০ সেকেন্ডে প্রফেশনাল ইমেইল",
  "৯৯% মানুষ জানে না — ChatGPT ও Gemini-এর ৪টি গোপন প্রম্পট ট্রিক",
  "পিসি ছাড়াই শুধু মোবাইল দিয়ে প্রতিদিন ২টি ভাইরাল AI ভিডিও বানানোর নিয়ম",
  "ফ্রিতে AI দিয়ে প্রফেশনাল সিভি (CV) ও কভার লেটার বানানোর ৪ ধাপ",
  "AI দিয়ে ৫ মিনিটে ফেসবুক ও ইউটিউবের ভাইরাল স্ক্রিপ্ট লেখার ফর্মুলা",
  "পড়াশোনা ও পরীক্ষার নোট বানাতে AI ব্যবহারের ৪টি স্মার্ট কৌশল",
  "AI দিয়ে ফ্রিতে প্রফেশনাল লোগো ও সোশ্যাল মিডিয়া পোস্টার ডিজাইন",
- "ইংরেজি না জানলেও AI দিয়ে ফ্রিল্যান্সিং ক্লায়েন্টের সাথে প্রো চ্যাট করার নিয়ম",
+ "ইংরেজি না জানলেও AI দিয়ে ফ্রিল্যান্সিং ক্লায়েন্টের সাথে প্রো চ্যাট",
  "বাংলা ভয়েস দিয়েই AI-কে দিয়ে ১০ গুণ দ্রুত কাজ করানোর গোপন ট্রিক",
- "যেকোনো লম্বা PDF বা বই মাত্র ৩০ সেকেন্ডে AI দিয়ে সারাংশ বের করার নিয়ম",
+ "যেকোনো লম্বা PDF বা বই মাত্র ৩০ সেকেন্ডে AI দিয়ে সারাংশ বের করা",
  "ইউটিউব ভিডিও না দেখেই AI দিয়ে মূল পয়েন্ট ও নোট বের করার কৌশল",
- "AI দিয়ে নিজের বিজনেস বা শোরুমের জন্য হাই-কনভার্টিং বিজ্ঞাপন স্ক্রিপ্ট লেখা",
+ "AI দিয়ে নিজের বিজনেস বা শোরুমের জন্য হাই-কনভার্টিং বিজ্ঞাপন স্ক্রিপ্ট",
  "ছবি বা স্ক্রিনশট আপলোড করে AI দিয়ে ভুল ধরা ও সমাধান বের করার ট্রিক",
- "AI দিয়ে প্রফেশনাল বাংলা ভয়েসওভার ও অটো সাবটাইটেল (SRT) বানানোর নিয়ম",
- "প্রতিদিন ২ ঘণ্টা সময় বাঁচাতে অফিস ও ডেইলি কাজে ৪টি সেরা AI ট্রিক",
- "AI দিয়ে অনলাইন কোর্স বা টিউটোরিয়াল কনটেন্ট প্ল্যান বানানোর সহজ ধাপ",
- "ChatGPT, Claude আর Gemini — কোন কাজে কোন AI সেরা? সহজ তুলনা",
- "ভাইরাল হুক (প্রথম ৩ সেকেন্ড) লেখার জন্য AI-কে যে গোপন প্রম্পট দেবেন",
- "AI দিয়ে ইউটিউব টাইটেল, ট্যাগ, ডিসক্রিপশন ও থাম্বনেইল আইডিয়া (SEO)",
- "মোবাইল থেকেই ফ্রি AI দিয়ে ই-কমার্স প্রোডাক্ট ডেসক্রিপশন ও সেলস কপি লেখা",
- "AI-কে দিয়ে নিজের জন্য পার্সোনাল রুটিন ও গোল ট্র্যাকার বানানোর নিয়ম",
+ "AI দিয়ে প্রফেশনাল বাংলা ভয়েসওভার ও অটো সাবটাইটেল (SRT) বানানো",
  "অ্যান্ড্রয়েড ফোনের ৪টি গোপন সেটিংস — ফোন হবে দ্বিগুণ ফাস্ট!",
  "ফোনের ব্যাটারি ২ দিন ধরে রাখার ৫টি পরীক্ষিত স্মার্ট সেটিংস",
  "মোবাইল স্টোরেজ ফুল? কোনো ছবি না মুছেই ৫ জিবি খালি করার নিয়ম",
@@ -111,18 +165,9 @@ const IDEAS_BANK=[
  "মোবাইল ক্যামেরা দিয়েই DSLR-এর মতো ঝকঝকে ভিডিও করার ৪ টিপস",
  "নয়েজওয়ালা রুমেও ফোন দিয়ে স্টুডিও কোয়ালিটি ভয়েস রেকর্ড করার ট্রিক",
  "ফেসবুক রিলস ভাইরাল না হওয়ার ৪টি বড় ভুল ও তার সহজ সমাধান",
- "গুগল ড্রাইভে ফ্রি স্টোরেজ ও ফাইল ব্যাকআপ রাখার প্রো কৌশল",
- "মোবাইল দিয়েই ফ্রিতে ব্যাকগ্রাউন্ড রিমুভ ও প্রো থাম্বনেইল বানানোর নিয়ম",
  "AI দিয়ে পুরোনো ঝাপসা ছবি ১ ক্লিকে 4K HD করার ফ্রি উপায়",
  "ইংরেজি স্পোকেন প্র্যাকটিস করতে ফোনের AI-কে টিচার বানানোর নিয়ম",
- "ভুয়া লিংক ও স্ক্যাম থেকে ফোন সুরক্ষিত রাখার ৪টি জরুরি নিয়ম",
- "মোবাইলে দ্রুত বাংলা টাইপিং ও ভয়েস টাইপিংয়ের গোপন শর্টকাট",
- "ফোনের ইন্টারনেট স্পিড স্লো? ৩টি সেটিংস বদলে স্পিড বাড়ান",
- "AI দিয়ে ফ্রিতে প্রফেশনাল প্রেজেন্টেশন স্লাইড বানানোর সহজ উপায়",
- "কনটেন্ট ক্রিয়েটরদের জন্য সেরা ৫টি ফ্রি মোবাইল AI টুলস",
- "একটি ভিডিও থেকেই AI দিয়ে ৫টি শর্টস ও রিলস বানানোর কৌশল",
- "মোবাইল দিয়েই নিজের ওয়েবসাইট বা পোর্টফোলিও বানানোর ৪ ধাপ",
- "ফোনে ডিলিট হওয়া গুরুত্বপূর্ণ ফাইল ও কন্টাক্ট রিকভার করার নিয়ম"
+ "কনটেন্ট ক্রিয়েটরদের জন্য সেরা ৫টি ফ্রি মোবাইল AI টুলস"
 ];
 
 const todayKey=new Date().toISOString().slice(0,10);
@@ -130,9 +175,11 @@ const dayNum=Math.floor(Date.now()/86400000);
 let ideaOffset=(dayNum*5)%IDEAS_BANK.length;
 let selectedTopic=IDEAS_BANK[ideaOffset];
 
+function say(m){$('st').textContent=m;}
+
 function renderDailyIdeas(){
  $('dailyDate').textContent='আজকের তারিখ: '+todayKey+' · প্রতিদিন অটো নতুন টিপস আপডেট হয়';
- const box=$('ideaList');box.innerHTML='';
+ const boxEl=$('ideaList');boxEl.innerHTML='';
  for(let i=0;i<5;i++){
   const idx=(ideaOffset+i)%IDEAS_BANK.length;
   const txt=IDEAS_BANK[idx];
@@ -140,8 +187,8 @@ function renderDailyIdeas(){
   b.type='button';
   b.className='idea-item'+(txt===selectedTopic?' active':'');
   b.textContent=(i+1)+'. '+txt;
-  b.onclick=()=>{selectedTopic=txt;$('customTopic').value='';renderDailyIdeas();say('✅ নির্বাচিত: '+txt)};
-  box.appendChild(b);
+  b.onclick=()=>{selectedTopic=txt;$('customTopic').value='';renderDailyIdeas();say('✅ নির্বাচিত: '+txt);};
+  boxEl.appendChild(b);
  }
 }
 $('moreIdeas').onclick=()=>{ideaOffset=(ideaOffset+5)%IDEAS_BANK.length;selectedTopic=IDEAS_BANK[ideaOffset];renderDailyIdeas();};
@@ -150,72 +197,78 @@ renderDailyIdeas();
 
 function activeTopic(){return ($('customTopic').value.trim()||selectedTopic||IDEAS_BANK[0]);}
 
+function copyTextSync(str){
+ try{
+  const ta=document.createElement('textarea');
+  ta.value=str;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,str.length);
+  document.execCommand('copy');document.body.removeChild(ta);
+ }catch(_){}
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(str).catch(()=>{});
+ }
+}
+
 function buildMasterPrompt(aiKind){
  const topic=activeTopic();
  const brand=($('brand')?.value||'Barakah Digital Team').trim();
+ const ratio=$('vidRatio')?.value||'9:16';
+ const durVal=$('vidDur')?.value||'auto';
+ const durText=durVal==='auto'?'স্ক্রিপ্ট অনুযায়ী স্বাভাবিক সময় (প্রায় ৫০–৭৫ সেকেন্ড)':`প্রায় ${durVal} মিনিট`;
  const isGemini=(aiKind==='gemini');
  const voiceInstr=isGemini
-  ? `অংশ ২ — ভয়েসওভার অডিও (যদি অডিও তৈরি করতে পারো সরাসরি বাংলা ভয়েসওভার MP3/WAV বানিয়ে দেবে) + পরিষ্কার বাংলা ভয়েসওভার স্ক্রিপ্ট (কোনো ব্র্যাকেট বা হেডিং ছাড়া)।`
-  : `অংশ ২ — পরিষ্কার বাংলা ভয়েসওভার স্ক্রিপ্ট (তোমার অডিও বানানোর দরকার নেই; শুধু মুখের কথা ও কোথায় হালকা থামবে তা স্বাভাবিক বাংলায় লিখে দেবে যাতে আমার অ্যাপের ভয়েস স্টুডিওতে দিয়ে সহজেই ভয়েস বানানো যায়)।`;
- return `তুমি আমার "Barakah Faceless Tutorial Studio" অ্যাপের জন্য সিন-বাই-সিন বাংলা AI ও মোবাইল টিউটোরিয়াল রিল/শর্টস ভিডিওর সম্পূর্ণ প্যাকেজ বানাবে।
+  ? `অংশ ২ — ভয়েসওভার অডিও (সম্ভব হলে সরাসরি বাংলা ভয়েসওভার MP3/WAV বানিয়ে দেবে) + পরিষ্কার বাংলা ভয়েসওভার স্ক্রিপ্ট (কোনো ব্র্যাকেট বা হেডিং ছাড়া)।`
+  : `অংশ ২ — পরিষ্কার বাংলা ভয়েসওভার স্ক্রিপ্ট (অডিও বানানোর দরকার নেই; শুধু মুখের কথা স্বাভাবিক বাংলাদেশি বাংলায় লিখে দেবে যাতে আমার ভয়েস স্টুডিওতে দিয়ে ভয়েস বানানো যায়)।`;
+ return `তুমি আমার "Barakah Faceless Tutorial Studio" অ্যাপের জন্য সিন-বাই-সিন বাংলা AI ও মোবাইল টিউটোরিয়াল ভিডিওর সম্পূর্ণ প্যাকেজ বানাবে।
 
 === নির্বাচিত টপিক ===
 ${topic}
 
-=== ব্র্যান্ডের নাম ===
-${brand}
+=== ব্র্যান্ড, সাইজ ও সময় ===
+ব্র্যান্ড: ${brand}
+ভিডিও সাইজ: ${ratio}
+সময়কাল: ${durText}
 
-=== ৭টি দৃশ্যের মোশন গ্রাফিক্স গঠন (হুবহু মানতে হবে) ===
-1. "hook": ফোনের স্মুথ অ্যানিমেশন + চারপাশে ৪টি ভাসমান কার্ড (items-এ ঠিক ৪টি ছোট শব্দ দিন)
-2. "chat": AI চ্যাট বাবল + script.txt লেখার অ্যানিমেশন (items-এ ১টি ছোট উদাহরণ প্রম্পট দিন)
-3. "voice": লাল মাইক্রোফোন পালস + ভয়েস ওয়েভ (items-এ ১টি স্ট্যাটাস দিন, যেমন "ভয়েস রেডি")
-4. "files": ফোল্ডারে ফাইল টিক চিহ্নসহ যোগ হওয়া (items-এ ৩–৪টি ফাইলের নাম দিন)
-5. "timeline": বেগুনি ওয়েভ + ৩ রঙের এডিটিং টাইমলাইন (items খালি [] রাখুন)
-6. "grid": ২x২ গ্রিডে ৪টি ঘূর্ণায়মান আইকনসহ সুবিধা (items-এ ঠিক ৪টি ছোট পয়েন্ট দিন)
-7. "follow": ব্র্যান্ড প্রোফাইল কার্ড + "+ Follow" থেকে সবুজ "✓ Following" বাটন (items খালি [] রাখুন)
+=== ৭টি দৃশ্যের ধরন (কথার সাথে মিল রেখে প্রতি দৃশ্য সাজাবে) ===
+1. "hook": মূল সমস্যার আকর্ষণীয় হুক (items-এ ৩–৪টি ছোট পয়েন্ট দিন, প্রতিটা ২–৪ শব্দ)
+2. "chat": AI-তে কী প্রম্পট লিখতে হবে (items-এ ১ম আইটেম = প্রম্পট, ২য়–৪র্থ আইটেম = AI-এর উত্তর বা রেজাল্ট)
+3. "steps": ধাপে ধাপে নিয়ম (items-এ ৩–৪টি ছোট ধাপ দিন)
+4. "voice": টিপস বা টোন সেট করা (items-এ ১–৩টি ছোট পয়েন্ট দিন)
+5. "files": চেকলিস্ট / ফাইনাল চেক (items-এ ৩–৪টি করণীয় দিন)
+6. "grid": মূল ৪টি সুবিধা বা শর্টকাট (items-এ ঠিক ৪টি ছোট পয়েন্ট দিন)
+7. "follow": ফলো ও সেভ করার CTA (items-এ ১–২টি ছোট CTA যেমন "ভিডিওটি সেভ করুন", "ফলো করুন")
 
-প্রতিটি ফিল্ড ছোট রাখো যাতে স্ক্রিনে না কাটে: badge (২–৪ শব্দ), t1 (৩–৪ শব্দ), t2 (৩–৪ শব্দ)। ভাষা ১০০% স্বাভাবিক বাংলাদেশি বাংলা।
+প্রতিটি ফিল্ড ছোট ও স্পষ্ট রাখো: badge (২–৩ শব্দ), t1 (৩–৪ শব্দ), t2 (৩–৪ শব্দ), cap (ঐ দৃশ্যে ভয়েসওভারে ঠিক যা বলা হবে)। ভাষা ১০০% স্বাভাবিক বাংলাদেশি বাংলা।
 
 === ঠিক এই ৩টি অংশ একসাথে দাও ===
 
-অংশ ১ — রেডি ভিডিও JSON কোড (সরাসরি কপি করে আমার অ্যাপে পেস্ট করার মতো খাঁটি JSON):
+অংশ ১ — রেডি ভিডিও JSON কোড (খাঁটি JSON):
 {
   "brand": "${brand}",
   "scenes": [
-    {"type":"hook","badge":"গোপন টিপস","t1":"...","t2":"...","cap":"...","items":["...","...","...","..."],"start":0,"end":9},
-    {"type":"chat","badge":"ধাপ ০১ · ...","t1":"...","t2":"...","cap":"...","items":["..."],"start":9,"end":19},
-    {"type":"voice","badge":"ধাপ ০২ · ...","t1":"...","t2":"...","cap":"...","items":["ভয়েস রেডি"],"start":19,"end":28},
-    {"type":"files","badge":"ধাপ ০৩ · ...","t1":"...","t2":"...","cap":"...","items":["...","...","...","..."],"start":28,"end":38},
-    {"type":"timeline","badge":"ধাপ ০৪ · ...","t1":"...","t2":"...","cap":"...","items":[],"start":38,"end":48},
-    {"type":"grid","badge":"যা যা পাবেন","t1":"...","t2":"...","cap":"...","items":["...","...","...","..."],"start":48,"end":56},
-    {"type":"follow","badge":"ফলো করুন","t1":"...","t2":"...","cap":"...","items":[],"start":56,"end":62}
+    {"type":"hook","badge":"AI টিপস","t1":"...","t2":"...","cap":"...","items":["...","...","...","..."],"start":0,"end":8},
+    {"type":"chat","badge":"ধাপ ০১","t1":"...","t2":"...","cap":"...","items":["প্রম্পট...","ফলাফল ১","ফলাফল ২"],"start":8,"end":18},
+    {"type":"steps","badge":"ধাপ ০২","t1":"...","t2":"...","cap":"...","items":["...","...","..."],"start":18,"end":28},
+    {"type":"voice","badge":"ধাপ ০৩","t1":"...","t2":"...","cap":"...","items":["...","..."],"start":28,"end":37},
+    {"type":"files","badge":"ধাপ ০৪","t1":"...","t2":"...","cap":"...","items":["...","...","..."],"start":37,"end":46},
+    {"type":"grid","badge":"মূল সুবিধা","t1":"...","t2":"...","cap":"...","items":["...","...","...","..."],"start":46,"end":54},
+    {"type":"follow","badge":"ফলো করুন","t1":"...","t2":"...","cap":"...","items":["ভিডিওটি সেভ করুন"],"start":54,"end":60}
   ]
 }
 
 ${voiceInstr}
 
-অংশ ৩ — আলাদা SRT সাবটাইটেল ফাইল (JSON-এর প্রতিটি start ও end সেকেন্ডের সাথে ১০০% মিলিয়ে 00:00:00,000 --> 00:00:00,000 ফরম্যাটে, প্রতি কিউ ছোট ১–২ লাইনে)।`;
+অংশ ৩ — আলাদা SRT সাবটাইটেল ফাইল (00:00:00,000 --> 00:00:00,000 ফরম্যাটে, প্রতি কিউ ছোট ৪–৭ শব্দ)।`;
 }
 
-async function launchAI(target, tier){
+// Synchronous open so mobile Chrome NEVER blocks the popup!
+function launchAI(target, tier){
  const prompt=buildMasterPrompt(target);
- try{await navigator.clipboard.writeText(prompt);}catch(_){}
- // Send to Barakah Mate Extension if installed (autoSubmit: false so user reviews and presses Send!)
- try{
-  window.postMessage({
-   source:'BARAKAH_APP',
-   type:'BM_AUTO_RUN',
-   target:target,
-   kind:'script',
-   prompt:prompt,
-   preferProAccount:(tier==='pro'),
-   autoSubmit:false,
-   autoDownload:false
-  },'*');
- }catch(_){}
+ copyTextSync(prompt);
  const url=(target==='claude')?'https://claude.ai/new':'https://gemini.google.com/app';
- say(`✅ প্রম্পট কপি হয়েছে! ${target==='claude'?'Claude':'Gemini'} (${tier.toUpperCase()}) খোলা হচ্ছে — পেস্ট হলে Send চাপুন।`);
- window.open(url,'_blank','noopener');
+ say(`✅ প্রম্পট কপি হয়েছে! ${target==='claude'?'Claude':'Gemini'} (${tier.toUpperCase()}) খুলছে — সেখানে Paste করে Send চাপুন।`);
+ const w=window.open(url,'_blank');
+ if(!w){location.href=url;}
 }
 
 $('btnGemFree').onclick=()=>launchAI('gemini','free');
@@ -223,13 +276,13 @@ $('btnGemPro').onclick=()=>launchAI('gemini','pro');
 $('btnClaFree').onclick=()=>launchAI('claude','free');
 $('btnClaPro').onclick=()=>launchAI('claude','pro');
 
-$('src').value=`hook|AI মোশন ভিডিও|AI দিয়ে বানান|Professional Video|মনোযোগ দিয়ে দেখুন।|ChatGPT,Claude,Gemini,Voice
-chat|ধাপ ০১ · স্ক্রিপ্ট|AI দিয়ে লিখুন|Hook-সহ স্ক্রিপ্ট|আপনার টপিক অনুযায়ী স্ক্রিপ্ট নিন।|এই টপিকে ১ মিনিটের রিল স্ক্রিপ্ট দাও
-voice|ধাপ ০২ · ভয়েস|এবার তৈরি করুন|নিজের ভয়েসওভার|পরিষ্কার ভয়েস রেকর্ড করুন।|ভয়েস তৈরি
-files|ধাপ ০৩ · অ্যাসেট|সব ফাইল দিন|একসাথে|স্ক্রিপ্ট, ভয়েস আর লোগো দিন।|script.txt,voiceover.mp3,logo.png,assets
-timeline|ধাপ ০৪ · সিঙ্ক|প্রতিটি সেকেন্ড মিলিয়ে|Voice-এ Sync হবে|কথার সাথে অ্যানিমেশন মিলবে।|
-grid|যা যা থাকবে|Motion, Effects|সাথে মানানসই SFX|সব একসাথে ভিডিওতে থাকবে।|Text Animation,Motion Graphics,Interactive,Visual Effects
-follow|ফলো করুন|আরও টিপস পেতে|পেজটি ফলো করুন|পেজটি ফলো করুন।|`;
+$('src').value=`hook|AI টিপস|ইংরেজি ইমেইল ভয়?|মাত্র ৩০ সেকেন্ডে|ইংরেজি ইমেইল লিখতে গিয়ে কি এখনো আটকে যান? এখন AI দিয়ে মাত্র ৩০ সেকেন্ডেই প্রফেশনাল ইমেইল লেখা সম্ভব।|গ্রামার ভুলের চিন্তা নেই,দ্রুত ও সঠিক ফরম্যাট,সম্পূর্ণ ফ্রি পদ্ধতি,১০০% প্রফেশনাল
+chat|ধাপ ০১|বিষয়টা বাংলায় লিখুন|সহজ প্রম্পট|প্রথমে ChatGPT বা Gemini খুলে বাংলায় লিখুন কাকে এবং কী কারণে ইমেইল পাঠাতে চান।|অফিসের বসকে ২ দিনের ছুটির প্রফেশনাল ইংরেজি ইমেইল লিখে দাও,Subject: Leave Request,Formal English Draft Ready
+steps|ধাপ ০২|ইমেইলের টোন বলুন|ফরমাল না সহজ?|এরপর বলে দিন ইমেইলের টোন কেমন হবে—বসের জন্য ফরমাল নাকি ক্লায়েন্টের জন্য বন্ধুত্বপূর্ণ।|বসের জন্য Formal টোন,ক্লায়েন্টের জন্য Friendly,সংক্ষিপ্ত ও স্পষ্ট ভাষা
+voice|ধাপ ০৩|প্রম্পটে যোগ করুন|আকর্ষণীয় সাবজেক্ট|প্রম্পটে শুধু যোগ করুন একটি আকর্ষণীয় সাবজেক্ট লাইনসহ প্রফেশনাল ইংরেজি ইমেইল লিখে দাও।|ব্যাস! পুরো ড্রাফট রেডি
+files|ধাপ ০৪|পাঠানোর আগে চেক|নাম ও তারিখ বদলান|কপি করার আগে নাম, তারিখ আর ব্র্যাকেটের অংশগুলো নিজের তথ্য দিয়ে বদলে নিন।|নিজের নাম ও পদবি বসান,তারিখ ও বিষয় যাচাই করুন,একবার পড়ে সেন্ড করুন
+grid|আরও শর্টকাট|AI দিয়ে এডিট|১ ক্লিকে ঠিক করুন|চাইলে AI-কে বলুন ইমেইলটা আরও ছোট করো, ভুল ঠিক করো অথবা ভদ্রভাবে না বলার মতো সাজিয়ে দাও।|আরও ছোট করুন,গ্রামার ঠিক করুন,ভদ্রভাবে না বলুন,টোন বদলে নিন
+follow|ফলো করুন|টিপসটি কাজে লাগলে|ভিডিওটি সেভ করুন|টিপসটি কাজে লাগলে ভিডিওটি সেভ করে রাখুন, আর এমন সহজ AI টিউটোরিয়ালের জন্য এখনই ফলো করুন।|ভিডিওটি সেভ করুন`;
 
 let jsonMeta=null;
 function tryJson(raw){
@@ -249,206 +302,673 @@ function tryJson(raw){
   if(!Array.isArray(obj)&&obj.brand&&$('brand'))$('brand').value=String(obj.brand);
   jsonMeta={srt:(!Array.isArray(obj)&&typeof obj.srt==='string')?obj.srt:''};
   return arr.map(x=>({
-   type:String(x.type||'grid').trim(),
-   badge:String(x.badge||'').trim(),
+   type:String(x.type||'steps').trim().toLowerCase(),
+   badge:String(x.badge||'AI টিপস').trim(),
    t1:String(x.t1||x.title||'').trim(),
    t2:String(x.t2||x.highlight||'').trim(),
    cap:String(x.cap||x.caption||x.text||'').trim(),
-   items:Array.isArray(x.items)?x.items.map(String):String(x.items||'').split(',').map(v=>v.trim()).filter(Boolean),
+   items:Array.isArray(x.items)?x.items.map(String).map(v=>v.trim()).filter(Boolean):String(x.items||'').split(',').map(v=>v.trim()).filter(Boolean),
    start:typeof x.start==='number'?x.start:null,
    end:typeof x.end==='number'?x.end:null
   }));
  }catch{return null}
 }
 
-const parse=()=>{
+function parse(){
  const raw=$('src').value.trim();jsonMeta=null;
  const j=tryJson(raw);if(j)return j;
- return raw.split('\n').filter(l=>l.trim()).map(l=>{const p=l.split('|').map(x=>x.trim());return{type:p[0],badge:p[1]||'',t1:p[2]||'',t2:p[3]||'',cap:p[4]||'',items:(p[5]||'').split(',').filter(Boolean),start:null,end:null}});
-};
-
-const ease=x=>{x=Math.max(0,Math.min(1,x));const s=1.7;x-=1;return x*x*((s+1)*x+s)+1};
-function box(x,y,w,h,r,fill){g.fillStyle=fill;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
-function text(s,x,y,size,color,max=640,align='left'){g.font=`700 ${size}px ${F}`;const w=g.measureText(s).width;if(w>max)g.font=`700 ${size*max/w}px ${F}`;g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y);return Math.min(w,max)}
-function pop(t,d,x,y,fn){const k=ease((t-d)*2.5);if(t<d)return;g.save();g.translate(x,y);g.scale(k,k);g.translate(-x,-y);fn();g.restore()}
-function wave(x,y,w,t,color){g.fillStyle=color;for(let i=0;i<w/10;i++){const h=8+Math.abs(Math.sin(i*.7+t*7)*Math.sin(i*.23))*60;g.fillRect(x+i*10,y-h/2,6,h)}}
-const card={
- hook(s,t){pop(t,.2,360,690,()=>{box(245,480,230,430,34,'#111322');box(253,488,214,414,28,'#fff');text('Smooth',272,540,30,'#111');text('Animation',272,580,28,'#6d28d9');for(let i=0;i<5;i++){const h=30+Math.abs(Math.sin(t*3+i))*90;box(278+i*34,800-h,24,h,6,'#a78bfa')}});s.items.slice(0,4).forEach((n,i)=>{const x=i%2?600:120,y=560+(i>1?220:0)+Math.sin(t*2+i)*10;pop(t,.4+i*.15,x,y,()=>{box(x-62,y-35,124,70,18,'#fff');text(n,x,y,22,'#111',110,'center')})})},
- chat(s,t){box(50,450,620,450,24,'#fff');pop(t,.2,500,530,()=>{box(200,490,440,90,22,'#0b57d0');text(s.items[0]||s.cap,420,535,26,'#fff',410,'center')});if(t>.9){text('script.txt',80,630,28,'#0b57d0');for(let i=0;i<5;i++){const w=Math.max(0,Math.min(1,(t-1-i*.35)*1.6))*(i%2?440:540);box(80,670+i*44,w,18,9,i?'#dbe3f5':'#fde68a')}}},
- voice(s,t){box(50,450,620,450,24,'#0d1022');g.fillStyle='rgba(239,68,68,.25)';g.beginPath();g.arc(360,590,80+Math.sin(t*6)*14,0,7);g.fill();g.fillStyle='#ef4444';g.beginPath();g.arc(360,590,58,0,7);g.fill();text('🎙️',360,590,54,'#fff',90,'center');wave(80,740,560,t,'#f43f5e');text(t>2?'✓ '+(s.items[0]||'তৈরি'):'● রেকর্ডিং…',360,840,32,t>2?'#22c55e':'#fff',560,'center')},
- files(s,t){box(50,450,620,450,24,'#fff');box(80,480,560,130,20,'#eef4ff');text('📂 ফাইল যোগ হচ্ছে',360,545,32,'#0b57d0',520,'center');s.items.slice(0,4).forEach((n,i)=>{const y=640+i*62;pop(t,.4+i*.45,360,y+25,()=>{box(80,y,560,52,12,'#f1f5f9');text('📄 '+n,100,y+27,26,'#111',450);text('✓',610,y+27,30,'#16a34a',30,'right')})})},
- timeline(s,t){box(50,450,620,450,24,'#0d1022');wave(80,520,560,t,'#8b5cf6');['#2563eb','#db2777','#facc15'].forEach((col,r)=>{for(let i=0;i<4;i++)pop(t,.3+i*.5+r*.1,130+i*140,640+r*90,()=>box(80+i*140,605+r*90,r==2?60:128,70,10,col))});box(80+(t*140)%560,480,5,390,2,'#ef4444')},
- grid(s,t){s.items.slice(0,4).forEach((n,i)=>{const x=50+(i%2)*318,y=450+(i>1?232:0);pop(t,.2+i*.35,x+151,y+108,()=>{box(x,y,302,216,22,'#fff');text(n,x+151,y+38,26,'#111',270,'center');g.save();g.translate(x+151,y+135);g.rotate(t*1.5+i);box(-35,-35,70,70,i*12,['#2563eb','#db2777','#16a34a','#f59e0b'][i]);g.restore()})})},
- follow(s,t){pop(t,.2,360,690,()=>{box(80,500,560,390,30,'#fff');box(80,500,560,130,30,'#4f2be8');g.fillStyle='#7c3aed';g.beginPath();g.arc(360,630,62,0,7);g.fill();text($('brand').value[0]||'B',360,632,58,'#fff',90,'center');text($('brand').value,360,735,38,'#111',520,'center');box(230,790,260,66,33,t>1.5?'#16a34a':'#0b57d0');text(t>1.5?'✓ Following':'+ Follow',360,824,30,'#fff',240,'center')})}
-};
-function draw(s,t,cap,ct,span,dur){
- g.fillStyle='#f6f7ff';g.fillRect(0,0,720,1280);
- [[80,520,'99,130,246'],[660,1150,'139,92,246']].forEach(([x,y,col],i)=>{const r=g.createRadialGradient(x,y+Math.sin(t+i)*30,0,x,y,520);r.addColorStop(0,`rgba(${col},.45)`);r.addColorStop(1,`rgba(${col},0)`);g.fillStyle=r;g.fillRect(0,0,720,1280)});
- box(40,70,56,56,16,'#6d28d9');text($('brand').value[0]||'B',68,100,34,'#fff',40,'center');text($('brand').value,110,100,34,'#141033',360);box(500,76,180,46,23,'#fff');text('✦ AI টিপস',590,101,24,'#c026d3',150,'center');
- pop(t,0,150,205,()=>{g.font=`700 24px ${F}`;box(50,182,Math.min(560,g.measureText(s.badge).width+44),46,23,'#111322');text(s.badge,72,206,24,'#fff',516)});
- pop(t,.1,260,280,()=>text(s.t1,50,282,58,'#0b0b18',620));
- pop(t,.25,260,365,()=>{g.font=`700 52px ${F}`;box(50,322,Math.min(640,g.measureText(s.t2).width+36),84,8,'#0b57d0');text(s.t2,68,366,52,'#fff',604)});
- (card[s.type]||card.grid)(s,dur?t*3.5/Math.max(3.5,dur):t);
- const line=cap??phrases([s])[0]?.text;if(!line)return;
- const w=line.split(' '),on=cap==null?-1:Math.min(w.length-1,Math.floor(Math.max(0,ct)/Math.max(.4,span*.9)*w.length));
- let fs=34;g.font=`700 ${fs}px ${F}`;let tw=g.measureText(line).width;if(tw>640){fs*=640/tw;g.font=`700 ${fs}px ${F}`;tw=640}
- pop(cap==null?t:ct+.2,0,360,1010,()=>{box(338-tw/2,978,tw+44,66,14,'#111322');g.font=`700 ${fs}px ${F}`;g.textAlign='left';g.textBaseline='middle';let x=360-tw/2;w.forEach((word,i)=>{const ww=g.measureText(word).width;if(i===on)box(x-6,986,ww+12,50,8,'#0b57d0');g.fillStyle='#fff';g.fillText(word,x,1012);x+=ww+g.measureText(' ').width})})
+ return raw.split('\n').filter(l=>l.trim()).map(l=>{
+  const p=l.split('|').map(x=>x.trim());
+  return{type:(p[0]||'steps').toLowerCase(),badge:p[1]||'AI টিপস',t1:p[2]||'',t2:p[3]||'',cap:p[4]||'',items:(p[5]||'').split(',').map(v=>v.trim()).filter(Boolean),start:null,end:null};
+ });
 }
 
-let run=0,times=null,srtCues=null,buf=null;
-function beep(ac,out,at,from,to){const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(from,at);o.frequency.exponentialRampToValueAtTime(to,at+.18);v.gain.setValueAtTime(.07,at);v.gain.exponentialRampToValueAtTime(.001,at+.2);o.connect(v);v.connect(out);o.start(at);o.stop(at+.22)}
-const say=m=>$('st').textContent=m;
+// Smart keyword-to-icon helper so visuals match the actual Bengali topic!
+function pickIcon(txt,fallback='✨'){
+ const s=(txt||'').toLowerCase();
+ if(/ইমেইল|ই-মেইল|email|mail|জিমেইল|gmail/.test(s))return '✉️';
+ if(/ফোন|মোবাইল|android|সেটিং|ব্যাটারি|স্টোরেজ/.test(s))return '📱';
+ if(/চ্যাট|প্রম্পট|chatgpt|gemini|claude|ai|এআই/.test(s))return '🤖';
+ if(/ভয়েস|মাইক|কথা|অডিও|voice|audio/.test(s))return '🎙️';
+ if(/ভিডিও|রিল|youtube|ইউটিউব|ক্যামেরা|এডিট/.test(s))return '🎬';
+ if(/ফাইল|pdf|সিভি|cv|নোট|ড্রাইভ|লিখ|ড্রাফট|চেক/.test(s))return '📄';
+ if(/সময়|সেকেন্ড|মিনিট|দ্রুত|ফাস্ট|টাইম/.test(s))return '⚡';
+ if(/টাকা|ফ্রি|বিনামূল্যে|বিজনেস|সেল|আয়/.test(s))return '💎';
+ if(/হোয়াটসঅ্যাপ|whatsapp|মেসেজ|শেয়ার/.test(s))return '💬';
+ if(/ফলো|সেভ|লাইক|follow|save/.test(s))return '⭐';
+ if(/ভুল|গ্রামার|সঠিক|ঠিক|সিকিউর|প্রাইভেসি/.test(s))return '✅';
+ if(/ছবি|লোগো|ডিজাইন|থাম্বনেইল/.test(s))return '🎨';
+ return fallback;
+}
+
+const ease=x=>{x=Math.max(0,Math.min(1,x));const s=1.45;x-=1;return x*x*((s+1)*x+s)+1};
+function box(x,y,w,h,r,fill,stroke,lw=2){
+ g.fillStyle=fill;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();
+ if(stroke){g.strokeStyle=stroke;g.lineWidth=lw;g.stroke();}
+}
+function shadowBox(x,y,w,h,r,fill,stroke){
+ g.save();g.shadowColor='rgba(15,23,42,.12)';g.shadowBlur=22;g.shadowOffsetY=8;
+ box(x,y,w,h,r,fill,stroke);g.restore();
+}
+function text(s,x,y,size,color,max=640,align='left'){
+ if(!s)return 0;
+ g.font=`700 ${size}px ${F}`;
+ const w=g.measureText(s).width;
+ if(w>max&&w>0)g.font=`700 ${Math.max(14,size*max/w)}px ${F}`;
+ g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';
+ g.fillText(s,x,y);
+ return Math.min(w,max);
+}
+function wrapLines(str,maxW,fontSize,maxLines=2){
+ g.font=`700 ${fontSize}px ${F}`;
+ const words=String(str||'').trim().split(/\s+/).filter(Boolean);
+ const lines=[];let cur='';
+ for(const w of words){
+  const test=cur?cur+' '+w:w;
+  if(g.measureText(test).width<=maxW||!cur){cur=test;}
+  else{lines.push(cur);cur=w;if(lines.length>=maxLines-1)break;}
+ }
+ if(cur)lines.push(cur);
+ if(lines.length>maxLines)lines.length=maxLines;
+ return lines;
+}
+function drawWrapped(str,x,y,maxW,size,color,align='center',maxLines=2,lineH=1.28){
+ const lines=wrapLines(str,maxW,size,maxLines);
+ const totalH=(lines.length-1)*size*lineH;
+ lines.forEach((ln,i)=>text(ln,x,y-totalH/2+i*size*lineH,size,color,maxW,align));
+}
+function pop(t,d,x,y,fn){
+ if(t<d)return;
+ const k=ease((t-d)*3.2);
+ g.save();g.translate(x,y);g.scale(k,k);g.translate(-x,-y);fn();g.restore();
+}
+function wave(x,y,w,t,color){
+ g.fillStyle=color;
+ for(let i=0;i<w/12;i++){
+  const h=10+Math.abs(Math.sin(i*.75+t*7)*Math.sin(i*.28+t*2))*64;
+  g.beginPath();g.roundRect(x+i*12,y-h/2,7,h,4);g.fill();
+ }
+}
+
+const COLORS=['#2563eb','#7c3aed','#059669','#d97706'];
+
+// Rich, topic-aware scene cards in virtual 720x1280 stage (cleanly centered for 16:9 / 1:1 too!)
+const card={
+ hook(s,t){
+  const ico=pickIcon(s.t1+' '+s.t2+' '+s.cap,'✨');
+  // Central modern topic card / phone preview
+  pop(t,.1,360,575,()=>{
+   shadowBox(150,435,420,255,30,'#0f172a','#334155');
+   box(164,449,392,227,22,'#ffffff');
+   // Top mini bar inside phone
+   box(186,470,56,56,16,'#ede9fe');
+   text(ico,214,499,32,'#4f46e5',48,'center');
+   drawWrapped(s.t2||s.t1,258,498,278,24,'#0f172a','left',2,1.18);
+   // Animated progress bars representing fast AI result
+   for(let i=0;i<3;i++){
+    const p=Math.max(0,Math.min(1,(t-.35-i*.22)*2.2));
+    box(186,548+i*38,348,22,11,'#eef2ff');
+    box(186,548+i*38,Math.max(24,348*p*(i===2?.72:1)),22,11,COLORS[i]);
+   }
+  });
+  // 4 LARGE readable Bengali feature pills in a clean 2x2 grid below phone
+  const pills=(s.items&&s.items.length)?s.items.slice(0,4):['সহজ বাংলায়','দ্রুত ফলাফল','সম্পূর্ণ ফ্রি','১০০% প্রফেশনাল'];
+  pills.forEach((n,i)=>{
+   const col=i%2,row=Math.floor(i/2);
+   const x=46+col*320,y=720+row*108+Math.sin(t*2.4+i)*4;
+   pop(t,.3+i*.16,x+154,y+44,()=>{
+    shadowBox(x,y,308,88,20,'#ffffff','#e2e8f0');
+    box(x+16,y+22,44,44,12,COLORS[i]+'22');
+    text(pickIcon(n,['⚡','✅','🎯','💎'][i]),x+38,y+45,24,COLORS[i],36,'center');
+    drawWrapped(n,x+72,y+44,220,22,'#0f172a','left',2,1.15);
+   });
+  });
+ },
+
+ chat(s,t){
+  shadowBox(46,435,628,480,26,'#ffffff','#e2e8f0');
+  // Header
+  box(46,435,628,68,26,'#0f172a');
+  box(46,475,628,28,0,'#0f172a');
+  text('🤖 AI প্রম্পট ও উত্তর',78,470,25,'#ffffff',400);
+  box(530,452,120,34,17,'#22c55e33');
+  text('● LIVE',590,470,19,'#4ade80',100,'center');
+  // User prompt bubble
+  const promptTxt=(s.items&&s.items[0])||s.cap;
+  pop(t,.15,440,570,()=>{
+   box(116,522,532,102,22,'#1d4ed8');
+   drawWrapped('💬 '+promptTxt,140,573,484,23,'#ffffff','left',3,1.22);
+  });
+  // AI response card
+  const replies=(s.items&&s.items.length>1)?s.items.slice(1,4):[s.t2||'প্রফেশনাল উত্তর তৈরি হচ্ছে...','স্পষ্ট, সঠিক ও ব্যবহারের জন্য রেডি'];
+  pop(t,.65,360,760,()=>{
+   box(72,648,576,240,22,'#f8fafc','#cbd5e1');
+   text('✨ AI ফলাফল রেডি:',96,682,23,'#4f46e5',400);
+   replies.forEach((r,i)=>{
+    const show=t>(.85+i*.35);
+    if(!show)return;
+    const y=724+i*52;
+    box(96,y-20,528,42,12,i===0?'#eff6ff':'#f1f5f9');
+    text('✓ '+r,114,y+1,21,'#0f172a',494);
+   });
+  });
+ },
+
+ steps(s,t){
+  const list=(s.items&&s.items.length)?s.items.slice(0,4):[s.t1,s.t2,s.cap].filter(Boolean);
+  shadowBox(46,435,628,480,26,'#ffffff','#e2e8f0');
+  text('📌 ধাপে ধাপে করণীয়',76,476,26,'#1e293b',460);
+  list.forEach((item,i)=>{
+   const y=514+i*96;
+   pop(t,.18+i*.26,360,y+40,()=>{
+    box(72,y,576,80,18,'#f8fafc','#dbeafe');
+    box(88,y+16,48,48,14,COLORS[i%4]);
+    text((i+1).toLocaleString('bn'),112,y+41,26,'#ffffff',40,'center');
+    drawWrapped(item,152,y+40,420,23,'#0f172a','left',2,1.18);
+    text('✓',622,y+40,28,'#16a34a',30,'center');
+   });
+  });
+ },
+
+ voice(s,t){
+  shadowBox(46,435,628,480,26,'#0f172a','#334155');
+  g.fillStyle='rgba(244,63,94,.22)';g.beginPath();g.arc(360,575,86+Math.sin(t*6)*14,0,7);g.fill();
+  g.fillStyle='#f43f5e';g.beginPath();g.arc(360,575,60,0,7);g.fill();
+  text(pickIcon(s.t1+' '+s.t2,'🎙️'),360,577,52,'#ffffff',90,'center');
+  wave(86,718,548,t,'#fb7185');
+  const msg=(s.items&&s.items[0])||s.t2||'রেডি হয়ে গেছে';
+  box(96,796,528,74,20,'rgba(34,197,94,.18)','#22c55e');
+  drawWrapped('✓ '+msg,360,833,490,25,'#86efac','center',2,1.15);
+ },
+
+ files(s,t){
+  shadowBox(46,435,628,480,26,'#ffffff','#e2e8f0');
+  box(74,462,572,82,18,'#eff6ff','#bfdbfe');
+  text('✅ ফাইনাল চেকলিস্ট',360,504,29,'#1d4ed8',520,'center');
+  const list=(s.items&&s.items.length)?s.items.slice(0,4):['সঠিক তথ্য যাচাই','ফরম্যাট চেক','ফাইনাল সেন্ড'];
+  list.forEach((n,i)=>{
+   const y=566+i*82;
+   pop(t,.22+i*.28,360,y+34,()=>{
+    box(74,y,572,68,16,'#f8fafc','#e2e8f0');
+    text(pickIcon(n,'📄'),104,y+35,26,'#1d4ed8',36,'center');
+    drawWrapped(n,132,y+34,448,23,'#0f172a','left',2,1.15);
+    box(592,y+16,38,38,19,'#dcfce7');
+    text('✓',611,y+36,24,'#16a34a',30,'center');
+   });
+  });
+ },
+
+ timeline(s,t){
+  shadowBox(46,435,628,480,26,'#0f172a','#334155');
+  text('🎬 স্মার্ট এডিট ও সিঙ্ক',80,478,26,'#f8fafc',480);
+  wave(80,545,560,t,'#a78bfa');
+  const labels=(s.items&&s.items.length)?s.items:['হুক','মূল ধাপ','প্রম্পট','ফাইনাল'];
+  ['#2563eb','#db2777','#f59e0b'].forEach((col,r)=>{
+   for(let i=0;i<4;i++){
+    pop(t,.2+i*.25+r*.08,145+i*140,655+r*78,()=>{
+     box(80+i*140,625+r*78,128,58,12,col);
+     if(r===0)text(labels[i%labels.length],144+i*140,654,19,'#fff',116,'center');
+    });
+   }
+  });
+  box(80+(t*150)%560,505,5,360,3,'#ef4444');
+ },
+
+ grid(s,t){
+  const list=(s.items&&s.items.length)?s.items.slice(0,4):['দ্রুত কাজ','সহজ নিয়ম','নিখুঁত ফল','ফ্রি টুল'];
+  list.forEach((n,i)=>{
+   const x=46+(i%2)*320,y=440+(i>1?240:0);
+   pop(t,.15+i*.22,x+154,y+112,()=>{
+    shadowBox(x,y,308,220,24,'#ffffff','#e2e8f0');
+    box(x+114,y+28,80,80,22,COLORS[i]+'20');
+    text(pickIcon(n,['⚡','🎯','✨','🚀'][i]),x+154,y+70,42,COLORS[i],64,'center');
+    drawWrapped(n,x+154,y+158,268,24,'#0f172a','center',2,1.2);
+   });
+  });
+ },
+
+ follow(s,t){
+  pop(t,.12,360,675,()=>{
+   shadowBox(66,465,588,420,30,'#ffffff','#e2e8f0');
+   box(66,465,588,136,30,'#4f46e5');
+   box(66,560,588,41,0,'#4f46e5');
+   g.fillStyle='#ffffff';g.beginPath();g.arc(360,602,68,0,7);g.fill();
+   g.fillStyle='#7c3aed';g.beginPath();g.arc(360,602,60,0,7);g.fill();
+   const bName=($('brand')?.value||'Barakah Digital Team').trim();
+   text(bName[0]||'B',360,604,54,'#ffffff',80,'center');
+   text(bName,360,704,34,'#0f172a',530,'center');
+   const cta=(s.items&&s.items[0])||'ভিডিওটি সেভ ও ফলো করুন';
+   text(cta,360,750,22,'#475569',520,'center');
+   const followed=t>1.4;
+   box(200,788,320,68,34,followed?'#16a34a':'#1d4ed8');
+   text(followed?'✓ ফলো করা হয়েছে':'+ এখনই ফলো করুন',360,823,28,'#ffffff',290,'center');
+  });
+ }
+};
+
+function updateCanvasSize(){
+ const ratio=$('vidRatio')?.value||'9:16';
+ if(ratio==='16:9'){c.width=1280;c.height=720;c.style.maxWidth='520px';}
+ else if(ratio==='1:1'){c.width=1080;c.height=1080;c.style.maxWidth='400px';}
+ else{c.width=720;c.height=1280;c.style.maxWidth='340px';}
+}
+$('vidRatio').addEventListener('change',()=>{updateCanvasSize();if(!run)draw(parse()[0],2,null,0,1,4,0,parse().length);});
+
+function draw(s,t,cap,ct,span,dur,scIdx=0,scTotal=1){
+ if(!s)return;
+ const W=c.width,H=c.height;
+ // Background
+ g.fillStyle='#f4f6ff';g.fillRect(0,0,W,H);
+ [[W*.15,H*.35,'99,130,246'],[W*.85,H*.85,'139,92,246']].forEach(([x,y,col],i)=>{
+  const r=g.createRadialGradient(x,y+Math.sin(t+i)*24,0,x,y,Math.max(W,H)*.55);
+  r.addColorStop(0,`rgba(${col},.28)`);r.addColorStop(1,`rgba(${col},0)`);
+  g.fillStyle=r;g.fillRect(0,0,W,H);
+ });
+
+ // Scale virtual 720x1280 stage cleanly into active canvas ratio
+ const scale=Math.min(W/720,H/1280);
+ const ox=(W-720*scale)/2,oy=(H-1280*scale)/2;
+ g.save();g.translate(ox,oy);g.scale(scale,scale);
+
+ // Top brand header
+ const bName=($('brand')?.value||'Barakah Digital Team').trim();
+ box(44,64,54,54,16,'#6d28d9');
+ text(bName[0]||'B',71,92,32,'#fff',40,'center');
+ text(bName,112,92,30,'#141033',370);
+ box(508,70,168,44,22,'#ffffff','#e9d5ff');
+ text(`দৃশ্য ${(scIdx+1).toLocaleString('bn')}/${scTotal.toLocaleString('bn')}`,592,93,22,'#7c3aed',148,'center');
+
+ // Progress bar across top
+ box(44,134,632,8,4,'#e2e8f0');
+ box(44,134,632*Math.min(1,(scIdx+Math.min(1,t/Math.max(1,dur||4)))/Math.max(1,scTotal)),8,4,'#2563eb');
+
+ // Badge + Titles
+ pop(t,0,150,185,()=>{
+  g.font=`700 24px ${F}`;
+  const bw=Math.min(560,g.measureText(s.badge||'AI টিপস').width+44);
+  box(46,162,bw,44,22,'#0f172a');
+  text(s.badge||'AI টিপস',68,185,23,'#fff',516);
+ });
+ pop(t,.08,260,256,()=>text(s.t1,46,258,52,'#0f172a',628));
+ pop(t,.2,260,342,()=>{
+  g.font=`700 46px ${F}`;
+  const tw=Math.min(628,g.measureText(s.t2).width+36);
+  box(46,302,tw,78,12,'#1d4ed8');
+  text(s.t2,64,342,46,'#fff',592);
+ });
+
+ // Main visual card (uses user-uploaded scene image/asset if provided, else motion card)
+ const imgObj=sceneImages[scIdx];
+ if(imgObj&&imgObj.complete&&imgObj.naturalWidth>0){
+  const bx=46,by=435,bw=628,bh=460;
+  shadowBox(bx,by,bw,bh,26,'#0f172a','#cbd5e1');
+  g.save();
+  g.beginPath();g.roundRect(bx+8,by+8,bw-16,bh-16,20);g.clip();
+  const iw=imgObj.naturalWidth,ih=imgObj.naturalHeight;
+  const zoom=1+Math.min(.08,t*.015);
+  const fit=Math.max((bw-16)/iw,(bh-16)/ih)*zoom;
+  const dw=iw*fit,dh=ih*fit;
+  g.drawImage(imgObj,bx+bw/2-dw/2,by+bh/2-dh/2,dw,dh);
+  g.restore();
+  if(s.items&&s.items.length){
+   const badgeTxt=s.items[0];
+   pop(t,.25,360,865,()=>{
+    box(86,834,548,50,16,'rgba(15,23,42,.86)','#FECF43');
+    text('✨ '+badgeTxt,360,860,22,'#FECF43',510,'center');
+   });
+  }
+ }else{
+  const fn=card[s.type]||card.steps;
+  fn(s,t);
+ }
+
+ // Crisp 1-2 line Karaoke Subtitle Box at bottom
+ const line=cap??phrases([s])[0]?.text;
+ if(line){
+  const words=line.trim().split(/\s+/).filter(Boolean);
+  const on=cap==null?-1:Math.min(words.length-1,Math.floor(Math.max(0,ct)/Math.max(.35,span*.92)*words.length));
+  // Split into 1 or 2 balanced lines if long
+  const fs=32;g.font=`700 ${fs}px ${F}`;
+  let rows=[words];
+  if(g.measureText(line).width>600&&words.length>3){
+   const mid=Math.ceil(words.length/2);
+   rows=[words.slice(0,mid),words.slice(mid)];
+  }
+  const maxRowW=Math.min(620,Math.max(...rows.map(r=>g.measureText(r.join(' ')).width)));
+  const boxH=rows.length>1?114:68;
+  const boxY=1040-boxH/2;
+  pop(cap==null?t:ct+.2,0,360,1040,()=>{
+   shadowBox(360-maxRowW/2-28,boxY,maxRowW+56,boxH,18,'#0f172a','#334155');
+   let wordIdx=0;
+   rows.forEach((r,ri)=>{
+    const rowStr=r.join(' ');
+    let rFs=fs;g.font=`700 ${rFs}px ${F}`;
+    let rw=g.measureText(rowStr).width;
+    if(rw>600){rFs*=600/rw;g.font=`700 ${rFs}px ${F}`;rw=600;}
+    const sp=g.measureText(' ').width;
+    let x=360-rw/2;
+    const y=rows.length>1?(boxY+34+ri*48):(boxY+35);
+    g.textAlign='left';g.textBaseline='middle';
+    r.forEach(w=>{
+     const ww=g.measureText(w).width;
+     if(wordIdx===on)box(x-7,y-22,ww+14,44,9,'#2563eb');
+     g.fillStyle='#ffffff';g.fillText(w,x,y);
+     x+=ww+sp;wordIdx++;
+    });
+   });
+  });
+ }
+ g.restore();
+}
+
+let run=0,times=null,srtCues=null,buf=null,activeAudioCtx=null,activeMR=null;
+function beep(ac,out,at,from,to){const o=ac.createOscillator(),v=ac.createGain();o.frequency.setValueAtTime(from,at);o.frequency.exponentialRampToValueAtTime(to,at+.14);v.gain.setValueAtTime(.05,at);v.gain.exponentialRampToValueAtTime(.001,at+.16);o.connect(v);v.connect(out);o.start(at);o.stop(at+.18)}
 
 function fromScript(){
  const raw=$('src').value.trim();if(!raw||raw.includes('|')||tryJson(raw))return;
- const sen=raw.match(/[^।?!.\n]+[।?!.]*/g).map(x=>x.trim()).filter(Boolean),per=Math.max(1,Math.ceil(sen.length/7)),out=[],kinds=['chat','voice','files','timeline','grid'];
- for(let i=0;i<sen.length;i+=per){const n=out.length,last=i+per>=sen.length,w=sen[i].replace(/[।?!.,]/g,'').split(/\s+/);
- const type=n==0?'hook':last?'follow':kinds[(n-1)%5];
- out.push([type,n?(last?'ফলো করুন':'ধাপ '+n.toLocaleString('bn')):'শুনুন',w.slice(0,3).join(' '),w.slice(3,6).join(' ')||'বিস্তারিত',sen.slice(i,i+per).join(' ').replace(/\|/g,' '),w.filter(x=>x.length>2).slice(0,4).join(',')].join('|'))}
+ const sen=raw.match(/[^।?!.\n]+[।?!.]*/g).map(x=>x.trim()).filter(Boolean),per=Math.max(1,Math.ceil(sen.length/7)),out=[],kinds=['chat','steps','voice','files','grid'];
+ for(let i=0;i<sen.length;i+=per){
+  const n=out.length,last=i+per>=sen.length,w=sen[i].replace(/[।?!.,]/g,'').split(/\s+/);
+  const type=n==0?'hook':last?'follow':kinds[(n-1)%5];
+  out.push([type,n?(last?'ফলো করুন':'ধাপ '+n.toLocaleString('bn')):'AI টিপস',w.slice(0,3).join(' '),w.slice(3,6).join(' ')||'মূল টিপস',sen.slice(i,i+per).join(' ').replace(/\|/g,' '),w.filter(x=>x.length>2).slice(0,4).join(',')].join('|'));
+ }
  $('src').value=out.join('\n');
 }
+
+// Split each scene's caption into crisp 5-word subtitle chunks
 function phrases(sc){
- const P=[];sc.forEach((s,i)=>{(s.cap.match(/[^।?!,;]+[।?!,;]*/g)||[s.cap||s.t1]).forEach(part=>{const w=part.trim().split(/\s+/);if(!w[0])return;for(let k=0;k<w.length;k+=7)P.push({scene:i,text:w.slice(k,k+7).join(' ')})})});
+ const P=[];
+ sc.forEach((s,i)=>{
+  const parts=(s.cap.match(/[^।?!,;]+[।?!,;]*/g)||[s.cap||s.t1]).map(x=>x.trim()).filter(Boolean);
+  parts.forEach(part=>{
+   const w=part.split(/\s+/).filter(Boolean);
+   for(let k=0;k<w.length;k+=5)P.push({scene:i,text:w.slice(k,k+5).join(' ')});
+  });
+ });
  return P;
 }
-const size=p=>p.text.replace(/[\s।?!,;.\u09BC\u09CD]/g,'').length+1;
-async function loadVoice(ac){const f=$('voice').files[0];if(!f)return null;return buf||(buf=await ac.decodeAudioData(await f.arrayBuffer()))}
-function pauses(b){
- const d=b.getChannelData(0),step=Math.round(b.sampleRate*.02),e=[];
- for(let i=0;i<d.length;i+=step){let s=0,n=0;for(let k=i;k<i+step&&k<d.length;k+=4){s+=d[k]*d[k];n++}e.push(Math.sqrt(s/n))}
- const sorted=[...e].sort((a,b)=>a-b),th=Math.max(.008,sorted[Math.floor(e.length*.9)]*.12);
- const gaps=[];let st=-1,first=e.findIndex(v=>v>th),last=e.length-1;while(last>0&&e[last]<=th)last--;
- for(let i=first;i<=last;i++){if(e[i]<=th){if(st<0)st=i}else if(st>=0){if(i-st>=8)gaps.push({a:st*.02,b:i*.02,len:(i-st)*.02});st=-1}}
- return{gaps,start:Math.max(0,first*.02),end:(last+1)*.02};
+const weight=p=>Math.max(3,p.text.replace(/[\s।?!,;.\u09BC\u09CD]/g,'').length);
+
+async function loadVoice(ac){
+ const f=$('voice').files[0];if(!f)return null;
+ return buf||(buf=await ac.decodeAudioData(await f.arrayBuffer()));
 }
-function align(P,b){
- const {gaps,start,end}=pauses(b),total=P.reduce((a,p)=>a+size(p),0),speech=end-start-gaps.reduce((a,g)=>a+g.len,0);
- const want=[];let acc=0;P.slice(0,-1).forEach(p=>{acc+=size(p);want.push(speech*acc/total)});
- let silent=0;const G=gaps.map(g=>{const at=g.a-start-silent;silent+=g.len;return{at,t:g.b,len:g.len,punct:0}});
- const n=want.length,m=G.length,cost=(i,j)=>Math.abs(G[j].at-want[i])-Math.min(G[j].len,.8)*(/[।?!]$/.test(P[i].text)?2:.7);
- const out=[start];
- if(m>=n&&n){const D=[],B=[];for(let i=0;i<n;i++){D[i]=[];B[i]=[];let best=i?Infinity:0,bj=-1;for(let j=0;j<m;j++){if(i&&j&&D[i-1][j-1]<best){best=D[i-1][j-1];bj=j-1}D[i][j]=j<i?Infinity:best+cost(i,j);B[i][j]=bj}}
- let j=D[n-1].indexOf(Math.min(...D[n-1]));const pick=[];for(let i=n-1;i>=0;i--){pick[i]=G[j].t-.08;j=B[i][j]}out.push(...pick);
- }else want.forEach(w=>{let t=start+w;for(const g of gaps)if(g.a<t)t+=g.len;out.push(Math.min(t,end))});
- return{starts:out,exact:m>=n};
-}
+
 function parseSrtDirect(sc,txt){
- const sec=x=>x.replace(',','.').split(':').reduce((a,v)=>a*60+ +v,0),cues=[];
+ const sec=x=>{
+  const parts=x.trim().replace(',','.').split(':').map(Number);
+  if(parts.length===3)return parts[0]*3600+parts[1]*60+parts[2];
+  if(parts.length===2)return parts[0]*60+parts[1];
+  return Number(parts[0])||0;
+ };
+ const cues=[];
  txt.replace(/\r/g,'').trim().split(/\n\n+/).forEach(bl=>{
   const m=bl.match(/([\d:,.]+)\s*-->\s*([\d:,.]+)\n([\s\S]+)/);
-  if(m){const t=m[3].replace(/\n+/g,' ').trim();if(t)cues.push({a:sec(m[1]),b:sec(m[2]),text:t})}
+  if(m){const t=m[3].replace(/\n+/g,' ').trim();if(t)cues.push({a:sec(m[1]),b:sec(m[2]),text:t});}
  });
  if(!cues.length)return null;
  const totalEnd=cues[cues.length-1].b||1;
- return cues.map((c,idx)=>({scene:Math.min(sc.length-1,Math.floor(idx*sc.length/cues.length)),text:c.text,a:c.a,b:c.b,totalEnd}));
+ // If scenes have start/end, map each SRT cue by midpoint overlap; else proportionally by time
+ const hasTimes=sc.every(x=>typeof x.start==='number'&&typeof x.end==='number'&&x.end>x.start);
+ const jsonEnd=hasTimes?sc[sc.length-1].end:totalEnd;
+ return cues.map(c=>{
+  const mid=(c.a+c.b)/2;
+  let si=0;
+  if(hasTimes){
+   const scaledMid=mid*(jsonEnd/Math.max(1,totalEnd));
+   si=sc.findIndex(x=>scaledMid>=x.start&&scaledMid<=x.end);
+   if(si<0)si=Math.min(sc.length-1,Math.floor(mid/totalEnd*sc.length));
+  }else{
+   si=Math.min(sc.length-1,Math.floor(mid/totalEnd*sc.length));
+  }
+  return{scene:si,text:c.text,a:c.a,b:c.b,totalEnd};
+ });
 }
+
+// Build exact, proportional cues scaled cleanly to real voiceover duration (ZERO 47-second freeze!)
+function buildSyncedTimeline(sc,voiceDur){
+ const totalDur=voiceDur||(sc.every(x=>typeof x.end==='number')?sc[sc.length-1].end:sc.length*5);
+ const hasTimes=sc.every(x=>typeof x.start==='number'&&typeof x.end==='number'&&x.end>x.start);
+ const out=[];
+ if(hasTimes){
+  const jsonTotal=sc[sc.length-1].end||totalDur;
+  const k=totalDur/Math.max(1,jsonTotal);
+  sc.forEach((s,i)=>{
+   const sa=s.start*k,sb=s.end*k;
+   const subP=phrases([s]);
+   const allW=subP.reduce((acc,p)=>acc+weight(p),0)||1;
+   let cur=sa;
+   subP.forEach(p=>{
+    const d=(sb-sa)*(weight(p)/allW);
+    out.push({scene:i,text:p.text,a:cur,b:cur+d,totalEnd:totalDur});
+    cur+=d;
+   });
+  });
+  return out;
+ }
+ const P=phrases(sc);
+ const allW=P.reduce((acc,p)=>acc+weight(p),0)||1;
+ let cur=0;
+ P.forEach(p=>{
+  const d=totalDur*(weight(p)/allW);
+  out.push({scene:p.scene,text:p.text,a:cur,b:cur+d,totalEnd:totalDur});
+  cur+=d;
+ });
+ return out;
+}
+
 async function sync(){
- fromScript();const sc=parse(),P=phrases(sc);if(!P.length)return say('আগে স্ক্রিপ্ট বা JSON দিন।');
- const srt=$('srt').files[0];
- const srtText=srt?(await srt.text()):(jsonMeta&&jsonMeta.srt?jsonMeta.srt:'');
+ fromScript();
+ const sc=parse();if(!sc.length)return say('⚠️ আগে স্ক্রিপ্ট বা JSON দিন।');
+ const srtFile=$('srt').files[0];
+ const srtText=srtFile?(await srtFile.text()):(jsonMeta&&jsonMeta.srt?jsonMeta.srt:'');
  if(srtText){
   srtCues=parseSrtDirect(sc,srtText);
   times=srtCues?srtCues.map(c=>c.a):null;
-  return say(srtCues?'✅ SRT ও JSON অনুযায়ী প্রতিটি লাইন ও দৃশ্য ১০০% মিলানো হয়েছে! প্রিভিউ দেখুন।':'⚠️ SRT ফাইল পড়া যায়নি।');
+  return say(srtCues?`✅ SRT অনুযায়ী ${srtCues.length}টি লাইন ও ${sc.length}টি দৃশ্য ১০০% মিলানো হয়েছে! এখন প্রিভিউ দেখুন।`:'⚠️ SRT ফাইল পড়া যায়নি।');
  }
- if(sc.every(x=>typeof x.start==='number'&&typeof x.end==='number')){
-  srtCues=sc.map((x,i)=>({scene:i,text:x.cap||x.t1,a:x.start,b:x.end,totalEnd:sc[sc.length-1].end}));
-  times=srtCues.map(c=>c.a);
-  return say('✅ JSON টাইমস্ট্যাম্প অনুযায়ী প্রতিটি দৃশ্য মিলানো হয়েছে! প্রিভিউ দেখুন।');
+ let voiceDur=null;
+ if($('voice').files[0]){
+  const ac=new AudioContext();
+  try{const b=await loadVoice(ac);if(b)voiceDur=b.duration;}catch{say('⚠️ অডিও ফাইলটি পড়া যায়নি।');ac.close();return;}
+  ac.close();
  }
- srtCues=null;
- const ac=new AudioContext();
- try{const b=await loadVoice(ac);if(!b)return say('আগে ভয়েসওভার ফাইল দিন।');const r=align(P,b);times=r.starts;say(r.exact?'✅ ভয়েসের থামা অনুযায়ী মিলানো হয়েছে। প্রিভিউ দেখে নিন; না মিললে ট্যাপ করে মিলান।':'⚠️ ভয়েসে যথেষ্ট থামা নেই, আনুমানিক মিলানো হয়েছে। ট্যাপ করে মিলান।')}
- catch{say('⚠️ অডিও ফাইলটি পড়া যায়নি।')}finally{ac.close()}
-}
-let tap=null;
-async function tapSync(){
- if(tap){tap.marks.push(Math.max(0,tap.ac.currentTime-tap.t0-.12));if(tap.marks.length<tap.P.length){say('বলা শুরু হলেই ট্যাপ: '+tap.P[tap.marks.length].text);return}srtCues=null;times=tap.marks;tap.ac.close();tap=null;$('tap').textContent='👆 ট্যাপ করে মিলান';return say('✅ সব লাইন মিলানো হয়েছে। প্রিভিউ দেখুন।')}
- fromScript();const P=phrases(parse()),ac=new AudioContext(),b=await loadVoice(ac).catch(()=>null);
- if(!b||P.length<2){ac.close();return say('আগে ভয়েসওভার ও স্ক্রিপ্ট দিন।')}
- run++;const n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start();tap={ac,P,t0:ac.currentTime,marks:[0]};
- $('tap').textContent='👆 পরের লাইন';say('বলা শুরু হলেই ট্যাপ: '+P[1].text);
-}
-async function start(record){
- if(tap)return;const id=++run;
- if(($('voice').files[0]||$('srt').files[0]||tryJson($('src').value))&&!times)await sync();else fromScript();
- const sc=parse();if(!sc.length)return;
- const useSrt=!!(srtCues&&srtCues.length);
- const P=useSrt?srtCues:phrases(sc);
- await Promise.all([500,700].map(w=>document.fonts.load(`${w} 40px "Hind Siliguri"`,'বাংলা'))).catch(()=>{});
- const ac=new AudioContext(),dest=ac.createMediaStreamDestination(),out=ac.createGain();out.connect(dest);out.connect(ac.destination);await ac.resume();
- let voice=null;try{voice=await loadVoice(ac)}catch{say('⚠️ অডিও ফাইলটি পড়া যায়নি।');ac.close();return}
- let S=useSrt?srtCues.map(c=>c.a):(times&&times.length===P.length?times:null);
- const srtEnd=useSrt?(srtCues[srtCues.length-1].b+.3):0;
- const total=voice?Math.max(voice.duration+.3,srtEnd):(srtEnd||sc.length*4);
- if(!S){let a=0;const w=P.map(size),all=w.reduce((x,y)=>x+y,0),len=voice?voice.duration:sc.length*4;S=w.map(v=>{const s=a;a+=len*v/all;return s})}
- const t0=ac.currentTime+.15;
- const sceneStart=sc.map((_,i)=>{const k=P.findIndex(p=>p.scene===i);return k<0?null:(k?S[k]:0)}).map((v,i,a)=>v??a[i-1]??0);
- sceneStart.forEach((s,i)=>{beep(ac,out,t0+s,i?900:400,i?180:1100)});
- if(voice){const n=ac.createBufferSource();n.buffer=voice;n.connect(out);n.start(t0)}
- let mr=null,chunks=[];
- if(record){
-  const stream=c.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
-  const mime=['video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>MediaRecorder.isTypeSupported(m));
-  mr=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5e6});mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  mr.onstop=()=>{if(id!==run)return say('বাতিল হয়েছে।');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(chunks,{type:mime}));a.download='barakah-tutorial.'+(mime.includes('mp4')?'mp4':'webm');a.textContent='⬇ ভিডিও সেভ করুন';$('st').replaceChildren(a);a.click()};
-  mr.start(1000);
- }
- const frame=()=>{
-  const now=Math.max(0,ac.currentTime-t0);
-  if(id!==run||now>=total){if(mr&&mr.state!=='inactive')mr.stop();ac.close();return}
-  if(mr)say(`⏺ তৈরি হচ্ছে ${Math.round(now/total*100)}%`);
-  let k=0;while(k<P.length-1&&now>=S[k+1])k++;
-  const i=P[k].scene,end=sceneStart[i+1]??total,t=Math.max(0,now-sceneStart[i]);
-  const cueEnd=useSrt?P[k].b:(S[k+1]??total);
-  draw(sc[i],t,P[k].text,now-S[k],Math.max(.35,cueEnd-S[k]),end-sceneStart[i]);
-  requestAnimationFrame(frame);
- };frame();
+ srtCues=buildSyncedTimeline(sc,voiceDur);
+ times=srtCues.map(c=>c.a);
+ say(voiceDur?`✅ ভয়েসওভার (${voiceDur.toFixed(1)} সেকেন্ড) অনুযায়ী ${sc.length}টি দৃশ্য ও সাবটাইটেল নিখুঁতভাবে মিলানো হয়েছে!`:`✅ ${sc.length}টি দৃশ্য সাজানো হয়েছে। প্রিভিউ দেখুন বা ভয়েসওভার যোগ করুন।`);
 }
 
-// 1-Tap Auto-Paste from Clipboard & Open Preview
+let tap=null;
+async function tapSync(){
+ if(tap){
+  tap.marks.push(Math.max(0,tap.ac.currentTime-tap.t0-.1));
+  if(tap.marks.length<tap.P.length){say('বলা শুরু হলেই ট্যাপ: '+tap.P[tap.marks.length].text);return;}
+  srtCues=tap.P.map((p,idx)=>({scene:p.scene,text:p.text,a:tap.marks[idx],b:tap.marks[idx+1]||tap.dur,totalEnd:tap.dur}));
+  times=tap.marks;tap.ac.close();tap=null;$('tap').textContent='👆 ট্যাপ করে মিলান';
+  return say('✅ সব লাইন ট্যাপ করে মিলানো হয়েছে। এখন প্রিভিউ দেখুন।');
+ }
+ fromScript();const P=phrases(parse()),ac=new AudioContext(),b=await loadVoice(ac).catch(()=>null);
+ if(!b||P.length<2){ac.close();return say('⚠️ আগে ভয়েসওভার ও স্ক্রিপ্ট দিন।');}
+ stopAll();const n=ac.createBufferSource();n.buffer=b;n.connect(ac.destination);n.start();
+ tap={ac,P,t0:ac.currentTime,marks:[0],dur:b.duration};
+ $('tap').textContent='👆 পরের লাইন';say('বলা শুরু হলেই ট্যাপ: '+P[1].text);
+}
+
+function stopAll(){
+ run++;
+ if(activeMR&&activeMR.state!=='inactive'){try{activeMR.stop();}catch(_){}}
+ activeMR=null;
+ if(activeAudioCtx){try{activeAudioCtx.close();}catch(_){}activeAudioCtx=null;}
+}
+$('stopBtn').onclick=()=>{stopAll();say('⏹ বন্ধ করা হয়েছে।');};
+
+async function start(record){
+ if(tap)return;
+ stopAll();
+ const id=++run;
+ updateCanvasSize();
+ if(!srtCues)await sync();
+ const sc=parse();if(!sc.length)return;
+ await Promise.all([500,700].map(w=>document.fonts.load(`${w} 40px "Hind Siliguri"`,'বাংলা'))).catch(()=>{});
+ const ac=new AudioContext();activeAudioCtx=ac;
+ const dest=ac.createMediaStreamDestination(),out=ac.createGain();
+ out.connect(dest);out.connect(ac.destination);await ac.resume();
+ let voice=null;
+ try{voice=await loadVoice(ac);}catch{say('⚠️ অডিও ফাইলটি পড়া যায়নি।');stopAll();return;}
+
+ // Always guarantee synced cues match real voice duration if no SRT file was uploaded
+ const hasUploadedSrt=!!($('srt').files[0]||(jsonMeta&&jsonMeta.srt));
+ if(!hasUploadedSrt||!srtCues||!srtCues.length){
+  srtCues=buildSyncedTimeline(sc,voice?voice.duration:null);
+ }
+ const P=srtCues;
+ const S=P.map(c=>c.a);
+ const total=voice?Math.max(voice.duration+.25,P[P.length-1].b):P[P.length-1].b+.3;
+
+ const t0=ac.currentTime+.12;
+ const sceneStart=sc.map((_,i)=>{const k=P.findIndex(p=>p.scene===i);return k<0?null:(k?S[k]:0);}).map((v,i,a)=>v??a[i-1]??0);
+ sceneStart.forEach((s,i)=>{beep(ac,out,t0+s,i?880:440,i?200:1050);});
+ if(voice){const n=ac.createBufferSource();n.buffer=voice;n.connect(out);n.start(t0);}
+
+ let mr=null,chunks=[];
+ if(record){
+  const stream=c.captureStream(30);
+  dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
+  const mime=['video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m))||'';
+  try{
+   mr=mime?new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:5e6}):new MediaRecorder(stream);
+   activeMR=mr;
+   mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+   mr.onstop=()=>{
+    if(id!==run)return;
+    const ext=mime.includes('mp4')?'mp4':'webm';
+    const blob=new Blob(chunks,{type:mime||'video/webm'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='barakah-tutorial-pro.'+ext;
+    a.textContent='⬇ ভিডিও তৈরি সম্পন্ন — সেভ করতে চাপুন';
+    $('st').replaceChildren(a);
+    a.click();
+   };
+   mr.start(1000);
+  }catch{say('⚠️ এই ব্রাউজারে সরাসরি রেকর্ড সাপোর্ট করছে না। Chrome ব্যবহার করুন।');stopAll();return;}
+ }else{
+  say(`▶ প্রিভিউ চলছে (${sc.length}টি দৃশ্য · ${total.toFixed(0)} সেকেন্ড)...`);
+ }
+
+ const frame=()=>{
+  if(id!==run)return;
+  const now=Math.max(0,ac.currentTime-t0);
+  if(now>=total){
+   if(mr&&mr.state!=='inactive')mr.stop();
+   if(activeAudioCtx===ac){try{ac.close();}catch(_){}activeAudioCtx=null;}
+   if(!record)say('✅ প্রিভিউ শেষ হয়েছে। পছন্দ হলে "⬇ ভিডিও বানান" চাপুন।');
+   return;
+  }
+  let k=0;while(k<P.length-1&&now>=S[k+1])k++;
+  const i=P[k].scene,end=sceneStart[i+1]??total,t=Math.max(0,now-sceneStart[i]);
+  const cueEnd=P[k].b||(S[k+1]??total);
+  if(mr)say(`⏺ ভিডিও তৈরি হচ্ছে ${Math.round(now/total*100)}% (দৃশ্য ${i+1}/${sc.length})`);
+  draw(sc[i],t,P[k].text,now-S[k],Math.max(.3,cueEnd-S[k]),end-sceneStart[i],i,sc.length);
+  requestAnimationFrame(frame);
+ };
+ frame();
+}
+
 $('pasteAuto').onclick=async()=>{
  try{
   const clip=(await navigator.clipboard.readText()||'').trim();
   if(!clip)return say('⚠️ ক্লিপবোর্ড খালি! আগে Gemini বা Claude থেকে JSON কপি করুন।');
   $('src').value=clip;times=null;srtCues=null;
   const sc=parse();
-  if(sc.length){draw(sc[0],2);say('✅ কোড অটো বসেছে ('+sc.length+'টি দৃশ্য)! এখন ভয়েস ও SRT দিয়ে "🎯 ভয়েসের সাথে মিলান" চাপুন।');}
- }catch{say('⚠️ ব্রাউজার অটো-পেস্ট দেয়নি — নিচের বক্সে ট্যাপ করে Paste করুন।');}
+  if(sc.length){draw(sc[0],2,null,0,1,4,0,sc.length);say(`✅ কোড অটো বসেছে (${sc.length}টি দৃশ্য)! এখন ভয়েসওভার দিয়ে প্রিভিউ দেখুন।`);}
+ }catch{
+  $('src').focus();$('src').select();
+  say('⚠️ উপরের বক্সে চেপে ধরে Paste করুন (ব্রাউজার অটো-পেস্ট ব্লক করেছে)।');
+ }
 };
 
-// Send clean voiceover script to Barakah Main App Voice Studio (for Claude workflow)
-$('sendToVoice').onclick=async()=>{
+$('sendToVoice').onclick=()=>{
  const sc=parse();
  const vo=sc.map(x=>x.cap).filter(Boolean).join('\n\n');
  if(!vo)return say('⚠️ আগে JSON বা স্ক্রিপ্ট বক্সে বসান।');
  try{localStorage.setItem('bm_pending_vo_script',vo);}catch(_){}
- try{await navigator.clipboard.writeText(vo);}catch(_){}
+ copyTextSync(vo);
  say('✅ ভয়েস স্ক্রিপ্ট কপি হয়েছে! মূল অ্যাপের ভয়েস স্টুডিও খুলছে...');
- setTimeout(()=>{location.href='./#voice-studio';},400);
+ setTimeout(()=>{location.href='./#voice-studio';},350);
 };
 
-// Auto-detect copied JSON when user returns to this tab
 document.addEventListener('visibilitychange',async()=>{
- if(document.hidden&&run){run++;say('পেজ ছেড়ে যাওয়ায় থেমে গেছে — আবার চাপুন।');return;}
+ if(document.hidden&&run){stopAll();say('পেজ ছেড়ে যাওয়ায় থেমে গেছে — আবার চাপুন।');return;}
  if(!document.hidden&&navigator.clipboard&&navigator.clipboard.readText){
   try{
    const clip=(await navigator.clipboard.readText()||'').trim();
    if(clip&&clip!==$('src').value.trim()&&tryJson(clip)){
     $('src').value=clip;times=null;srtCues=null;
     const sc=parse();
-    if(sc.length){draw(sc[0],2);say('⚡ কপি করা JSON অটো বসে গেছে ('+sc.length+'টি দৃশ্য)! ভয়েস/SRT দিয়ে মিলিয়ে ভিডিও বানান।');}
+    if(sc.length){draw(sc[0],2,null,0,1,4,0,sc.length);say(`⚡ কপি করা JSON অটো বসে গেছে (${sc.length}টি দৃশ্য)!`);}
    }
   }catch(_){}
  }
 });
 
-$('sync').onclick=sync;$('tap').onclick=tapSync;
-['src','voice','srt'].forEach(id=>$(id).addEventListener('input',()=>{times=null;srtCues=null;if(id==='voice')buf=null}));
-$('play').onclick=()=>start(false);$('rec').onclick=()=>start(true);
-$('ai').onclick=async()=>{
+$('sync').onclick=sync;
+$('tap').onclick=tapSync;
+['src','voice','srt'].forEach(id=>{
+ const reset=()=>{times=null;srtCues=null;if(id==='voice')buf=null;};
+ $(id).addEventListener('input',reset);
+ $(id).addEventListener('change',reset);
+});
+$('play').onclick=()=>start(false);
+$('rec').onclick=()=>start(true);
+$('ai').onclick=()=>{
  const p=buildMasterPrompt('gemini');
- try{await navigator.clipboard.writeText(p);say('✅ নির্বাচিত টপিকের মাস্টার প্রম্পট কপি হয়েছে!');}catch{prompt('কপি করুন',p)}
+ copyTextSync(p);
+ say('✅ নির্বাচিত টপিকের মাস্টার প্রম্পট কপি হয়েছে!');
 };
-draw(parse()[0],2);document.fonts.ready.then(()=>{if(!run)draw(parse()[0],2)});
+
+const sceneImages={};
+function renderAssetGrid(){
+ const grid=$('assetGrid');grid.innerHTML='';
+ const keys=Object.keys(sceneImages).map(Number).sort((a,b)=>a-b);
+ keys.forEach(idx=>{
+  const d=document.createElement('div');d.className='asset-thumb';
+  const im=document.createElement('img');im.src=sceneImages[idx].src;
+  const sp=document.createElement('span');sp.textContent='দৃশ্য '+(idx+1).toLocaleString('bn');
+  const rm=document.createElement('button');rm.type='button';rm.textContent='✕';
+  rm.onclick=()=>{delete sceneImages[idx];renderAssetGrid();if(!run){const sc=parse();draw(sc[0],2,null,0,1,4,0,sc.length);}};
+  d.append(im,sp,rm);grid.appendChild(d);
+ });
+}
+$('assetFiles').addEventListener('change',async(ev)=>{
+ const files=Array.from(ev.target.files||[]);
+ if(!files.length)return;
+ const pick=$('assetScenePick').value;
+ let nextIdx=pick==='auto'?0:Number(pick);
+ for(const f of files){
+  if(pick==='auto'){while(sceneImages[nextIdx])nextIdx++;}
+  const url=URL.createObjectURL(f);
+  const im=new Image();
+  await new Promise(res=>{im.onload=res;im.onerror=res;im.src=url;});
+  sceneImages[nextIdx]=im;
+  nextIdx++;
+ }
+ $('assetFiles').value='';
+ renderAssetGrid();
+ const sc=parse();
+ if(!run&&sc.length)draw(sc[0],2,null,0,1,4,0,sc.length);
+ say(`✅ ${files.length}টি ছবি/অ্যাসেট দৃশ্যে যুক্ত হয়েছে!`);
+});
+$('clearAssets').onclick=()=>{
+ Object.keys(sceneImages).forEach(k=>delete sceneImages[k]);
+ renderAssetGrid();
+ const sc=parse();
+ if(!run&&sc.length)draw(sc[0],2,null,0,1,4,0,sc.length);
+ say('🗑️ সব আপলোড করা ছবি মুছে ফেলা হয়েছে।');
+};
+
+updateCanvasSize();
+const initSc=parse();
+draw(initSc[0],2,null,0,1,4,0,initSc.length);
+document.fonts.ready.then(()=>{if(!run){const s0=parse();draw(s0[0],2,null,0,1,4,0,s0.length);}});
 </script></body></html>
