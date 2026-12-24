@@ -14471,7 +14471,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.3.0) ====================
-  const CURRENT_APP_VERSION = '2.2.0';
+  const CURRENT_APP_VERSION = '2.4.0';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -27825,5 +27825,24 @@ MOTION DIRECTION (mandatory, overrides any static-slide habit):
 })();
 </script>
 
+<script>
+/* tutorial studio -> Voice Studio script bridge (waits for login to finish) */
+(function () {
+  if (location.hash !== '#voice-studio') return;
+  var tries = 0, timer = setInterval(function () {
+    var box = document.getElementById('vsScriptBox'), free = document.getElementById('vsFreeScript'), text = null;
+    try { text = localStorage.getItem('bm_pending_vo_script'); } catch (e) {}
+    if (++tries > 120 || !text) return clearInterval(timer);
+    if (!box || !window.bmOpenStudio) return;
+    window.bmOpenStudio('voicestudio');
+    var view = document.getElementById('viewVoiceStudio');
+    if (!view || !view.offsetParent) return;
+    [box, free].forEach(function (el) { if (el) { el.value = text; el.dispatchEvent(new Event('input', { bubbles: true })); } });
+    localStorage.removeItem('bm_pending_vo_script');
+    history.replaceState(null, '', location.pathname);
+    clearInterval(timer);
+  }, 1000);
+})();
+</script>
 </body>
 </html>
