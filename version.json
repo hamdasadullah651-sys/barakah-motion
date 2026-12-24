@@ -1,5 +1,5 @@
 {
-  "version": "2.4.0",
+  "version": "2.3.0",
   "extensionVersion": "4.9.2",
   "updatedAt": "2026-12-24",
   "features": [
@@ -10,8 +10,8 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "দ্রুত এক্সপোর্ট, তারপর ডাউনলোড বাটন; পুরো দৈর্ঘ্যের MP4।",
+  "notes": "প্রতিদিন অটো নতুন AI ও মোবাইল টিপস আইডিয়া, Gemini/Claude Free ও Pro বাটন (অটো-পেস্ট, ম্যানুয়াল সেন্ড), অ্যাপে ফিরলেই অটো JSON লোড, ভয়েস স্টুডিও ব্রিজ ও ১০০% SRT সিঙ্ক।",
   "releaseDate": "2026-12-24",
   "updated": "2026-12-24",
-  "displayVersion": "v2.1 Pro"
+  "displayVersion": "v2.3.0 Pro"
 }

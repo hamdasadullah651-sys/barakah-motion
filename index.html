@@ -14471,7 +14471,7 @@ JSON ফরম্যাট:
 <script>
 (function initBarakahV420Features() {
   // ==================== 1. IN-APP AUTO-UPDATE SYSTEM (v4.3.0) ====================
-  const CURRENT_APP_VERSION = '2.4.0';
+  const CURRENT_APP_VERSION = '2.3.0';
   window.BM_APP_VERSION = CURRENT_APP_VERSION;
   let _bmPendingSw = null;
 
@@ -19784,10 +19784,12 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
             </details>
           </div>
 
-          <div class="flex gap-1.5 items-center">
-            <input id="waSearchContact" type="text" placeholder="🔍 নাম, নাম্বার বা ব্যাচ দিয়ে খুঁজুন..." class="flex-1 rounded-xl bg-black/45 border border-white/15 px-3 py-1.5 text-[11px] text-white" />
-            <button type="button" id="waBtnExportVcf" class="px-2 py-1.5 rounded-xl bg-[#FECF43]/20 border border-[#FECF43]/50 text-[#FECF43] text-[10px] font-extrabold shrink-0" title="স্টুডেন্ট লিস্ট .vcf ফাইল হিসেবে ডাউনলোড করুন">📇 .vcf ডাউনলোড</button>
-            <button type="button" id="waBtnImportVcf" class="px-2 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-200 text-[10px] font-extrabold shrink-0" title="টিম থেকে পাওয়া .vcf ফাইল অ্যাপে আপলোড করুন">📂 .vcf আপলোড</button>
+          <div class="space-y-1.5">
+            <input id="waSearchContact" type="text" placeholder="🔍 নাম, নাম্বার বা ব্যাচ দিয়ে খুঁজুন..." class="w-full rounded-xl bg-black/45 border border-white/15 px-3 py-2 text-[11px] text-white" />
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" id="waBtnExportVcf" class="w-full px-2 py-2 rounded-xl bg-[#FECF43]/20 border border-[#FECF43]/50 text-[#FECF43] text-[11px] font-extrabold flex items-center justify-center gap-1" title="স্টুডেন্ট লিস্ট .vcf ফাইল হিসেবে ডাউনলোড করুন">📇 .vcf ডাউনলোড</button>
+              <button type="button" id="waBtnImportVcf" class="w-full px-2 py-2 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-200 text-[11px] font-extrabold flex items-center justify-center gap-1" title="টিম থেকে পাওয়া .vcf ফাইল অ্যাপে আপলোড করুন">📂 .vcf আপলোড</button>
+            </div>
             <input type="file" id="waInputImportVcf" accept=".vcf,text/vcard,text/x-vcard" class="hidden" />
           </div>
           <div id="waContactList" class="max-h-64 overflow-y-auto space-y-1.5 pr-0.5"></div>
@@ -27825,24 +27827,5 @@ MOTION DIRECTION (mandatory, overrides any static-slide habit):
 })();
 </script>
 
-<script>
-/* tutorial studio -> Voice Studio script bridge (waits for login to finish) */
-(function () {
-  if (location.hash !== '#voice-studio') return;
-  var tries = 0, timer = setInterval(function () {
-    var box = document.getElementById('vsScriptBox'), free = document.getElementById('vsFreeScript'), text = null;
-    try { text = localStorage.getItem('bm_pending_vo_script'); } catch (e) {}
-    if (++tries > 120 || !text) return clearInterval(timer);
-    if (!box || !window.bmOpenStudio) return;
-    window.bmOpenStudio('voicestudio');
-    var view = document.getElementById('viewVoiceStudio');
-    if (!view || !view.offsetParent) return;
-    [box, free].forEach(function (el) { if (el) { el.value = text; el.dispatchEvent(new Event('input', { bubbles: true })); } });
-    localStorage.removeItem('bm_pending_vo_script');
-    history.replaceState(null, '', location.pathname);
-    clearInterval(timer);
-  }, 1000);
-})();
-</script>
 </body>
 </html>
