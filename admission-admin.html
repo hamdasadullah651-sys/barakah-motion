@@ -61,6 +61,20 @@
   .a-wa{background:#0D9488;color:#fff}
   .gate{max-width:420px;margin:60px auto;background:var(--card);border:1.5px solid var(--gold);border-radius:20px;padding:22px;text-align:center}
   .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#03262C;border:1.5px solid var(--gold);color:#fff;padding:10px 16px;border-radius:13px;font-size:13px;font-weight:700;z-index:99;display:none;max-width:92vw}
+
+  .a-sw{background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.45);color:#7DD3FC}
+  .bm-modal-bg{position:fixed;inset:0;background:rgba(2,6,23,.82);backdrop-filter:blur(6px);z-index:9999;display:none;align-items:center;justify-content:center;padding:16px}
+  .bm-modal{width:100%;max-width:420px;background:#0F172A;border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;color:#F8FAFC;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+  .bm-modal h3{margin:0 0 6px;font-size:16px;color:#38BDF8}
+  .bm-modal .sub{font-size:12px;color:#94A3B8;margin-bottom:12px;line-height:1.5}
+  .bm-modal label{display:block;font-size:12px;color:#CBD5E1;margin:10px 0 4px;font-weight:600}
+  .bm-modal select,.bm-modal input{width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#1E293B;color:#fff;font-size:13px;box-sizing:border-box}
+  .bm-modal-calc{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);font-size:12px;line-height:1.7;color:#A7F3D0}
+  .bm-modal-actions{display:flex;gap:8px;margin-top:14px}
+  .bm-modal-actions button{flex:1;padding:11px;border-radius:11px;border:none;font-weight:700;font-size:13px;cursor:pointer}
+  .bm-btn-save{background:linear-gradient(135deg,#0EA5E9,#10B981);color:#042F2E}
+  .bm-btn-cancel{background:rgba(255,255,255,.1);color:#E2E8F0}
+
 </style>
 </head>
 <body>
@@ -84,8 +98,10 @@
         <div style="font-size:10.5px;color:var(--gold);font-weight:700">One Lead · One Payment · One Student ID</div>
       </div>
     </div>
-    <div style="display:flex;gap:6px">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+      <span id="adminRoleBadge" style="font-size:10.5px;padding:4px 8px;border-radius:999px;background:rgba(245,183,49,.16);border:1px solid rgba(245,183,49,.4);color:#FDE047;font-weight:700"></span>
       <a href="./admission.html" target="_blank" class="btn-sm">🔗 ভর্তি পেজ</a>
+      <button type="button" class="btn-sm" onclick="switchAdminAccount()" title="নম্বর পরিবর্তন / সুপার অ্যাডমিন লগইন">🔑</button>
       <button type="button" class="btn-sm" onclick="loadAdmissions()">🔄</button>
     </div>
   </header>
@@ -204,7 +220,10 @@ DROP POLICY IF EXISTS "allow_public_select_admission" ON public.student_admissio
 CREATE POLICY "allow_public_select_admission" ON public.student_admissions FOR SELECT TO anon, authenticated USING (true);
 
 DROP POLICY IF EXISTS "allow_public_update_admission" ON public.student_admissions;
-CREATE POLICY "allow_public_update_admission" ON public.student_admissions FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true);</textarea>
+CREATE POLICY "allow_public_update_admission" ON public.student_admissions FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true);
+
+DROP POLICY IF EXISTS "allow_public_delete_admission" ON public.student_admissions;
+CREATE POLICY "allow_public_delete_admission" ON public.student_admissions FOR DELETE TO anon, authenticated USING (true);</textarea>
       <button type="button" class="btn-gold" style="margin-top:8px;width:100%" onclick="copySql()">📋 Supabase SQL কপি করুন</button>
     </details>
   </section>
@@ -212,12 +231,60 @@ CREATE POLICY "allow_public_update_admission" ON public.student_admissions FOR U
 
 <div id="toast" class="toast"></div>
 
+
+<div id="courseSwitchModal" class="bm-modal-bg" onclick="if(event.target===this)closeCourseSwitch()">
+  <div class="bm-modal" style="max-height:90vh;overflow-y:auto">
+    <h3>✏️ এডিট ও কোর্স শিফট (আব্দুল্লাহ মাহমুদ)</h3>
+    <div id="csInfo" class="sub"></div>
+    <label>স্টুডেন্টের নাম</label>
+    <input id="csName" type="text" placeholder="স্টুডেন্টের নাম">
+    <label>মোবাইল নাম্বার</label>
+    <input id="csPhone" type="tel" placeholder="01XXXXXXXXX">
+    <label>ব্যাচ</label>
+    <input id="csBatch" type="text" placeholder="AI Batch-2026">
+    <label>কোর্স শিফট / পরিবর্তন করুন</label>
+    <select id="csNewPlan" onchange="updateCourseSwitchCalc()">
+      <option value="2000">৳২,০০০ — ১ মাসের AI ফাউন্ডেশন কোর্স</option>
+      <option value="5000">৳৫,০০০ — ২ মাসের AI প্রিমিয়াম কোর্স (ইনকাম গ্যারান্টি)</option>
+      <option value="10000">৳১০,০০০ — ৬ মাসের AI অ্যাডভান্সড + পার্টনারশিপ কোর্স</option>
+    </select>
+    <label>মোট জমা টাকা (এডিট করতে চাইলে বদলান)</label>
+    <input id="csTotalPaid" type="number" min="0" value="0" oninput="updateCourseSwitchCalc()">
+    <label>স্ট্যাটাস</label>
+    <select id="csStatus">
+      <option value="verified">✅ ভেরিফাইড</option>
+      <option value="pending">⏳ পেন্ডিং</option>
+      <option value="rejected">❌ বাতিল</option>
+    </select>
+    <label>নোট / TrxID (ঐচ্ছিক)</label>
+    <input id="csTrx" type="text" placeholder="যেমন: কোর্স শিফট / এডিট নোট">
+    <div id="csCalc" class="bm-modal-calc"></div>
+    <div class="bm-modal-actions">
+      <button type="button" class="bm-btn-cancel" onclick="closeCourseSwitch()">বাতিল</button>
+      <button type="button" class="bm-btn-save" onclick="saveCourseSwitch()">✅ সেভ ও শিফট করুন</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const BM_SUPABASE_URL = "https://bynguurgsvgkykvpvvcl.supabase.co";
 const BM_SUPABASE_KEY = "sb_publishable_XXq6VRiU0aln_r0BJxuS-g_ZXU5-LHG";
 const LOCAL_KEY = "bm_student_admissions_v1";
 const GW_KEY = "bm_payment_gateway_url_v1";
 const ADMIN_PHONES = ["01932259299","01835851597","01306561500","01758202072"];
+const SUPER_ADMIN_PHONE = "01932259299"; // আব্দুল্লাহ মাহমুদ (শুধু উনিই এডিট, কোর্স শিফট ও ডিলিট করতে পারবেন)
+function isSuperAdmin(){
+  const clean = String(currentAdmin || "").replace(/\D/g,"").slice(-11);
+  return clean === SUPER_ADMIN_PHONE;
+}
+function switchAdminAccount(){
+  localStorage.removeItem(ADMIN_SESSION_KEY);
+  currentAdmin = "";
+  $("gatePhone").value = "";
+  $("adminGate").style.display = "block";
+  $("adminApp").style.display = "none";
+  toast("🔑 অ্যাডমিন নাম্বার দিয়ে লগইন করুন (এডিটের জন্য 01932259299)");
+}
 const ADMIN_SESSION_KEY = "bm_admission_admin_ok";
 
 let allRecords = [];
@@ -241,6 +308,10 @@ function checkAdminAccess(){
     $("adminGate").style.display = "none";
     $("adminApp").style.display = "block";
     $("gwUrlIn").value = localStorage.getItem(GW_KEY) || "";
+    const rb = $("adminRoleBadge");
+    if(rb){
+      rb.textContent = isSuperAdmin() ? "👑 আব্দুল্লাহ মাহমুদ (এডিট চালু)" : "👤 অ্যাডমিন (শুধু দেখা ও Approve)";
+    }
     loadAdmissions();
   }else{
     $("adminGate").style.display = "block";
@@ -387,8 +458,10 @@ function renderList(){
         <div class="st-acts">
           ${st !== "verified" ? `<button type="button" class="a-btn a-ok" onclick="updateStatus('${r.student_id}','verified')">✅ Approve</button>` : ""}
           ${m.due > 0 && st !== "rejected" ? `<button type="button" class="a-btn a-due" onclick="addInstallment('${r.student_id}')">💰 বকেয়া জমা নিন</button>` : ""}
+          ${isSuperAdmin() ? `<button type="button" class="a-btn a-sw" onclick="openCourseSwitch('${r.student_id}')">✏️ এডিট / কোর্স শিফট</button>` : ""}
           ${st !== "rejected" ? `<button type="button" class="a-btn a-no" onclick="updateStatus('${r.student_id}','rejected')">❌ বাতিল</button>` : ""}
           <a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" class="a-btn a-wa">💬 WhatsApp</a>
+          ${isSuperAdmin() ? `<button type="button" class="a-btn a-no" onclick="deleteAdmission('${r.student_id}')">🗑️ ডিলিট</button>` : ""}
         </div>
       </div>`;
   }).join("");
@@ -471,6 +544,164 @@ async function updateStatus(sid, newStatus){
   renderKpis();
   renderList();
   toast(newStatus === "verified" ? `✅ ${sid} ভেরিফাইড হয়েছে!` : `❌ ${sid} বাতিল করা হয়েছে।`);
+}
+
+const COURSE_PLANS = {
+  "2000": { code: "AI-1M", name: "১ মাসের AI ফাউন্ডেশন কোর্স", fee: 2000 },
+  "5000": { code: "AI-2M-PRO", name: "২ মাসের AI প্রিমিয়াম কোর্স (ইনকাম গ্যারান্টি)", fee: 5000 },
+  "10000": { code: "AI-6M-ADV", name: "৬ মাসের AI অ্যাডভান্সড + পার্টনারশিপ কোর্স", fee: 10000 }
+};
+let _csTargetSid = null;
+
+function openCourseSwitch(sid){
+  if(!isSuperAdmin()) return toast("🔒 এডিট ও কোর্স শিফট করার অনুমতি শুধু আব্দুল্লাহ মাহমুদের (01932259299)!");
+  const rec = allRecords.find(r => r.student_id === sid);
+  if(!rec) return;
+  _csTargetSid = sid;
+  const m = normMoney(rec);
+  $("csInfo").innerHTML = `Student ID: <b>${sid}</b> (একই থাকবে)<br>বর্তমান কোর্স: ${rec.course_name} (৳${m.total})`;
+  $("csName").value = rec.student_name || "";
+  $("csPhone").value = rec.phone || "";
+  $("csBatch").value = rec.batch_name || "";
+  const curKey = String(m.total);
+  $("csNewPlan").value = COURSE_PLANS[curKey] ? curKey : "5000";
+  $("csTotalPaid").value = String(m.paid);
+  $("csStatus").value = rec.status || "pending";
+  $("csTrx").value = "";
+  updateCourseSwitchCalc();
+  $("courseSwitchModal").style.display = "flex";
+}
+
+function closeCourseSwitch(){
+  _csTargetSid = null;
+  $("courseSwitchModal").style.display = "none";
+}
+
+function updateCourseSwitchCalc(){
+  const plan = COURSE_PLANS[$("csNewPlan").value] || COURSE_PLANS["5000"];
+  const totalPaid = Math.max(0, Number($("csTotalPaid").value || 0));
+  const newDue = Math.max(0, plan.fee - totalPaid);
+  $("csCalc").innerHTML =
+    `নতুন কোর্স ফি: <b>৳${plan.fee}</b><br>` +
+    `মোট জমা: <b>৳${totalPaid}</b><br>` +
+    `নতুন বকেয়া থাকবে: <b>৳${newDue}</b>` +
+    (totalPaid > plan.fee ? ` <span style="color:#FDE047">(অতিরিক্ত জমা: ৳${totalPaid - plan.fee})</span>` : "");
+}
+
+async function saveCourseSwitch(){
+  if(!isSuperAdmin()) return toast("🔒 শুধু আব্দুল্লাহ মাহমুদ (01932259299) এডিট করতে পারবেন!");
+  const sid = _csTargetSid;
+  const rec = allRecords.find(r => r.student_id === sid);
+  if(!rec) return;
+  const plan = COURSE_PLANS[$("csNewPlan").value];
+  if(!plan) return;
+  const newName = $("csName").value.trim() || rec.student_name;
+  const newPhone = $("csPhone").value.trim() || rec.phone;
+  const newBatch = $("csBatch").value.trim() || rec.batch_name;
+  const newPaid = Math.max(0, Number($("csTotalPaid").value || 0));
+  const newDue = Math.max(0, plan.fee - newPaid);
+  const newStatus = $("csStatus").value || rec.status || "verified";
+  const trxNote = ($("csTrx").value || "ADMIN-EDIT").trim().toUpperCase();
+
+  const oldCourse = rec.course_name;
+  const shifted = oldCourse !== plan.name;
+  let hist = [];
+  try{ hist = JSON.parse(rec.payment_history || "[]"); }catch(_){}
+  hist.push({
+    amount: newPaid,
+    method: shifted ? `কোর্স শিফট (${oldCourse} → ${plan.name})` : `অ্যাডমিন এডিট (আব্দুল্লাহ মাহমুদ)`,
+    trx_id: trxNote,
+    by: "আব্দুল্লাহ মাহমুদ (01932259299)",
+    date: new Date().toISOString()
+  });
+
+  rec.student_name = newName;
+  rec.phone = newPhone;
+  rec.batch_name = newBatch;
+  rec.course_code = plan.code;
+  rec.course_name = plan.name;
+  rec.amount = plan.fee;
+  rec.paid_amount = newPaid;
+  rec.due_amount = newDue;
+  rec.status = newStatus;
+  rec.payment_history = JSON.stringify(hist);
+  rec.verified_by = "আব্দুল্লাহ মাহমুদ";
+  rec.verified_at = new Date().toISOString();
+
+  const loc = getLocalRecords();
+  const li = loc.findIndex(x => x.student_id === sid);
+  if(li >= 0){ loc[li] = rec; localStorage.setItem(LOCAL_KEY, JSON.stringify(loc)); }
+
+  try{
+    await fetch(`${BM_SUPABASE_URL}/rest/v1/student_admissions?student_id=eq.${encodeURIComponent(sid)}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": BM_SUPABASE_KEY,
+        "Authorization": `Bearer ${BM_SUPABASE_KEY}`
+      },
+      body: JSON.stringify({
+        student_name: newName,
+        phone: newPhone,
+        batch_name: newBatch,
+        course_code: plan.code,
+        course_name: plan.name,
+        amount: plan.fee,
+        paid_amount: newPaid,
+        due_amount: newDue,
+        status: newStatus,
+        payment_history: rec.payment_history,
+        verified_by: rec.verified_by,
+        verified_at: rec.verified_at
+      })
+    });
+  }catch(_){}
+
+  closeCourseSwitch();
+  renderKpis();
+  renderList();
+  toast(shifted ? `🔄 ${sid} নতুন কোর্সে শিফট হয়েছে! বকেয়া: ৳${newDue}` : `✅ ${sid}-এর তথ্য আপডেট হয়েছে!`);
+}
+
+async function deleteAdmission(sid){
+  if(!isSuperAdmin()) return toast("🔒 ডিলিট করার অনুমতি শুধু আব্দুল্লাহ মাহমুদের (01932259299)!");
+  const rec = allRecords.find(r => r.student_id === sid);
+  const label = rec ? `${rec.student_name} (${sid})` : sid;
+  if(!confirm(`আপনি কি নিশ্চিতভাবে ${label}-এর রেকর্ডটি স্থায়ীভাবে ডিলিট করতে চান?`)) return;
+
+  let serverBlocked = false;
+  try{
+    const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/student_admissions?student_id=eq.${encodeURIComponent(sid)}`, {
+      method: "DELETE",
+      headers: {
+        "apikey": BM_SUPABASE_KEY,
+        "Authorization": `Bearer ${BM_SUPABASE_KEY}`,
+        "Prefer": "return=representation"
+      }
+    });
+    if(!res.ok){
+      serverBlocked = true;
+    } else {
+      const deletedRows = await res.json().catch(() => []);
+      if(Array.isArray(deletedRows) && deletedRows.length === 0 && !getLocalRecords().some(x => x.student_id === sid)){
+        serverBlocked = true;
+      }
+    }
+  }catch(_){
+    serverBlocked = true;
+  }
+
+  if(serverBlocked){
+    toast("⚠️ Supabase-এ Delete পলিছি চালু নেই! আগে SQL Editor-এ Delete পলিছি Run করুন।");
+    return;
+  }
+
+  const loc = getLocalRecords().filter(x => x.student_id !== sid);
+  localStorage.setItem(LOCAL_KEY, JSON.stringify(loc));
+  allRecords = allRecords.filter(r => r.student_id !== sid);
+  renderKpis();
+  renderList();
+  toast(`🗑️ ${sid} স্থায়ীভাবে ডিলিট হয়েছে!`);
 }
 
 function generatePaymentLink(openWa){
