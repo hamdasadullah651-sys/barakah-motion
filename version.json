@@ -1,7 +1,7 @@
 {
-  "version": "2.3.0",
+  "version": "3.1.8",
   "extensionVersion": "4.9.2",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "features": [
     "Auto Account Switcher (2-20 Gmail auto-rotation on 0 credits / limit)",
     "Unlimited Image-to-Video Auto Batch",
@@ -10,8 +10,8 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "প্রতিদিন অটো নতুন AI ও মোবাইল টিপস আইডিয়া, Gemini/Claude Free ও Pro বাটন (অটো-পেস্ট, ম্যানুয়াল সেন্ড), অ্যাপে ফিরলেই অটো JSON লোড, ভয়েস স্টুডিও ব্রিজ ও ১০০% SRT সিঙ্ক।",
+  "notes": "আপনার আগের মূল অ্যাপ ১০০% অপরিবর্তিত + আলাদা নতুন বাংলা মোশন ও কার্টুন স্টুডিও + প্রো গাইড ভিডিও। ইন্ট্রো শুধু লগআউট করে নতুন করে লগইন করার সময় একবার আসবে—সাধারণভাবে ঢোকার সময় কোনো ইন্ট্রো আসবে না।",
   "releaseDate": "2026-12-24",
-  "updated": "2026-12-24",
-  "displayVersion": "v2.3.0 Pro"
+  "updated": "2026-12-25",
+  "displayVersion": "v3.1.8 Pro"
 }
