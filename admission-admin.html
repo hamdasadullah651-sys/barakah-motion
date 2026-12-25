@@ -145,7 +145,7 @@
   <section class="card">
     <div class="sec-h">
       <span>🎓 শিক্ষার্থী তালিকা — কে কত দিয়েছে ও কত বাকি</span>
-      <button type="button" class="btn-sm" style="border-color:var(--gold);color:var(--gold)" onclick="exportAccountsCsv()">📊 Excel/CSV</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn-sm" style="background:linear-gradient(135deg,#10B981,#0EA5E9);color:#042F2E;border:none;font-weight:800" onclick="openDirectAdd()">➕ সরাসরি ভর্তি যোগ করুন</button><button type="button" class="btn-sm" style="border-color:var(--gold);color:var(--gold)" onclick="exportAccountsCsv()">📊 Excel/CSV</button></div>
     </div>
 
     <div class="grid2" style="margin-bottom:9px">
@@ -231,6 +231,42 @@ CREATE POLICY "allow_public_delete_admission" ON public.student_admissions FOR D
 
 <div id="toast" class="toast"></div>
 
+
+
+<div id="directAddModal" class="bm-modal-bg" onclick="if(event.target===this)closeDirectAdd()">
+  <div class="bm-modal" style="max-height:90vh;overflow-y:auto">
+    <h3>➕ সরাসরি শিক্ষার্থী ভর্তি এন্ট্রি</h3>
+    <div class="sub">ফোনে বা অফিসে সরাসরি পেমেন্ট নেওয়া স্টুডেন্টকে এখান থেকেই ভর্তি করুন—অটো Student ID তৈরি হয়ে যাবে।</div>
+    <label>শিক্ষার্থীর নাম *</label>
+    <input id="daName" type="text" placeholder="যেমন: মোঃ রাকিবুল ইসলাম">
+    <label>মোবাইল / WhatsApp নাম্বার *</label>
+    <input id="daPhone" type="tel" placeholder="01XXXXXXXXX">
+    <label>ব্যাচের নাম</label>
+    <input id="daBatch" type="text" value="AI Batch-2026" placeholder="AI Batch-2026">
+    <label>কোর্স প্যাকেজ</label>
+    <select id="daPlan" onchange="onDirectPlanChange()">
+      <option value="2000">৳২,০০০ — ১ মাসের AI ফাউন্ডেশন কোর্স</option>
+      <option value="5000" selected>৳৫,০০০ — ২ মাসের AI প্রিমিয়াম কোর্স (ইনকাম গ্যারান্টি)</option>
+      <option value="10000">৳১০,০০০ — ৬ মাসের AI অ্যাডভান্সড + পার্টনারশিপ কোর্স</option>
+    </select>
+    <label>এখন কত টাকা জমা দিচ্ছেন? *</label>
+    <input id="daPaid" type="number" min="0" value="5000" oninput="updateDirectCalc()">
+    <label>পেমেন্ট মাধ্যম</label>
+    <select id="daMethod">
+      <option value="bKash">bKash</option>
+      <option value="Nagad">Nagad</option>
+      <option value="Cash">Cash (নগদ)</option>
+      <option value="Bank">Bank Transfer</option>
+    </select>
+    <label>TrxID বা রিসিট নোট (খালি রাখলে অটো কোড হবে)</label>
+    <input id="daTrx" type="text" placeholder="যেমন: BKA9X2M1 বা খালি রাখুন">
+    <div id="daCalc" class="bm-modal-calc"></div>
+    <div class="bm-modal-actions">
+      <button type="button" class="bm-btn-cancel" onclick="closeDirectAdd()">বাতিল</button>
+      <button type="button" class="bm-btn-save" onclick="saveDirectAdmission()">✅ ভর্তি সেভ করুন</button>
+    </div>
+  </div>
+</div>
 
 <div id="courseSwitchModal" class="bm-modal-bg" onclick="if(event.target===this)closeCourseSwitch()">
   <div class="bm-modal" style="max-height:90vh;overflow-y:auto">
@@ -544,6 +580,112 @@ async function updateStatus(sid, newStatus){
   renderKpis();
   renderList();
   toast(newStatus === "verified" ? `✅ ${sid} ভেরিফাইড হয়েছে!` : `❌ ${sid} বাতিল করা হয়েছে।`);
+}
+
+
+function openDirectAdd(){
+  $("daName").value = "";
+  $("daPhone").value = "";
+  $("daBatch").value = ($("gBatch") && $("gBatch").value.trim()) || "AI Batch-2026";
+  $("daPlan").value = "5000";
+  $("daPaid").value = "5000";
+  $("daMethod").value = "bKash";
+  $("daTrx").value = "";
+  updateDirectCalc();
+  $("directAddModal").style.display = "flex";
+}
+
+function closeDirectAdd(){
+  $("directAddModal").style.display = "none";
+}
+
+function onDirectPlanChange(){
+  const p = COURSE_PLANS[$("daPlan").value] || COURSE_PLANS["5000"];
+  $("daPaid").value = String(p.fee);
+  updateDirectCalc();
+}
+
+function updateDirectCalc(){
+  const p = COURSE_PLANS[$("daPlan").value] || COURSE_PLANS["5000"];
+  const paid = Math.max(0, Number($("daPaid").value || 0));
+  const due = Math.max(0, p.fee - paid);
+  $("daCalc").innerHTML = `কোর্স ফি: <b>৳${p.fee}</b> · জমা: <b>৳${paid}</b> · বাকি থাকবে: <b>৳${due}</b>`;
+}
+
+async function saveDirectAdmission(){
+  const name = $("daName").value.trim();
+  const phone = $("daPhone").value.replace(/\s+/g,"").trim();
+  if(!name) return toast("⚠️ শিক্ষার্থীর নাম লিখুন!");
+  if(phone.length < 10) return toast("⚠️ সঠিক মোবাইল নাম্বার দিন!");
+
+  const plan = COURSE_PLANS[$("daPlan").value] || COURSE_PLANS["5000"];
+  const paid = Math.max(0, Number($("daPaid").value || 0));
+  const due = Math.max(0, plan.fee - paid);
+  const batch = $("daBatch").value.trim() || "AI Batch-2026";
+  const method = $("daMethod").value || "bKash";
+  const d = new Date();
+  const yr = d.getFullYear();
+  const ymd = String(yr).slice(-2) + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+  const rnd = Math.floor(1000 + Math.random()*9000);
+  const sid = `BDT-${yr}-${rnd}`;
+  const leadId = `LEAD-${ymd}-${Math.floor(1000 + Math.random()*9000)}`;
+  const rawTrx = $("daTrx").value.trim().toUpperCase();
+  const trxId = rawTrx || `${method.toUpperCase().slice(0,4)}-${ymd}-${Math.floor(10000+Math.random()*90000)}`;
+  const nowIso = d.toISOString();
+  const adminLabel = isSuperAdmin() ? "আব্দুল্লাহ মাহমুদ" : (currentAdmin || "Admin");
+
+  const rec = {
+    student_id: sid,
+    lead_id: leadId,
+    student_name: name,
+    phone: phone,
+    whatsapp: phone,
+    email: "",
+    batch_name: batch,
+    counselor: adminLabel,
+    course_code: plan.code,
+    course_name: plan.name,
+    amount: plan.fee,
+    paid_amount: paid,
+    due_amount: due,
+    payment_method: method,
+    sender_number: phone,
+    trx_id: trxId,
+    payment_history: JSON.stringify([{ amount: paid, method: `${method} (অ্যাডমিন সরাসরি এন্ট্রি)`, trx_id: trxId, by: adminLabel, date: nowIso }]),
+    status: "verified",
+    verified_by: adminLabel,
+    verified_at: nowIso,
+    created_at: nowIso
+  };
+
+  let savedCloud = false;
+  try{
+    const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/student_admissions`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": BM_SUPABASE_KEY,
+        "Authorization": `Bearer ${BM_SUPABASE_KEY}`,
+        "Prefer": "return=representation"
+      },
+      body: JSON.stringify(rec)
+    });
+    if(res.ok) savedCloud = true;
+    else {
+      const errTxt = await res.text().catch(()=>"");
+      if(/trx_id|duplicate/i.test(errTxt)) return toast("⚠️ এই TrxID আগেই ব্যবহার হয়েছে! নতুন TrxID দিন বা খালি রাখুন।");
+    }
+  }catch(_){}
+
+  const loc = getLocalRecords().filter(x => x.student_id !== sid);
+  loc.unshift(rec);
+  try{ localStorage.setItem(LOCAL_KEY, JSON.stringify(loc)); }catch(_){}
+  allRecords.unshift(rec);
+
+  closeDirectAdd();
+  renderKpis();
+  renderList();
+  toast(savedCloud ? `✅ ভর্তি সম্পন্ন! Student ID: ${sid}` : `✅ লোকালি সেভ হয়েছে (ID: ${sid})`);
 }
 
 const COURSE_PLANS = {
