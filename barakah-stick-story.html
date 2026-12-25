@@ -64,8 +64,9 @@
 
     <!-- STICKY HEADER -->
     <header class="sticky top-0 z-30 bg-[#0B0D12]/95 backdrop-blur-md border-b border-white/10 px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F5B731] to-[#E11D48] flex items-center justify-center shadow-lg shadow-amber-500/20">
+      <div class="flex items-center gap-2">
+        <a href="./index.html" title="হোম পেজে ফিরে যান" class="px-2.5 py-1.5 rounded-xl bg-white/5 border border-white/15 text-xs font-bold text-gray-200 hover:bg-white/10 hover:text-white transition flex items-center gap-1 shrink-0">← হোম</a>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#F5B731] to-[#E11D48] flex items-center justify-center shadow-lg shadow-amber-500/20 shrink-0">
           <svg class="w-5 h-5 text-[#0B0D12]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <circle cx="12" cy="6" r="3"></circle>
             <path d="M12 9v7M8 12l4-1 4 1M9 21l3-5 3 5"></path>
@@ -468,10 +469,10 @@
 
     const TEMPLATES = [
 
-  { id:'ad-showroom', cat:'ad', title:'শোরুম ও দোকান প্রমো অ্যাড', badge:'শোরুম', steps:['নতুন কালেকশন খুঁজছেন?','সরাসরি আমাদের শোরুমে চলে আসুন!','বেস্ট কোয়ালিটি + সেরা দাম','আজই ভিজিট করুন — স্পেশাল ডিসকাউন্ট!','ঠিকানা ও কল করতে ইনবক্স করুন'] },
-  { id:'ad-course', cat:'ad', title:'কোর্স ভর্তি ও টিউটোরিয়াল অ্যাড', badge:'কোর্স', steps:['ঘরে বসে প্রফেশনাল স্কিল শিখতে চান?','আমাদের লাইভ কোর্সে থাকছে A-to-Z গাইড','প্র্যাকটিক্যাল প্রজেক্ট + লাইফটাইম সাপোর্ট','সীমিত সময়ের অফার — আজই ভর্তি হোন!','কমেন্টে লিখুন Agree বা হোয়াটসঅ্যাপ করুন'] },
-  { id:'ad-ecom', cat:'ad', title:'ই-কমার্স ও অর্গানিক প্রোডাক্ট সেলস', badge:'সেলস', steps:['খাঁটি প্রোডাক্ট নিয়ে আর চিন্তা নেই!','১০০% অরিজিনাল ও ল্যাব টেস্টেড','হাজারো সন্তুষ্ট কাস্টমারের রিভিউ','ক্যাশ অন ডেলিভারি — সারা বাংলাদেশে!','এখনই অর্ডার করতে কল/ইনবক্স করুন'] },
-  { id:'ad-food', cat:'ad', title:'রেস্টুরেন্ট ও ফুড ডেলিভারি অ্যাড', badge:'ফুড', steps:['আজ রাতে স্পেশাল কিছু খেতে চান?','গরম গরম জিভে জল আনা স্বাদ!','ফ্যামিলি কম্বোতে পাচ্ছেন ২০% ছাড়','মাত্র ৩০ মিনিটে হোম ডেলিভারি','এখনই অর্ডার করুন!'] },
+      { id: 'ad-showroom', cat: 'ad', tag: 'শোরুম অ্যাড', scene: 'stars', title: 'শোরুম ও দোকান প্রমো অ্যাড', topBig: 'নতুন কালেকশন খুঁজছেন?', topSub: 'বেস্ট কোয়ালিটি + সেরা দাম', botBig: 'আজই ভিজিট করুন', botSub: 'স্পেশাল ডিসকাউন্ট অফার!', endLine: 'ঠিকানা ও কল করতে ইনবক্স করুন', theme: 1 },
+      { id: 'ad-course', cat: 'ad', tag: 'কোর্স অ্যাড', scene: 'ladder', title: 'কোর্স ভর্তি ও টিউটোরিয়াল অ্যাড', topBig: 'প্রফেশনাল স্কিল শিখুন', topSub: 'লাইভ ক্লাস + A-to-Z গাইড', botBig: 'আজই ভর্তি হোন', botSub: 'প্র্যাকটিক্যাল প্রজেক্ট + লাইফটাইম সাপোর্ট', endLine: 'কমেন্টে লিখুন Agree বা হোয়াটসঅ্যাপ করুন', theme: 0 },
+      { id: 'ad-ecom', cat: 'ad', tag: 'ই-কমার্স সেলস', scene: 'bridge', title: 'ই-কমার্স ও অর্গানিক প্রোডাক্ট সেলস', topBig: '১০০% অরিজিনাল প্রোডাক্ট', topSub: 'ল্যাব টেস্টেড ও হাজারো কাস্টমার রিভিউ', botBig: 'সারা বাংলাদেশে ডেলিভারি', botSub: 'হাতে পেয়ে টাকা পরিশোধ (COD)', endLine: 'এখনই অর্ডার করতে কল বা ইনবক্স করুন', theme: 2 },
+      { id: 'ad-food', cat: 'ad', tag: 'ফুড অ্যাড', scene: 'wave', title: 'রেস্টুরেন্ট ও ফুড ডেলিভারি অ্যাড', topBig: 'জিভে জল আনা স্বাদ!', topSub: 'গরম গরম ফ্রেশ খাবার', botBig: 'ফ্যামিলি কম্বোতে ২০% ছাড়', botSub: 'মাত্র ৩০ মিনিটে হোম ডেলিভারি', endLine: 'এখনই অর্ডার করুন!', theme: 3 },
 
       // NEON LINE (10 rich templates)
       { id: 'n1', cat: 'neon', tag: 'ঘুরন্ত চাকা', scene: 'wheel', title: 'ব্যস্ত / এগোনো', topBig: 'ব্যস্ত', topSub: 'সারাদিন দৌড়', botBig: 'এগোনো', botSub: 'রোজ একটু পথ', endLine: 'ব্যস্ত থাকা মানে এগোনো না', theme: 0 },
