@@ -19997,11 +19997,13 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
             </details>
           </div>
 
-          <div class="flex gap-1.5 items-center">
-            <input id="waSearchContact" type="text" placeholder="🔍 নাম, নাম্বার বা ব্যাচ দিয়ে খুঁজুন..." class="flex-1 rounded-xl bg-black/45 border border-white/15 px-3 py-1.5 text-[11px] text-white" />
-            <button type="button" id="waBtnExportVcf" class="px-2 py-1.5 rounded-xl bg-[#FECF43]/20 border border-[#FECF43]/50 text-[#FECF43] text-[10px] font-extrabold shrink-0" title="স্টুডেন্ট লিস্ট .vcf ফাইল হিসেবে ডাউনলোড করুন">📇 .vcf ডাউনলোড</button>
-            <button type="button" id="waBtnImportVcf" class="px-2 py-1.5 rounded-xl bg-sky-500/20 border border-sky-400/50 text-sky-200 text-[10px] font-extrabold shrink-0" title="টিম থেকে পাওয়া .vcf ফাইল অ্যাপে আপলোড করুন">📂 .vcf আপলোড</button>
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="waBtnImportVcf" class="w-full py-2.5 px-3 rounded-xl bg-sky-500/25 border-2 border-sky-400/70 text-sky-100 text-[11.5px] font-extrabold shadow" title="টিম থেকে পাওয়া .vcf ফাইল অ্যাপে আপলোড করুন">📤 VCF ফাইল আপলোড</button>
+              <button type="button" id="waBtnExportVcf" class="w-full py-2.5 px-3 rounded-xl bg-[#FECF43]/25 border-2 border-[#FECF43]/70 text-[#FECF43] text-[11.5px] font-extrabold shadow" title="স্টুডেন্ট লিস্ট .vcf ফাইল হিসেবে ডাউনলোড করুন">📥 VCF ফাইল ডাউনলোড</button>
+            </div>
             <input type="file" id="waInputImportVcf" accept=".vcf,text/vcard,text/x-vcard" class="hidden" />
+            <input id="waSearchContact" type="text" placeholder="🔍 নাম, নাম্বার বা ব্যাচ দিয়ে খুঁজুন..." class="w-full rounded-xl bg-black/45 border border-white/15 px-3 py-2 text-[11px] text-white" />
           </div>
           <div id="waContactList" class="max-h-64 overflow-y-auto space-y-1.5 pr-0.5"></div>
         </div>
@@ -20055,7 +20057,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div class="sm:col-span-2 p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-400/40 space-y-1.5">
                 <div class="flex flex-wrap items-center justify-between gap-1.5">
-                  <label class="text-[10px] font-extrabold text-emerald-200">📝 আজকের ক্লাসে কী কী দেখানো হয়েছে? (অটো লেখা + এডিট)</label>
+                  <div class="flex items-center justify-between gap-2 flex-wrap"><label class="text-[10px] font-extrabold text-emerald-200">📝 আজকের ক্লাসে কী কী দেখানো হয়েছে? (ক্লাস শুনে অটো লেখা)</label><button type="button" id="crToggleAutoListenBtn" class="px-2.5 py-1 rounded-lg bg-emerald-500/25 border border-emerald-400/60 text-emerald-100 text-[10px] font-extrabold">🎙️ লাইভ অটো লেখা চালু করুন</button></div>
                   <label class="inline-flex items-center gap-1.5 text-[9.5px] font-bold text-[#FECF43] cursor-pointer">
                     <input id="crAutoListenSummary" type="checkbox" checked class="accent-[#FECF43]" />
                     🎙️ ক্লাসের কথা শুনে অটো বাংলা লেখা তৈরি হবে
@@ -26335,65 +26337,83 @@ INSTRUCTIONS:
 
   function buildAutoSummaryBullets() {
     if (!capturedLines.length) return '';
-    // Deduplicate & pick meaningful Bengali sentences spoken during class
     const unique = [];
     for (const raw of capturedLines) {
       const clean = raw.replace(/\s+/g, ' ').trim();
-      if (clean.length < 10) continue;
-      if (!unique.some(u => u === clean || u.includes(clean))) {
-        unique.push(clean);
-      }
+      if (clean.length < 3) continue;
+      if (!unique.some(u => u === clean)) unique.push(clean);
     }
-    // Keep up to 6 rich summary bullets spanning start, middle, and end of class
-    let picked = unique;
-    if (unique.length > 6) {
-      const step = (unique.length - 1) / 5;
-      picked = [];
-      for (let i = 0; i < 6; i++) picked.push(unique[Math.round(i * step)]);
-    }
-    return picked.map(line => '• ' + (line.length > 95 ? line.slice(0, 92) + '...' : line)).join('\n');
+    return unique.map(line => '• ' + line).join('\n');
   }
 
-  function startAutoClassSummaryListener() {
+  function updateListenToggleBtn() {
+    const btn = document.getElementById('crToggleAutoListenBtn');
+    if (!btn) return;
+    btn.textContent = isListening ? '⏹️ লাইভ অটো লেখা বন্ধ করুন' : '🎙️ লাইভ অটো লেখা চালু করুন';
+  }
+
+  function startAutoClassSummaryListener(forceManual) {
     const chk = document.getElementById('crAutoListenSummary');
-    if (chk && !chk.checked) return;
+    if (!forceManual && chk && !chk.checked) return;
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     classStartTimeMs = Date.now();
-    capturedLines = [];
+    if (!isListening) capturedLines = [];
+    const taInit = document.getElementById('crClassTopics');
+    if (taInit) delete taInit.dataset.userEdited;
     if (!SR) {
-      setLiveSummaryBadge('ℹ️ এই ব্রাউজারে লাইভ স্পিচ-টু-টেক্সট নেই — স্মার্ট অটো ক্লাস পোস্ট তৈরি হবে');
+      setLiveSummaryBadge('ℹ️ এই ব্রাউজারে লাইভ স্পিচ-টু-টেক্সট সাপোর্ট নেই — Chrome ব্যবহার করুন');
       return;
     }
     try {
-      if (speechRec) { try { speechRec.stop(); } catch {} }
+      if (speechRec) { try { speechRec.onend = null; speechRec.stop(); } catch {} }
       speechRec = new SR();
       speechRec.lang = 'bn-BD';
       speechRec.continuous = true;
-      speechRec.interimResults = false;
+      speechRec.interimResults = true;
       isListening = true;
-      setLiveSummaryBadge('🎙️ লাইভ শুনছে — ক্লাসে যা বলা হচ্ছে অটো বাংলায় লেখা হচ্ছে...');
+      updateListenToggleBtn();
+      setLiveSummaryBadge('🎙️ লাইভ শুনছে — ক্লাসে যা বলা হচ্ছে সাথে সাথে বাংলায় লেখা হচ্ছে...');
 
       speechRec.onresult = (ev) => {
+        let interimTxt = '';
         for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const tRes = (ev.results[i][0]?.transcript || '').trim();
           if (ev.results[i].isFinal) {
-            const txt = (ev.results[i][0]?.transcript || '').trim();
-            if (txt.length >= 8) {
-              capturedLines.push(txt);
+            if (tRes.length >= 3) {
+              capturedLines.push(tRes);
               const ta = document.getElementById('crClassTopics');
               if (ta && !ta.dataset.userEdited) {
                 ta.value = buildAutoSummaryBullets();
+                ta.scrollTop = ta.scrollHeight;
               }
-              setLiveSummaryBadge(`🎙️ অটো লেখা তৈরি হচ্ছে... (${capturedLines.length}টি পয়েন্ট ক্যাপচার হয়েছে)`);
             }
+          } else {
+            interimTxt += tRes + ' ';
           }
         }
+        const livePreview = interimTxt.trim();
+        setLiveSummaryBadge(
+          livePreview
+            ? `🎙️ শুনছে: "${livePreview.slice(0, 65)}" (${capturedLines.length} লাইন লেখা হয়েছে)`
+            : `🎙️ লাইভ অটো লেখা চলছে... (${capturedLines.length} লাইন ক্যাপচার হয়েছে)`
+        );
       };
       speechRec.onend = () => {
         if (isListening) {
-          try { speechRec.start(); } catch {}
+          setTimeout(() => {
+            if (isListening && speechRec) {
+              try { speechRec.start(); } catch {}
+            }
+          }, 250);
         }
       };
-      speechRec.onerror = () => {};
+      speechRec.onerror = (err) => {
+        if (err && (err.error === 'not-allowed' || err.error === 'service-not-allowed')) {
+          isListening = false;
+          updateListenToggleBtn();
+          setLiveSummaryBadge('⚠️ মাইক্রোফোন পারমিশন দিন — তাহলে ক্লাস শুনে অটো লেখা হবে');
+        }
+      };
       speechRec.start();
     } catch {}
   }
@@ -26488,10 +26508,14 @@ INSTRUCTIONS:
         ].join('\n');
         prevBox.classList.toggle('hidden');
       }
-    } else if (t.id === 'crStartRecBtn' || t.id === 'crBtnStartRecord' || (t.textContent && t.textContent.includes('ক্লাস রেকর্ড শুরু'))) {
-      startAutoClassSummaryListener();
-    } else if (t.id === 'crStopRecBtn' || t.id === 'crBtnStopRecord' || (t.textContent && t.textContent.includes('রেকর্ড বন্ধ'))) {
+    } else if (t.id === 'crToggleAutoListenBtn') {
+      if (isListening) { stopAutoClassSummaryListener(); updateListenToggleBtn(); }
+      else { startAutoClassSummaryListener(true); }
+    } else if (t.id === 'crStartScreenBtn' || t.id === 'crStartCamBtn' || t.id === 'crStartRecBtn' || t.id === 'crBtnStartRecord' || (t.textContent && (t.textContent.includes('রেকর্ড শুরু') || t.textContent.includes('কথা রেকর্ড')))) {
+      startAutoClassSummaryListener(false);
+    } else if (t.id === 'crStopBtn' || t.id === 'crStopRecBtn' || t.id === 'crBtnStopRecord' || (t.textContent && (t.textContent.includes('স্টপ ও অটো ডাউনলোড') || t.textContent.includes('রেকর্ড বন্ধ')))) {
       stopAutoClassSummaryListener();
+      updateListenToggleBtn();
     }
   });
 
