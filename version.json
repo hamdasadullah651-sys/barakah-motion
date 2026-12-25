@@ -1,7 +1,7 @@
 {
-  "version": "2.5.0",
+  "version": "3.1.6",
   "extensionVersion": "4.9.2",
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "features": [
     "Auto Account Switcher (2-20 Gmail auto-rotation on 0 credits / limit)",
     "Unlimited Image-to-Video Auto Batch",
@@ -10,8 +10,8 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "প্রতিদিন অটো নতুন AI ও মোবাইল টিপস আইডিয়া, Gemini/Claude Free ও Pro বাটন (অটো-পেস্ট, ম্যানুয়াল সেন্ড), অ্যাপে ফিরলেই অটো JSON লোড, ভয়েস স্টুডিও ব্রিজ ও ১০০% SRT সিঙ্ক।",
+  "notes": "ইন্ট্রোর '🚀 প্রবেশ করুন — Barakah Motion' গোল্ড বাটন ফিক্স + ১-ক্লিক '⚡ সবকিছু একসাথে মিলিয়ে দিন' (ভয়েস + SRT/লেখা + সব সিন + প্রো মোশন গ্রাফিক্স অ্যানিমেশন এক ক্লিকেই অটো সিঙ্ক ও প্লে)।",
   "releaseDate": "2026-12-24",
-  "updated": "2026-12-24",
-  "displayVersion": "v2.3.0 Pro"
+  "updated": "2026-12-25",
+  "displayVersion": "v3.1.6 Pro"
 }
