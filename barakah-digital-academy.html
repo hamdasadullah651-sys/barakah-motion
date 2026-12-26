@@ -174,6 +174,7 @@
     <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
       <span id="multiTopPill" class="cap-badge" style="display:none">🟢 0টি ক্লাস চালু</span>
       <span id="rolePill" class="st-badge" style="display:none"></span>
+      <button type="button" id="btnSmartBack" class="btn btn-sky" style="display:none" onclick="goSmartBack()">⬅️ পিছনে যান</button>
       <button type="button" id="btnSwitchUser" class="btn btn-dark" style="display:none" onclick="logoutAcademy()">🔑 লগআউট</button>
       <a href="./index.html" class="btn btn-gold">← বারাকাহ মোশন</a>
     </div>
@@ -188,28 +189,46 @@
     <button type="button" class="btn btn-gold" onclick="quickJoinActiveLive()">🚀 এখনই ক্লাসে জয়েন করুন</button>
   </div>
 
-  <!-- ==================== LOGIN GATE ==================== -->
-  <div id="viewLogin" class="grid2">
+  <!-- ==================== FREE CLASS 1-CLICK DIRECT JOIN (GOOGLE MEET STYLE — NO PHONE/GMAIL NEEDED!) ==================== -->
+  <div id="viewFreeDirect" class="card" style="display:none;max-width:520px;margin:24px auto;text-align:center;padding:24px;border:1.5px solid rgba(245,183,49,.55)">
+    <div style="display:inline-block;padding:4px 12px;border-radius:999px;background:#DC2626;color:#fff;font-size:11px;font-weight:900;margin-bottom:8px">🔴 ফ্রি লাইভ ক্লাস · বারাকাহ ডিজিটাল একাডেমি</div>
+    <h2 id="fdTopic" style="justify-content:center;font-size:18px;color:#FDE047;margin-bottom:6px">ফ্রি লাইভ ক্লাস</h2>
+    <div id="fdTrainer" style="font-size:13px;color:#CBD5E1;margin-bottom:16px"></div>
+    <div class="fg" style="text-align:left">
+      <label>আপনার নাম লিখুন (কোনো নাম্বার বা Gmail লাগবে না)</label>
+      <input id="fdNameIn" type="text" placeholder="যেমন: তানভীর আহমেদ" onkeydown="if(event.key==='Enter')joinFreeDirectNow()">
+    </div>
+    <button type="button" class="btn btn-em" style="width:100%;padding:13px;font-size:15px" onclick="joinFreeDirectNow()">🚀 সরাসরি ক্লাসে জয়েন করুন</button>
+    <div style="margin-top:12px;font-size:11.5px;color:var(--muted)">আগে থেকে ভর্তি শিক্ষার্থী হলে <a href="javascript:void(0)" onclick="showNormalLogin()" style="color:var(--gold);font-weight:800">ভর্তির Gmail দিয়ে ঢুকুন</a></div>
+  </div>
+
+  <!-- ==================== LOGIN GATE (STUDENTS ONLY SEE STUDENT LOGIN — TRAINER PORTAL HIDDEN!) ==================== -->
+  <div id="viewLogin" style="max-width:540px;margin:14px auto">
     <div class="card">
       <h2>🧑‍💻 শিক্ষার্থী লগইন (ভর্তির Gmail দিয়ে)</h2>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5">কোর্সে ভর্তি হওয়ার সময় আপনি যে <b>Gmail</b> দিয়েছেন সেটি লিখুন—সাথে সাথেই আপনার <b>Admit / Student ID</b>, কোর্স, জমা-বকেয়া, লাইভ ক্লাস ও সব ক্লাস রেকর্ডিং খুলে যাবে।</p>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5">কোর্সে ভর্তি হওয়ার সময় আপনি যে <b>Gmail</b> দিয়েছেন সেটি লিখুন—সাথে সাথেই আপনার <b>Admit ID</b>, লাইভ ক্লাস ও সব ক্লাস রেকর্ডিং খুলে যাবে।</p>
       <div class="fg">
         <label>ভর্তির Gmail (অথবা Student ID / মোবাইল নাম্বার)</label>
-        <input id="stuLoginIn" type="text" placeholder="যেমন: example@gmail.com বা BDT-2026-...">
+        <input id="stuLoginIn" type="text" placeholder="যেমন: example@gmail.com বা BDT-2026-..." onkeydown="if(event.key==='Enter')loginStudentByGmail()">
       </div>
       <button type="button" class="btn btn-em" style="width:100%;padding:12px;font-size:14px" onclick="loginStudentByGmail()">🔓 আমার একাডেমি প্রোফাইল খুলুন</button>
-      <div style="margin-top:10px;font-size:11.5px;color:var(--muted)">
-        এখনো ভর্তি হননি? <a href="./admission.html" style="color:var(--gold);font-weight:800">এখান থেকে ডিজিটাল ভর্তি হোন →</a>
+
+      <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)">
+        <span>ভর্তি হতে চান? <a href="./admission.html" style="color:var(--gold);font-weight:800">ডিজিটাল ভর্তি ফর্ম →</a></span>
+        <button type="button" class="btn btn-dark" style="padding:5px 10px;font-size:11px" onclick="toggleTrainerPortal()">🔐 ট্রেইনার পোর্টাল</button>
       </div>
     </div>
 
-    <div class="card">
-      <h2>🎓 ট্রেইনার ও মাস্টার ট্রেইনার লগইন (১২ জন)</h2>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5"><b>👑 এডিট ও ডিলিট:</b> শুধু আব্দুল্লাহ মাহমুদ, আজাদ খান ও রবিন হোসাইন। সব ১২ জন ট্রেইনারই আনলিমিটেড লাইভ ক্লাসে একসাথে জয়েন/মনিটর, ভাসমান পপআপ, ব্যাচ স্প্লিট ও রিপোর্ট করতে পারবেন।</p>
-      <div id="loginTrainerGrid" class="trainer-grid" style="margin-bottom:10px"></div>
+    <!-- HIDDEN TEAM-ONLY TRAINER LOGIN (STUDENTS NEVER SEE MASTER/TRAINER LIST!) -->
+    <div id="trainerPortalBox" class="card" style="display:none;border:1.5px solid rgba(245,183,49,.5)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h2 style="margin:0">🔐 টিম ট্রেইনার লগইন (শুধু অনুমোদিত টিমের জন্য)</h2>
+        <button type="button" class="btn btn-dark" style="padding:4px 8px;font-size:11px" onclick="toggleTrainerPortal()">✕</button>
+      </div>
+      <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px">আপনার অনুমোদিত ট্রেইনার মোবাইল নাম্বার দিয়ে প্রবেশ করুন। প্রবেশ করার পর ১২ জন ট্রেইনার সবাই ফ্রি/পেইড ক্লাস, লিংক শেয়ার ও মাল্টি-ক্লাস করতে পারবেন।</p>
       <div class="fg">
-        <label>আপনার অনুমোদিত ট্রেইনার মোবাইল নাম্বার দিয়ে ভেরিফাই করুন</label>
-        <input id="trPhoneIn" type="tel" placeholder="যেমন: 01932259299">
+        <label>অনুমোদিত ট্রেইনার মোবাইল নাম্বার</label>
+        <input id="trPhoneIn" type="tel" placeholder="যেমন: 019XXXXXXXX" onkeydown="if(event.key==='Enter')loginTrainer()">
       </div>
       <button type="button" class="btn btn-gold" style="width:100%;padding:12px;font-size:14px" onclick="loginTrainer()">🎓 ট্রেইনার প্যানেলে প্রবেশ করুন</button>
     </div>
@@ -241,6 +260,7 @@
           <div class="fg">
             <label>কোর্স</label>
             <select id="lcCourse">
+              <option value="🎁 ফ্রি ক্লাস (সবার জন্য উন্মুক্ত)">🎁 ফ্রি ক্লাস / সেমিনার (ভর্তি ছাড়াই উন্মুক্ত)</option>
               <option value="১ মাসের AI ফাউন্ডেশন কোর্স">১ মাসের AI ফাউন্ডেশন কোর্স</option>
               <option value="২ মাসের AI প্রিমিয়াম কোর্স (ইনকাম গ্যারান্টি)" selected>২ মাসের AI প্রিমিয়াম কোর্স</option>
               <option value="৬ মাসের AI অ্যাডভান্সড + পার্টনারশিপ কোর্স">৬ মাসের অ্যাডভান্সড + পার্টনারশিপ</option>
@@ -328,7 +348,7 @@
       <!-- ACTIVE MULTI-CLASS LIVE STAGE -->
       <div id="liveStageSection" style="display:none">
         <!-- Simultaneous Multi-Class Switcher & Floating Mode Bar -->
-        <div class="multi-dock">
+        <div id="multiDockBox" class="multi-dock">
           <div class="dock-head">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               <span style="font-size:12.5px;font-weight:900;color:#6EE7B7">🟢 একসাথে <span id="openRoomCount">1</span>টি ক্লাসে কানেক্টেড</span>
@@ -377,9 +397,9 @@
             <div style="display:flex;gap:6px;flex-wrap:wrap">
               <button type="button" id="btnToggleStuMulti" class="btn btn-purple" style="display:none;padding:6px 10px;font-size:11.5px" onclick="toggleFocusedRoomStudentMulti()">🔒 স্টুডেন্ট মাল্টি-ক্লাস: OFF</button>
               <button type="button" id="btnNotifyAll" class="btn btn-gold" style="display:none;padding:6px 10px;font-size:11.5px" onclick="sendOneClickNotify()">📢 সবাইকে নোটিফিকেশন</button>
-              <button type="button" class="btn btn-sky" style="padding:6px 10px;font-size:11.5px" onclick="copyLiveUrl()">📋 প্রিমিয়াম লিংক ও ঘোষণা কপি</button>
+              <button type="button" class="btn btn-sky" style="padding:6px 10px;font-size:11.5px" id="btnCopyLiveUrl" onclick="copyLiveUrl()">📋 প্রিমিয়াম লিংক ও ঘোষণা কপি</button>
               <button type="button" id="btnHandRaise" class="btn btn-dark" style="padding:6px 10px;font-size:11.5px" onclick="toggleHand()">✋ হাত তুলুন</button>
-              <button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11.5px" onclick="reportIssue()">⚠️ সমস্যা</button>
+              <button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11.5px" id="btnReportIssue" onclick="reportIssue()">⚠️ সমস্যা</button>
               <button type="button" id="btnLiveRec" class="btn btn-dark" style="padding:6px 10px;font-size:11.5px" onclick="toggleScreenRec()">🔴 রেকর্ড</button>
               <button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11.5px" onclick="leaveFocusedRoom()">🚪 এই রুম ছাড়ুন</button>
             </div>
@@ -411,12 +431,13 @@
       <!-- Active Rooms List -->
       <div id="studentRoomListBox" class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-          <h2 style="margin:0">📡 চলমান লাইভ ক্লাস ও ব্যাচ রুমসমূহ</h2>
+          <h2 style="margin:0">📡 চলমান লাইভ ক্লাস ও ফ্রি ক্লাসসমূহ</h2>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <button type="button" id="btnMonitorAllLive" class="btn btn-purple" style="display:none;padding:6px 10px;font-size:11.5px" onclick="monitorAllActiveRooms()">🎛️ সব চলমান ক্লাস একসাথে গ্রিডে দেখুন</button>
             <button type="button" class="btn btn-dark" style="padding:6px 10px;font-size:11.5px" onclick="checkActiveLiveRooms()">🔄 রিফ্রেশ</button>
           </div>
         </div>
+        <div style="font-size:11.5px;color:#BAE6FD;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:10px;padding:7px 10px;margin-bottom:9px">💡 <b>এক ক্লাস থেকে আরেক ক্লাসে যাওয়ার নিয়ম:</b> নিজের ক্লাস চালু রেখেই নিচে যেকোনো ক্লাসের পাশে <b>👁️ লাইভ মনিটর</b> বা <b>🚀 জয়েন</b> চাপুন—আগের ক্লাস না কেটেই নতুন ক্লাস খুলে যাবে!</div>
         <div id="activeRoomsList"></div>
       </div>
     </section>
@@ -431,6 +452,7 @@
             <label>কোর্স</label>
             <select id="recCourse">
               <option value="সব কোর্স">সব কোর্স (উন্মুক্ত)</option>
+              <option value="🎁 ফ্রি ক্লাস (সবার জন্য উন্মুক্ত)">🎁 ফ্রি ক্লাস / সেমিনার (ভর্তি ছাড়াই উন্মুক্ত)</option>
               <option value="১ মাসের AI ফাউন্ডেশন কোর্স">১ মাসের AI ফাউন্ডেশন কোর্স</option>
               <option value="২ মাসের AI প্রিমিয়াম কোর্স (ইনকাম গ্যারান্টি)">২ মাসের AI প্রিমিয়াম কোর্স</option>
               <option value="৬ মাসের AI অ্যাডভান্সড + পার্টনারশিপ কোর্স">৬ মাসের অ্যাডভান্সড + পার্টনারশিপ</option>
@@ -723,18 +745,57 @@ function syncPipWindowContent(){
 }
 
 // ==================== LOGIN & PROFILE ====================
-function renderLoginTrainers(){
-  $("loginTrainerGrid").innerHTML = BM_TRAINERS.map((t, i) => {
-    const isM = MASTER_TRAINER_PHONES.includes(String(t.phone||"").replace(/\D/g,"").slice(-11));
-    return `
-      <div class="tr-card ${i===selectedTrIdx?'active':''}" onclick="pickLoginTrainer(${i})">
-        <img src="${t.photo || ''}" alt="${t.name}">
-        <div style="font-size:11.5px;font-weight:800;color:#fff">${t.name}</div>
-        <span class="${isM?'master-badge':'tr-badge'}">${isM?'👑 MASTER':'🎓 TRAINER'}</span>
-      </div>`;
-  }).join("");
+function renderLoginTrainers(){}
+function toggleTrainerPortal(){
+  const b = $("trainerPortalBox");
+  if(!b) return;
+  b.style.display = b.style.display === "none" ? "block" : "none";
+  if(b.style.display === "block" && $("trPhoneIn")) $("trPhoneIn").focus();
 }
-function pickLoginTrainer(i){ selectedTrIdx = i; renderLoginTrainers(); }
+function showNormalLogin(){
+  $("viewFreeDirect").style.display = "none";
+  $("viewLogin").style.display = "block";
+}
+let pendingFreeRoomCode = null;
+async function openFreeDirectScreen(roomCode){
+  pendingFreeRoomCode = roomCode;
+  $("viewLogin").style.display = "none";
+  $("viewApp").style.display = "none";
+  $("viewFreeDirect").style.display = "block";
+  try{
+    const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/live_class_rooms?room_code=eq.${encodeURIComponent(roomCode)}&select=*&limit=1`, { headers: sbHeaders() });
+    const rows = await res.json();
+    if(rows && rows[0]){
+      const r = rows[0];
+      const meta = parseRoomMeta(r);
+      $("fdTopic").textContent = meta.topic ? ("📚 " + meta.topic) : r.title;
+      $("fdTrainer").textContent = `👨‍🏫 ক্লাস নিচ্ছেন: ${r.host_name || "বারাকাহ ট্রেইনার"}`;
+    }
+  }catch(_){}
+}
+function joinFreeDirectNow(){
+  const nm = ($("fdNameIn")?.value || "").trim();
+  if(!nm) return toast("⚠️ ক্লাসে ঢুকতে শুধু আপনার নাম লিখুন!");
+  sessionUser = {
+    mode: "student",
+    isMaster: false,
+    isFreeGuest: true,
+    data: {
+      student_id: "FREE-GUEST",
+      student_name: nm,
+      phone: "",
+      email: "",
+      course_name: "🎁 ফ্রি ক্লাস",
+      batch_name: "Free Class",
+      status: "free_guest",
+      amount: 0, paid_amount: 0, due_amount: 0
+    }
+  };
+  $("viewFreeDirect").style.display = "none";
+  openAcademyApp();
+  switchTab("live", true);
+  if(pendingFreeRoomCode) joinRoomByCode(pendingFreeRoomCode, false);
+}
 
 async function loginStudentByGmail(){
   const q = $("stuLoginIn").value.trim();
@@ -756,11 +817,10 @@ async function loginStudentByGmail(){
 }
 
 function loginTrainer(){
-  const tr = BM_TRAINERS[selectedTrIdx];
-  const ph = $("trPhoneIn").value.replace(/\D/g,"").slice(-11);
-  const trPh = String(tr.phone||"").replace(/\D/g,"").slice(-11);
-  if(ph !== trPh && !MASTER_TRAINER_PHONES.includes(ph)) return toast("❌ সিলেক্ট করা ট্রেইনারের সঠিক মোবাইল নাম্বার দিন!");
-  const matched = BM_TRAINERS.find(t => String(t.phone||"").replace(/\D/g,"").slice(-11) === ph) || tr;
+  const ph = ($("trPhoneIn")?.value || "").replace(/\D/g,"").slice(-11);
+  if(ph.length < 10) return toast("⚠️ আপনার অনুমোদিত ট্রেইনার মোবাইল নাম্বার দিন!");
+  const matched = BM_TRAINERS.find(t => String(t.phone||"").replace(/\D/g,"").slice(-11) === ph);
+  if(!matched) return toast("❌ এই নাম্বারটি অনুমোদিত ট্রেইনার লিস্টে নেই!");
   const isM = MASTER_TRAINER_PHONES.includes(ph);
   sessionUser = { mode: "trainer", isMaster: isM, data: matched };
   localStorage.setItem("bda_session_v1", JSON.stringify(sessionUser));
@@ -773,9 +833,9 @@ function logoutAcademy(){
   sessionUser = null;
   leaveAllRooms();
   $("viewApp").style.display = "none";
-  $("viewLogin").style.display = "grid";
+  $("viewLogin").style.display = "block";
   $("rolePill").style.display = "none";
-  $("btnSwitchUser").style.display = "none";
+  $("btnSwitchUser").style.display = "none"; if($("btnSmartBack")) $("btnSmartBack").style.display = "none";
 }
 
 function openAcademyApp(){
@@ -788,17 +848,25 @@ function openAcademyApp(){
   const isM = !!sessionUser.isMaster;
   $("rolePill").textContent = isM ? `👑 মাস্টার ট্রেইনার: ${sessionUser.data.name}` : (isTr ? `🎓 ট্রেইনার: ${sessionUser.data.name}` : `🪪 ${sessionUser.data.student_id}`);
 
+  const isFree = !!sessionUser.isFreeGuest;
+  document.querySelector(".nav-tabs").style.display = isFree ? "none" : "flex";
   $("ntReport").style.display = isTr ? "inline-flex" : "none";
   $("ntMaster").style.display = isM ? "inline-flex" : "none";
   $("trainerLiveCreator").style.display = isTr ? "block" : "none";
   $("trainerAddRecBox").style.display = isTr ? "block" : "none";
   $("btnMonitorAllLive").style.display = isTr ? "inline-flex" : "none";
+  $("studentRoomListBox").style.display = isFree ? "none" : "block";
+  if($("btnLiveRec")) $("btnLiveRec").style.display = isTr ? "inline-flex" : "none";
+  if($("btnCopyLiveUrl")) $("btnCopyLiveUrl").style.display = isTr ? "inline-flex" : "none";
 
   updateSplitPreview();
   renderProfileTab();
   checkActiveLiveRooms();
   loadRecordings();
 
+  navStack = ["profile"];
+  try{ history.pushState({ bdaGuard: true, tab: "profile" }, ""); }catch(_){}
+  updateBackBtnUI();
   const rm = new URLSearchParams(location.search).get("room");
   if(rm){ switchTab("live"); joinRoomByCode(rm, false); }
 }
@@ -823,7 +891,7 @@ function renderProfileTab(){
           <div style="text-align:right">
             <div style="font-size:10.5px;color:#94B8C4;margin-bottom:4px">আপনার Admit / Student ID</div>
             <span class="id-pill">${s.student_id}</span>
-            <div style="font-size:11px;margin-top:6px;color:${s.status==='verified'?'#86EFAC':'#FDE047'};font-weight:800">${s.status==='verified'?'✅ ভেরিফাইড শিক্ষার্থী':'⏳ ভেরিফিকেশন পেন্ডিং'}</div>
+            <div style="font-size:11px;margin-top:6px;color:${s.status==='verified'?'#86EFAC':'#FDE047'};font-weight:800">${s.status==='verified'?'✅ ভেরিফাইড শিক্ষার্থী':(s.status==='free_guest'?'🎁 ফ্রি ক্লাস গেস্ট':'⏳ ভেরিফিকেশন পেন্ডিং')}</div>
           </div>
         </div>
         <div class="stat-row">
@@ -844,11 +912,112 @@ function renderProfileTab(){
           <h2 style="font-size:20px;color:#fff;margin:5px 0">${t.name}</h2>
           <div style="font-size:12.5px;color:#CBD5E1">📞 ${t.phone} · বারাকাহ ডিজিটাল একাডেমি</div>
         </div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h2>👥 বারাকাহ টিম ট্রেইনার ও মাস্টার ট্রেইনার লিস্ট (শুধু টিম দেখতে পাবে)</h2>
+        <div class="trainer-grid">
+          ${BM_TRAINERS.map(tm => {
+            const mFlag = MASTER_TRAINER_PHONES.includes(String(tm.phone||"").replace(/\D/g,"").slice(-11));
+            return `<div class="tr-card"><img src="${tm.photo||''}"><div style="font-size:11.5px;font-weight:800;color:#fff">${tm.name}</div><span class="${mFlag?'master-badge':'tr-badge'}">${mFlag?'👑 MASTER TRAINER':'🎓 TRAINER'}</span></div>`;
+          }).join("")}
+        </div>
       </div>`;
   }
 }
 
-function switchTab(tab){
+
+// ==================== SMART BACK NAVIGATION (NO ACCIDENTAL APP EXIT!) ====================
+let navStack = ["profile"];
+let currentActiveTab = "profile";
+let _handlingPop = false;
+let _exitWarnAt = 0;
+
+function updateBackBtnUI(){
+  const btn = $("btnSmartBack");
+  if(!btn) return;
+  btn.style.display = (sessionUser && (navStack.length > 1 || ($("videoModal") && $("videoModal").style.display === "flex"))) ? "inline-flex" : "none";
+}
+
+function goSmartBack(){
+  // 1. If Video Modal is open, close it first
+  if($("videoModal") && $("videoModal").style.display === "flex"){
+    closeVideoModal();
+    updateBackBtnUI();
+    return;
+  }
+  // 2. Step back to previous tab in navStack
+  if(navStack.length > 1){
+    navStack.pop();
+    const prev = navStack[navStack.length - 1] || "profile";
+    _handlingPop = true;
+    switchTab(prev, true);
+    _handlingPop = false;
+    updateBackBtnUI();
+    return;
+  }
+  // 3. On root screen: warn once before leaving
+  const now = Date.now();
+  if(now - _exitWarnAt < 2800){
+    location.href = "./index.html";
+  }else{
+    _exitWarnAt = now;
+    toast("⬅️ আপনি হোম স্ক্রিনে আছেন—আরেকবার ব্যাক চাপলে বারাকাহ মোশনে ফিরবেন");
+    try{ history.pushState({ bdaGuard: true, tab: currentActiveTab }, ""); }catch(_){}
+  }
+}
+
+window.addEventListener("popstate", function(e){
+  if(!sessionUser) return;
+  if($("videoModal") && $("videoModal").style.display === "flex"){
+    closeVideoModal();
+    updateBackBtnUI();
+    return;
+  }
+  if(navStack.length > 1){
+    navStack.pop();
+    const prev = navStack[navStack.length - 1] || "profile";
+    _handlingPop = true;
+    switchTab(prev, true);
+    _handlingPop = false;
+    updateBackBtnUI();
+    return;
+  }
+  const now = Date.now();
+  if(now - _exitWarnAt < 2800){
+    // Allow normal back exit on double-back
+    return;
+  }
+  _exitWarnAt = now;
+  toast("⬅️ অ্যাপ থেকে বের হতে আরেকবার ব্যাক চাপুন");
+  try{ history.pushState({ bdaGuard: true, tab: currentActiveTab }, ""); }catch(_){}
+});
+
+function loginFreeGuest(){
+  const nm = ($("freeNameIn")?.value || "").trim();
+  const ph = ($("freePhoneIn")?.value || "").replace(/\s+/g,"");
+  if(!nm || ph.length < 10) return toast("⚠️ ফ্রি ক্লাসে ঢুকতে আপনার নাম ও সঠিক মোবাইল নাম্বার দিন!");
+  sessionUser = {
+    mode: "student",
+    isMaster: false,
+    isFreeGuest: true,
+    data: {
+      student_id: "FREE-" + ph.slice(-4),
+      student_name: nm,
+      phone: ph,
+      email: "ফ্রি ক্লাস গেস্ট",
+      course_name: "🎁 ফ্রি ক্লাস (উন্মুক্ত)",
+      batch_name: "Free Demo Batch",
+      status: "free_guest",
+      amount: 0, paid_amount: 0, due_amount: 0
+    }
+  };
+  localStorage.setItem("bda_session_v1", JSON.stringify(sessionUser));
+  openAcademyApp();
+  switchTab("live");
+  toast(`🎁 স্বাগতম ${nm}! নিচে চলমান ফ্রি ক্লাসে জয়েন করুন।`);
+}
+
+function switchTab(tab, skipPush){
   const map = { profile:"Profile", live:"Live", recs:"Recs", report:"Report", master:"Master" };
   Object.keys(map).forEach(k => {
     const b = $("nt" + map[k]);
@@ -856,6 +1025,14 @@ function switchTab(tab){
     if(b) b.classList.toggle("active", k === tab);
     if(s) s.style.display = k === tab ? "block" : "none";
   });
+  currentActiveTab = tab;
+  if(!skipPush && !_handlingPop){
+    if(navStack[navStack.length - 1] !== tab){
+      navStack.push(tab);
+      try{ history.pushState({ bdaTab: tab }, ""); }catch(_){}
+    }
+  }
+  updateBackBtnUI();
   if(tab === "recs" || tab === "master") loadRecordings();
   if(tab === "report") { populateReportRoomDropdown(); pollLiveRoom(); refreshAbsentList(); }
 }
@@ -1195,6 +1372,8 @@ function applyPaneVisibility(){
 function renderMultiDock(){
   const cnt = openRooms.length;
   $("openRoomCount").textContent = cnt;
+  const isTrDock = sessionUser && sessionUser.mode === "trainer";
+  if($("multiDockBox")) $("multiDockBox").style.display = (isTrDock || cnt > 1) ? "block" : "none";
   $("multiTopPill").style.display = cnt > 0 ? "inline-block" : "none";
   $("multiTopPill").textContent = `🟢 ${cnt}টি ক্লাস চালু`;
 
@@ -1313,7 +1492,8 @@ function copyLiveUrl(){
   const base = location.origin.startsWith("http")
     ? new URL("./barakah-digital-academy.html", location.href).href
     : "https://hamdasadullah651-sys.github.io/barakah-motion/barakah-digital-academy.html";
-  const url = `${base}?room=${encodeURIComponent(cur.room.room_code)}`;
+  const isFreeClass = /ফ্রি/i.test(cur.room.course_name || "") || /ফ্রি/i.test(cur.room.title || "");
+  const url = `${base}?room=${encodeURIComponent(cur.room.room_code)}${isFreeClass ? "&free=1" : ""}`;
   const niceMsg = [
     "🎓 বারাকাহ ডিজিটাল একাডেমি — লাইভ ক্লাস শুরু হয়েছে! 🔴",
     "",
@@ -1322,7 +1502,7 @@ function copyLiveUrl(){
     `👨‍🏫 ক্লাস নিচ্ছেন: ${cur.room.host_name || "বারাকাহ ট্রেইনার"}`,
     `🔑 রুম কোড: ${cur.room.room_code}`,
     "",
-    "🚀 সরাসরি ক্লাসে জয়েন করুন (ভর্তির Gmail দিয়ে):",
+    isFreeClass ? "🚀 ফ্রি ক্লাসে সরাসরি জয়েন করুন (কোনো নাম্বার বা Gmail লাগবে না):" : "🚀 সরাসরি ক্লাসে জয়েন করুন:",
     url
   ].join("\n");
   navigator.clipboard.writeText(niceMsg).then(()=> toast("📋 প্রিমিয়াম ক্লাস ঘোষণা ও লিংক কপি হয়েছে—এখন যেকোনো জায়গায় পেস্ট করুন!")).catch(()=>{});
@@ -1614,7 +1794,7 @@ function playRecording(id){
   else if(/\.(mp4|webm)(\?|$)/i.test(u)) embed = `<video src="${u}" controls autoplay style="width:100%;height:100%"></video>`;
   else { window.open(u, "_blank"); return; }
   $("vmPlayer").innerHTML = embed;
-  $("videoModal").style.display = "flex";
+  $("videoModal").style.display = "flex"; try{ history.pushState({ bdaModal: true }, ""); }catch(_){} updateBackBtnUI();
 }
 
 function closeVideoModal(){ $("vmPlayer").innerHTML = ""; $("videoModal").style.display = "none"; }
@@ -1640,11 +1820,26 @@ function exportFullReportCsv(){
 }
 
 (function init(){
-  renderLoginTrainers();
+  const qs = new URLSearchParams(location.search);
+  const rm = qs.get("room");
+  const isFreeLink = qs.get("free") === "1";
+  const isTrLink = qs.get("trainer") === "1";
+  let restored = false;
   try{
     const saved = JSON.parse(localStorage.getItem("bda_session_v1") || "null");
-    if(saved && saved.data){ sessionUser = saved; openAcademyApp(); }
+    if(saved && saved.data){
+      sessionUser = saved;
+      restored = true;
+      openAcademyApp();
+    }
   }catch(_){}
+  if(!restored){
+    if(rm && isFreeLink){
+      openFreeDirectScreen(rm);
+    }else if(isTrLink){
+      toggleTrainerPortal();
+    }
+  }
   setInterval(checkActiveLiveRooms, 20000);
 })();
 </script>
