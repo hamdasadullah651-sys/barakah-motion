@@ -291,8 +291,9 @@
           <div class="fg">
             <label>ভিডিও ইঞ্জিন</label>
             <select id="lcEngine">
-              <option value="ffmuc">অপশন ১ (১০০% ফ্রি · নো-লগইন · আনলিমিটেড)</option>
-              <option value="jitsi">অপশন ১B (ফ্রি Jitsi · আনলিমিটেড)</option>
+              <option value="vdoninja" selected>🎥 VDO.Ninja (১০০% ফ্রি · নো-লগইন · আইফ্রেম গ্যারান্টিড)</option>
+              <option value="mirotalk">🖥️ MiroTalk P2P (ফ্রি · স্ক্রিন শেয়ার + অডিও + ভিডিও)</option>
+              <option value="jitsi">📹 Jitsi Meet (বিকল্প সার্ভার)</option>
             </select>
           </div>
           <div class="fg">
@@ -401,7 +402,8 @@
               <button type="button" id="btnHandRaise" class="btn btn-dark" style="padding:6px 10px;font-size:11.5px" onclick="toggleHand()">✋ হাত তুলুন</button>
               <button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11.5px" id="btnReportIssue" onclick="reportIssue()">⚠️ সমস্যা</button>
               <button type="button" id="btnLiveRec" class="btn btn-dark" style="padding:6px 10px;font-size:11.5px" onclick="toggleScreenRec()">🔴 রেকর্ড</button>
-              <button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11.5px" onclick="leaveFocusedRoom()">🚪 এই রুম ছাড়ুন</button>
+              <button type="button" id="btnEndClassAll" class="btn btn-red" style="display:none;padding:7px 12px;font-size:12px;background:#DC2626;border:1px solid #FCA5A5;font-weight:800" onclick="endFocusedClassForAll()">⏹️ সবার জন্য ক্লাস বন্ধ করুন</button>
+              <button type="button" class="btn btn-red" style="padding:7px 12px;font-size:12px;font-weight:800" onclick="leaveFocusedRoom()">🚪 বের হন</button>
             </div>
           </div>
 
@@ -747,7 +749,7 @@ function renderMasterTrainerManager(){
 
 
 const ACADEMY_SQL = `CREATE TABLE IF NOT EXISTS admin_security_config (owner_phone TEXT PRIMARY KEY, password_hash TEXT NOT NULL, approved_devices JSONB NOT NULL DEFAULT '[]'::jsonb, pending_requests JSONB NOT NULL DEFAULT '[]'::jsonb, updated_at TIMESTAMPTZ DEFAULT NOW());
-CREATE TABLE IF NOT EXISTS live_class_rooms (room_code TEXT PRIMARY KEY, title TEXT NOT NULL, course_name TEXT, host_name TEXT, host_phone TEXT, auto_entry BOOLEAN NOT NULL DEFAULT true, video_engine TEXT NOT NULL DEFAULT 'ffmuc', custom_server TEXT, is_active BOOLEAN NOT NULL DEFAULT true, notify_all BOOLEAN NOT NULL DEFAULT true, created_at TIMESTAMPTZ DEFAULT NOW());
+CREATE TABLE IF NOT EXISTS live_class_rooms (room_code TEXT PRIMARY KEY, title TEXT NOT NULL, course_name TEXT, host_name TEXT, host_phone TEXT, auto_entry BOOLEAN NOT NULL DEFAULT true, video_engine TEXT NOT NULL DEFAULT 'vdoninja', custom_server TEXT, is_active BOOLEAN NOT NULL DEFAULT true, notify_all BOOLEAN NOT NULL DEFAULT true, created_at TIMESTAMPTZ DEFAULT NOW());
 CREATE TABLE IF NOT EXISTS live_class_participants (id BIGSERIAL PRIMARY KEY, room_code TEXT NOT NULL, user_key TEXT NOT NULL, display_name TEXT NOT NULL, phone TEXT, student_id TEXT, role TEXT NOT NULL DEFAULT 'student', course_badge TEXT, avatar_url TEXT, status TEXT NOT NULL DEFAULT 'admitted', hand_raised BOOLEAN NOT NULL DEFAULT false, issue_note TEXT, joined_at TIMESTAMPTZ DEFAULT NOW(), last_seen_at TIMESTAMPTZ DEFAULT NOW(), minutes_attended INTEGER NOT NULL DEFAULT 1, UNIQUE(room_code, user_key));
 CREATE TABLE IF NOT EXISTS live_class_messages (id BIGSERIAL PRIMARY KEY, room_code TEXT NOT NULL, sender_key TEXT NOT NULL, sender_name TEXT NOT NULL, sender_role TEXT NOT NULL DEFAULT 'student', message TEXT NOT NULL, created_at TIMESTAMPTZ DEFAULT NOW());
 CREATE TABLE IF NOT EXISTS academy_recordings (id BIGSERIAL PRIMARY KEY, title TEXT NOT NULL, course_name TEXT, video_url TEXT NOT NULL, note TEXT, trainer_name TEXT, created_at TIMESTAMPTZ DEFAULT NOW());
@@ -1411,9 +1413,9 @@ async function joinRoomByCode(code, isMonitorMode){
   try{
     const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/live_class_rooms?room_code=eq.${encodeURIComponent(code)}&select=*&limit=1`, { headers: sbHeaders() });
     const rows = await res.json();
-    targetRoom = (rows && rows[0]) || { room_code: code, title: "বারাকাহ লাইভ ক্লাস", auto_entry: true, video_engine: "ffmuc" };
+    targetRoom = (rows && rows[0]) || { room_code: code, title: "বারাকাহ লাইভ ক্লাস", auto_entry: true, video_engine: "vdoninja" };
   }catch(_){
-    targetRoom = { room_code: code, title: "বারাকাহ লাইভ ক্লাস", auto_entry: true, video_engine: "ffmuc" };
+    targetRoom = { room_code: code, title: "বারাকাহ লাইভ ক্লাস", auto_entry: true, video_engine: "vdoninja" };
   }
 
   const meta = parseRoomMeta(targetRoom);
@@ -1515,31 +1517,42 @@ function mountOrFocusRoom(roomObj, isMonitor){
     entry = { room: roomObj, joinedAtMs: Date.now(), isMonitor: !!isMonitor };
     openRooms.push(entry);
 
-    const domain = roomObj.video_engine === "jitsi" ? "meet.jit.si" : "meet.ffmuc.net";
-    const slug = `BarakahDigitalAcademy-${roomObj.room_code.replace(/[^A-Za-z0-9]/g,"")}`;
+    const cleanCode = roomObj.room_code.replace(/[^A-Za-z0-9]/g,"");
+    const slug = `BarakahAcademy${cleanCode}`;
     const disp = sessionUser.mode === "trainer"
-      ? (isMonitor ? `[MONITOR] ${sessionUser.data.name}` : `[TRAINER] ${sessionUser.data.name}`)
-      : `${sessionUser.data.student_name} (${sessionUser.data.student_id})`;
-    const startMuted = (sessionUser.mode === "student" || isMonitor) ? "true" : "false";
-    const startVidMuted = isMonitor ? "true" : "false";
-    const url = `https://${domain}/${slug}#userInfo.displayName="${encodeURIComponent(disp)}"&config.prejoinPageEnabled=false&config.startWithAudioMuted=${startMuted}&config.startWithVideoMuted=${startVidMuted}&config.disableDeepLinking=true`;
+      ? (isMonitor ? `MONITOR-${sessionUser.data.name}` : `TRAINER-${sessionUser.data.name}`)
+      : `${sessionUser.data.student_name || "Student"}`;
+    const activeEng = (!roomObj.video_engine || roomObj.video_engine === "ffmuc") ? "vdoninja" : roomObj.video_engine;
+    entry.activeEngine = activeEng;
+    const url = buildLiveVideoUrl(activeEng, slug, disp, isMonitor);
+    entry.videoUrl = url;
+    entry.slug = slug;
+    entry.disp = disp;
 
     const pane = document.createElement("div");
     pane.className = "room-pane";
     pane.id = safePaneId(roomObj.room_code);
     pane.innerHTML = `
-      <div class="pane-bar">
+      <div class="pane-bar" style="flex-wrap:wrap;gap:6px">
         <span style="color:#FDE047;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${isMonitor ? '👁️ ' : '🔴 '}${roomObj.title} (${roomObj.room_code})</span>
-        <div style="display:flex;gap:5px;flex-shrink:0">
+        <div style="display:flex;gap:5px;flex-shrink:0;align-items:center;flex-wrap:wrap">
+          <select onchange="switchRoomEngine('${roomObj.room_code}', this.value)" style="background:#0A2B36;color:#E2F1F6;border:1px solid rgba(56,189,248,.45);border-radius:8px;padding:3px 6px;font-size:10.5px;font-weight:700">
+            <option value="vdoninja" ${activeEng==='vdoninja'?'selected':''}>🎥 VDO.Ninja</option>
+            <option value="mirotalk" ${activeEng==='mirotalk'?'selected':''}>🖥️ MiroTalk</option>
+            <option value="jitsi" ${activeEng==='jitsi'?'selected':''}>📹 Jitsi</option>
+          </select>
+          <button type="button" class="btn btn-dark" style="padding:3px 8px;font-size:10.5px" onclick="openRoomInNewTab('${roomObj.room_code}')">↗️ নতুন ট্যাব</button>
           <button type="button" class="btn btn-sky" style="padding:3px 7px;font-size:10.5px" onclick="focusRoom('${roomObj.room_code}')">📌 ফোকাস</button>
-          <button type="button" class="btn btn-red" style="padding:3px 7px;font-size:10.5px" onclick="leaveRoom('${roomObj.room_code}')">✕</button>
+          <button type="button" class="btn btn-red" style="padding:3px 8px;font-size:10.5px" onclick="leaveRoom('${roomObj.room_code}')">✕ বের হন</button>
         </div>
       </div>
-      <iframe src="${url}" allow="camera; microphone; fullscreen; display-capture; autoplay" allowfullscreen></iframe>`;
+      <iframe src="${url}" allow="camera; microphone; fullscreen; display-capture; autoplay; clipboard-write" allowfullscreen></iframe>`;
     $("multiVideoStage").appendChild(pane);
   }
 
   focusedRoomCode = roomObj.room_code;
+  const endBtn = $("btnEndClassAll");
+  if(endBtn) endBtn.style.display = (sessionUser && sessionUser.mode === "trainer") ? "inline-flex" : "none";
   renderMultiDock();
   applyPaneVisibility();
   ensureTimersRunning();
@@ -1670,6 +1683,56 @@ function leaveRoom(code){
   renderMultiDock(); applyPaneVisibility(); pollLiveRoom(); pollLiveMessages(); checkActiveLiveRooms();
   toast(`🚪 ${code} রুম থেকে বের হয়েছেন (বাকি ${openRooms.length}টি ক্লাস চালু আছে)`);
 }
+
+function buildLiveVideoUrl(engine, slug, disp, isMonitor){
+  const safeDisp = encodeURIComponent(disp || "Member");
+  if(engine === "mirotalk"){
+    return `https://p2p.mirotalk.com/join/${slug}`;
+  }
+  if(engine === "jitsi"){
+    const m = (sessionUser && sessionUser.mode === "student") || isMonitor ? "true" : "false";
+    return `https://meet.jit.si/${slug}#userInfo.displayName="${safeDisp}"&config.prejoinPageEnabled=false&config.startWithAudioMuted=${m}&config.disableDeepLinking=true`;
+  }
+  // Default: VDO.Ninja (100% Free, Zero Login, Unlimited, Guaranteed iframe embed with Audio + Video + Screen Share)
+  return `https://vdo.ninja/?room=${slug}&label=${safeDisp}&showlabels&screenshare`;
+}
+
+function switchRoomEngine(code, newEng){
+  const entry = openRooms.find(x => x.room.room_code === code);
+  if(!entry) return;
+  entry.activeEngine = newEng;
+  const newUrl = buildLiveVideoUrl(newEng, entry.slug, entry.disp, entry.isMonitor);
+  entry.videoUrl = newUrl;
+  const pane = $(safePaneId(code));
+  const ifr = pane ? pane.querySelector("iframe") : null;
+  if(ifr){
+    ifr.src = newUrl;
+    toast(`🔄 ভিডিও সার্ভার বদলে ${newEng.toUpperCase()} চালু করা হয়েছে!`);
+  }
+}
+
+function openRoomInNewTab(code){
+  const entry = openRooms.find(x => x.room.room_code === code);
+  if(!entry || !entry.videoUrl) return;
+  window.open(entry.videoUrl, "_blank", "noopener");
+}
+
+async function endFocusedClassForAll(){
+  const code = focusedRoomCode;
+  if(!code){ leaveAllRooms(); return; }
+  if(!confirm(`আপনি কি সবার জন্য এই লাইভ ক্লাসটি (${code}) পুরোপুরি বন্ধ করতে চান?`)) return;
+  try{
+    await fetch(`${BM_SUPABASE_URL}/rest/v1/live_class_rooms?room_code=eq.${encodeURIComponent(code)}`, {
+      method: "PATCH",
+      headers: sbHeaders(),
+      body: JSON.stringify({ is_active: false, notify_all: false })
+    });
+  }catch(_){}
+  toast(`⏹️ ${code} ক্লাস সবার জন্য বন্ধ করা হয়েছে!`);
+  leaveRoom(code);
+  if(typeof checkActiveLiveRooms === "function") checkActiveLiveRooms();
+}
+
 function leaveFocusedRoom(){ if(focusedRoomCode) leaveRoom(focusedRoomCode); }
 
 function leaveAllRooms(){
