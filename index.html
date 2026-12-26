@@ -10036,8 +10036,8 @@ ${plot}
       `).join('');
     })();
 
-    // Render Team Member Photo Directory Cards
-    (function renderTeamGrid() {
+    // Render Team Member Photo Directory Cards (Synced with Academy Dynamic Team Manager!)
+    function _bmRenderTeamGridNow() {
       const grid = document.getElementById('teamMemberGrid');
       if (!grid) return;
       grid.innerHTML = BM_TEAM_MEMBERS.map((m) => `
@@ -10053,6 +10053,30 @@ ${plot}
           </button>
         </div>
       `).join('');
+    }
+    _bmRenderTeamGridNow();
+    (async function _bmSyncDynamicTeam() {
+      try {
+        const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/admin_security_config?owner_phone=eq.BDA_TRAINERS_REGISTRY&select=*&limit=1`, {
+          headers: { 'apikey': BM_SUPABASE_KEY, 'Authorization': `Bearer ${BM_SUPABASE_KEY}` }
+        });
+        const rows = await res.json();
+        if (!rows || !rows[0]) return;
+        const added = Array.isArray(rows[0].approved_devices) ? rows[0].approved_devices : [];
+        const removed = new Set((Array.isArray(rows[0].pending_requests) ? rows[0].pending_requests : []).map(p => String(p||'').replace(/\D/g,'').slice(-11)));
+        const base = BM_TEAM_MEMBERS.filter(m => !removed.has(String(m.phone||'').replace(/\D/g,'').slice(-11)));
+        const seen = new Set(base.map(m => String(m.phone||'').replace(/\D/g,'').slice(-11)));
+        added.forEach(t => {
+          const ph = String(t.phone||'').replace(/\D/g,'').slice(-11);
+          if (ph && !removed.has(ph) && !seen.has(ph)) {
+            base.push({ id: t.id || ('tm_dyn_' + ph), name: t.name, role: t.isMaster ? 'Master Trainer' : 'Team Member', phone: ph, photo: t.photo || '' });
+            seen.add(ph);
+          }
+        });
+        BM_TEAM_MEMBERS.length = 0;
+        base.forEach(x => BM_TEAM_MEMBERS.push(x));
+        _bmRenderTeamGridNow();
+      } catch(_) {}
     })();
 
     // Page Navigation Helpers (Sales <-> Team Access <-> Full Barakah Motion App)
