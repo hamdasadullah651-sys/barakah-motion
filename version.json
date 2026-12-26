@@ -1,7 +1,7 @@
 {
-  "version": "9.1.0",
+  "version": "3.4.0",
   "extensionVersion": "4.9.2",
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-27",
   "features": [
     "Auto Account Switcher (2-20 Gmail auto-rotation on 0 credits / limit)",
     "Unlimited Image-to-Video Auto Batch",
@@ -10,8 +10,8 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "মূল অ্যাপ ১০০% অক্ষুণ্ণ + VCF ফাইল আলাদা দুটি বড় বাটন (আপলোড ও ডাউনলোড) + ক্লাস রেকর্ডিংয়ে লাইভ বাংলা অটো লেখা (Speech-to-Text) ফিক্স + আলাদা বাংলা মোশন স্টুডিও + প্রো গাইড ভিডিও + লগইন-অনলি ইন্ট্রো।",
-  "releaseDate": "2026-12-24",
-  "updated": "2026-12-25",
-  "displayVersion": "v9.1.0 Pro"
+  "notes": "VDO.Ninja লাইভ ক্লাস ফিক্স, সবার জন্য ক্লাস বন্ধ বাটন, ১৩ জন ট্রেইনার (আফরোজা সহ) এবং BarakahMotion v3.1.8 Pro বাংলা মোশন স্টুডিও যুক্ত করা হয়েছে।",
+  "releaseDate": "2026-12-27",
+  "updated": "2026-12-27",
+  "displayVersion": "v3.4.0 Pro"
 }
