@@ -21652,49 +21652,7 @@ SCENE_PROMPT: <detailed cinematic English image prompt matching Bangladeshi/natu
               st.textContent='🧹 সব মুছে ফেলা হয়েছে — নতুন কথা বলার জন্য রেডি।';
             };
           <\/script>
-<!-- BARAKAH LIVE CLASS AUTO-NOTIFICATION BANNER -->
-<div id="bmLiveAlertBar" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99998;width:min(94vw,520px);padding:11px 14px;border-radius:16px;background:linear-gradient(135deg,#991B1B,#B45309);border:1.5px solid #FDE047;box-shadow:0 14px 36px rgba(0,0,0,.55);color:#fff;font-family:sans-serif">
-  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-    <div style="min-width:0">
-      <div style="font-size:11px;font-weight:900;color:#FDE047;letter-spacing:.4px">🔴 লাইভ ক্লাস চলছে — বারাকাহ ডিজিটাল টিম</div>
-      <div id="bmLiveAlertTitle" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px"></div>
-    </div>
-    <div style="display:flex;gap:6px;flex-shrink:0">
-      <a id="bmLiveAlertJoin" href="./barakah-digital-academy.html" style="padding:7px 11px;border-radius:10px;background:#FDE047;color:#04151B;font-size:11.5px;font-weight:900;text-decoration:none;white-space:nowrap">🚀 জয়েন করুন</a>
-      <button type="button" onclick="document.getElementById('bmLiveAlertBar').style.display='none'" style="background:rgba(0,0,0,.35);color:#fff;border:none;border-radius:8px;padding:4px 8px;cursor:pointer;font-weight:800">✕</button>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  const SB_URL = "https://bynguurgsvgkykvpvvcl.supabase.co";
-  const SB_KEY = "sb_publishable_XXq6VRiU0aln_r0BJxuS-g_ZXU5-LHG";
-  async function checkLiveClassAlert(){
-    try{
-      const r = await fetch(`${SB_URL}/rest/v1/live_class_rooms?is_active=eq.true&notify_all=eq.true&order=created_at.desc&limit=1`, {
-        headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY }
-      });
-      if(!r.ok) return;
-      const rows = await r.json();
-      const bar = document.getElementById("bmLiveAlertBar");
-      if(!bar) return;
-      if(rows && rows[0]){
-        const rm = rows[0];
-        const ageHrs = (Date.now() - new Date(rm.created_at).getTime()) / 3600000;
-        if(ageHrs <= 6){
-          document.getElementById("bmLiveAlertTitle").textContent = `${rm.title || 'Live Class'} · 🎓 ${rm.host_name || 'Trainer'}`;
-          document.getElementById("bmLiveAlertJoin").href = `./barakah-digital-academy.html?room=${encodeURIComponent(rm.room_code)}`;
-          bar.style.display = "block";
-          return;
-        }
-      }
-      bar.style.display = "none";
-    }catch(_){}
-  }
-  setTimeout(checkLiveClassAlert, 1800);
-  setInterval(checkLiveClassAlert, 30000);
-})();
-</script>
+
 </body></html>`;
       function attachBridge(win) {
         if (!win) return;
@@ -28266,5 +28224,49 @@ ${bm920Selected.hook}`;
       }
     })();
   </script>
+
+<!-- BARAKAH LIVE CLASS AUTO-NOTIFICATION BANNER -->
+<div id="bmLiveAlertBar" style="display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:99998;width:min(94vw,520px);padding:11px 14px;border-radius:16px;background:linear-gradient(135deg,#991B1B,#B45309);border:1.5px solid #FDE047;box-shadow:0 14px 36px rgba(0,0,0,.55);color:#fff;font-family:sans-serif">
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+    <div style="min-width:0">
+      <div style="font-size:11px;font-weight:900;color:#FDE047;letter-spacing:.4px">🔴 লাইভ ক্লাস চলছে — বারাকাহ ডিজিটাল টিম</div>
+      <div id="bmLiveAlertTitle" style="font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px"></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-shrink:0">
+      <a id="bmLiveAlertJoin" href="./barakah-digital-academy.html" style="padding:7px 11px;border-radius:10px;background:#FDE047;color:#04151B;font-size:11.5px;font-weight:900;text-decoration:none;white-space:nowrap">🚀 জয়েন করুন</a>
+      <button type="button" onclick="document.getElementById('bmLiveAlertBar').style.display='none'" style="background:rgba(0,0,0,.35);color:#fff;border:none;border-radius:8px;padding:4px 8px;cursor:pointer;font-weight:800">✕</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  const SB_URL = "https://bynguurgsvgkykvpvvcl.supabase.co";
+  const SB_KEY = "sb_publishable_XXq6VRiU0aln_r0BJxuS-g_ZXU5-LHG";
+  async function checkLiveClassAlert(){
+    try{
+      const r = await fetch(`${SB_URL}/rest/v1/live_class_rooms?is_active=eq.true&notify_all=eq.true&order=created_at.desc&limit=1`, {
+        headers: { "apikey": SB_KEY, "Authorization": "Bearer " + SB_KEY }
+      });
+      if(!r.ok) return;
+      const rows = await r.json();
+      const bar = document.getElementById("bmLiveAlertBar");
+      if(!bar) return;
+      if(rows && rows[0]){
+        const rm = rows[0];
+        const ageHrs = (Date.now() - new Date(rm.created_at).getTime()) / 3600000;
+        if(ageHrs <= 6){
+          document.getElementById("bmLiveAlertTitle").textContent = `${rm.title || 'Live Class'} · 🎓 ${rm.host_name || 'Trainer'}`;
+          document.getElementById("bmLiveAlertJoin").href = `./barakah-digital-academy.html?room=${encodeURIComponent(rm.room_code)}`;
+          bar.style.display = "block";
+          return;
+        }
+      }
+      bar.style.display = "none";
+    }catch(_){}
+  }
+  setTimeout(checkLiveClassAlert, 1800);
+  setInterval(checkLiveClassAlert, 30000);
+})();
+</script>
 </body>
 </html>
