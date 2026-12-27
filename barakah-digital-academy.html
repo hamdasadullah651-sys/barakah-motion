@@ -106,7 +106,11 @@
   @media(min-width:760px){.bm-meet-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
   .bm-tile{background:#092530;border:2px solid rgba(56,189,248,.24);border-radius:14px;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color .18s,box-shadow .18s}
   .bm-tile.speaking{border-color:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.42)}
-  .bm-tile.screen-pin{grid-column:1 / -1;min-height:265px;border-color:#F5B731;background:#020C10}
+  .bm-tile.screen-pin{order:-1;grid-column:1 / -1;min-height:66vh;border-color:#F5B731;background:#000}
+  @media(min-width:860px){.bm-tile.screen-pin{min-height:76vh}}
+  .bm-tile:fullscreen,.bm-tile:-webkit-full-screen,.bm-tile.bm-cinema-fs{position:fixed !important;inset:0 !important;width:100vw !important;height:100dvh !important;min-height:100dvh !important;z-index:99999 !important;border:none !important;border-radius:0 !important;background:#000 !important;margin:0 !important}
+  .bm-tile:fullscreen .bm-tile-footer,.bm-tile.bm-cinema-fs .bm-tile-footer{opacity:.75;padding:4px 8px;font-size:10.5px}
+  .bm-tile.bm-rotated video{width:100dvh !important;height:100vw !important;max-width:none !important;max-height:none !important;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(90deg) !important;object-fit:contain !important}
   .bm-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
   .bm-tile.has-video video{display:block}
   .bm-tile.screen-pin video{object-fit:contain}
@@ -1964,14 +1968,23 @@ async function bmLkStartRoom(code, st){
     const room = new LK.Room({
       adaptiveStream: true,
       dynacast: true,
+      stopLocalTrackOnUnpublish: true,
       audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      videoCaptureDefaults: { resolution: LK.VideoPresets.h540.resolution }
+      videoCaptureDefaults: { resolution: LK.VideoPresets.h540.resolution },
+      publishDefaults: {
+        dtx: true,
+        red: true,
+        simulcast: true,
+        screenShareEncoding: { maxBitrate: 3000000, maxFramerate: 24 },
+        screenShareSimulcastLayers: [LK.VideoPresets.h720, LK.VideoPresets.h1080]
+      }
     });
     st.lkRoom = room;
     st.engine = "livekit";
     const rid = safeRtcId(code);
 
     room.on(LK.RoomEvent.ParticipantConnected, (p) => {
+      if(String(p.identity || "").endsWith("__mobscr")) return;
       const m = bmLkParseMeta(p);
       bmRtcRenderTile(code, p.identity, m, false);
       bmRtcSetTileStatus(code, p.identity, "🟢 সংযুক্ত");
@@ -2026,6 +2039,18 @@ async function bmLkStartRoom(code, st){
       }
     });
 
+    room.on(LK.RoomEvent.Reconnecting, () => {
+      const stTxt = $(`${rid}_status`);
+      if(stTxt) stTxt.textContent = "🔄 নেটওয়ার্ক দুর্বল — অটো পুনঃসংযোগ হচ্ছে...";
+      toast("🔄 নেটওয়ার্ক দুর্বল — ক্লাস চালু রেখেই পুনঃসংযোগ হচ্ছে...");
+    });
+
+    room.on(LK.RoomEvent.Reconnected, () => {
+      const stTxt = $(`${rid}_status`);
+      if(stTxt) stTxt.textContent = "⚡ LiveKit HD সার্ভার সংযুক্ত (৭০+ জন)";
+      toast("🟢 নেটওয়ার্ক ফিরে এসেছে — ক্লাস পুনরায় সংযুক্ত!");
+    });
+
     room.on(LK.RoomEvent.AudioPlaybackStatusChanged, () => {
       const bn = $(`${rid}_banner`);
       const stTxt = $(`${rid}_status`);
@@ -2041,9 +2066,11 @@ async function bmLkStartRoom(code, st){
 
     // Render any participants already in the room
     room.remoteParticipants.forEach((p) => {
-      const m = bmLkParseMeta(p);
-      bmRtcRenderTile(code, p.identity, m, false);
-      bmRtcSetTileStatus(code, p.identity, "🟢 সংযুক্ত");
+      if(!String(p.identity || "").endsWith("__mobscr")){
+        const m = bmLkParseMeta(p);
+        bmRtcRenderTile(code, p.identity, m, false);
+        bmRtcSetTileStatus(code, p.identity, "🟢 সংযুক্ত");
+      }
       p.trackPublications.forEach((pub) => {
         if(pub.isSubscribed && pub.track){
           bmLkAttachRemoteTrack(code, pub.track, pub, p);
@@ -2144,6 +2171,8 @@ function bmRtcRenderTile(code, peerKey, meta, isSelf){
         <button type="button" class="bm-zoom-btn" onclick="bmTileZoom('${tid}', -0.35)">🔍-</button>
         <button type="button" class="bm-zoom-btn" id="${tid}_zlbl" onclick="bmTileZoom('${tid}', 0)">100%</button>
         <button type="button" class="bm-zoom-btn" onclick="bmTileZoom('${tid}', 0.35)">🔍+</button>
+        <button type="button" class="bm-zoom-btn" onclick="bmTileRotate('${tid}')" title="স্ক্রিন ঘোরান">🔄</button>
+        <button type="button" class="bm-zoom-btn" style="background:rgba(245,183,49,.28);border-color:#F5B731;color:#FDE047" onclick="bmTileFullscreen('${tid}')" title="শুধু এই স্ক্রিন ফুল স্ক্রিন করুন">⛶ বড়</button>
       </div>
       <audio autoplay playsinline ${isSelf ? "muted" : ""} style="display:none"></audio>
       <div class="bm-tile-avatar">${avatarHtml}</div>
@@ -2526,25 +2555,78 @@ function bmRtcGetMixedAudioTrack(code){
   return scrAudTrack || micTrack;
 }
 
+window.__bmNativeScreenState = function(active, msg){
+  const code = window.__bmNativeScreenCode;
+  if(!code || !BM_RTC_ROOMS[code]) return;
+  const st = BM_RTC_ROOMS[code];
+  const rid = safeRtcId(code);
+  const sb = $(`${rid}_scrBtn`);
+  st.scrOn = !!active;
+  if(sb){
+    sb.textContent = active ? "🖥️ মোবাইল স্ক্রিন চলছে" : "🖥️ স্ক্রিন + সাউন্ড";
+    sb.className = "bm-ctrl-btn" + (active ? " on" : "");
+  }
+  if(active){
+    toast("📱 মোবাইল স্ক্রিন শেয়ার চালু হয়েছে! এখন যেকোনো অ্যাপ খুললেও সবাই দেখতে পাবে");
+  } else if(msg === "cancelled"){
+    toast("⚠️ মোবাইল স্ক্রিন শেয়ার বাতিল করা হয়েছে");
+  } else if(msg === "stopped"){
+    toast("🛑 মোবাইল স্ক্রিন শেয়ার বন্ধ করা হয়েছে");
+  }
+};
+
 async function bmRtcToggleScreen(code){
   const st = BM_RTC_ROOMS[code];
   if(!st) return;
   const rid = safeRtcId(code);
   const sb = $(`${rid}_scrBtn`);
   if(st.engine === "livekit" && st.lkRoom){
-    try{
-      const next = !st.scrOn;
+    const next = !st.scrOn;
+    const hasNativeScr = !!(window.BarakahAndroid && typeof window.BarakahAndroid.startMobileScreenShare === "function");
+    if(hasNativeScr){
+      window.__bmNativeScreenCode = code;
       if(next){
-        await st.lkRoom.localParticipant.setScreenShareEnabled(true, {
+        try{
+          const me = bmRtcGetMyMeta();
+          const mobTok = await bmLkCreateToken(code, me.key + "__mobscr", me.name + " (মোবাইল)", { avatar: me.avatar, role: me.role });
+          window.BarakahAndroid.startMobileScreenShare(BM_LIVEKIT_URL, mobTok);
+        }catch(e){
+          toast("⚠️ মোবাইল স্ক্রিন শেয়ার শুরু করা যায়নি");
+        }
+      } else {
+        try{ window.BarakahAndroid.stopMobileScreenShare(); }catch(_){}
+      }
+      return;
+    }
+    if(next && (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia)){
+      toast("📱 মোবাইল থেকে স্ক্রিন শেয়ার করতে Barakah Motion Pro v7.3.0 APK অ্যাপ দিয়ে ঢুকুন (অথবা পিসি/ল্যাপটপ থেকে শেয়ার করুন)!");
+      return;
+    }
+    try{
+      if(next){
+        const LK = window.LivekitClient;
+        const hdOpts = {
           audio: true,
           systemAudio: "include",
           selfBrowserSurface: "exclude",
-          surfaceSwitching: "include"
-        });
+          surfaceSwitching: "include",
+          contentHint: "detail",
+          resolution: LK ? LK.VideoPresets.h1080.resolution : { width: 1920, height: 1080, frameRate: 24 }
+        };
+        try{
+          await st.lkRoom.localParticipant.setScreenShareEnabled(true, hdOpts);
+        }catch(firstErr){
+          if(firstErr && (firstErr.name === "NotAllowedError" || firstErr.name === "AbortError")) throw firstErr;
+          await st.lkRoom.localParticipant.setScreenShareEnabled(true, {
+            audio: false,
+            contentHint: "detail",
+            resolution: LK ? LK.VideoPresets.h1080.resolution : { width: 1920, height: 1080, frameRate: 24 }
+          });
+        }
         st.scrOn = true;
         bmLkSyncLocalPreview(code);
         if(sb){ sb.textContent = "🛑 স্ক্রিন বন্ধ"; sb.className = "bm-ctrl-btn off"; }
-        toast("🖥️🔊 HD স্ক্রিন + ভিডিওর সাউন্ড শেয়ার হচ্ছে (ভিডিও সাউন্ডের জন্য 'Share tab/system audio' টিক দিন)");
+        toast("🖥️🔊 1080p HD স্ক্রিন + সাউন্ড শেয়ার হচ্ছে (ভিডিও সাউন্ডের জন্য 'Share tab/system audio' টিক দিন)");
       } else {
         await st.lkRoom.localParticipant.setScreenShareEnabled(false);
         st.scrOn = false;
@@ -2634,7 +2716,7 @@ function bmApplyTileTransform(tid){
 function bmTileZoom(tid, delta){
   const z = BM_TILE_ZOOMS[tid] || { scale: 1, x: 0, y: 0 };
   if(delta === 0){ z.scale = 1; z.x = 0; z.y = 0; }
-  else { z.scale = Math.max(1, Math.min(3.0, +(z.scale + delta).toFixed(2))); if(z.scale === 1){ z.x = 0; z.y = 0; } }
+  else { z.scale = Math.max(1, Math.min(4.0, +(z.scale + delta).toFixed(2))); if(z.scale === 1){ z.x = 0; z.y = 0; } }
   BM_TILE_ZOOMS[tid] = z;
   bmApplyTileTransform(tid);
 }
@@ -2654,7 +2736,7 @@ function bmAttachPinchPan(tile, tid){
     if(e.touches.length === 2 && lastDist > 0){
       const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
       const z = BM_TILE_ZOOMS[tid] || { scale: 1, x: 0, y: 0 };
-      z.scale = Math.max(1, Math.min(3.0, z.scale * (d / lastDist)));
+      z.scale = Math.max(1, Math.min(4.0, z.scale * (d / lastDist)));
       lastDist = d;
       BM_TILE_ZOOMS[tid] = z;
       bmApplyTileTransform(tid);
@@ -2668,13 +2750,63 @@ function bmAttachPinchPan(tile, tid){
   wrap.addEventListener("touchend", () => { lastDist = 0; drag = false; });
 }
 
+function bmTileFullscreen(tid){
+  const tile = $(tid);
+  if(!tile) return;
+  const isFs = !!(document.fullscreenElement || tile.classList.contains("bm-cinema-fs"));
+  if(!isFs){
+    tile.classList.add("bm-cinema-fs");
+    const req = tile.requestFullscreen || tile.webkitRequestFullscreen;
+    if(req){
+      Promise.resolve(req.call(tile)).then(() => {
+        if(screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(()=>{});
+      }).catch(()=>{});
+    }
+  } else {
+    tile.classList.remove("bm-cinema-fs", "bm-rotated");
+    if(document.fullscreenElement){
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if(ex) ex.call(document);
+    }
+    if(screen.orientation && screen.orientation.unlock) try{ screen.orientation.unlock(); }catch(_){}
+  }
+}
+
+function bmTileRotate(tid){
+  const tile = $(tid);
+  if(!tile) return;
+  const on = tile.classList.toggle("bm-rotated");
+  if(on){
+    tile.classList.add("bm-cinema-fs");
+    if(!document.fullscreenElement){
+      const req = tile.requestFullscreen || tile.webkitRequestFullscreen;
+      if(req) Promise.resolve(req.call(tile)).catch(()=>{});
+    }
+    toast("🔄 মোবাইলে পুরো স্ক্রিন আড়াআড়ি (বড়) করা হয়েছে! আবার 🔄 চাপলে স্বাভাবিক হবে");
+  } else {
+    tile.classList.remove("bm-cinema-fs");
+    if(document.fullscreenElement){
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if(ex) ex.call(document);
+    }
+    toast("🔄 স্ক্রিন স্বাভাবিক করা হয়েছে");
+  }
+}
+
 function bmRtcToggleFullscreen(code){
   const stage = $(safeRtcId(code) + "_stage");
   if(!stage) return;
+  const pinned = stage.querySelector(".bm-tile.screen-pin");
+  if(pinned){
+    bmTileFullscreen(pinned.id);
+    return;
+  }
   if(!document.fullscreenElement){
-    (stage.requestFullscreen || stage.webkitRequestFullscreen || (()=>{})).call(stage);
+    const req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+    if(req) Promise.resolve(req.call(stage)).catch(()=>{});
   } else {
-    (document.exitFullscreen || document.webkitExitFullscreen || (()=>{})).call(document);
+    const ex = document.exitFullscreen || document.webkitExitFullscreen;
+    if(ex) ex.call(document);
   }
 }
 
