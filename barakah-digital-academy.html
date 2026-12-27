@@ -244,16 +244,47 @@
     <div style="margin-top:12px;font-size:11.5px;color:var(--muted)">আগে থেকে ভর্তি শিক্ষার্থী হলে <a href="javascript:void(0)" onclick="showNormalLogin()" style="color:var(--gold);font-weight:800">ভর্তির Gmail দিয়ে ঢুকুন</a></div>
   </div>
 
-  <!-- ==================== LOGIN GATE (STUDENTS ONLY SEE STUDENT LOGIN — TRAINER PORTAL HIDDEN!) ==================== -->
-  <div id="viewLogin" style="max-width:540px;margin:14px auto">
+  <!-- ==================== LOGIN GATE (PAID COURSE LOCK + FREE CLASS NAME-ONLY) ==================== -->
+  <div id="viewLogin" style="max-width:560px;margin:14px auto">
     <div class="card">
-      <h2>🧑‍💻 শিক্ষার্থী লগইন (ভর্তির Gmail দিয়ে)</h2>
-      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5">কোর্সে ভর্তি হওয়ার সময় আপনি যে <b>Gmail</b> দিয়েছেন সেটি লিখুন—সাথে সাথেই আপনার <b>Admit ID</b>, লাইভ ক্লাস ও সব ক্লাস রেকর্ডিং খুলে যাবে।</p>
-      <div class="fg">
-        <label>ভর্তির Gmail (অথবা Student ID / মোবাইল নাম্বার)</label>
-        <input id="stuLoginIn" type="text" placeholder="যেমন: example@gmail.com বা BDT-2026-..." onkeydown="if(event.key==='Enter')loginStudentByGmail()">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
+        <button type="button" id="tabBtnPaid" class="btn btn-em" style="padding:11px 8px;font-size:13px;border:2px solid #34D399" onclick="switchLoginMode('paid')">🎓 ভর্তি শিক্ষার্থী<br><span style="font-size:10px;font-weight:600;opacity:.9">পেইড কোর্স (লক খুলুন)</span></button>
+        <button type="button" id="tabBtnFree" class="btn btn-dark" style="padding:11px 8px;font-size:13px;border:2px solid rgba(255,255,255,.15)" onclick="switchLoginMode('free')">🆓 ফ্রি ক্লাস<br><span style="font-size:10px;font-weight:600;opacity:.9">শুধু নাম দিয়ে ঢুকুন</span></button>
       </div>
-      <button type="button" class="btn btn-em" style="width:100%;padding:12px;font-size:14px" onclick="loginStudentByGmail()">🔓 আমার একাডেমি প্রোফাইল খুলুন</button>
+
+      <!-- TAB 1: PAID ADMITTED STUDENT LOGIN WITH COURSE STEPS -->
+      <div id="loginBoxPaid">
+        <h2 style="margin-bottom:6px">🔒 ভর্তি শিক্ষার্থী লগইন (কোর্স লক খুলুন)</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;line-height:1.5">শুধু <b>ভর্তি হওয়া শিক্ষার্থীরাই</b> পেইড কোর্সে ঢুকতে পারবেন। আপনার কোর্সটি সিলেক্ট করে <b>ভর্তির মোবাইল নাম্বার অথবা Gmail</b> দিন (Gmail মনে না থাকলে শুধু মোবাইল নাম্বার দিলেই হবে):</p>
+
+        <div style="margin-bottom:10px">
+          <div style="font-size:11.5px;font-weight:800;color:#FDE047;margin-bottom:6px">📚 ধাপ ১: আপনার ভর্তি হওয়া কোর্স বেছে নিন</div>
+          <div id="courseStepGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+            <button type="button" class="btn btn-dark bm-course-pick" data-course="auto" style="padding:8px 7px;font-size:11.5px;border:1.5px solid #F5B731;color:#FDE047" onclick="pickLoginCourse(this,'auto')">✨ অটো আমার কোর্স</button>
+            <button type="button" class="btn btn-dark bm-course-pick" data-course="1m" style="padding:8px 7px;font-size:11.5px" onclick="pickLoginCourse(this,'1m')">📘 ১ মাসের AI ফাউন্ডেশন</button>
+            <button type="button" class="btn btn-dark bm-course-pick" data-course="2m" style="padding:8px 7px;font-size:11.5px" onclick="pickLoginCourse(this,'2m')">💎 ২ মাসের AI প্রিমিয়াম</button>
+            <button type="button" class="btn btn-dark bm-course-pick" data-course="6m" style="padding:8px 7px;font-size:11.5px" onclick="pickLoginCourse(this,'6m')">👑 ৬ মাসের অ্যাডভান্সড</button>
+            <button type="button" class="btn btn-dark bm-course-pick" data-course="soft" style="grid-column:1 / -1;padding:8px 7px;font-size:11.5px" onclick="pickLoginCourse(this,'soft')">🎯 Barakah Soft Skill Development</button>
+          </div>
+        </div>
+
+        <div class="fg">
+          <label>ধাপ ২: ভর্তির Gmail, সঠিক নাম অথবা মোবাইল নাম্বার (একবারই লগইন করবেন)</label>
+          <input id="stuLoginIn" type="text" placeholder="যেমন: example@gmail.com বা আপনার নাম বা 017XXXXXXXX" onkeydown="if(event.key==='Enter')loginStudentByGmail()">
+        </div>
+        <button type="button" class="btn btn-em" style="width:100%;padding:12px;font-size:14px" onclick="loginStudentByGmail()">🔓 যাচাই করে আমার কোর্সে ঢুকুন</button>
+      </div>
+
+      <!-- TAB 2: FREE CLASS NAME-ONLY ENTRY -->
+      <div id="loginBoxFree" style="display:none">
+        <h2 style="margin-bottom:6px">🎁 ফ্রি ক্লাসে ঢুকুন (শুধু আপনার নাম দিয়ে)</h2>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.5">ফ্রি ক্লাস বা সেমিনারে জয়েন করতে কোনো <b>Gmail বা ভর্তি লাগবে না</b>। নিচে আপনার সঠিক নাম লিখেই সরাসরি ফ্রি ক্লাসে ঢুকে পড়ুন (পেইড কোর্সের ক্লাসগুলো লক থাকবে)।</p>
+        <div class="fg">
+          <label>আপনার সঠিক নাম লিখুন *</label>
+          <input id="freeClassNameIn" type="text" placeholder="যেমন: মোঃ তানভীর আহমেদ" onkeydown="if(event.key==='Enter')loginFreeClassByName()">
+        </div>
+        <button type="button" class="btn btn-gold" style="width:100%;padding:12px;font-size:14px;color:#041C22;font-weight:900" onclick="loginFreeClassByName()">🚀 ফ্রি ক্লাসে প্রবেশ করুন</button>
+      </div>
 
       <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--muted)">
         <span>ভর্তি হতে চান? <a href="./admission.html" style="color:var(--gold);font-weight:800">ডিজিটাল ভর্তি ফর্ম →</a></span>
@@ -1057,22 +1088,120 @@ function joinFreeDirectNow(){
   if(pendingFreeRoomCode) joinRoomByCode(pendingFreeRoomCode, false);
 }
 
+let selectedLoginCourseKey = "auto";
+
+function switchLoginMode(mode){
+  const paidBox = $("loginBoxPaid"), freeBox = $("loginBoxFree");
+  const bPaid = $("tabBtnPaid"), bFree = $("tabBtnFree");
+  const isFree = (mode === "free");
+  if(paidBox) paidBox.style.display = isFree ? "none" : "block";
+  if(freeBox) freeBox.style.display = isFree ? "block" : "none";
+  if(bPaid){
+    bPaid.className = isFree ? "btn btn-dark" : "btn btn-em";
+    bPaid.style.border = isFree ? "2px solid rgba(255,255,255,.15)" : "2px solid #34D399";
+  }
+  if(bFree){
+    bFree.className = isFree ? "btn btn-gold" : "btn btn-dark";
+    bFree.style.color = isFree ? "#041C22" : "#fff";
+    bFree.style.border = isFree ? "2px solid #FDE047" : "2px solid rgba(255,255,255,.15)";
+  }
+}
+
+function pickLoginCourse(btn, key){
+  selectedLoginCourseKey = key || "auto";
+  document.querySelectorAll(".bm-course-pick").forEach(b => {
+    b.style.border = "1px solid rgba(255,255,255,.12)";
+    b.style.color = "#fff";
+  });
+  if(btn){
+    btn.style.border = "1.5px solid #F5B731";
+    btn.style.color = "#FDE047";
+  }
+}
+
+function bmCourseKey(name){
+  const s = String(name || "").toLowerCase();
+  if(!s) return "other";
+  if(/ফ্রি|free|সেমিনার|সব কোর্স|মাস্টার ট্রেইনার|উন্মুক্ত/.test(s)) return "free";
+  if(/১\s*মাস|1\s*month|ফাউন্ডেশন|foundation/.test(s)) return "1m";
+  if(/২\s*মাস|2\s*month|প্রিমিয়াম|premium|ইনকাম/.test(s)) return "2m";
+  if(/৬\s*মাস|6\s*month|অ্যাডভান্স|advanced|পার্টনার/.test(s)) return "6m";
+  if(/soft\s*skill|সফট\s*স্কিল/.test(s)) return "soft";
+  return s.replace(/\s+/g, " ").trim();
+}
+
+function bmCanAccessRoom(room){
+  if(!sessionUser) return false;
+  if(sessionUser.mode === "trainer") return true;
+  const rKey = bmCourseKey((room && room.course_name) || "");
+  const tKey = bmCourseKey((room && room.title) || "");
+  if(rKey === "free" || tKey === "free") return true;
+  if(sessionUser.mode === "free_guest") return false;
+  if(sessionUser.mode === "student"){
+    const myCourse = bmCourseKey(sessionUser.data && sessionUser.data.course_name);
+    if(!myCourse || myCourse === "other") return true;
+    return (rKey === myCourse);
+  }
+  return false;
+}
+
+function loginFreeClassByName(){
+  const name = ($("freeClassNameIn")?.value || "").trim();
+  if(name.length < 2) return toast("⚠️ অনুগ্রহ করে আপনার সঠিক নাম লিখুন!");
+  sessionUser = {
+    mode: "free_guest",
+    isMaster: false,
+    data: {
+      student_name: name,
+      student_id: "FREE-GUEST",
+      phone: "",
+      email: "",
+      course_name: "🎁 ফ্রি ক্লাস (উন্মুক্ত)",
+      batch_name: "Free Class Guest"
+    }
+  };
+  localStorage.setItem("bda_session_v1", JSON.stringify(sessionUser));
+  openAcademyApp();
+  switchTab("live", true);
+  toast(`🎁 স্বাগতম ${name}! ফ্রি ক্লাসগুলো আপনার জন্য খোলা আছে (পেইড কোর্স লক থাকবে)।`);
+}
+
 async function loginStudentByGmail(){
   const q = $("stuLoginIn").value.trim();
-  if(!q) return toast("⚠️ ভর্তির Gmail অথবা Student ID / মোবাইল লিখুন!");
+  if(!q) return toast("⚠️ আপনার ভর্তির মোবাইল নাম্বার অথবা Gmail / Admit ID লিখুন!");
   try{
     let filter = "";
-    if(q.includes("@")) filter = `email=ilike.${encodeURIComponent(q)}`;
-    else if(/^BDT-/i.test(q)) filter = `student_id=eq.${encodeURIComponent(q.toUpperCase())}`;
-    else filter = `phone=eq.${encodeURIComponent(q.replace(/\s+/g,""))}`;
+    const digits = q.replace(/\D/g, "");
+    if(q.includes("@")){
+      filter = `email=ilike.${encodeURIComponent(q)}`;
+    } else if(/^BDT-/i.test(q)){
+      filter = `student_id=eq.${encodeURIComponent(q.toUpperCase())}`;
+    } else if(digits.length >= 10){
+      const last11 = digits.slice(-11);
+      filter = `or=(phone.ilike.*${encodeURIComponent(last11)}*,whatsapp.ilike.*${encodeURIComponent(last11)}*)`;
+    } else {
+      filter = `or=(student_name.ilike.${encodeURIComponent(q)},student_name.ilike.*${encodeURIComponent(q)}*,phone.ilike.*${encodeURIComponent(q.replace(/\s+/g,""))}*)`;
+    }
 
-    const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/student_admissions?${filter}&select=*&order=created_at.desc&limit=1`, { headers: sbHeaders() });
+    const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/student_admissions?${filter}&status=neq.rejected&select=*&order=created_at.desc&limit=5`, { headers: sbHeaders() });
     const rows = await res.json();
-    if(!rows || !rows[0]) return toast("❌ এই Gmail / ID-তে কোনো ভর্তি রেকর্ড পাওয়া যায়নি! সঠিক ভর্তির Gmail দিন।");
-    sessionUser = { mode: "student", isMaster: false, data: rows[0] };
+    if(!rows || !rows[0]){
+      return toast("🔒 এই মোবাইল নাম্বার বা Gmail-এ কোনো ভর্তি রেকর্ড পাওয়া যায়নি! ফ্রি ক্লাস করতে '🆓 ফ্রি ক্লাস' ট্যাবে নাম দিয়ে ঢুকুন।");
+    }
+    let matched = rows[0];
+    if(selectedLoginCourseKey && selectedLoginCourseKey !== "auto"){
+      const exact = rows.find(r => bmCourseKey(r.course_name) === selectedLoginCourseKey);
+      if(exact){
+        matched = exact;
+      } else {
+        toast(`ℹ️ আপনার ভর্তি "${rows[0].course_name || 'Barakah Course'}" কোর্সে—তাই শুধু আপনার কোর্সটিই আনলক করা হয়েছে!`);
+      }
+    }
+    sessionUser = { mode: "student", isMaster: false, data: matched };
     localStorage.setItem("bda_session_v1", JSON.stringify(sessionUser));
     openAcademyApp();
-    toast(`🎉 স্বাগতম ${rows[0].student_name}! আপনার Admit ID: ${rows[0].student_id}`);
+    switchTab("live", true);
+    toast(`🔓 স্বাগতম ${matched.student_name}! আপনার কোর্স (${matched.course_name || 'Barakah'}) আনলক হয়েছে।`);
   }catch(_){ toast("⚠️ ইন্টারনেট সংযোগ চেক করে আবার চেষ্টা করুন।"); }
 }
 
@@ -1107,7 +1236,7 @@ function openAcademyApp(){
 
   const isTr = sessionUser.mode === "trainer";
   const isM = !!sessionUser.isMaster;
-  $("rolePill").textContent = isM ? `👑 মাস্টার ট্রেইনার: ${sessionUser.data.name}` : (isTr ? `🎓 ট্রেইনার: ${sessionUser.data.name}` : `🪪 ${sessionUser.data.student_id}`);
+  $("rolePill").textContent = isM ? `👑 মাস্টার ট্রেইনার: ${sessionUser.data.name}` : (isTr ? `🎓 ট্রেইনার: ${sessionUser.data.name}` : (sessionUser.mode === "free_guest" ? `🎁 ফ্রি ক্লাস: ${sessionUser.data.student_name}` : `🪪 ${sessionUser.data.student_id}`));
 
   const isFree = !!sessionUser.isFreeGuest;
   document.querySelector(".nav-tabs").style.display = isFree ? "none" : "flex";
@@ -1370,7 +1499,10 @@ async function checkActiveLiveRooms(){
             : (isTr
                 ? `<button type="button" class="btn btn-purple" style="padding:7px 11px;font-size:11.5px" onclick="joinRoomByCode('${r.room_code}', true)">👁️ লাইভ মনিটর (আগের ক্লাস না কেটে)</button>
                    <button type="button" class="btn btn-em" style="padding:7px 11px;font-size:11.5px" onclick="joinRoomByCode('${r.room_code}', false)">🚀 জয়েন</button>`
-                : `<button type="button" class="btn btn-em" style="padding:7px 12px;font-size:12px" onclick="joinRoomByCode('${r.room_code}', false)">${isFull ? '🔀 অটো খালি রুমে জয়েন' : '🚀 ক্লাসে জয়েন করুন'}</button>`
+                : (bmCanAccessRoom(r)
+                    ? `<button type="button" class="btn btn-em" style="padding:7px 12px;font-size:12px" onclick="joinRoomByCode('${r.room_code}', false)">${isFull ? '🔀 অটো খালি রুমে জয়েন' : '🚀 ক্লাসে জয়েন করুন'}</button>`
+                    : `<button type="button" class="btn btn-dark" style="padding:7px 12px;font-size:12px;border:1px solid rgba(248,113,113,.5);color:#FCA5A5" onclick="toast('🔒 এই পেইড ক্লাসটি লক করা! শুধু এই কোর্সে ভর্তি শিক্ষার্থীরাই ঢুকতে পারবেন।')">🔒 লক (ভর্তি প্রয়োজন)</button>`
+                  )
               )
           }
         </div>
@@ -1466,8 +1598,12 @@ async function joinRoomByCode(code, isMonitorMode){
     targetRoom = { room_code: code, title: "বারাকাহ লাইভ ক্লাস", auto_entry: true, video_engine: "native" };
   }
 
+  if(!bmCanAccessRoom(targetRoom)){
+    toast("🔒 এই পেইড ক্লাসটি শুধু ওই কোর্সে ভর্তি শিক্ষার্থীদের জন্য! ভর্তি হয়ে থাকলে মোবাইল নাম্বার বা Gmail দিয়ে লগইন করুন।");
+    return;
+  }
   const meta = parseRoomMeta(targetRoom);
-  if(sessionUser.mode === "student" && meta.maxCapacity > 0){
+  if((sessionUser.mode === "student" || sessionUser.mode === "free_guest") && meta.maxCapacity > 0){
     const curCnt = roomCountsMap[targetRoom.room_code] || 0;
     if(curCnt >= meta.maxCapacity && meta.groupId){
       const alt = activeRoomsCache.find(r => {
@@ -3447,6 +3583,7 @@ function exportFullReportCsv(){
       sessionUser = saved;
       restored = true;
       openAcademyApp();
+      if(saved.mode === "student" || saved.mode === "free_guest") switchTab("live", true);
     }
   }catch(_){}
   if(!restored){
