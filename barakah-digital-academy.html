@@ -435,7 +435,7 @@
               <span id="stageClock" style="font-size:12px;color:var(--gold);font-weight:800;margin-left:8px">⏱️ 00:00</span>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:relative">
-              <button type="button" class="btn btn-sky" style="padding:7px 11px;font-size:12px;font-weight:800" id="btnCopyLiveUrl" onclick="copyLiveUrl()">📋 লিংক কপি</button>
+              <button type="button" class="btn btn-em" style="padding:7px 12px;font-size:12px;font-weight:900;box-shadow:0 4px 14px rgba(16,185,129,.35)" id="btnShareLiveUrl" onclick="openClassShareModal()">📤 লিংক শেয়ার</button>
               <button type="button" id="btnToggleRoster" class="btn btn-dark" style="padding:7px 11px;font-size:12px;font-weight:800" onclick="toggleRosterDrawer()">💬 চ্যাট ও সবাই</button>
               <button type="button" id="btnMoreLiveMenu" class="btn btn-dark" style="padding:7px 10px;font-size:12px;font-weight:800" onclick="toggleMoreLiveMenu()">⋮ আরও</button>
               <div id="moreLiveMenuPop" style="display:none;position:absolute;right:0;top:40px;z-index:80;background:#07232E;border:1.5px solid rgba(255,209,102,.55);border-radius:12px;padding:8px;min-width:215px;box-shadow:0 12px 30px rgba(0,0,0,.55);flex-direction:column;gap:6px">
@@ -2808,6 +2808,188 @@ function copyLiveUrl(){
   navigator.clipboard.writeText(niceMsg).then(()=> toast("📋 প্রিমিয়াম ক্লাস ঘোষণা ও লিংক কপি হয়েছে—এখন যেকোনো জায়গায় পেস্ট করুন!")).catch(()=>{});
 }
 
+// ==================== DIRECT IN-CLASS SHARE (WHATSAPP GROUP + PERSONAL + 1-CLICK TEAM/STUDENTS) ====================
+let bmShareCurrentTab = "trainers";
+let bmShareStudentsCache = null;
+const bmShareSentSet = new Set();
+
+function bmBuildLiveSharePayload(){
+  const cur = getFocusedEntry();
+  if(!cur) return null;
+  const meta = parseRoomMeta(cur.room);
+  const base = location.origin.startsWith("http")
+    ? new URL("./barakah-digital-academy.html", location.href).href
+    : "https://hamdasadullah651-sys.github.io/barakah-motion/barakah-digital-academy.html";
+  const isFreeClass = /ফ্রি|মাস্টার ট্রেইনার/i.test(cur.room.course_name || "") || /ফ্রি|মাস্টার ট্রেইনার/i.test(cur.room.title || "");
+  const url = `${base}?room=${encodeURIComponent(cur.room.room_code)}${isFreeClass ? "&free=1" : ""}`;
+  const niceMsg = [
+    "🎓 বারাকাহ ডিজিটাল একাডেমি — লাইভ ক্লাস শুরু হয়েছে! 🔴",
+    "",
+    meta.topic ? `📚 আজকের ক্লাসের বিষয়: ${meta.topic}` : `📚 ক্লাস: ${cur.room.title}`,
+    `🏅 কোর্স: ${cur.room.course_name || "বারাকাহ ডিজিটাল একাডেমি"}`,
+    `👨‍🏫 ক্লাস নিচ্ছেন: ${cur.room.host_name || "বারাকাহ ট্রেইনার"}`,
+    `🔑 রুম কোড: ${cur.room.room_code}`,
+    "",
+    isFreeClass ? "🚀 ফ্রি ক্লাসে সরাসরি জয়েন করুন (কোনো নাম্বার বা Gmail লাগবে না):" : "🚀 সরাসরি ক্লাসে জয়েন করুন:",
+    url
+  ].join("\n");
+  return { url, niceMsg, title: meta.topic || cur.room.title || "বারাকাহ লাইভ ক্লাস", code: cur.room.room_code };
+}
+
+function bmFormatBdWaPhone(raw){
+  let d = String(raw || "").replace(/\D/g, "");
+  if(!d) return "";
+  if(d.startsWith("01") && d.length === 11) return "88" + d;
+  if(d.startsWith("1") && d.length === 10) return "880" + d;
+  return d;
+}
+
+function openClassShareModal(){
+  const p = bmBuildLiveSharePayload();
+  if(!p){ toast("⚠️ আগে কোনো লাইভ ক্লাসে ঢুকুন!"); return; }
+  const box = $("sharePreviewBox");
+  if(box) box.innerHTML = `<div style="color:#FDE047;font-weight:800;margin-bottom:3px">${p.title} (${p.code})</div><div style="color:#7DD3FC">${p.url}</div>`;
+  const m = $("classShareModal");
+  if(m) m.style.display = "flex";
+  switchShareListTab(bmShareCurrentTab);
+}
+
+function closeClassShareModal(){
+  const m = $("classShareModal");
+  if(m) m.style.display = "none";
+}
+
+function shareClassToWhatsAppAny(){
+  const p = bmBuildLiveSharePayload();
+  if(!p) return;
+  window.open("https://wa.me/?text=" + encodeURIComponent(p.niceMsg), "_blank", "noopener");
+  toast("🟢 WhatsApp খোলা হয়েছে — এখন যেকোনো গ্রুপ বা পার্সোনাল সিলেক্ট করে Send দিন!");
+}
+
+function shareClassToPhone(rawPhone, btnEl){
+  const p = bmBuildLiveSharePayload();
+  if(!p) return;
+  const wa = bmFormatBdWaPhone(rawPhone);
+  if(wa.length < 10){ toast("⚠️ সঠিক মোবাইল নাম্বার দিন (যেমন: 01XXXXXXXXX)"); return; }
+  window.open(`https://wa.me/${wa}?text=${encodeURIComponent(p.niceMsg)}`, "_blank", "noopener");
+  bmShareSentSet.add(wa);
+  if(btnEl){ btnEl.textContent = "✅ খোলা হয়েছে"; btnEl.className = "btn btn-dark"; }
+}
+
+function shareClassToTypedPhone(){
+  const inp = $("shareDirectPhone");
+  if(!inp) return;
+  shareClassToPhone(inp.value);
+}
+
+async function shareClassNativeSheet(){
+  const p = bmBuildLiveSharePayload();
+  if(!p) return;
+  if(navigator.share){
+    try{
+      await navigator.share({ title: p.title, text: p.niceMsg, url: p.url });
+      return;
+    }catch(_){}
+  }
+  shareClassToWhatsAppAny();
+}
+
+function copyLiveLinkOnly(){
+  const p = bmBuildLiveSharePayload();
+  if(!p) return;
+  navigator.clipboard.writeText(p.url).then(()=> toast("🔗 শুধু ক্লাসের সরাসরি লিংক কপি হয়েছে!")).catch(()=>{});
+}
+
+async function switchShareListTab(tab){
+  bmShareCurrentTab = tab;
+  const bt = $("shareTabTr"), bs = $("shareTabSt");
+  if(bt) bt.className = "btn " + (tab === "trainers" ? "btn-gold" : "btn-dark");
+  if(bs) bs.className = "btn " + (tab === "students" ? "btn-gold" : "btn-dark");
+  if(tab === "students" && bmShareStudentsCache === null){
+    const list = $("sharePeopleList");
+    if(list) list.innerHTML = `<div style="font-size:12px;color:#94B8C4;padding:8px;text-align:center">⏳ স্টুডেন্ট তালিকা লোড হচ্ছে...</div>`;
+    try{
+      const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/student_admissions?status=neq.rejected&select=student_id,student_name,phone,whatsapp,course_name&order=created_at.desc&limit=150`, { headers: sbHeaders() });
+      const rows = await res.json();
+      bmShareStudentsCache = Array.isArray(rows) ? rows : [];
+    }catch(_){ bmShareStudentsCache = []; }
+  }
+  renderSharePeopleList();
+}
+
+function renderSharePeopleList(){
+  const list = $("sharePeopleList");
+  if(!list) return;
+  const q = ($("shareListSearch")?.value || "").trim().toLowerCase();
+  let items = [];
+  if(bmShareCurrentTab === "trainers"){
+    items = (BM_TRAINERS || []).map(t => ({
+      name: t.name || "ট্রেইনার",
+      sub: t.role || "ট্রেইনার",
+      phone: t.phone || ""
+    }));
+  } else {
+    items = (bmShareStudentsCache || []).map(s => ({
+      name: s.student_name || "শিক্ষার্থী",
+      sub: s.course_name || s.student_id || "",
+      phone: s.whatsapp || s.phone || ""
+    }));
+  }
+  if(q){
+    items = items.filter(x => (x.name + " " + x.phone + " " + x.sub).toLowerCase().includes(q));
+  }
+  if(!items.length){
+    list.innerHTML = `<div style="font-size:12px;color:#94B8C4;padding:10px;text-align:center">কোনো নাম্বার পাওয়া যায়নি</div>`;
+    return;
+  }
+  list.innerHTML = items.map(x => {
+    const wa = bmFormatBdWaPhone(x.phone);
+    const sent = bmShareSentSet.has(wa);
+    const safePh = String(x.phone || "").replace(/'/g, "");
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:rgba(4,21,27,.7);border:1px solid rgba(255,255,255,.08);border-radius:10px">
+      <div style="min-width:0">
+        <div style="font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.name}</div>
+        <div style="font-size:10.5px;color:#94B8C4">${x.phone || "নাম্বার নেই"}${x.sub ? " · " + x.sub : ""}</div>
+      </div>
+      <button type="button" class="btn ${sent ? "btn-dark" : "btn-em"}" style="padding:5px 10px;font-size:11px;white-space:nowrap;flex-shrink:0" onclick="shareClassToPhone('${safePh}', this)">${sent ? "✅ খোলা হয়েছে" : "🟢 WA পাঠান"}</button>
+    </div>`;
+  }).join("");
+}
+
+function downloadShareContactsVcf(){
+  const isTr = bmShareCurrentTab === "trainers";
+  const rows = isTr
+    ? (BM_TRAINERS || []).map(t => ({ name: t.name || "ট্রেইনার", phone: t.phone || "", org: "Barakah Digital Team" }))
+    : (bmShareStudentsCache || []).map(s => ({ name: s.student_name || "শিক্ষার্থী", phone: s.whatsapp || s.phone || "", org: s.course_name || "Barakah Digital Academy" }));
+  const cards = [];
+  rows.forEach(r => {
+    const wa = bmFormatBdWaPhone(r.phone);
+    if(wa.length < 10) return;
+    const tel = wa.startsWith("880") ? ("+" + wa) : r.phone;
+    const label = isTr ? (r.name + " (Barakah Trainer)") : (r.name + " (Barakah Student)");
+    cards.push([
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "FN;CHARSET=UTF-8:" + label,
+      "N;CHARSET=UTF-8:;" + label + ";;;",
+      "ORG;CHARSET=UTF-8:" + r.org,
+      "TEL;TYPE=CELL:" + tel,
+      "END:VCARD"
+    ].join("\r\n"));
+  });
+  if(!cards.length){ toast("⚠️ সেভ করার মতো কোনো নাম্বার পাওয়া যায়নি!"); return; }
+  const blob = new Blob([cards.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = isTr ? "Barakah-Trainers-Contacts.vcf" : "Barakah-Students-Contacts.vcf";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  toast(`📇 ${cards.length} জনের কন্টাক্ট VCF ডাউনলোড হয়েছে—ফাইলটিতে ট্যাপ করলেই সবার নাম্বার ফোনে সেভ হয়ে যাবে!`);
+}
+
+
+
 // ==================== LIVE CLASS CHAT (MESSENGER-STYLE POPUP WITH NAME) ====================
 async function sendLiveChat(overrideText){
   const cur = getFocusedEntry();
@@ -3145,5 +3327,46 @@ function exportFullReportCsv(){
   setInterval(checkActiveLiveRooms, 20000);
 })();
 </script>
+
+<!-- DIRECT IN-CLASS SHARE MODAL (WHATSAPP GROUP, PERSONAL NUMBER, 1-CLICK TEAM & STUDENTS) -->
+<div id="classShareModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,12,18,.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:12px" onclick="if(event.target===this)closeClassShareModal()">
+  <div style="width:100%;max-width:460px;max-height:88vh;overflow-y:auto;background:#07232E;border:1.5px solid rgba(16,185,129,.65);border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(0,0,0,.65);color:#F4FBFB">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+      <strong style="font-size:15px;color:#34D399">📤 সরাসরি ক্লাস লিংক শেয়ার করুন</strong>
+      <button type="button" onclick="closeClassShareModal()" style="background:rgba(244,63,94,.2);border:1px solid rgba(244,63,94,.5);color:#FDA4AF;border-radius:9px;padding:4px 10px;font-weight:900;cursor:pointer">✕</button>
+    </div>
+
+    <div id="sharePreviewBox" style="background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:9px 11px;font-size:11.5px;color:#CBD5E1;margin-bottom:11px;word-break:break-all"></div>
+
+    <!-- Top Quick Actions -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px">
+      <button type="button" class="btn btn-em" style="width:100%;padding:10px 10px;font-size:12.5px;font-weight:900;grid-column:1 / -1" onclick="shareClassToWhatsAppAny()">🟢 WhatsApp গ্রুপ বা চ্যাটে পাঠান</button>
+      <button type="button" class="btn btn-gold" style="width:100%;padding:8px 10px;font-size:12px" onclick="shareClassNativeSheet()">📲 ফোনের Share মেনু</button>
+      <button type="button" class="btn btn-sky" style="width:100%;padding:8px 10px;font-size:12px" onclick="copyLiveUrl()">📋 পুরো ঘোষণা কপি</button>
+      <button type="button" class="btn btn-dark" style="width:100%;padding:8px 10px;font-size:11.5px;grid-column:1 / -1" onclick="copyLiveLinkOnly()">🔗 শুধু ক্লাস লিংক কপি করুন</button>
+    </div>
+
+    <!-- Direct Personal Number WhatsApp -->
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px;margin-bottom:11px">
+      <div style="font-size:12px;font-weight:800;color:#FDE047;margin-bottom:6px">📱 যেকোনো পার্সোনাল নাম্বারে সরাসরি WhatsApp পাঠান</div>
+      <div style="display:flex;gap:6px">
+        <input id="shareDirectPhone" type="tel" placeholder="01XXXXXXXXX" style="flex:1;background:#04151B;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px 10px;color:#fff;font-size:13px;outline:none" onkeydown="if(event.key==='Enter')shareClassToTypedPhone()">
+        <button type="button" class="btn btn-em" style="padding:8px 13px;font-size:12px;white-space:nowrap" onclick="shareClassToTypedPhone()">পাঠান ➤</button>
+      </div>
+    </div>
+
+    <!-- 1-Click Personal WhatsApp List (Trainers + Students) -->
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px">
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <button type="button" id="shareTabTr" class="btn btn-gold" style="flex:1;padding:6px 8px;font-size:11.5px" onclick="switchShareListTab('trainers')">👨‍🏫 ট্রেইনার (১৩)</button>
+        <button type="button" id="shareTabSt" class="btn btn-dark" style="flex:1;padding:6px 8px;font-size:11.5px" onclick="switchShareListTab('students')">🎓 স্টুডেন্ট তালিকা</button>
+      </div>
+      <button type="button" id="btnDownloadShareVcf" class="btn btn-purple" style="width:100%;padding:7px 10px;font-size:11.5px;margin-bottom:8px" onclick="downloadShareContactsVcf()">📇 সবার কন্টাক্ট নাম্বার ১ ক্লিকে সেভ করুন (.VCF)</button>
+      <input id="shareListSearch" type="text" placeholder="নাম বা নাম্বার দিয়ে খুঁজুন..." oninput="renderSharePeopleList()" style="width:100%;background:#04151B;border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 9px;color:#fff;font-size:12px;margin-bottom:8px;outline:none">
+      <div id="sharePeopleList" style="max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>

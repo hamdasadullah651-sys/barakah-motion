@@ -1,5 +1,5 @@
 {
-  "version": "3.6.0",
+  "version": "3.6.1",
   "extensionVersion": "4.9.2",
   "updatedAt": "2026-12-27",
   "features": [
@@ -10,8 +10,8 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "⚡ LiveKit Cloud HD সার্ভার যুক্ত! এখন ৩০–১০০+ জন একসাথে মাইক অন করে কথা বলতে পারবে + Google Meet ক্লিন UI + স্ক্রিন শেয়ারের ভিডিও সাউন্ড + মোবাইল জুম + মাস্টার ট্রেইনার উন্মুক্ত ক্লাস!",
+  "notes": "📤 লাইভ ক্লাসের ভেতর থেকেই ১ ক্লিকে সরাসরি WhatsApp গ্রুপ, পার্সোনাল নাম্বার, ১৩ ট্রেইনার ও স্টুডেন্টদের পার্সোনালে ক্লাস লিংক শেয়ার + LiveKit Cloud ৭০–১০০+ জন HD ক্লাস!",
   "releaseDate": "2026-12-27",
   "updated": "2026-12-27",
-  "displayVersion": "v3.6.0 Pro"
+  "displayVersion": "v3.6.1 Pro"
 }
