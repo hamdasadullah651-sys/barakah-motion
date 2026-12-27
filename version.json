@@ -1,5 +1,5 @@
 {
-  "version": "3.4.0",
+  "version": "3.6.0",
   "extensionVersion": "4.9.2",
   "updatedAt": "2026-12-27",
   "features": [
@@ -10,8 +10,8 @@
   ],
   "maxGmailAccounts": 200,
   "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "VDO.Ninja লাইভ ক্লাস ফিক্স, সবার জন্য ক্লাস বন্ধ বাটন, ১৩ জন ট্রেইনার (আফরোজা সহ) এবং BarakahMotion v3.1.8 Pro বাংলা মোশন স্টুডিও যুক্ত করা হয়েছে।",
+  "notes": "⚡ LiveKit Cloud HD সার্ভার যুক্ত! এখন ৩০–১০০+ জন একসাথে মাইক অন করে কথা বলতে পারবে + Google Meet ক্লিন UI + স্ক্রিন শেয়ারের ভিডিও সাউন্ড + মোবাইল জুম + মাস্টার ট্রেইনার উন্মুক্ত ক্লাস!",
   "releaseDate": "2026-12-27",
   "updated": "2026-12-27",
-  "displayVersion": "v3.4.0 Pro"
+  "displayVersion": "v3.6.0 Pro"
 }

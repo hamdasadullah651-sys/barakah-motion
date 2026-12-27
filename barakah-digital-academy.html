@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>বারাকাহ ডিজিটাল একাডেমি — বারাকাহ মোশন</title>
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2/dist/livekit-client.umd.min.js"></script>
 <style>
   :root{
     --bg:#04151B; --bg2:#07232C; --card:#0A2B36; --card2:#0F3845;
@@ -122,6 +123,19 @@
   .bm-ctrl-btn.off{background:#B91C1C}
   .bm-ctrl-btn.gold{background:#F5B731;color:#05181F}
 
+  /* CLEAN GOOGLE-MEET FULL-STAGE + ZOOM + FULLSCREEN */
+  .class-shell.roster-hidden{grid-template-columns:1fr !important}
+  .class-shell.roster-hidden #liveRosterCard{display:none !important}
+  .multi-stage.mode-focus .room-pane{height:68vh !important;min-height:430px}
+  @media(max-width:760px){.multi-stage.mode-focus .room-pane{height:72vh !important;min-height:420px}}
+  .bm-meet-stage:fullscreen,.bm-meet-stage:-webkit-full-screen{width:100vw !important;height:100vh !important;background:#031218}
+  .bm-tile-zoom-wrap{position:absolute;inset:0;overflow:hidden;touch-action:none}
+  .bm-tile-zoom-wrap video{transform-origin:center center;transition:transform .08s ease-out}
+  .bm-zoom-bar{position:absolute;top:8px;right:8px;z-index:20;display:flex;gap:4px;background:rgba(3,17,23,.82);padding:4px 6px;border-radius:999px;border:1px solid rgba(255,209,102,.45)}
+  .bm-zoom-btn{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:800;cursor:pointer}
+  .bm-zoom-btn:hover{background:#F5B731;color:#04151B}
+
+
 
   /* Live Chat Box */
   .chat-box{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
@@ -175,15 +189,15 @@
 <div id="msgFloatStack" class="msg-float-stack"></div>
 
 <!-- FLOATING CORNER MINI-CONTROL HUD (STAY ACTIVE WHILE SWITCHING TABS/APPS) -->
-<div id="cornerHud" class="corner-hud">
+<div id="cornerHud" class="corner-hud" style="touch-action:none;cursor:grab;user-select:none">
   <div id="hudHandAlert" class="hud-hand-pill"></div>
-  <div class="corner-hud-row">
-    <span style="font-size:11px;font-weight:900;color:#6EE7B7">🟢 লাইভ চালু</span>
+  <div id="hudExpandedRow" class="corner-hud-row">
+    <span id="hudDragHandle" title="টেনে যেকোনো দিকে সরান" style="font-size:11px;font-weight:900;color:#6EE7B7;cursor:grab;padding:2px 4px">⠿ 🟢 লাইভ</span>
     <button type="button" class="btn btn-gold" style="padding:4px 8px;font-size:10.5px" onclick="toggleHand()">✋ হাত</button>
-    <button type="button" class="btn btn-purple" style="padding:4px 8px;font-size:10.5px" onclick="openFloatingPipWindow()">📌 ভাসমান পপআপ</button>
-    <button type="button" class="btn btn-sky" style="padding:4px 8px;font-size:10.5px" onclick="enableBgNotifications()">🔔 অ্যালার্ট</button>
     <button type="button" class="btn btn-dark" style="padding:4px 7px;font-size:10.5px" onclick="switchTab('live')">🎥</button>
+    <button type="button" class="btn btn-dark" style="padding:4px 7px;font-size:10.5px" title="ছোট করুন" onclick="toggleHudMinimize(true)">—</button>
   </div>
+  <button type="button" id="hudMiniPill" style="display:none;background:#059669;color:#fff;border:1.5px solid #FDE047;border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:900;cursor:pointer" onclick="toggleHudMinimize(false)">🟢 লাইভ ↗</button>
 </div>
 
 <div class="wrap">
@@ -284,6 +298,7 @@
           <div class="fg">
             <label>কোর্স</label>
             <select id="lcCourse">
+              <option value="👑 মাস্টার ট্রেইনার ক্লাস (সবাই সরাসরি ঢুকতে পারবে)">👑 মাস্টার ট্রেইনার ক্লাস (সবাই সরাসরি ঢুকতে পারবে)</option>
               <option value="🎁 ফ্রি ক্লাস (সবার জন্য উন্মুক্ত)">🎁 ফ্রি ক্লাস / সেমিনার (ভর্তি ছাড়াই উন্মুক্ত)</option>
               <option value="১ মাসের AI ফাউন্ডেশন কোর্স">১ মাসের AI ফাউন্ডেশন কোর্স</option>
               <option value="২ মাসের AI প্রিমিয়াম কোর্স (ইনকাম গ্যারান্টি)" selected>২ মাসের AI প্রিমিয়াম কোর্স</option>
@@ -419,14 +434,19 @@
               <span id="stageCode" class="st-badge" style="margin-left:6px"></span>
               <span id="stageClock" style="font-size:12px;color:var(--gold);font-weight:800;margin-left:8px">⏱️ 00:00</span>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap">
-              <button type="button" id="btnToggleStuMulti" class="btn btn-purple" style="display:none;padding:6px 10px;font-size:11.5px" onclick="toggleFocusedRoomStudentMulti()">🔒 স্টুডেন্ট মাল্টি-ক্লাস: OFF</button>
-              <button type="button" id="btnNotifyAll" class="btn btn-gold" style="display:none;padding:6px 10px;font-size:11.5px" onclick="sendOneClickNotify()">📢 সবাইকে নোটিফিকেশন</button>
-              <button type="button" class="btn btn-sky" style="padding:6px 10px;font-size:11.5px" id="btnCopyLiveUrl" onclick="copyLiveUrl()">📋 প্রিমিয়াম লিংক ও ঘোষণা কপি</button>
-              <button type="button" id="btnHandRaise" class="btn btn-dark" style="padding:6px 10px;font-size:11.5px" onclick="toggleHand()">✋ হাত তুলুন</button>
-              <button type="button" class="btn btn-red" style="padding:6px 10px;font-size:11.5px" id="btnReportIssue" onclick="reportIssue()">⚠️ সমস্যা</button>
-              <button type="button" id="btnLiveRec" class="btn btn-dark" style="padding:6px 10px;font-size:11.5px" onclick="toggleScreenRec()">🔴 রেকর্ড</button>
-              <button type="button" id="btnEndClassAll" class="btn btn-red" style="display:none;padding:7px 12px;font-size:12px;background:#DC2626;border:1px solid #FCA5A5;font-weight:800" onclick="endFocusedClassForAll()">⏹️ সবার জন্য ক্লাস বন্ধ করুন</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;position:relative">
+              <button type="button" class="btn btn-sky" style="padding:7px 11px;font-size:12px;font-weight:800" id="btnCopyLiveUrl" onclick="copyLiveUrl()">📋 লিংক কপি</button>
+              <button type="button" id="btnToggleRoster" class="btn btn-dark" style="padding:7px 11px;font-size:12px;font-weight:800" onclick="toggleRosterDrawer()">💬 চ্যাট ও সবাই</button>
+              <button type="button" id="btnMoreLiveMenu" class="btn btn-dark" style="padding:7px 10px;font-size:12px;font-weight:800" onclick="toggleMoreLiveMenu()">⋮ আরও</button>
+              <div id="moreLiveMenuPop" style="display:none;position:absolute;right:0;top:40px;z-index:80;background:#07232E;border:1.5px solid rgba(255,209,102,.55);border-radius:12px;padding:8px;min-width:215px;box-shadow:0 12px 30px rgba(0,0,0,.55);flex-direction:column;gap:6px">
+                <button type="button" id="btnNotifyAll" class="btn btn-gold" style="display:none;padding:7px 10px;font-size:11.5px;width:100%" onclick="sendOneClickNotify();toggleMoreLiveMenu(false)">📢 সবাইকে নোটিফিকেশন</button>
+                <button type="button" id="btnToggleStuMulti" class="btn btn-purple" style="display:none;padding:7px 10px;font-size:11.5px;width:100%" onclick="toggleFocusedRoomStudentMulti()">🔒 স্টুডেন্ট মাল্টি-ক্লাস: OFF</button>
+                <button type="button" id="btnHandRaise" class="btn btn-dark" style="padding:7px 10px;font-size:11.5px;width:100%" onclick="toggleHand();toggleMoreLiveMenu(false)">✋ হাত তুলুন</button>
+                <button type="button" id="btnLiveRec" class="btn btn-dark" style="padding:7px 10px;font-size:11.5px;width:100%" onclick="toggleScreenRec();toggleMoreLiveMenu(false)">🔴 স্ক্রিন রেকর্ড</button>
+                <button type="button" class="btn btn-purple" style="padding:7px 10px;font-size:11.5px;width:100%" onclick="openFloatingPipWindow();toggleMoreLiveMenu(false)">📌 ভাসমান উইন্ডো</button>
+                <button type="button" class="btn btn-red" style="padding:7px 10px;font-size:11.5px;width:100%" id="btnReportIssue" onclick="reportIssue();toggleMoreLiveMenu(false)">⚠️ সমস্যা জানান</button>
+              </div>
+              <button type="button" id="btnEndClassAll" class="btn btn-red" style="display:none;padding:7px 12px;font-size:12px;background:#DC2626;border:1px solid #FCA5A5;font-weight:800" onclick="endFocusedClassForAll()">⏹️ ক্লাস বন্ধ</button>
               <button type="button" class="btn btn-red" style="padding:7px 12px;font-size:12px;font-weight:800" onclick="leaveFocusedRoom()">🚪 বের হন</button>
             </div>
           </div>
@@ -1501,10 +1521,20 @@ async function monitorAllActiveRooms(){
   toast(`🎛️ একসাথে ${openRooms.length}টি লাইভ ক্লাস মনিটর গ্রিডে চালু হয়েছে!`);
 }
 
+function bmGetDeviceUid(){
+  let uid = sessionStorage.getItem("bda_dev_uid");
+  if(!uid){
+    uid = Math.random().toString(36).slice(2, 8).toUpperCase();
+    sessionStorage.setItem("bda_dev_uid", uid);
+  }
+  return uid;
+}
+
 function getMyUserKey(){
-  return sessionUser.mode === "trainer"
-    ? `TR-${sessionUser.data.phone}`
-    : `ST-${sessionUser.data.student_id || sessionUser.data.phone}`;
+  if(sessionUser.mode === "trainer") return `TR-${sessionUser.data.phone}`;
+  const sid = sessionUser.data.student_id || sessionUser.data.phone || "";
+  if(!sid || sid === "FREE-GUEST") return `ST-FREE-${bmGetDeviceUid()}`;
+  return `ST-${sid}`;
 }
 
 async function registerMeInRoom(roomObj, status){
@@ -1581,6 +1611,7 @@ function mountOrFocusRoom(roomObj, isMonitor){
   }
 
   focusedRoomCode = roomObj.room_code;
+  if(window.innerWidth < 760){ const sh=$("classShell"); if(sh) sh.classList.add("roster-hidden"); }
   const endBtn = $("btnEndClassAll");
   if(endBtn) endBtn.style.display = (sessionUser && sessionUser.mode === "trainer") ? "inline-flex" : "none";
   renderMultiDock();
@@ -1624,6 +1655,7 @@ function applyPaneVisibility(){
 }
 
 function renderMultiDock(){
+  const _mdb = $("multiDockBox"); if(_mdb) _mdb.style.display = openRooms.length > 1 ? "block" : "none";
   const cnt = openRooms.length;
   $("openRoomCount").textContent = cnt;
   const isTrDock = sessionUser && sessionUser.mode === "trainer";
@@ -1750,6 +1782,290 @@ function switchRoomEngine(code, newEng){
 
 // ==================== NATIVE BARAKAH MEET WEBRTC ENGINE (ZERO IFRAME · ZERO SQL) ====================
 const BM_RTC_ROOMS = {};
+
+// ==================== LIVEKIT CLOUD SFU ENGINE (30-100+ SIMULTANEOUS SPEAKERS + HD SCREEN AUDIO) ====================
+const BM_LIVEKIT_URL = "wss://robin-0gkpc78h.livekit.cloud";
+const BM_LIVEKIT_KEY = "APIcwXCJ5nkqpsX";
+const BM_LIVEKIT_SECRET = "gEGrnWYeFA8dcI4dfFeuE2h3cWmopfcP94IQtSMV0HoC";
+
+function bmLkB64Url(bytes){
+  let bin = "";
+  for(let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+async function bmLkCreateToken(roomName, identity, displayName, metaObj){
+  const enc = new TextEncoder();
+  const now = Math.floor(Date.now() / 1000);
+  const header = { alg: "HS256", typ: "JWT" };
+  const payload = {
+    iss: BM_LIVEKIT_KEY,
+    sub: String(identity),
+    name: String(displayName || "সদস্য"),
+    metadata: JSON.stringify(metaObj || {}),
+    nbf: now - 30,
+    exp: now + 6 * 3600,
+    jti: String(identity) + "-" + now,
+    video: {
+      roomJoin: true,
+      room: String(roomName),
+      canPublish: true,
+      canSubscribe: true,
+      canPublishData: true
+    }
+  };
+  const h64 = bmLkB64Url(enc.encode(JSON.stringify(header)));
+  const p64 = bmLkB64Url(enc.encode(JSON.stringify(payload)));
+  const unsigned = h64 + "." + p64;
+  const cryptoKey = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(BM_LIVEKIT_SECRET),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"]
+  );
+  const sigBuf = await crypto.subtle.sign("HMAC", cryptoKey, enc.encode(unsigned));
+  const s64 = bmLkB64Url(new Uint8Array(sigBuf));
+  return unsigned + "." + s64;
+}
+
+function bmLkParseMeta(participant){
+  let parsed = {};
+  try{ if(participant.metadata) parsed = JSON.parse(participant.metadata); }catch(_){}
+  return {
+    key: participant.identity,
+    name: participant.name || parsed.name || participant.identity || "সদস্য",
+    avatar: parsed.avatar || "",
+    role: parsed.role || "🎓 সদস্য"
+  };
+}
+
+function bmLkRemoveTile(code, tileKey){
+  const rid = safeRtcId(code);
+  const tid = `${rid}_tile_${String(tileKey).replace(/[^A-Za-z0-9]/g, "_")}`;
+  const tile = $(tid);
+  if(tile) tile.remove();
+}
+
+function bmLkAttachRemoteTrack(code, track, publication, participant){
+  const LK = window.LivekitClient;
+  if(!LK || !track || !participant) return;
+  const meta = bmLkParseMeta(participant);
+  const isScreenVid = publication && publication.source === LK.Track.Source.ScreenShare;
+  const isScreenAud = publication && publication.source === LK.Track.Source.ScreenShareAudio;
+
+  if(track.kind === LK.Track.Kind.Video){
+    const tileKey = isScreenVid ? (participant.identity + "__screen") : participant.identity;
+    const tileMeta = isScreenVid
+      ? { key: tileKey, name: "🖥️ " + meta.name + " (স্ক্রিন)", avatar: meta.avatar, role: meta.role }
+      : meta;
+    const tile = bmRtcRenderTile(code, tileKey, tileMeta, false);
+    if(!tile) return;
+    const vid = tile.querySelector("video");
+    if(vid){
+      track.attach(vid);
+      vid.play().catch(()=>{});
+    }
+    tile.classList.add("has-video");
+    const zb = tile.querySelector(".bm-zoom-bar");
+    if(zb) zb.style.display = "flex";
+    if(isScreenVid) tile.classList.add("screen-pin");
+    bmRtcSetTileStatus(code, tileKey, isScreenVid ? "🖥️ লাইভ স্ক্রিন" : "📹 ভিডিও চালু");
+  } else if(track.kind === LK.Track.Kind.Audio){
+    const tile = bmRtcRenderTile(code, participant.identity, meta, false);
+    if(!tile) return;
+    let aud = isScreenAud ? tile.querySelector("audio.bm-scr-aud") : tile.querySelector("audio:not(.bm-scr-aud)");
+    if(isScreenAud && !aud){
+      aud = document.createElement("audio");
+      aud.className = "bm-scr-aud";
+      aud.autoplay = true;
+      aud.playsInline = true;
+      aud.style.display = "none";
+      tile.appendChild(aud);
+    }
+    if(aud){
+      track.attach(aud);
+      aud.muted = false;
+      aud.volume = 1.0;
+      aud.play().catch(()=>{});
+    }
+    if(!isScreenAud){
+      bmRtcSetTileStatus(code, participant.identity, publication.isMuted ? "🔇 মিউট" : "🟢 কথা চালু");
+    }
+  }
+}
+
+function bmLkDetachRemoteTrack(code, track, publication, participant){
+  const LK = window.LivekitClient;
+  if(!LK || !track || !participant) return;
+  try{ track.detach(); }catch(_){}
+  const isScreenVid = publication && publication.source === LK.Track.Source.ScreenShare;
+  if(isScreenVid){
+    bmLkRemoveTile(code, participant.identity + "__screen");
+  } else if(track.kind === LK.Track.Kind.Video){
+    const rid = safeRtcId(code);
+    const tile = $(`${rid}_tile_${String(participant.identity).replace(/[^A-Za-z0-9]/g, "_")}`);
+    if(tile){
+      tile.classList.remove("has-video", "screen-pin");
+      const zb = tile.querySelector(".bm-zoom-bar");
+      if(zb) zb.style.display = "none";
+    }
+  }
+}
+
+function bmLkSyncLocalPreview(code){
+  const st = BM_RTC_ROOMS[code];
+  const LK = window.LivekitClient;
+  if(!st || !st.lkRoom || !LK) return;
+  const lp = st.lkRoom.localParticipant;
+  const me = bmRtcGetMyMeta();
+
+  // Camera preview on self tile
+  const camPub = lp.getTrackPublication(LK.Track.Source.Camera);
+  const selfTile = bmRtcRenderTile(code, me.key, me, true);
+  if(selfTile){
+    const vid = selfTile.querySelector("video");
+    if(camPub && camPub.track && !camPub.isMuted){
+      camPub.track.attach(vid);
+      vid.play().catch(()=>{});
+      selfTile.classList.add("has-video");
+      const zb = selfTile.querySelector(".bm-zoom-bar"); if(zb) zb.style.display = "flex";
+    } else {
+      if(vid) vid.srcObject = null;
+      selfTile.classList.remove("has-video");
+      const zb = selfTile.querySelector(".bm-zoom-bar"); if(zb) zb.style.display = "none";
+    }
+  }
+
+  // Screen preview on dedicated pinned self screen tile
+  const scrPub = lp.getTrackPublication(LK.Track.Source.ScreenShare);
+  const scrKey = me.key + "__screen";
+  if(scrPub && scrPub.track && !scrPub.isMuted){
+    const scrTile = bmRtcRenderTile(code, scrKey, { key: scrKey, name: "🖥️ আপনার স্ক্রিন শেয়ার", avatar: me.avatar, role: me.role }, true);
+    if(scrTile){
+      const svid = scrTile.querySelector("video");
+      scrPub.track.attach(svid);
+      svid.play().catch(()=>{});
+      scrTile.classList.add("has-video", "screen-pin");
+      const zb = scrTile.querySelector(".bm-zoom-bar"); if(zb) zb.style.display = "flex";
+      bmRtcSetTileStatus(code, scrKey, "🖥️ লাইভ শেয়ারিং");
+    }
+  } else {
+    bmLkRemoveTile(code, scrKey);
+  }
+}
+
+async function bmLkStartRoom(code, st){
+  const LK = window.LivekitClient;
+  if(!LK || !window.crypto || !crypto.subtle) return false;
+  try{
+    const me = bmRtcGetMyMeta();
+    const token = await bmLkCreateToken(code, me.key, me.name, { avatar: me.avatar, role: me.role });
+    const room = new LK.Room({
+      adaptiveStream: true,
+      dynacast: true,
+      audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+      videoCaptureDefaults: { resolution: LK.VideoPresets.h540.resolution }
+    });
+    st.lkRoom = room;
+    st.engine = "livekit";
+    const rid = safeRtcId(code);
+
+    room.on(LK.RoomEvent.ParticipantConnected, (p) => {
+      const m = bmLkParseMeta(p);
+      bmRtcRenderTile(code, p.identity, m, false);
+      bmRtcSetTileStatus(code, p.identity, "🟢 সংযুক্ত");
+    });
+
+    room.on(LK.RoomEvent.ParticipantDisconnected, (p) => {
+      bmLkRemoveTile(code, p.identity);
+      bmLkRemoveTile(code, p.identity + "__screen");
+    });
+
+    room.on(LK.RoomEvent.TrackSubscribed, (track, pub, participant) => {
+      bmLkAttachRemoteTrack(code, track, pub, participant);
+    });
+
+    room.on(LK.RoomEvent.TrackUnsubscribed, (track, pub, participant) => {
+      bmLkDetachRemoteTrack(code, track, pub, participant);
+    });
+
+    room.on(LK.RoomEvent.TrackMuted, (pub, participant) => {
+      if(pub.source === LK.Track.Source.Microphone){
+        bmRtcSetTileStatus(code, participant.identity, "🔇 মিউট");
+      }
+    });
+
+    room.on(LK.RoomEvent.TrackUnmuted, (pub, participant) => {
+      if(pub.source === LK.Track.Source.Microphone){
+        bmRtcSetTileStatus(code, participant.identity, "🟢 কথা চালু");
+      }
+    });
+
+    room.on(LK.RoomEvent.ActiveSpeakersChanged, (speakers) => {
+      const speakingIds = new Set((speakers || []).map(s => s.identity));
+      const grid = $(`${rid}_grid`);
+      if(!grid) return;
+      grid.querySelectorAll(".bm-tile").forEach(tile => {
+        let isSpk = false;
+        speakingIds.forEach(id => {
+          const expected = `${rid}_tile_${String(id).replace(/[^A-Za-z0-9]/g, "_")}`;
+          if(tile.id === expected) isSpk = true;
+        });
+        tile.classList.toggle("speaking", isSpk);
+      });
+    });
+
+    room.on(LK.RoomEvent.LocalTrackPublished, () => bmLkSyncLocalPreview(code));
+    room.on(LK.RoomEvent.LocalTrackUnpublished, (pub) => {
+      bmLkSyncLocalPreview(code);
+      if(pub && pub.source === LK.Track.Source.ScreenShare){
+        st.scrOn = false;
+        const sb = $(`${rid}_scrBtn`);
+        if(sb){ sb.textContent = "🖥️ স্ক্রিন + সাউন্ড"; sb.className = "bm-ctrl-btn"; }
+      }
+    });
+
+    room.on(LK.RoomEvent.AudioPlaybackStatusChanged, () => {
+      const bn = $(`${rid}_banner`);
+      const stTxt = $(`${rid}_status`);
+      if(!room.canPlaybackAudio){
+        if(stTxt) stTxt.textContent = "🔊 ক্লাসের সাউন্ড শুনতে ডানের বাটনে চাপুন";
+        if(bn) bn.style.display = "flex";
+      } else if(st.micOn && bn){
+        bn.style.display = "none";
+      }
+    });
+
+    await room.connect(BM_LIVEKIT_URL, token);
+
+    // Render any participants already in the room
+    room.remoteParticipants.forEach((p) => {
+      const m = bmLkParseMeta(p);
+      bmRtcRenderTile(code, p.identity, m, false);
+      bmRtcSetTileStatus(code, p.identity, "🟢 সংযুক্ত");
+      p.trackPublications.forEach((pub) => {
+        if(pub.isSubscribed && pub.track){
+          bmLkAttachRemoteTrack(code, pub.track, pub, p);
+        }
+      });
+    });
+
+    const stTxt = $(`${rid}_status`);
+    if(stTxt) stTxt.textContent = "⚡ LiveKit HD সার্ভার সংযুক্ত (৭০+ জন) — কথা বলতে বাটনে চাপুন";
+    bmRtcSetTileStatus(code, me.key, "🟢 সংযুক্ত");
+
+    // Try auto-unlocking audio & mic cleanly
+    bmRtcUnlockAudioAndMic(code);
+    return true;
+  }catch(err){
+    console.warn("LiveKit SFU connect failed, falling back to P2P:", err);
+    st.lkRoom = null;
+    st.engine = "p2p";
+    return false;
+  }
+}
+
 const BM_RTC_ICE = {
   iceServers: [
     { urls: "stun:stun.l.google.com:19302" },
@@ -1766,15 +2082,17 @@ function buildNativeMeetStageHtml(code){
   return `
     <div class="bm-meet-stage" id="${rid}_stage">
       <div class="bm-meet-banner" id="${rid}_banner">
-        <span id="${rid}_status">🎙️ কথা ও ভিডিও চালু করতে নিচের "মাইক চালু করুন" বাটনে চাপুন</span>
-        <button type="button" class="bm-ctrl-btn gold" style="padding:5px 11px;font-size:11.5px" onclick="bmRtcUnlockAudioAndMic('${code}')">🎙️ কথা ও সাউন্ড চালু করুন</button>
+        <span id="${rid}_status">🎙️ কথা বলতে ও শুনতে নিচের বাটনে চাপুন</span>
+        <button type="button" class="bm-ctrl-btn gold" style="padding:5px 12px;font-size:11.5px" onclick="bmRtcUnlockAudioAndMic('${code}')">🎙️ কথা চালু করুন</button>
       </div>
       <div class="bm-meet-grid" id="${rid}_grid"></div>
       <div class="bm-meet-controls">
-        <button type="button" class="bm-ctrl-btn off" id="${rid}_micBtn" onclick="bmRtcToggleMic('${code}')">🔇 মাইক বন্ধ</button>
-        <button type="button" class="bm-ctrl-btn" id="${rid}_camBtn" onclick="bmRtcToggleCam('${code}')">📹 ক্যামেরা বন্ধ</button>
-        <button type="button" class="bm-ctrl-btn" id="${rid}_scrBtn" onclick="bmRtcToggleScreen('${code}')">🖥️ স্ক্রিন শেয়ার</button>
-        <button type="button" class="bm-ctrl-btn gold" id="${rid}_spkBtn" onclick="bmRtcUnlockSpeakers('${code}')">🔊 সাউন্ড চালু</button>
+        <button type="button" class="bm-ctrl-btn off" id="${rid}_micBtn" onclick="bmRtcToggleMic('${code}')">🔇 মিউট</button>
+        <button type="button" class="bm-ctrl-btn" id="${rid}_camBtn" onclick="bmRtcToggleCam('${code}')">📹 ক্যামেরা</button>
+        <button type="button" class="bm-ctrl-btn" id="${rid}_scrBtn" onclick="bmRtcToggleScreen('${code}')">🖥️ স্ক্রিন + সাউন্ড</button>
+        <button type="button" class="bm-ctrl-btn" onclick="toggleHand()">✋ হাত</button>
+        <button type="button" class="bm-ctrl-btn" onclick="bmRtcToggleFullscreen('${code}')">⛶ বড় স্ক্রিন</button>
+        <button type="button" class="bm-ctrl-btn gold" id="${rid}_spkBtn" onclick="bmRtcUnlockSpeakers('${code}')">🔊 সাউন্ড</button>
       </div>
     </div>`;
 }
@@ -1784,7 +2102,7 @@ function bmRtcGetMyMeta(){
   const name = isTr ? (sessionUser.data.name || "ট্রেইনার") : (sessionUser?.data?.student_name || "শিক্ষার্থী");
   const avatar = isTr ? (sessionUser.data.photo || sessionUser.data.avatar || "") : "";
   const role = isTr ? (sessionUser.data.isMaster ? "👑 মাস্টার ট্রেইনার" : "👨‍🏫 ট্রেইনার") : "🎓 শিক্ষার্থী";
-  return { key: getMyUserKey(), name, avatar, role };
+  return { key: getMyUserKey() + "-" + bmGetDeviceUid(), name, avatar, role };
 }
 
 async function bmRtcSendSignal(code, payload){
@@ -1819,13 +2137,21 @@ function bmRtcRenderTile(code, peerKey, meta, isSelf){
       ? `<img src="${meta.avatar}" alt="${meta.name}">`
       : `<span>${initial}</span>`;
     tile.innerHTML = `
-      <video autoplay playsinline ${isSelf ? "muted" : ""}></video>
+      <div class="bm-tile-zoom-wrap">
+        <video autoplay playsinline ${isSelf ? "muted" : ""}></video>
+      </div>
+      <div class="bm-zoom-bar" style="display:none">
+        <button type="button" class="bm-zoom-btn" onclick="bmTileZoom('${tid}', -0.35)">🔍-</button>
+        <button type="button" class="bm-zoom-btn" id="${tid}_zlbl" onclick="bmTileZoom('${tid}', 0)">100%</button>
+        <button type="button" class="bm-zoom-btn" onclick="bmTileZoom('${tid}', 0.35)">🔍+</button>
+      </div>
       <audio autoplay playsinline ${isSelf ? "muted" : ""} style="display:none"></audio>
       <div class="bm-tile-avatar">${avatarHtml}</div>
       <div class="bm-tile-footer">
         <span class="bm-tile-name">${meta.name}${isSelf ? " (আপনি)" : ""}</span>
         <span class="bm-tile-status">${isSelf ? "🟢 চালু" : "🟡 সংযোগ..."}</span>
       </div>`;
+    bmAttachPinchPan(tile, tid);
     grid.appendChild(tile);
   }
   return tile;
@@ -1867,7 +2193,7 @@ function bmRtcSyncLocalTracksToPeers(code){
   const st = BM_RTC_ROOMS[code];
   if(!st) return;
   const activeVideoTrack = st.screenStream?.getVideoTracks()[0] || (st.camOn ? st.camStream?.getVideoTracks()[0] : null);
-  const activeAudioTrack = st.micStream?.getAudioTracks()[0] || null;
+  const activeAudioTrack = bmRtcGetMixedAudioTrack(code);
 
   // Update local preview tile
   const me = bmRtcGetMyMeta();
@@ -1877,11 +2203,11 @@ function bmRtcSyncLocalTracksToPeers(code){
     if(activeVideoTrack){
       vid.srcObject = new MediaStream([activeVideoTrack]);
       vid.play().catch(()=>{});
-      tile.classList.add("has-video");
+      tile.classList.add("has-video"); const zb = tile.querySelector(".bm-zoom-bar"); if(zb) zb.style.display = "flex";
       tile.classList.toggle("screen-pin", !!st.screenStream);
     } else {
       vid.srcObject = null;
-      tile.classList.remove("has-video", "screen-pin");
+      tile.classList.remove("has-video", "screen-pin"); const zb2 = tile.querySelector(".bm-zoom-bar"); if(zb2) zb2.style.display = "none";
     }
   }
 
@@ -1955,12 +2281,12 @@ function bmRtcEnsurePeer(code, peerKey, peerMeta){
       const vid = tile.querySelector("video");
       vid.srcObject = stream;
       vid.play().catch(()=>{});
-      tile.classList.add("has-video");
+      tile.classList.add("has-video"); const zb = tile.querySelector(".bm-zoom-bar"); if(zb) zb.style.display = "flex";
       const settings = ev.track.getSettings ? ev.track.getSettings() : {};
       if(settings.displaySurface || (ev.track.label || "").toLowerCase().includes("screen")){
         tile.classList.add("screen-pin");
       }
-      ev.track.onended = () => { tile.classList.remove("has-video", "screen-pin"); };
+      ev.track.onended = () => { tile.classList.remove("has-video", "screen-pin"); const zb2 = tile.querySelector(".bm-zoom-bar"); if(zb2) zb2.style.display = "none"; };
     }
   };
 
@@ -2010,6 +2336,11 @@ async function bmRtcHandleSignal(code, fromKey, msg){
     const pc = bmRtcEnsurePeer(code, fromKey, msg.meta);
     if(!pc) return;
     try{
+      const polite = me.key > fromKey;
+      if(pc.signalingState !== "stable"){
+        if(!polite) return;
+        await pc.setLocalDescription({ type: "rollback" });
+      }
       await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
       const answer = await pc.createAnswer();
       await pc.setLocalDescription(answer);
@@ -2051,6 +2382,22 @@ async function bmRtcUnlockAudioAndMic(code){
   const st = BM_RTC_ROOMS[code];
   if(!st) return;
   const rid = safeRtcId(code);
+  if(st.engine === "livekit" && st.lkRoom){
+    try{
+      await st.lkRoom.startAudio().catch(()=>{});
+      await st.lkRoom.localParticipant.setMicrophoneEnabled(true);
+      st.micOn = true;
+      const mb = $(`${rid}_micBtn`);
+      if(mb){ mb.textContent = "🎤 মাইক চালু"; mb.className = "bm-ctrl-btn on"; }
+      const bn = $(`${rid}_banner`);
+      if(bn) bn.style.display = "none";
+      bmRtcSetTileStatus(code, bmRtcGetMyMeta().key, "🟢 মাইক চালু");
+      toast("⚡ LiveKit HD মাইক ও সাউন্ড চালু হয়েছে—৭০+ জন স্পষ্ট শুনতে পাবে!");
+    }catch(err){
+      toast("⚠️ মাইক্রোফোন পারমিশন দিন (ব্রাউজারের Allow বাটনে চাপুন)");
+    }
+    return;
+  }
   try{
     if(!st.micStream){
       st.micStream = await navigator.mediaDevices.getUserMedia({
@@ -2083,6 +2430,7 @@ function bmRtcUnlockSpeakers(code){
   const grid = $(`${rid}_grid`);
   if(!grid) return;
   const st = BM_RTC_ROOMS[code];
+  if(st && st.lkRoom){ st.lkRoom.startAudio().catch(()=>{}); }
   if(st && st.audioCtx && st.audioCtx.state === "suspended") st.audioCtx.resume().catch(()=>{});
   grid.querySelectorAll("audio, video").forEach(el => {
     if(!el.muted) el.play().catch(()=>{});
@@ -2093,6 +2441,26 @@ function bmRtcUnlockSpeakers(code){
 async function bmRtcToggleMic(code){
   const st = BM_RTC_ROOMS[code];
   if(!st) return;
+  if(st.engine === "livekit" && st.lkRoom){
+    const rid = safeRtcId(code);
+    try{
+      const next = !st.micOn;
+      await st.lkRoom.startAudio().catch(()=>{});
+      await st.lkRoom.localParticipant.setMicrophoneEnabled(next);
+      st.micOn = next;
+      const mb = $(`${rid}_micBtn`);
+      if(mb){
+        mb.textContent = st.micOn ? "🎤 মাইক চালু" : "🔇 মিউট";
+        mb.className = "bm-ctrl-btn " + (st.micOn ? "on" : "off");
+      }
+      const bn = $(`${rid}_banner`);
+      if(bn && st.micOn) bn.style.display = "none";
+      bmRtcSetTileStatus(code, bmRtcGetMyMeta().key, st.micOn ? "🟢 মাইক চালু" : "🔇 মিউট");
+    }catch(_){
+      toast("⚠️ মাইক্রোফোন পারমিশন দিন (Allow চাপুন)");
+    }
+    return;
+  }
   if(!st.micStream){ await bmRtcUnlockAudioAndMic(code); return; }
   st.micOn = !st.micOn;
   st.micStream.getAudioTracks().forEach(t => t.enabled = st.micOn);
@@ -2110,6 +2478,19 @@ async function bmRtcToggleCam(code){
   if(!st) return;
   const rid = safeRtcId(code);
   const cb = $(`${rid}_camBtn`);
+  if(st.engine === "livekit" && st.lkRoom){
+    try{
+      const next = !st.camOn;
+      await st.lkRoom.localParticipant.setCameraEnabled(next);
+      st.camOn = next;
+      bmLkSyncLocalPreview(code);
+      if(cb){
+        cb.textContent = st.camOn ? "📹 ক্যামেরা চালু" : "📹 ক্যামেরা";
+        cb.className = "bm-ctrl-btn" + (st.camOn ? " on" : "");
+      }
+    }catch(_){ toast("⚠️ ক্যামেরা পারমিশন দিন!"); }
+    return;
+  }
   if(!st.camOn){
     try{
       st.camStream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" }, audio: false });
@@ -2125,37 +2506,95 @@ async function bmRtcToggleCam(code){
   }
 }
 
+function bmRtcGetMixedAudioTrack(code){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return null;
+  const micTrack = st.micStream && st.micStream.getAudioTracks()[0] ? st.micStream.getAudioTracks()[0] : null;
+  const scrAudTrack = st.screenStream && st.screenStream.getAudioTracks()[0] ? st.screenStream.getAudioTracks()[0] : null;
+  if(micTrack && scrAudTrack){
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(!st.mixCtx) st.mixCtx = new AC();
+      if(st.mixCtx.state === "suspended") st.mixCtx.resume().catch(()=>{});
+      const dest = st.mixCtx.createMediaStreamDestination();
+      st.mixCtx.createMediaStreamSource(new MediaStream([micTrack])).connect(dest);
+      st.mixCtx.createMediaStreamSource(new MediaStream([scrAudTrack])).connect(dest);
+      st.mixedStream = dest.stream;
+      return dest.stream.getAudioTracks()[0];
+    }catch(_){ return micTrack; }
+  }
+  return scrAudTrack || micTrack;
+}
+
 async function bmRtcToggleScreen(code){
   const st = BM_RTC_ROOMS[code];
   if(!st) return;
   const rid = safeRtcId(code);
   const sb = $(`${rid}_scrBtn`);
+  if(st.engine === "livekit" && st.lkRoom){
+    try{
+      const next = !st.scrOn;
+      if(next){
+        await st.lkRoom.localParticipant.setScreenShareEnabled(true, {
+          audio: true,
+          systemAudio: "include",
+          selfBrowserSurface: "exclude",
+          surfaceSwitching: "include"
+        });
+        st.scrOn = true;
+        bmLkSyncLocalPreview(code);
+        if(sb){ sb.textContent = "🛑 স্ক্রিন বন্ধ"; sb.className = "bm-ctrl-btn off"; }
+        toast("🖥️🔊 HD স্ক্রিন + ভিডিওর সাউন্ড শেয়ার হচ্ছে (ভিডিও সাউন্ডের জন্য 'Share tab/system audio' টিক দিন)");
+      } else {
+        await st.lkRoom.localParticipant.setScreenShareEnabled(false);
+        st.scrOn = false;
+        bmLkSyncLocalPreview(code);
+        if(sb){ sb.textContent = "🖥️ স্ক্রিন + সাউন্ড"; sb.className = "bm-ctrl-btn"; }
+      }
+    }catch(_){
+      st.scrOn = false;
+      if(sb){ sb.textContent = "🖥️ স্ক্রিন + সাউন্ড"; sb.className = "bm-ctrl-btn"; }
+      toast("⚠️ স্ক্রিন শেয়ার বাতিল করা হয়েছে");
+    }
+    return;
+  }
   if(!st.screenStream){
     try{
-      st.screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
-      st.screenStream.getVideoTracks()[0].onended = () => bmRtcToggleScreen(code);
+      st.screenStream = await navigator.mediaDevices.getDisplayMedia({
+        video: { cursor: "always" },
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+        systemAudio: "include"
+      });
+      st.screenStream.getVideoTracks()[0].onended = () => { if(BM_RTC_ROOMS[code]?.screenStream) bmRtcToggleScreen(code); };
       bmRtcSyncLocalTracksToPeers(code);
-      if(sb){ sb.textContent = "🛑 স্ক্রিন শেয়ার বন্ধ"; sb.className = "bm-ctrl-btn off"; }
-      toast("🖥️ স্ক্রিন শেয়ার চালু হয়েছে—সবাই আপনার স্ক্রিন দেখতে পাচ্ছে!");
+      if(sb){ sb.textContent = "🛑 স্ক্রিন বন্ধ"; sb.className = "bm-ctrl-btn off"; }
+      const hasAud = st.screenStream.getAudioTracks().length > 0;
+      toast(hasAud ? "🖥️🔊 স্ক্রিন + ভিডিওর সাউন্ড দুটোই শেয়ার হচ্ছে!" : "🖥️ স্ক্রিন শেয়ার চালু হয়েছে (ভিডিওর সাউন্ড দিতে 'Share tab/system audio' টিক দিন)");
     }catch(_){ toast("⚠️ স্ক্রিন শেয়ার বাতিল করা হয়েছে"); }
   } else {
     st.screenStream.getTracks().forEach(t => t.stop());
     st.screenStream = null;
     bmRtcSyncLocalTracksToPeers(code);
-    if(sb){ sb.textContent = "🖥️ স্ক্রিন শেয়ার"; sb.className = "bm-ctrl-btn"; }
+    if(sb){ sb.textContent = "🖥️ স্ক্রিন + সাউন্ড"; sb.className = "bm-ctrl-btn"; }
   }
 }
 
 async function bmRtcStartRoom(code){
   bmRtcStopRoom(code);
   const st = {
-    code, peers: {}, peerMetas: {}, meters: [],
+    code, engine: "p2p", lkRoom: null, peers: {}, peerMetas: {}, meters: [],
     micStream: null, camStream: null, screenStream: null,
-    micOn: false, camOn: false, lastId: 0, pollIv: null, audioCtx: null
+    micOn: false, camOn: false, scrOn: false, lastId: 0, pollIv: null, audioCtx: null
   };
   BM_RTC_ROOMS[code] = st;
   const me = bmRtcGetMyMeta();
   bmRtcRenderTile(code, me.key, me, true);
+
+  // Try LiveKit Cloud SFU first (supports 30-100+ simultaneous speakers + HD screen audio)
+  if(window.LivekitClient){
+    const ok = await bmLkStartRoom(code, st);
+    if(ok) return;
+  }
 
   // Get latest message ID so we don't replay stale old signals from yesterday
   try{
@@ -2165,17 +2604,128 @@ async function bmRtcStartRoom(code){
   }catch(_){}
 
   // Start signaling poll + announce presence
-  st.pollIv = setInterval(() => bmRtcPollSignals(code), 1300);
+  st.pollIv = setInterval(() => bmRtcPollSignals(code), 1200);
+  st.syncIv = setInterval(() => {
+    const s = BM_RTC_ROOMS[code];
+    if(!s) return;
+    const connectedCount = Object.values(s.peers).filter(p => p.connectionState === "connected").length;
+    const rosterCount = Math.max(0, (allParticipants || []).filter(p => p.status === "admitted").length - 1);
+    if(rosterCount > connectedCount){
+      bmRtcSendSignal(code, { t: "hello", meta: bmRtcGetMyMeta() });
+    }
+  }, 6000);
   await bmRtcSendSignal(code, { t: "hello", meta: me });
 
   // Auto-request mic immediately (if browser allows without gesture, it turns on instantly!)
   bmRtcUnlockAudioAndMic(code);
 }
 
+
+// ==================== CLEAN GOOGLE MEET UI HELPERS (FULLSCREEN, ZOOM, DRAWER, DRAGGABLE HUD) ====================
+const BM_TILE_ZOOMS = {};
+function bmApplyTileTransform(tid){
+  const z = BM_TILE_ZOOMS[tid] || { scale: 1, x: 0, y: 0 };
+  const tile = $(tid);
+  const vid = tile ? tile.querySelector("video") : null;
+  if(vid) vid.style.transform = `translate(${z.x}px, ${z.y}px) scale(${z.scale})`;
+  const lbl = $(`${tid}_zlbl`);
+  if(lbl) lbl.textContent = Math.round(z.scale * 100) + "%";
+}
+function bmTileZoom(tid, delta){
+  const z = BM_TILE_ZOOMS[tid] || { scale: 1, x: 0, y: 0 };
+  if(delta === 0){ z.scale = 1; z.x = 0; z.y = 0; }
+  else { z.scale = Math.max(1, Math.min(3.0, +(z.scale + delta).toFixed(2))); if(z.scale === 1){ z.x = 0; z.y = 0; } }
+  BM_TILE_ZOOMS[tid] = z;
+  bmApplyTileTransform(tid);
+}
+function bmAttachPinchPan(tile, tid){
+  const wrap = tile.querySelector(".bm-tile-zoom-wrap");
+  if(!wrap) return;
+  let lastDist = 0, drag = false, sx = 0, sy = 0;
+  wrap.addEventListener("touchstart", e => {
+    if(e.touches.length === 2){
+      lastDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    } else if(e.touches.length === 1){
+      const z = BM_TILE_ZOOMS[tid];
+      if(z && z.scale > 1){ drag = true; sx = e.touches[0].clientX - z.x; sy = e.touches[0].clientY - z.y; }
+    }
+  }, { passive: true });
+  wrap.addEventListener("touchmove", e => {
+    if(e.touches.length === 2 && lastDist > 0){
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      const z = BM_TILE_ZOOMS[tid] || { scale: 1, x: 0, y: 0 };
+      z.scale = Math.max(1, Math.min(3.0, z.scale * (d / lastDist)));
+      lastDist = d;
+      BM_TILE_ZOOMS[tid] = z;
+      bmApplyTileTransform(tid);
+    } else if(drag && e.touches.length === 1){
+      const z = BM_TILE_ZOOMS[tid] || { scale: 1, x: 0, y: 0 };
+      z.x = e.touches[0].clientX - sx; z.y = e.touches[0].clientY - sy;
+      BM_TILE_ZOOMS[tid] = z;
+      bmApplyTileTransform(tid);
+    }
+  }, { passive: true });
+  wrap.addEventListener("touchend", () => { lastDist = 0; drag = false; });
+}
+
+function bmRtcToggleFullscreen(code){
+  const stage = $(safeRtcId(code) + "_stage");
+  if(!stage) return;
+  if(!document.fullscreenElement){
+    (stage.requestFullscreen || stage.webkitRequestFullscreen || (()=>{})).call(stage);
+  } else {
+    (document.exitFullscreen || document.webkitExitFullscreen || (()=>{})).call(document);
+  }
+}
+
+function toggleRosterDrawer(){
+  const sh = $("classShell");
+  if(!sh) return;
+  sh.classList.toggle("roster-hidden");
+}
+
+function toggleMoreLiveMenu(force){
+  const pop = $("moreLiveMenuPop");
+  if(!pop) return;
+  const show = (typeof force === "boolean") ? force : (pop.style.display === "none");
+  pop.style.display = show ? "flex" : "none";
+}
+
+function toggleHudMinimize(mini){
+  const exp = $("hudExpandedRow"), pill = $("hudMiniPill");
+  if(exp) exp.style.display = mini ? "none" : "flex";
+  if(pill) pill.style.display = mini ? "inline-flex" : "none";
+}
+
+(function initDraggableCornerHud(){
+  const hud = $("cornerHud");
+  if(!hud) return;
+  let dragging = false, startX = 0, startY = 0, origL = 0, origT = 0;
+  function onStart(cx, cy){
+    const r = hud.getBoundingClientRect();
+    dragging = true; startX = cx; startY = cy; origL = r.left; origT = r.top;
+    hud.style.right = "auto"; hud.style.bottom = "auto";
+    hud.style.left = origL + "px"; hud.style.top = origT + "px";
+  }
+  function onMove(cx, cy){
+    if(!dragging) return;
+    const nl = Math.max(6, Math.min(window.innerWidth - hud.offsetWidth - 6, origL + (cx - startX)));
+    const nt = Math.max(6, Math.min(window.innerHeight - hud.offsetHeight - 6, origT + (cy - startY)));
+    hud.style.left = nl + "px"; hud.style.top = nt + "px";
+  }
+  hud.addEventListener("mousedown", e => { if(e.target.tagName === "BUTTON") return; onStart(e.clientX, e.clientY); });
+  window.addEventListener("mousemove", e => onMove(e.clientX, e.clientY));
+  window.addEventListener("mouseup", () => dragging = false);
+  hud.addEventListener("touchstart", e => { if(e.target.tagName === "BUTTON") return; const t = e.touches[0]; onStart(t.clientX, t.clientY); }, { passive: true });
+  window.addEventListener("touchmove", e => { if(!dragging) return; const t = e.touches[0]; onMove(t.clientX, t.clientY); }, { passive: true });
+  window.addEventListener("touchend", () => dragging = false);
+})();
+
 function bmRtcStopRoom(code){
   const st = BM_RTC_ROOMS[code];
   if(!st) return;
-  clearInterval(st.pollIv);
+  if(st.lkRoom){ try{ st.lkRoom.disconnect(); }catch(_){} st.lkRoom = null; }
+  clearInterval(st.pollIv); clearInterval(st.syncIv);
   st.meters.forEach(iv => clearInterval(iv));
   if(st.micStream) st.micStream.getTracks().forEach(t => t.stop());
   if(st.camStream) st.camStream.getTracks().forEach(t => t.stop());
@@ -2242,7 +2792,7 @@ function copyLiveUrl(){
   const base = location.origin.startsWith("http")
     ? new URL("./barakah-digital-academy.html", location.href).href
     : "https://hamdasadullah651-sys.github.io/barakah-motion/barakah-digital-academy.html";
-  const isFreeClass = /ফ্রি/i.test(cur.room.course_name || "") || /ফ্রি/i.test(cur.room.title || "");
+  const isFreeClass = /ফ্রি|মাস্টার ট্রেইনার/i.test(cur.room.course_name || "") || /ফ্রি|মাস্টার ট্রেইনার/i.test(cur.room.title || "");
   const url = `${base}?room=${encodeURIComponent(cur.room.room_code)}${isFreeClass ? "&free=1" : ""}`;
   const niceMsg = [
     "🎓 বারাকাহ ডিজিটাল একাডেমি — লাইভ ক্লাস শুরু হয়েছে! 🔴",
