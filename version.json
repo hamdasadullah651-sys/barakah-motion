@@ -1,17 +1,5 @@
 {
-  "version": "3.7.1",
-  "extensionVersion": "4.9.2",
-  "updatedAt": "2026-12-27",
-  "features": [
-    "Auto Account Switcher (2-20 Gmail auto-rotation on 0 credits / limit)",
-    "Unlimited Image-to-Video Auto Batch",
-    "Multi-Prompt Batch Queue + Google Flow Agent (1-4 videos)",
-    "Live Credits Bar + Optional Non-Blocking Pro License Modal"
-  ],
-  "maxGmailAccounts": 200,
-  "dedicatedTab": "⚡ অটো ভিডিও (viewAutoVideo — 4-Step Simple UI)",
-  "notes": "🖥️ 1080p আল্ট্রা-ক্লিয়ার বড় স্ক্রিন শেয়ার + শুধু স্ক্রিন ফুল-স্ক্রিন ও রোটেট বাটন + সবাই স্ক্রিন শেয়ার সাপোর্ট + দুর্বল নেটওয়ার্কে অটো-রিকানেক্ট ও অডিও প্রায়োরিটি!",
-  "releaseDate": "2026-12-27",
-  "updated": "2026-12-27",
-  "displayVersion": "v3.7.1 Pro"
+  "version": "3.8.2",
+  "name": "Barakah Digital Academy — Google Meet + Student Photo Profile Studio",
+  "updated": "2026-12-27"
 }
