@@ -98,6 +98,30 @@
 
   .pane-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 10px;background:#07232C;border-bottom:1px solid rgba(255,255,255,.1);font-size:11.5px;font-weight:800}
   .room-pane iframe{width:100%;flex:1;border:0;min-height:0}
+  /* NATIVE BARAKAH MEET (GOOGLE-MEET-STYLE WEBRTC STAGE) */
+  .bm-meet-stage{flex:1;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 18%,#0C3544 0%,#04161D 100%);min-height:0;position:relative;overflow:hidden}
+  .bm-meet-banner{background:rgba(245,183,49,.16);border-bottom:1px solid rgba(245,183,49,.45);padding:7px 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;color:#FDE047;font-weight:700}
+  .bm-meet-grid{flex:1;overflow-y:auto;padding:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-content:start}
+  @media(min-width:760px){.bm-meet-grid{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+  .bm-tile{background:#092530;border:2px solid rgba(56,189,248,.24);border-radius:14px;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:border-color .18s,box-shadow .18s}
+  .bm-tile.speaking{border-color:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.42)}
+  .bm-tile.screen-pin{grid-column:1 / -1;min-height:265px;border-color:#F5B731;background:#020C10}
+  .bm-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .bm-tile.has-video video{display:block}
+  .bm-tile.screen-pin video{object-fit:contain}
+  .bm-tile.has-video .bm-tile-avatar{display:none}
+  .bm-tile-avatar{width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;color:#fff;background:linear-gradient(135deg,#0EA5E9,#10B981);border:3px solid rgba(255,209,102,.7);box-shadow:0 6px 20px rgba(0,0,0,.35);overflow:hidden;margin-bottom:24px}
+  .bm-tile-avatar img{width:100%;height:100%;object-fit:cover}
+  .bm-tile-footer{position:absolute;left:0;right:0;bottom:0;padding:6px 9px;background:linear-gradient(0deg,rgba(2,12,17,.92),rgba(2,12,17,.45) 75%,transparent);display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:700;color:#fff}
+  .bm-tile-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bm-tile-status{font-size:10.5px;padding:2px 6px;border-radius:8px;background:rgba(16,185,129,.22);color:#6EE7B7;flex-shrink:0}
+  .bm-meet-controls{background:rgba(3,17,23,.95);border-top:1px solid rgba(255,255,255,.12);padding:8px 10px;display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .bm-ctrl-btn{border:0;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;color:#fff;background:#163B48;transition:transform .12s,background .15s}
+  .bm-ctrl-btn:active{transform:scale(.95)}
+  .bm-ctrl-btn.on{background:#059669}
+  .bm-ctrl-btn.off{background:#B91C1C}
+  .bm-ctrl-btn.gold{background:#F5B731;color:#05181F}
+
 
   /* Live Chat Box */
   .chat-box{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
@@ -291,8 +315,8 @@
           <div class="fg">
             <label>ভিডিও ইঞ্জিন</label>
             <select id="lcEngine">
-              <option value="vdoninja" selected>🎥 VDO.Ninja (১০০% ফ্রি · নো-লগইন · আইফ্রেম গ্যারান্টিড)</option>
-              <option value="mirotalk">🖥️ MiroTalk P2P (ফ্রি · স্ক্রিন শেয়ার + অডিও + ভিডিও)</option>
+              <option value="native" selected>🎙️ বারাকাহ মিট (Google Meet স্টাইল · সরাসরি অডিও/ভিডিও/স্ক্রিন)</option>
+              <option value="mirotalk">🖥️ MiroTalk P2P (বিকল্প সার্ভার)</option>
               <option value="jitsi">📹 Jitsi Meet (বিকল্প সার্ভার)</option>
             </select>
           </div>
@@ -1413,9 +1437,9 @@ async function joinRoomByCode(code, isMonitorMode){
   try{
     const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/live_class_rooms?room_code=eq.${encodeURIComponent(code)}&select=*&limit=1`, { headers: sbHeaders() });
     const rows = await res.json();
-    targetRoom = (rows && rows[0]) || { room_code: code, title: "বারাকাহ লাইভ ক্লাস", auto_entry: true, video_engine: "vdoninja" };
+    targetRoom = (rows && rows[0]) || { room_code: code, title: "বারাকাহ লাইভ ক্লাস", auto_entry: true, video_engine: "native" };
   }catch(_){
-    targetRoom = { room_code: code, title: "বারাকাহ লাইভ ক্লাস", auto_entry: true, video_engine: "vdoninja" };
+    targetRoom = { room_code: code, title: "বারাকাহ লাইভ ক্লাস", auto_entry: true, video_engine: "native" };
   }
 
   const meta = parseRoomMeta(targetRoom);
@@ -1522,22 +1546,25 @@ function mountOrFocusRoom(roomObj, isMonitor){
     const disp = sessionUser.mode === "trainer"
       ? (isMonitor ? `MONITOR-${sessionUser.data.name}` : `TRAINER-${sessionUser.data.name}`)
       : `${sessionUser.data.student_name || "Student"}`;
-    const activeEng = (!roomObj.video_engine || roomObj.video_engine === "ffmuc") ? "vdoninja" : roomObj.video_engine;
+    const activeEng = (!roomObj.video_engine || roomObj.video_engine === "ffmuc" || roomObj.video_engine === "vdoninja") ? "native" : roomObj.video_engine;
     entry.activeEngine = activeEng;
-    const url = buildLiveVideoUrl(activeEng, slug, disp, isMonitor);
-    entry.videoUrl = url;
     entry.slug = slug;
     entry.disp = disp;
+    entry.videoUrl = buildLiveVideoUrl(activeEng === "native" ? "mirotalk" : activeEng, slug, disp, isMonitor);
 
     const pane = document.createElement("div");
     pane.className = "room-pane";
     pane.id = safePaneId(roomObj.room_code);
+    const bodyHtml = activeEng === "native"
+      ? buildNativeMeetStageHtml(roomObj.room_code)
+      : `<iframe src="${entry.videoUrl}" allow="camera; microphone; fullscreen; display-capture; autoplay; clipboard-write" allowfullscreen></iframe>`;
+
     pane.innerHTML = `
       <div class="pane-bar" style="flex-wrap:wrap;gap:6px">
         <span style="color:#FDE047;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${isMonitor ? '👁️ ' : '🔴 '}${roomObj.title} (${roomObj.room_code})</span>
         <div style="display:flex;gap:5px;flex-shrink:0;align-items:center;flex-wrap:wrap">
           <select onchange="switchRoomEngine('${roomObj.room_code}', this.value)" style="background:#0A2B36;color:#E2F1F6;border:1px solid rgba(56,189,248,.45);border-radius:8px;padding:3px 6px;font-size:10.5px;font-weight:700">
-            <option value="vdoninja" ${activeEng==='vdoninja'?'selected':''}>🎥 VDO.Ninja</option>
+            <option value="native" ${activeEng==='native'?'selected':''}>🎙️ বারাকাহ মিট</option>
             <option value="mirotalk" ${activeEng==='mirotalk'?'selected':''}>🖥️ MiroTalk</option>
             <option value="jitsi" ${activeEng==='jitsi'?'selected':''}>📹 Jitsi</option>
           </select>
@@ -1546,8 +1573,11 @@ function mountOrFocusRoom(roomObj, isMonitor){
           <button type="button" class="btn btn-red" style="padding:3px 8px;font-size:10.5px" onclick="leaveRoom('${roomObj.room_code}')">✕ বের হন</button>
         </div>
       </div>
-      <iframe src="${url}" allow="camera; microphone; fullscreen; display-capture; autoplay; clipboard-write" allowfullscreen></iframe>`;
+      <div class="pane-body" style="flex:1;display:flex;flex-direction:column;min-height:0">${bodyHtml}</div>`;
     $("multiVideoStage").appendChild(pane);
+    if(activeEng === "native"){
+      setTimeout(() => bmRtcStartRoom(roomObj.room_code), 60);
+    }
   }
 
   focusedRoomCode = roomObj.room_code;
@@ -1675,6 +1705,7 @@ function ensureTimersRunning(){
 }
 
 function leaveRoom(code){
+  bmRtcStopRoom(code);
   const el = $(safePaneId(code));
   if(el) el.remove();
   openRooms = openRooms.filter(x => x.room.room_code !== code);
@@ -1700,15 +1731,459 @@ function buildLiveVideoUrl(engine, slug, disp, isMonitor){
 function switchRoomEngine(code, newEng){
   const entry = openRooms.find(x => x.room.room_code === code);
   if(!entry) return;
+  bmRtcStopRoom(code);
   entry.activeEngine = newEng;
-  const newUrl = buildLiveVideoUrl(newEng, entry.slug, entry.disp, entry.isMonitor);
-  entry.videoUrl = newUrl;
   const pane = $(safePaneId(code));
-  const ifr = pane ? pane.querySelector("iframe") : null;
-  if(ifr){
-    ifr.src = newUrl;
+  const body = pane ? pane.querySelector(".pane-body") : null;
+  if(!body) return;
+  if(newEng === "native"){
+    body.innerHTML = buildNativeMeetStageHtml(code);
+    setTimeout(() => bmRtcStartRoom(code), 50);
+    toast("🎙️ বারাকাহ মিট (Google Meet স্টাইল) চালু হয়েছে!");
+  } else {
+    const newUrl = buildLiveVideoUrl(newEng, entry.slug, entry.disp, entry.isMonitor);
+    entry.videoUrl = newUrl;
+    body.innerHTML = `<iframe src="${newUrl}" allow="camera; microphone; fullscreen; display-capture; autoplay; clipboard-write" allowfullscreen></iframe>`;
     toast(`🔄 ভিডিও সার্ভার বদলে ${newEng.toUpperCase()} চালু করা হয়েছে!`);
   }
+}
+
+// ==================== NATIVE BARAKAH MEET WEBRTC ENGINE (ZERO IFRAME · ZERO SQL) ====================
+const BM_RTC_ROOMS = {};
+const BM_RTC_ICE = {
+  iceServers: [
+    { urls: "stun:stun.l.google.com:19302" },
+    { urls: "stun:stun1.l.google.com:19302" },
+    { urls: "stun:stun2.l.google.com:19302" },
+    { urls: "stun:stun.cloudflare.com:3478" }
+  ]
+};
+
+function safeRtcId(code){ return "bmrtc_" + String(code||"").replace(/[^A-Za-z0-9]/g, "_"); }
+
+function buildNativeMeetStageHtml(code){
+  const rid = safeRtcId(code);
+  return `
+    <div class="bm-meet-stage" id="${rid}_stage">
+      <div class="bm-meet-banner" id="${rid}_banner">
+        <span id="${rid}_status">🎙️ কথা ও ভিডিও চালু করতে নিচের "মাইক চালু করুন" বাটনে চাপুন</span>
+        <button type="button" class="bm-ctrl-btn gold" style="padding:5px 11px;font-size:11.5px" onclick="bmRtcUnlockAudioAndMic('${code}')">🎙️ কথা ও সাউন্ড চালু করুন</button>
+      </div>
+      <div class="bm-meet-grid" id="${rid}_grid"></div>
+      <div class="bm-meet-controls">
+        <button type="button" class="bm-ctrl-btn off" id="${rid}_micBtn" onclick="bmRtcToggleMic('${code}')">🔇 মাইক বন্ধ</button>
+        <button type="button" class="bm-ctrl-btn" id="${rid}_camBtn" onclick="bmRtcToggleCam('${code}')">📹 ক্যামেরা বন্ধ</button>
+        <button type="button" class="bm-ctrl-btn" id="${rid}_scrBtn" onclick="bmRtcToggleScreen('${code}')">🖥️ স্ক্রিন শেয়ার</button>
+        <button type="button" class="bm-ctrl-btn gold" id="${rid}_spkBtn" onclick="bmRtcUnlockSpeakers('${code}')">🔊 সাউন্ড চালু</button>
+      </div>
+    </div>`;
+}
+
+function bmRtcGetMyMeta(){
+  const isTr = sessionUser && sessionUser.mode === "trainer";
+  const name = isTr ? (sessionUser.data.name || "ট্রেইনার") : (sessionUser?.data?.student_name || "শিক্ষার্থী");
+  const avatar = isTr ? (sessionUser.data.photo || sessionUser.data.avatar || "") : "";
+  const role = isTr ? (sessionUser.data.isMaster ? "👑 মাস্টার ট্রেইনার" : "👨‍🏫 ট্রেইনার") : "🎓 শিক্ষার্থী";
+  return { key: getMyUserKey(), name, avatar, role };
+}
+
+async function bmRtcSendSignal(code, payload){
+  try{
+    const me = bmRtcGetMyMeta();
+    await fetch(`${BM_SUPABASE_URL}/rest/v1/live_class_messages`, {
+      method: "POST",
+      headers: sbHeaders(),
+      body: JSON.stringify({
+        room_code: code,
+        sender_key: me.key,
+        sender_name: me.name,
+        sender_role: sessionUser?.mode === "trainer" ? "trainer" : "student",
+        message: "__RTC__:" + JSON.stringify(payload)
+      })
+    });
+  }catch(_){}
+}
+
+function bmRtcRenderTile(code, peerKey, meta, isSelf){
+  const rid = safeRtcId(code);
+  const grid = $(`${rid}_grid`);
+  if(!grid) return null;
+  const tid = `${rid}_tile_${String(peerKey).replace(/[^A-Za-z0-9]/g, "_")}`;
+  let tile = $(tid);
+  if(!tile){
+    tile = document.createElement("div");
+    tile.className = "bm-tile";
+    tile.id = tid;
+    const initial = (meta.name || "B").trim().charAt(0).toUpperCase();
+    const avatarHtml = meta.avatar
+      ? `<img src="${meta.avatar}" alt="${meta.name}">`
+      : `<span>${initial}</span>`;
+    tile.innerHTML = `
+      <video autoplay playsinline ${isSelf ? "muted" : ""}></video>
+      <audio autoplay playsinline ${isSelf ? "muted" : ""} style="display:none"></audio>
+      <div class="bm-tile-avatar">${avatarHtml}</div>
+      <div class="bm-tile-footer">
+        <span class="bm-tile-name">${meta.name}${isSelf ? " (আপনি)" : ""}</span>
+        <span class="bm-tile-status">${isSelf ? "🟢 চালু" : "🟡 সংযোগ..."}</span>
+      </div>`;
+    grid.appendChild(tile);
+  }
+  return tile;
+}
+
+function bmRtcSetTileStatus(code, peerKey, txt){
+  const rid = safeRtcId(code);
+  const tile = $(`${rid}_tile_${String(peerKey).replace(/[^A-Za-z0-9]/g, "_")}`);
+  const st = tile ? tile.querySelector(".bm-tile-status") : null;
+  if(st) st.textContent = txt;
+}
+
+function bmRtcAttachSpeakingMeter(code, peerKey, stream){
+  try{
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC || !stream || !stream.getAudioTracks().length) return;
+    const st = BM_RTC_ROOMS[code];
+    if(!st) return;
+    if(!st.audioCtx) st.audioCtx = new AC();
+    const src = st.audioCtx.createMediaStreamSource(stream);
+    const an = st.audioCtx.createAnalyser();
+    an.fftSize = 256;
+    src.connect(an);
+    const data = new Uint8Array(an.frequencyBinCount);
+    const iv = setInterval(() => {
+      if(!BM_RTC_ROOMS[code]){ clearInterval(iv); return; }
+      an.getByteFrequencyData(data);
+      let sum = 0; for(let i=0;i<data.length;i++) sum += data[i];
+      const avg = sum / data.length;
+      const rid = safeRtcId(code);
+      const tile = $(`${rid}_tile_${String(peerKey).replace(/[^A-Za-z0-9]/g, "_")}`);
+      if(tile) tile.classList.toggle("speaking", avg > 16);
+    }, 180);
+    st.meters.push(iv);
+  }catch(_){}
+}
+
+function bmRtcSyncLocalTracksToPeers(code){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return;
+  const activeVideoTrack = st.screenStream?.getVideoTracks()[0] || (st.camOn ? st.camStream?.getVideoTracks()[0] : null);
+  const activeAudioTrack = st.micStream?.getAudioTracks()[0] || null;
+
+  // Update local preview tile
+  const me = bmRtcGetMyMeta();
+  const tile = bmRtcRenderTile(code, me.key, me, true);
+  if(tile){
+    const vid = tile.querySelector("video");
+    if(activeVideoTrack){
+      vid.srcObject = new MediaStream([activeVideoTrack]);
+      vid.play().catch(()=>{});
+      tile.classList.add("has-video");
+      tile.classList.toggle("screen-pin", !!st.screenStream);
+    } else {
+      vid.srcObject = null;
+      tile.classList.remove("has-video", "screen-pin");
+    }
+  }
+
+  Object.entries(st.peers).forEach(([peerKey, pc]) => {
+    try{
+      const senders = pc.getSenders();
+      const audSender = senders.find(s => s.track && s.track.kind === "audio");
+      const vidSender = senders.find(s => s.track && s.track.kind === "video");
+      let needReneg = false;
+      if(activeAudioTrack){
+        if(audSender) audSender.replaceTrack(activeAudioTrack);
+        else { pc.addTrack(activeAudioTrack, st.micStream); needReneg = true; }
+      }
+      if(activeVideoTrack){
+        const vStream = st.screenStream || st.camStream;
+        if(vidSender) vidSender.replaceTrack(activeVideoTrack);
+        else { pc.addTrack(activeVideoTrack, vStream); needReneg = true; }
+      } else if(vidSender){
+        vidSender.replaceTrack(null);
+      }
+      if(needReneg && pc.signalingState === "stable"){
+        bmRtcCreateAndSendOffer(code, peerKey);
+      }
+    }catch(_){}
+  });
+}
+
+async function bmRtcWaitIce(pc, ms=1100){
+  if(pc.iceGatheringState === "complete") return;
+  await new Promise(resolve => {
+    const t = setTimeout(resolve, ms);
+    pc.addEventListener("icegatheringstatechange", function fn(){
+      if(pc.iceGatheringState === "complete"){
+        clearTimeout(t);
+        pc.removeEventListener("icegatheringstatechange", fn);
+        resolve();
+      }
+    });
+  });
+}
+
+function bmRtcEnsurePeer(code, peerKey, peerMeta){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return null;
+  bmRtcRenderTile(code, peerKey, peerMeta || { name: peerKey, role: "🎓 সদস্য", avatar: "" }, false);
+  if(st.peers[peerKey]) return st.peers[peerKey];
+
+  const pc = new RTCPeerConnection(BM_RTC_ICE);
+  st.peers[peerKey] = pc;
+  st.peerMetas[peerKey] = peerMeta || { name: peerKey, role: "🎓 সদস্য", avatar: "" };
+
+  // Attach existing local tracks immediately
+  if(st.micStream) st.micStream.getAudioTracks().forEach(t => pc.addTrack(t, st.micStream));
+  const vStream = st.screenStream || (st.camOn ? st.camStream : null);
+  if(vStream) vStream.getVideoTracks().forEach(t => pc.addTrack(t, vStream));
+
+  pc.ontrack = (ev) => {
+    const stream = ev.streams && ev.streams[0] ? ev.streams[0] : new MediaStream([ev.track]);
+    const tile = bmRtcRenderTile(code, peerKey, st.peerMetas[peerKey], false);
+    if(!tile) return;
+    if(ev.track.kind === "audio"){
+      const aud = tile.querySelector("audio");
+      aud.srcObject = stream;
+      aud.muted = false;
+      aud.volume = 1.0;
+      aud.play().catch(()=>{});
+      bmRtcAttachSpeakingMeter(code, peerKey, stream);
+      bmRtcSetTileStatus(code, peerKey, "🟢 কথা চালু");
+    }
+    if(ev.track.kind === "video"){
+      const vid = tile.querySelector("video");
+      vid.srcObject = stream;
+      vid.play().catch(()=>{});
+      tile.classList.add("has-video");
+      const settings = ev.track.getSettings ? ev.track.getSettings() : {};
+      if(settings.displaySurface || (ev.track.label || "").toLowerCase().includes("screen")){
+        tile.classList.add("screen-pin");
+      }
+      ev.track.onended = () => { tile.classList.remove("has-video", "screen-pin"); };
+    }
+  };
+
+  pc.onconnectionstatechange = () => {
+    const s = pc.connectionState;
+    if(s === "connected") bmRtcSetTileStatus(code, peerKey, "🟢 সংযুক্ত");
+    else if(s === "connecting") bmRtcSetTileStatus(code, peerKey, "🟡 সংযোগ...");
+    else if(s === "failed" || s === "disconnected") bmRtcSetTileStatus(code, peerKey, "🔴 পুনঃসংযোগ...");
+  };
+  return pc;
+}
+
+async function bmRtcCreateAndSendOffer(code, peerKey){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return;
+  const pc = bmRtcEnsurePeer(code, peerKey, st.peerMetas[peerKey]);
+  if(!pc) return;
+  try{
+    const offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: true });
+    await pc.setLocalDescription(offer);
+    await bmRtcWaitIce(pc, 1100);
+    await bmRtcSendSignal(code, { t: "offer", to: peerKey, sdp: pc.localDescription, meta: bmRtcGetMyMeta() });
+  }catch(_){}
+}
+
+async function bmRtcHandleSignal(code, fromKey, msg){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return;
+  const me = bmRtcGetMyMeta();
+  if(fromKey === me.key) return;
+  if(msg.to && msg.to !== me.key) return;
+
+  if(msg.t === "hello"){
+    bmRtcEnsurePeer(code, fromKey, msg.meta);
+    // Deterministic tie-breaker + answer hello so both sides connect cleanly
+    if(me.key < fromKey){
+      await bmRtcCreateAndSendOffer(code, fromKey);
+    } else {
+      await bmRtcSendSignal(code, { t: "hello_ack", to: fromKey, meta: me });
+    }
+  } else if(msg.t === "hello_ack"){
+    bmRtcEnsurePeer(code, fromKey, msg.meta);
+    if(me.key < fromKey){
+      await bmRtcCreateAndSendOffer(code, fromKey);
+    }
+  } else if(msg.t === "offer"){
+    const pc = bmRtcEnsurePeer(code, fromKey, msg.meta);
+    if(!pc) return;
+    try{
+      await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp));
+      const answer = await pc.createAnswer();
+      await pc.setLocalDescription(answer);
+      await bmRtcWaitIce(pc, 1100);
+      await bmRtcSendSignal(code, { t: "answer", to: fromKey, sdp: pc.localDescription, meta: me });
+    }catch(_){}
+  } else if(msg.t === "answer"){
+    const pc = st.peers[fromKey];
+    if(pc && pc.signalingState === "have-local-offer"){
+      try{ await pc.setRemoteDescription(new RTCSessionDescription(msg.sdp)); }catch(_){}
+    }
+  } else if(msg.t === "bye"){
+    if(st.peers[fromKey]){ try{ st.peers[fromKey].close(); }catch(_){} delete st.peers[fromKey]; }
+    const rid = safeRtcId(code);
+    const tile = $(`${rid}_tile_${String(fromKey).replace(/[^A-Za-z0-9]/g, "_")}`);
+    if(tile) tile.remove();
+  }
+}
+
+async function bmRtcPollSignals(code){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return;
+  try{
+    const url = `${BM_SUPABASE_URL}/rest/v1/live_class_messages?room_code=eq.${encodeURIComponent(code)}&message=like.__RTC__:*&id=gt.${st.lastId}&order=id.asc&limit=40`;
+    const res = await fetch(url, { headers: sbHeaders() });
+    const rows = await res.json();
+    if(!Array.isArray(rows)) return;
+    for(const r of rows){
+      st.lastId = Math.max(st.lastId, Number(r.id) || 0);
+      try{
+        const payload = JSON.parse(r.message.slice(8));
+        await bmRtcHandleSignal(code, r.sender_key, payload);
+      }catch(_){}
+    }
+  }catch(_){}
+}
+
+async function bmRtcUnlockAudioAndMic(code){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return;
+  const rid = safeRtcId(code);
+  try{
+    if(!st.micStream){
+      st.micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        video: false
+      });
+      st.micOn = true;
+      bmRtcAttachSpeakingMeter(code, bmRtcGetMyMeta().key, st.micStream);
+    } else {
+      st.micOn = true;
+      st.micStream.getAudioTracks().forEach(t => t.enabled = true);
+    }
+    bmRtcUnlockSpeakers(code);
+    bmRtcSyncLocalTracksToPeers(code);
+    const mb = $(`${rid}_micBtn`);
+    if(mb){ mb.textContent = "🎤 মাইক চালু"; mb.className = "bm-ctrl-btn on"; }
+    const bn = $(`${rid}_banner`);
+    if(bn) bn.style.display = "none";
+    bmRtcSetTileStatus(code, bmRtcGetMyMeta().key, "🟢 মাইক চালু");
+    // Re-announce so peers receive our audio track immediately
+    await bmRtcSendSignal(code, { t: "hello", meta: bmRtcGetMyMeta() });
+    toast("🎤 মাইক ও স্পিকার চালু হয়েছে—এখন সবাই আপনার কথা শুনতে পাবে!");
+  }catch(err){
+    toast("⚠️ মাইক্রোফোন পারমিশন দিন (ব্রাউজারের Allow বাটনে চাপুন)");
+  }
+}
+
+function bmRtcUnlockSpeakers(code){
+  const rid = safeRtcId(code);
+  const grid = $(`${rid}_grid`);
+  if(!grid) return;
+  const st = BM_RTC_ROOMS[code];
+  if(st && st.audioCtx && st.audioCtx.state === "suspended") st.audioCtx.resume().catch(()=>{});
+  grid.querySelectorAll("audio, video").forEach(el => {
+    if(!el.muted) el.play().catch(()=>{});
+  });
+  toast("🔊 ক্লাসের সাউন্ড চালু করা হয়েছে!");
+}
+
+async function bmRtcToggleMic(code){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return;
+  if(!st.micStream){ await bmRtcUnlockAudioAndMic(code); return; }
+  st.micOn = !st.micOn;
+  st.micStream.getAudioTracks().forEach(t => t.enabled = st.micOn);
+  const rid = safeRtcId(code);
+  const mb = $(`${rid}_micBtn`);
+  if(mb){
+    mb.textContent = st.micOn ? "🎤 মাইক চালু" : "🔇 মাইক বন্ধ";
+    mb.className = "bm-ctrl-btn " + (st.micOn ? "on" : "off");
+  }
+  bmRtcSetTileStatus(code, bmRtcGetMyMeta().key, st.micOn ? "🟢 মাইক চালু" : "🔇 মিউট");
+}
+
+async function bmRtcToggleCam(code){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return;
+  const rid = safeRtcId(code);
+  const cb = $(`${rid}_camBtn`);
+  if(!st.camOn){
+    try{
+      st.camStream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" }, audio: false });
+      st.camOn = true;
+      bmRtcSyncLocalTracksToPeers(code);
+      if(cb){ cb.textContent = "📹 ক্যামেরা চালু"; cb.className = "bm-ctrl-btn on"; }
+    }catch(_){ toast("⚠️ ক্যামেরা পারমিশন দিন!"); }
+  } else {
+    st.camOn = false;
+    if(st.camStream){ st.camStream.getTracks().forEach(t => t.stop()); st.camStream = null; }
+    bmRtcSyncLocalTracksToPeers(code);
+    if(cb){ cb.textContent = "📹 ক্যামেরা বন্ধ"; cb.className = "bm-ctrl-btn"; }
+  }
+}
+
+async function bmRtcToggleScreen(code){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return;
+  const rid = safeRtcId(code);
+  const sb = $(`${rid}_scrBtn`);
+  if(!st.screenStream){
+    try{
+      st.screenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: false });
+      st.screenStream.getVideoTracks()[0].onended = () => bmRtcToggleScreen(code);
+      bmRtcSyncLocalTracksToPeers(code);
+      if(sb){ sb.textContent = "🛑 স্ক্রিন শেয়ার বন্ধ"; sb.className = "bm-ctrl-btn off"; }
+      toast("🖥️ স্ক্রিন শেয়ার চালু হয়েছে—সবাই আপনার স্ক্রিন দেখতে পাচ্ছে!");
+    }catch(_){ toast("⚠️ স্ক্রিন শেয়ার বাতিল করা হয়েছে"); }
+  } else {
+    st.screenStream.getTracks().forEach(t => t.stop());
+    st.screenStream = null;
+    bmRtcSyncLocalTracksToPeers(code);
+    if(sb){ sb.textContent = "🖥️ স্ক্রিন শেয়ার"; sb.className = "bm-ctrl-btn"; }
+  }
+}
+
+async function bmRtcStartRoom(code){
+  bmRtcStopRoom(code);
+  const st = {
+    code, peers: {}, peerMetas: {}, meters: [],
+    micStream: null, camStream: null, screenStream: null,
+    micOn: false, camOn: false, lastId: 0, pollIv: null, audioCtx: null
+  };
+  BM_RTC_ROOMS[code] = st;
+  const me = bmRtcGetMyMeta();
+  bmRtcRenderTile(code, me.key, me, true);
+
+  // Get latest message ID so we don't replay stale old signals from yesterday
+  try{
+    const r = await fetch(`${BM_SUPABASE_URL}/rest/v1/live_class_messages?room_code=eq.${encodeURIComponent(code)}&order=id.desc&limit=1`, { headers: sbHeaders() });
+    const rows = await r.json();
+    if(Array.isArray(rows) && rows[0]) st.lastId = Number(rows[0].id) || 0;
+  }catch(_){}
+
+  // Start signaling poll + announce presence
+  st.pollIv = setInterval(() => bmRtcPollSignals(code), 1300);
+  await bmRtcSendSignal(code, { t: "hello", meta: me });
+
+  // Auto-request mic immediately (if browser allows without gesture, it turns on instantly!)
+  bmRtcUnlockAudioAndMic(code);
+}
+
+function bmRtcStopRoom(code){
+  const st = BM_RTC_ROOMS[code];
+  if(!st) return;
+  clearInterval(st.pollIv);
+  st.meters.forEach(iv => clearInterval(iv));
+  if(st.micStream) st.micStream.getTracks().forEach(t => t.stop());
+  if(st.camStream) st.camStream.getTracks().forEach(t => t.stop());
+  if(st.screenStream) st.screenStream.getTracks().forEach(t => t.stop());
+  Object.values(st.peers).forEach(pc => { try{ pc.close(); }catch(_){} });
+  if(st.audioCtx) try{ st.audioCtx.close(); }catch(_){}
+  bmRtcSendSignal(code, { t: "bye" });
+  delete BM_RTC_ROOMS[code];
 }
 
 function openRoomInNewTab(code){
@@ -1736,6 +2211,7 @@ async function endFocusedClassForAll(){
 function leaveFocusedRoom(){ if(focusedRoomCode) leaveRoom(focusedRoomCode); }
 
 function leaveAllRooms(){
+  Object.keys(BM_RTC_ROOMS).forEach(c => bmRtcStopRoom(c));
   clearInterval(pollTimer); clearInterval(hbTimer); clearInterval(clockTimer);
   pollTimer = null; hbTimer = null; clockTimer = null;
   openRooms = []; focusedRoomCode = null; knownRaisedHands.clear(); lastSeenMsgId = 0;
@@ -1812,8 +2288,9 @@ async function pollLiveMessages(){
   if(!cur) return;
   try{
     const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/live_class_messages?room_code=eq.${encodeURIComponent(cur.room.room_code)}&order=id.desc&limit=25`, { headers: sbHeaders() });
-    const rows = await res.json();
-    if(!Array.isArray(rows)) return;
+    const rawRows = await res.json();
+    if(!Array.isArray(rawRows)) return;
+    const rows = rawRows.filter(m => !(m && typeof m.message === "string" && m.message.startsWith("__RTC__:")));
     const asc = rows.slice().reverse();
     liveMessagesCache = asc;
 
