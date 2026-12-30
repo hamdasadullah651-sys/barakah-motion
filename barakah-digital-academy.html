@@ -427,6 +427,34 @@
 .bm-link-banner{display:none;margin-bottom:12px;padding:10px 12px;border-radius:12px;background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(245,183,49,.16));border:1px solid rgba(52,211,153,.45);color:#A7F3D0;font-size:12px;font-weight:800;text-align:center}
 .bm-stu-edit-btn.tr-locked{background:rgba(245,183,49,.14) !important;color:#FDE047 !important;border:1px solid rgba(245,183,49,.45) !important;cursor:default !important}
 
+
+/* ==================== v3.8.6 SAFE BACK & FLOATING RETURN-TO-CLASS PILL ==================== */
+#bmReturnToClassBar{
+  position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99940;
+  display:none;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;
+  background:linear-gradient(135deg,#059669,#10B981);color:#fff;font-size:13px;font-weight:900;
+  border:1.5px solid rgba(255,255,255,.35);box-shadow:0 10px 28px rgba(0,0,0,.55);cursor:pointer;
+  white-space:nowrap;max-width:92vw
+}
+body.gm-immersive #bmReturnToClassBar{display:none !important}
+.bm-rec-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#EF4444;box-shadow:0 0 8px #EF4444;animation:bmPulseRec 1s infinite}
+@keyframes bmPulseRec{0%,100%{opacity:1}50%{opacity:.25}}
+
+
+/* ==================== v3.8.7 KEEP LIVE CLASS ALIVE ACROSS TABS & BACKGROUND ==================== */
+#tabLive.bm-live-bg-alive{
+  display:block !important;
+  position:fixed !important;
+  left:-9999px !important;
+  top:0 !important;
+  width:360px !important;
+  height:240px !important;
+  opacity:0.001 !important;
+  pointer-events:none !important;
+  overflow:hidden !important;
+  z-index:-1 !important;
+}
+
 </style>
 </head>
 <body>
@@ -1749,9 +1777,48 @@ function goSmartBack(){
 
 window.addEventListener("popstate", function(e){
   if(!sessionUser) return;
+  // 1. Close video modal if open
   if($("videoModal") && $("videoModal").style.display === "flex"){
     closeVideoModal();
     updateBackBtnUI();
+    return;
+  }
+  // 2. Close profile photo modal if open
+  if($("bmProfileModal") && $("bmProfileModal").classList.contains("open")){
+    closeProfilePhotoModal();
+    try{ history.pushState({ bdaGuard: true, tab: currentActiveTab }, ""); }catch(_){}
+    return;
+  }
+  // 3. Close any open Meet bottom sheet / emoji pop / roster drawer first (stay in class!)
+  const openSheet = document.querySelector(".gm-sheet-backdrop.open");
+  if(openSheet){
+    openSheet.classList.remove("open");
+    try{ history.pushState({ bdaMeetGuard: true }, ""); }catch(_){}
+    return;
+  }
+  const openEmoji = document.querySelector(".gm-emoji-pop.open");
+  if(openEmoji){
+    openEmoji.classList.remove("open");
+    try{ history.pushState({ bdaMeetGuard: true }, ""); }catch(_){}
+    return;
+  }
+  if($("liveRosterCard") && $("liveRosterCard").classList.contains("gm-drawer-open")){
+    gmToggleDrawer(false);
+    try{ history.pushState({ bdaMeetGuard: true }, ""); }catch(_){}
+    return;
+  }
+  // 4. If inside full-screen Meet class: minimize to dashboard WITHOUT disconnecting!
+  if(document.body.classList.contains("gm-immersive")){
+    gmToggleImmersive(false);
+    toast("🟢 ক্লাস চালু আছে! ফিরে যেতে নিচের সবুজ বাটনে ট্যাপ করুন");
+    try{ history.pushState({ bdaGuard: true, tab: currentActiveTab }, ""); }catch(_){}
+    return;
+  }
+  // 5. If still connected to a live class, NEVER accidentally exit the app/class on Back!
+  if(Array.isArray(openRooms) && openRooms.length > 0){
+    toast("🔴 লাইভ ক্লাস চলছে! বের হতে চাইলে লাল কল-কাটা বাটনে ট্যাপ করুন");
+    try{ history.pushState({ bdaGuard: true, tab: currentActiveTab }, ""); }catch(_){}
+    bmSyncReturnBar();
     return;
   }
   if(navStack.length > 1){
@@ -1765,7 +1832,6 @@ window.addEventListener("popstate", function(e){
   }
   const now = Date.now();
   if(now - _exitWarnAt < 2800){
-    // Allow normal back exit on double-back
     return;
   }
   _exitWarnAt = now;
@@ -1810,11 +1876,23 @@ function loginFreeGuest(){
 
 function switchTab(tab, skipPush){
   const map = { profile:"Profile", live:"Live", recs:"Recs", report:"Report", master:"Master" };
+  const hasLive = Array.isArray(openRooms) && openRooms.length > 0;
+  if(tab !== "live" && document.body.classList.contains("gm-immersive")){
+    document.body.classList.remove("gm-immersive");
+  }
   Object.keys(map).forEach(k => {
     const b = $("nt" + map[k]);
     const s = $("tab" + map[k]);
     if(b) b.classList.toggle("active", k === tab);
-    if(s) s.style.display = k === tab ? "block" : "none";
+    if(s){
+      if(k === "live" && tab !== "live" && hasLive){
+        s.classList.add("bm-live-bg-alive");
+        s.style.display = "block";
+      } else {
+        if(k === "live") s.classList.remove("bm-live-bg-alive");
+        s.style.display = k === tab ? "block" : "none";
+      }
+    }
   });
   currentActiveTab = tab;
   if(!skipPush && !_handlingPop){
@@ -1824,6 +1902,7 @@ function switchTab(tab, skipPush){
     }
   }
   updateBackBtnUI();
+  if(typeof bmSyncReturnBar === "function") setTimeout(bmSyncReturnBar, 30);
   if(tab === "recs" || tab === "master"){ loadRecordings(); syncTrainerRegistryFromCloud(); }
   if(tab === "report") { populateReportRoomDropdown(); pollLiveRoom(); refreshAbsentList(); }
 }
@@ -2517,6 +2596,108 @@ function bmLkSyncLocalPreview(code){
   }
 }
 
+let _bmBgKeepCtx = null;
+let _bmBgKeepOsc = null;
+
+function bmStartBgKeepAlive(roomTitle){
+  try{
+    if(!_bmBgKeepCtx){
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if(AC){
+        _bmBgKeepCtx = new AC();
+        const osc = _bmBgKeepCtx.createOscillator();
+        const gain = _bmBgKeepCtx.createGain();
+        osc.frequency.value = 1;
+        gain.gain.value = 0.00001;
+        osc.connect(gain);
+        gain.connect(_bmBgKeepCtx.destination);
+        osc.start();
+        _bmBgKeepOsc = osc;
+      }
+    } else if(_bmBgKeepCtx.state === "suspended"){
+      _bmBgKeepCtx.resume().catch(()=>{});
+    }
+  }catch(_){}
+  try{
+    if("mediaSession" in navigator){
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: roomTitle || "লাইভ ক্লাস চলছে",
+        artist: "Barakah Digital Academy",
+        album: "Live Class"
+      });
+      navigator.mediaSession.playbackState = "playing";
+    }
+  }catch(_){}
+}
+
+function bmStopBgKeepAlive(){
+  try{ if(_bmBgKeepOsc){ _bmBgKeepOsc.stop(); _bmBgKeepOsc = null; } }catch(_){}
+  try{ if(_bmBgKeepCtx){ _bmBgKeepCtx.close(); _bmBgKeepCtx = null; } }catch(_){}
+  try{ if("mediaSession" in navigator) navigator.mediaSession.playbackState = "none"; }catch(_){}
+}
+
+async function bmLkAutoReconnect(code, attempt){
+  const st = BM_RTC_ROOMS[code];
+  const stillOpen = Array.isArray(openRooms) && openRooms.some(x => x.room && x.room.room_code === code);
+  if(!st || st._intentionalLeave || !stillOpen) return;
+  if(st._reconnecting) return;
+  const n = attempt || 1;
+  if(n > 8) return;
+  st._reconnecting = true;
+  try{
+    const wasMic = !!st.micOn;
+    const rid = safeRtcId(code);
+    const stTxt = $(`${rid}_status`);
+    if(stTxt) stTxt.textContent = `🔄 ক্লাস পুনঃসংযোগ হচ্ছে (${n})...`;
+    const ok = await bmLkStartRoom(code, st);
+    st._reconnecting = false;
+    if(ok){
+      if(wasMic && st.lkRoom && st.lkRoom.localParticipant){
+        st.lkRoom.localParticipant.setMicrophoneEnabled(true).catch(()=>{});
+      }
+      toast("🟢 ক্লাস অটো-রানেক্ট হয়েছে — কথা ও সাউন্ড চালু আছে!");
+    } else {
+      setTimeout(() => bmLkAutoReconnect(code, n + 1), Math.min(8000, 1500 * n));
+    }
+  }catch(_){
+    st._reconnecting = false;
+    setTimeout(() => bmLkAutoReconnect(code, n + 1), Math.min(8000, 1500 * n));
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible" && Array.isArray(openRooms) && openRooms.length > 0){
+    try{ keepTabAwake(); }catch(_){}
+    try{ bmStartBgKeepAlive(); }catch(_){}
+    openRooms.forEach(entry => {
+      const code = entry && entry.room && entry.room.room_code;
+      const st = code && BM_RTC_ROOMS[code];
+      if(!st || st._intentionalLeave) return;
+      if(st.lkRoom){
+        try{ st.lkRoom.startAudio().catch(()=>{}); }catch(_){}
+        if(st.lkRoom.state === "disconnected"){
+          bmLkAutoReconnect(code, 1);
+        }
+      }
+    });
+    document.querySelectorAll("#bmGlobalAudioSink audio").forEach(a => {
+      try{ a.muted = false; a.volume = 1.0; const p = a.play(); if(p && p.catch) p.catch(()=>{}); }catch(_){}
+    });
+  }
+});
+
+window.addEventListener("online", () => {
+  if(Array.isArray(openRooms) && openRooms.length > 0){
+    openRooms.forEach(entry => {
+      const code = entry && entry.room && entry.room.room_code;
+      const st = code && BM_RTC_ROOMS[code];
+      if(st && !st._intentionalLeave && (!st.lkRoom || st.lkRoom.state === "disconnected")){
+        bmLkAutoReconnect(code, 1);
+      }
+    });
+  }
+});
+
 async function bmLkStartRoom(code, st){
   const LK = window.LivekitClient;
   if(!LK || !window.crypto || !crypto.subtle) return false;
@@ -2528,7 +2709,7 @@ async function bmLkStartRoom(code, st){
       dynacast: true,
       stopLocalTrackOnUnpublish: true,
       audioCaptureDefaults: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-      videoCaptureDefaults: { resolution: LK.VideoPresets.h540.resolution },
+      videoCaptureDefaults: { resolution: LK.VideoPresets.h720.resolution },
       publishDefaults: {
         dtx: true,
         red: true,
@@ -2610,6 +2791,13 @@ async function bmLkStartRoom(code, st){
       toast("🟢 নেটওয়ার্ক ফিরে এসেছে — ক্লাস পুনরায় সংযুক্ত!");
     });
 
+    room.on(LK.RoomEvent.Disconnected, () => {
+      if(st._intentionalLeave) return;
+      const stillOpen = Array.isArray(openRooms) && openRooms.some(x => x.room && x.room.room_code === code);
+      if(!stillOpen) return;
+      setTimeout(() => bmLkAutoReconnect(code, 1), 1400);
+    });
+
     room.on(LK.RoomEvent.AudioPlaybackStatusChanged, () => {
       const bn = $(`${rid}_banner`);
       const stTxt = $(`${rid}_status`);
@@ -2621,7 +2809,9 @@ async function bmLkStartRoom(code, st){
       }
     });
 
+    st._intentionalLeave = false;
     await room.connect(BM_LIVEKIT_URL, token);
+    bmStartBgKeepAlive("লাইভ ক্লাস (" + code + ")");
 
     // Render any participants already in the room
     room.remoteParticipants.forEach((p) => {
@@ -2737,8 +2927,45 @@ function gmUpdateTopAndLayout(code){
   }
 }
 
+function bmSyncReturnBar(){
+  let bar = document.getElementById("bmReturnToClassBar");
+  const hasOpen = Array.isArray(openRooms) && openRooms.length > 0;
+  const isImm = document.body.classList.contains("gm-immersive");
+  if(hasOpen && !isImm){
+    if(!bar){
+      bar = document.createElement("button");
+      bar.id = "bmReturnToClassBar";
+      bar.type = "button";
+      bar.onclick = () => {
+        try{ switchTab("live", true); }catch(_){}
+        gmToggleImmersive(true);
+      };
+      document.body.appendChild(bar);
+    }
+    const isRec = !!(typeof recMR !== "undefined" && recMR && recMR.state === "recording");
+    bar.innerHTML = (isRec ? '<span class="bm-rec-dot"></span> ' : '🟢 ') + 'লাইভ ক্লাস চলছে — স্ক্রিনে ফিরে যান';
+    bar.style.display = "inline-flex";
+  } else if(bar){
+    bar.style.display = "none";
+  }
+}
+
 function gmToggleImmersive(on){
-  document.body.classList.toggle("gm-immersive", !!on);
+  const want = !!on;
+  const was = document.body.classList.contains("gm-immersive");
+  document.body.classList.toggle("gm-immersive", want);
+  if(want && !was){
+    try{ history.pushState({ bdaMeetGuard: true }, ""); }catch(_){}
+  }
+  setTimeout(bmSyncReturnBar, 30);
+}
+
+function bmConfirmLeaveClass(){
+  const ok = window.confirm("আপনি কি আসলেই লাইভ ক্লাস থেকে বের হতে চান?");
+  if(!ok) return;
+  gmToggleImmersive(false);
+  leaveFocusedRoom();
+  setTimeout(bmSyncReturnBar, 80);
 }
 
 function gmToggleDrawer(force){
@@ -2867,7 +3094,7 @@ function buildNativeMeetStageHtml(code){
         <button type="button" class="gm-dock-btn" title="রিয়্যাকশন" onclick="gmToggleEmoji('${code}')">${GM_SVG.smile}</button>
         <button type="button" class="gm-dock-btn" title="আরও অপশন" onclick="gmToggleSheet('${code}')">${GM_SVG.more}</button>
         <span class="gm-dock-sep"></span>
-        <button type="button" class="gm-dock-btn gm-end" title="ক্লাস থেকে বের হন" onclick="gmToggleImmersive(false);leaveFocusedRoom()">${GM_SVG.hangup}</button>
+        <button type="button" class="gm-dock-btn gm-end" title="ক্লাস থেকে বের হন" onclick="bmConfirmLeaveClass()">${GM_SVG.hangup}</button>
       </div>
 
       <!-- Clean Bottom Sheet Menu (More Options) -->
@@ -2897,6 +3124,9 @@ function buildNativeMeetStageHtml(code){
               <span class="ico">📋</span><span>ড্যাশবোর্ড</span>
             </button>
             ${isTr ? `
+            <button type="button" class="gm-sheet-item" id="${rid}_gmRecBtn" onclick="gmToggleSheet('${code}',false);toggleScreenRec()">
+              <span class="ico">🔴</span><span class="gm-rec-lbl">HD রেকর্ড</span>
+            </button>
             <button type="button" class="gm-sheet-item" onclick="gmToggleSheet('${code}',false);sendOneClickNotify()">
               <span class="ico">📢</span><span>সবাইকে নোটিশ</span>
             </button>
@@ -3679,6 +3909,7 @@ function toggleHudMinimize(mini){
 function bmRtcStopRoom(code){
   const st = BM_RTC_ROOMS[code];
   if(!st) return;
+  st._intentionalLeave = true;
   if(st.lkRoom){ try{ st.lkRoom.disconnect(); }catch(_){} st.lkRoom = null; }
   clearInterval(st.pollIv); clearInterval(st.syncIv);
   st.meters.forEach(iv => clearInterval(iv));
@@ -3715,7 +3946,7 @@ async function endFocusedClassForAll(){
 
 function leaveFocusedRoom(){ if(focusedRoomCode) leaveRoom(focusedRoomCode); }
 
-function leaveAllRooms(){ gmToggleImmersive(false);
+function leaveAllRooms(){ bmStopBgKeepAlive(); if($('tabLive')) $('tabLive').classList.remove('bm-live-bg-alive'); gmToggleImmersive(false); setTimeout(bmSyncReturnBar, 40);
   Object.keys(BM_RTC_ROOMS).forEach(c => bmRtcStopRoom(c));
   clearInterval(pollTimer); clearInterval(hbTimer); clearInterval(clockTimer);
   pollTimer = null; hbTimer = null; clockTimer = null;
@@ -4133,22 +4364,140 @@ async function reportIssue(){
   pollLiveRoom();
 }
 
+let recExtraTracks = [];
+let recAudioCtx = null;
+
+function bmSyncRecButtons(isRecording){
+  if($("btnLiveRec")) $("btnLiveRec").textContent = isRecording ? "⏹️ HD সেভ" : "🔴 রেকর্ড";
+  document.querySelectorAll(".gm-rec-lbl").forEach(el => {
+    el.textContent = isRecording ? "রেকর্ড সেভ করুন" : "HD রেকর্ড";
+  });
+  bmSyncReturnBar();
+}
+
+function bmPickBestRecorderMime(){
+  if(typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) return { mimeType: "", ext: "webm" };
+  const candidates = [
+    { mimeType: "video/mp4;codecs=avc1.640028,mp4a.40.2", ext: "mp4" },
+    { mimeType: "video/mp4;codecs=avc1.42E01E,mp4a.40.2", ext: "mp4" },
+    { mimeType: "video/mp4", ext: "mp4" },
+    { mimeType: "video/webm;codecs=vp9,opus", ext: "webm" },
+    { mimeType: "video/webm;codecs=h264,opus", ext: "webm" },
+    { mimeType: "video/webm;codecs=vp8,opus", ext: "webm" },
+    { mimeType: "video/webm", ext: "webm" }
+  ];
+  for(const c of candidates){
+    try{ if(MediaRecorder.isTypeSupported(c.mimeType)) return c; }catch(_){}
+  }
+  return { mimeType: "", ext: "webm" };
+}
+
 async function toggleScreenRec(){
-  if(recMR && recMR.state === "recording"){ recMR.stop(); $("btnLiveRec").textContent = "🔴 রেকর্ড"; return; }
-  if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) return toast("⚠️ পিসি Chrome থেকে সরাসরি রেকর্ড করুন।");
+  if(recMR && recMR.state === "recording"){
+    try{ recMR.stop(); }catch(_){}
+    bmSyncRecButtons(false);
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
+    return toast("⚠️ মোবাইলে ব্রাউজার স্ক্রিন রেকর্ড সাপোর্ট করে না — পিসি Chrome অথবা ফোনের বিল্ট-ইন Screen Recorder (1080p) ব্যবহার করুন।");
+  }
   try{
-    recStream = await navigator.mediaDevices.getDisplayMedia({ video:true, audio:true });
-    recChunks = []; recMR = new MediaRecorder(recStream);
+    recStream = await navigator.mediaDevices.getDisplayMedia({
+      video: {
+        width: { ideal: 1920, max: 1920 },
+        height: { ideal: 1080, max: 1080 },
+        frameRate: { ideal: 30, max: 30 }
+      },
+      audio: {
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false
+      },
+      systemAudio: "include",
+      preferCurrentTab: true
+    });
+
+    // Apply contentHint='detail' so text, slides & faces never blur or pixelate!
+    const vTrack = recStream.getVideoTracks()[0];
+    if(vTrack){
+      try{ vTrack.contentHint = "detail"; }catch(_){}
+      vTrack.onended = () => {
+        if(recMR && recMR.state === "recording"){ try{ recMR.stop(); }catch(_){} }
+      };
+    }
+
+    // Mix System/Tab Audio + Trainer Mic Audio cleanly at high quality
+    recExtraTracks = [];
+    let finalStream = recStream;
+    try{
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const sysAud = recStream.getAudioTracks();
+      let micStream = null;
+      try{
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+        micStream.getTracks().forEach(t => recExtraTracks.push(t));
+      }catch(_){}
+
+      if(AC && (sysAud.length || (micStream && micStream.getAudioTracks().length))){
+        recAudioCtx = new AC();
+        const dest = recAudioCtx.createMediaStreamDestination();
+        if(sysAud.length){
+          const sysSrc = recAudioCtx.createMediaStreamSource(new MediaStream(sysAud));
+          sysSrc.connect(dest);
+        }
+        if(micStream && micStream.getAudioTracks().length){
+          const micSrc = recAudioCtx.createMediaStreamSource(micStream);
+          micSrc.connect(dest);
+        }
+        finalStream = new MediaStream([
+          ...recStream.getVideoTracks(),
+          ...dest.stream.getAudioTracks()
+        ]);
+      }
+    }catch(_){}
+
+    const picked = bmPickBestRecorderMime();
+    const mrOpts = {
+      videoBitsPerSecond: 6500000,
+      audioBitsPerSecond: 192000
+    };
+    if(picked.mimeType) mrOpts.mimeType = picked.mimeType;
+
+    recChunks = [];
+    try{
+      recMR = new MediaRecorder(finalStream, mrOpts);
+    }catch(_){
+      recMR = new MediaRecorder(finalStream, { videoBitsPerSecond: 6500000, audioBitsPerSecond: 192000 });
+    }
+
     recMR.ondataavailable = e => { if(e.data && e.data.size) recChunks.push(e.data); };
     recMR.onstop = () => {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob(recChunks, { type:"video/webm" }));
-      a.download = `Barakah-Academy-Class-${Date.now()}.webm`; a.click();
-      recStream.getTracks().forEach(t => t.stop());
-      toast("✅ ক্লাস রেকর্ডিং সেভ হয়েছে!");
+      try{
+        const blobType = picked.mimeType || (recMR && recMR.mimeType) || "video/webm";
+        const ext = blobType.includes("mp4") ? "mp4" : "webm";
+        const a = document.createElement("a");
+        const url = URL.createObjectURL(new Blob(recChunks, { type: blobType }));
+        a.href = url;
+        a.download = `Barakah-Academy-HD-1080p-${Date.now()}.${ext}`;
+        a.click();
+        setTimeout(() => { try{ URL.revokeObjectURL(url); }catch(_){} }, 15000);
+      }catch(_){}
+      try{ recStream.getTracks().forEach(t => t.stop()); }catch(_){}
+      try{ recExtraTracks.forEach(t => t.stop()); }catch(_){}
+      recExtraTracks = [];
+      if(recAudioCtx){ try{ recAudioCtx.close(); }catch(_){} recAudioCtx = null; }
+      bmSyncRecButtons(false);
+      toast("✅ Full HD 1080p ক্লাস রেকর্ডিং সেভ হয়েছে! Google Drive-এ একদম ক্লিয়ার দেখাবে।");
     };
-    recMR.start(); $("btnLiveRec").textContent = "⏹️ সেভ";
-  }catch(_){}
+
+    recMR.start(1000);
+    bmSyncRecButtons(true);
+    toast("🔴 Full HD 1080p রেকর্ডিং চালু হয়েছে (ক্লিয়ার অডিও ও ভিডিও)");
+  }catch(_){
+    bmSyncRecButtons(false);
+  }
 }
 
 // ==================== CLASS RECORDINGS LIBRARY ====================
