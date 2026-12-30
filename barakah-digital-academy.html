@@ -455,6 +455,19 @@ body.gm-immersive #bmReturnToClassBar{display:none !important}
   z-index:-1 !important;
 }
 
+
+/* ==================== v3.8.8 CLEAN GOOGLE MEET + SCREEN SHARE FIX + SEPARATE MULTI-CLASS ==================== */
+.bm-tile.screen-pin{display:flex !important;order:-10 !important;grid-column:1 / -1 !important;min-height:52dvh !important;height:auto !important;max-height:62dvh !important;background:#000 !important}
+.bm-tile.screen-pin .bm-tile-zoom-wrap{position:absolute;inset:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.bm-tile.screen-pin video{width:100% !important;height:100% !important;object-fit:contain !important;display:block !important;background:#000}
+.bm-meet-grid.gm-has-screen{grid-template-rows:minmax(52dvh, 58dvh) 168px !important;grid-auto-rows:168px !important;align-content:start !important}
+body.gm-immersive #cornerHud{display:none !important}
+body:not(.bm-multi-on) #multiDockBox{display:none !important}
+body:not(.bm-multi-on) #btnMonitorAllLive{display:none !important}
+body:not(.bm-multi-on) .bm-multi-only-btn{display:none !important}
+body:not(.bm-multi-on) .bm-multi-tip-box{display:none !important}
+#ntMultiToggle.multi-active{background:linear-gradient(135deg,#7C3AED,#9333EA) !important;color:#fff !important;border-color:#C084FC !important}
+
 </style>
 </head>
 <body>
@@ -583,7 +596,8 @@ body.gm-immersive #bmReturnToClassBar{display:none !important}
   <div id="viewApp" style="display:none">
     <nav class="nav-tabs">
       <button type="button" class="ntab active" id="ntProfile" onclick="switchTab('profile')">🪪 Admit ID ও প্রোফাইল</button>
-      <button type="button" class="ntab" id="ntLive" onclick="switchTab('live')">🎥 লাইভ ক্লাস ও মাল্টি-রুম</button>
+      <button type="button" class="ntab" id="ntLive" onclick="switchTab('live')">🎥 লাইভ ক্লাস</button>
+      <button type="button" class="ntab" id="ntMultiToggle" style="display:none" onclick="bmToggleMultiClassMode()">🪟 মাল্টি ক্লাস: OFF</button>
       <button type="button" class="ntab" id="ntRecs" onclick="switchTab('recs')">🎬 ক্লাস রেকর্ডিং (A2Z)</button>
       <button type="button" class="ntab" id="ntReport" style="display:none" onclick="switchTab('report')">📊 হাজিরা ও মিনিট রিপোর্ট</button>
       <button type="button" class="ntab" id="ntMaster" style="display:none" onclick="switchTab('master')">👑 মাস্টার ট্রেইনার</button>
@@ -817,7 +831,7 @@ body.gm-immersive #bmReturnToClassBar{display:none !important}
             <button type="button" class="btn btn-dark" style="padding:6px 10px;font-size:11.5px" onclick="checkActiveLiveRooms()">🔄 রিফ্রেশ</button>
           </div>
         </div>
-        <div style="font-size:11.5px;color:#BAE6FD;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:10px;padding:7px 10px;margin-bottom:9px">💡 <b>এক ক্লাস থেকে আরেক ক্লাসে যাওয়ার নিয়ম:</b> নিজের ক্লাস চালু রেখেই নিচে যেকোনো ক্লাসের পাশে <b>👁️ লাইভ মনিটর</b> বা <b>🚀 জয়েন</b> চাপুন—আগের ক্লাস না কেটেই নতুন ক্লাস খুলে যাবে!</div>
+        <div class="bm-multi-tip-box" style="font-size:11.5px;color:#BAE6FD;background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.3);border-radius:10px;padding:7px 10px;margin-bottom:9px">💡 <b>মাল্টি-ক্লাস চালু আছে:</b> নিজের ক্লাস চালু রেখেই নিচে যেকোনো ক্লাসের পাশে <b>👁️ লাইভ মনিটর</b> বা <b>🚀 জয়েন</b> চাপলে একসাথে একাধিক ক্লাস দেখতে পারবেন।</div>
         <div id="activeRoomsList"></div>
       </div>
     </section>
@@ -1661,6 +1675,7 @@ function openAcademyApp(){
   document.querySelector(".nav-tabs").style.display = isFree ? "none" : "flex";
   $("ntReport").style.display = isTr ? "inline-flex" : "none";
   $("ntMaster").style.display = isM ? "inline-flex" : "none";
+  if($("ntMultiToggle")) $("ntMultiToggle").style.display = isTr ? "inline-flex" : "none";
   $("trainerLiveCreator").style.display = isTr ? "block" : "none";
   $("trainerAddRecBox").style.display = isTr ? "block" : "none";
   $("btnMonitorAllLive").style.display = isTr ? "inline-flex" : "none";
@@ -1977,7 +1992,7 @@ async function checkActiveLiveRooms(){
           ${isConn
             ? `<button type="button" class="btn btn-gold" style="padding:7px 11px;font-size:11.5px" onclick="focusRoom('${r.room_code}')">📺 ফোকাস করুন</button>`
             : (isTr
-                ? `<button type="button" class="btn btn-purple" style="padding:7px 11px;font-size:11.5px" onclick="joinRoomByCode('${r.room_code}', true)">👁️ লাইভ মনিটর (আগের ক্লাস না কেটে)</button>
+                ? `<button type="button" class="btn btn-purple bm-multi-only-btn" style="padding:7px 11px;font-size:11.5px" onclick="joinRoomByCode('${r.room_code}', true)">👁️ লাইভ মনিটর</button>
                    <button type="button" class="btn btn-em" style="padding:7px 11px;font-size:11.5px" onclick="joinRoomByCode('${r.room_code}', false)">🚀 জয়েন</button>`
                 : (bmCanAccessRoom(r)
                     ? `<button type="button" class="btn btn-em" style="padding:7px 12px;font-size:12px" onclick="joinRoomByCode('${r.room_code}', false)">${isFull ? '🔀 অটো খালি রুমে জয়েন' : '🚀 ক্লাসে জয়েন করুন'}</button>`
@@ -2065,9 +2080,43 @@ async function createSplitBatchRooms(){
   toast(`🧩 ${count}টি ব্যাচ রুম (প্রতি রুমে ${per} জন) তৈরি হয়েছে!`);
 }
 
+let bmMultiClassMode = false;
+
+function bmToggleMultiClassMode(forceState){
+  bmMultiClassMode = (typeof forceState === "boolean") ? forceState : !bmMultiClassMode;
+  document.body.classList.toggle("bm-multi-on", bmMultiClassMode);
+  const btn = $("ntMultiToggle");
+  if(btn){
+    btn.classList.toggle("multi-active", bmMultiClassMode);
+    btn.textContent = bmMultiClassMode ? "🪟 মাল্টি ক্লাস: ON" : "🪟 মাল্টি ক্লাস: OFF";
+  }
+  if(!bmMultiClassMode && Array.isArray(openRooms) && openRooms.length > 1){
+    const keepCode = focusedRoomCode || (openRooms[0] && openRooms[0].room && openRooms[0].room.room_code);
+    openRooms.slice().forEach(x => {
+      if(x.room && x.room.room_code !== keepCode) leaveRoom(x.room.room_code);
+    });
+    toast("✅ সিঙ্গেল ক্লাস (Google Meet মোড) চালু — ব্যাকগ্রাউন্ডের বাড়তি ক্লাস বন্ধ করা হয়েছে");
+  } else if(bmMultiClassMode){
+    switchTab("live");
+    gmToggleImmersive(false);
+    toast("🪟 মাল্টি ক্লাস চালু হয়েছে — এখন চাইলে একসাথে একাধিক ক্লাস মনিটর করতে পারবেন");
+  } else {
+    toast("✅ সাধারণ সিঙ্গেল ক্লাস মোড (Google Meet) চালু");
+  }
+  try{ checkActiveLiveRooms(); }catch(_){}
+}
+
 async function joinRoomByCode(code, isMonitorMode){
   const existing = openRooms.find(x => x.room.room_code === code);
-  if(existing){ focusRoom(code); return; }
+  if(existing){
+    focusRoom(code);
+    if(!bmMultiClassMode) setTimeout(() => gmToggleImmersive(true), 40);
+    return;
+  }
+  // In default Single-Class (Google Meet) mode, cleanly close any previous room so NO old class ever plays in background!
+  if(!bmMultiClassMode && !isMonitorMode && Array.isArray(openRooms) && openRooms.length > 0){
+    leaveAllRooms();
+  }
 
   let targetRoom = null;
   try{
@@ -2496,14 +2545,19 @@ function bmLkAttachRemoteTrack(code, track, publication, participant){
     if(!tile) return;
     const vid = tile.querySelector("video");
     if(vid){
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.setAttribute("playsinline", "true");
       track.attach(vid);
       vid.play().catch(()=>{});
     }
+    tile.classList.remove("gm-overflow-hidden");
     tile.classList.add("has-video");
     const zb = tile.querySelector(".bm-zoom-bar");
     if(zb) zb.style.display = "flex";
     if(isScreenVid) tile.classList.add("screen-pin");
     bmRtcSetTileStatus(code, tileKey, isScreenVid ? "🖥️ লাইভ স্ক্রিন" : "📹 ভিডিও চালু");
+    gmUpdateTopAndLayout(code);
   } else if(track.kind === LK.Track.Kind.Audio){
     bmRtcRenderTile(code, participant.identity, meta, false);
     let sink = document.getElementById("bmGlobalAudioSink");
@@ -2543,6 +2597,7 @@ function bmLkDetachRemoteTrack(code, track, publication, participant){
   const isScreenVid = publication && publication.source === LK.Track.Source.ScreenShare;
   if(isScreenVid){
     bmLkRemoveTile(code, participant.identity + "__screen");
+    gmUpdateTopAndLayout(code);
   } else if(track.kind === LK.Track.Kind.Video){
     const rid = safeRtcId(code);
     const tile = $(`${rid}_tile_${String(participant.identity).replace(/[^A-Za-z0-9]/g, "_")}`);
@@ -2551,6 +2606,7 @@ function bmLkDetachRemoteTrack(code, track, publication, participant){
       const zb = tile.querySelector(".bm-zoom-bar");
       if(zb) zb.style.display = "none";
     }
+    gmUpdateTopAndLayout(code);
   }
 }
 
@@ -2878,17 +2934,16 @@ function gmUpdateTopAndLayout(code){
   const grid = $(`${rid}_grid`);
   if(!grid) return;
   const tiles = Array.from(grid.querySelectorAll(".bm-tile"));
-  const screenTiles = tiles.filter(t => t.classList.contains("screen-pin") && (t.classList.contains("has-video") || t.querySelector(".gm-self-share-card")));
-  const peopleTiles = tiles.filter(t => !t.classList.contains("screen-pin"));
-  const hasScreen = screenTiles.length > 0;
-  grid.classList.toggle("gm-has-screen", hasScreen);
-
-  // Clean old "others" pills
-  peopleTiles.forEach(t => {
+  // Ensure screen-pin tiles are NEVER hidden by gm-overflow-hidden, and clean stale empty screen tiles
+  tiles.forEach(t => {
     t.classList.remove("gm-overflow-hidden");
     const op = t.querySelector(".gm-others-pill");
     if(op) op.remove();
   });
+  const screenTiles = tiles.filter(t => t.classList.contains("screen-pin") && (t.classList.contains("has-video") || t.querySelector(".gm-self-share-card")));
+  const peopleTiles = tiles.filter(t => !t.classList.contains("screen-pin"));
+  const hasScreen = screenTiles.length > 0;
+  grid.classList.toggle("gm-has-screen", hasScreen);
 
   const maxVisible = hasScreen ? (window.innerWidth >= 860 ? 3 : 2) : (window.innerWidth < 760 ? 8 : 12);
   if(peopleTiles.length > maxVisible){
@@ -3199,7 +3254,7 @@ function bmRtcRenderTile(code, peerKey, meta, isSelf){
 
   if(!tile){
     tile = document.createElement("div");
-    tile.className = "bm-tile" + (isTrainerTile ? " is-trainer" : "");
+    tile.className = "bm-tile" + (isTrainerTile ? " is-trainer" : "") + (isScreenTile ? " screen-pin" : "");
     tile.id = tid;
     tile.dataset.shortName = shortName;
     tile.dataset.avatar = resolvedAvatar;
