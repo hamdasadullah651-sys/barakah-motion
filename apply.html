@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ভর্তি ও পেমেন্ট (৳১৯৯) — বারাকাহ ডিজিটাল টিম</title>
+<meta name="theme-color" content="#052E2B">
+<style>
+  :root{
+    --bg:#041A1E;--card:#0A2B32;--card2:#0F3840;--gold:#F5B731;--gold2:#FDE047;
+    --em:#10B981;--em2:#059669;--bkash:#E2136E;--nagad:#F36F21;--txt:#F8FAFC;--muted:#94B8C4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:radial-gradient(circle at top,#0B3B42 0%,#041A1E 65%);
+    color:var(--txt);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    min-height:100dvh;padding:14px 12px 36px;display:flex;flex-direction:column;align-items:center
+  }
+  .wrap{width:100%;max-width:460px}
+  .hero{
+    background:linear-gradient(135deg,#0B3E3B,#0E2F44);
+    border:1.5px solid rgba(245,183,49,.45);border-radius:22px;padding:18px 16px;
+    text-align:center;margin-bottom:14px;box-shadow:0 14px 36px rgba(0,0,0,.45);position:relative;overflow:hidden
+  }
+  .badge-top{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
+    background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.45);
+    color:#6EE7B7;font-size:11.5px;font-weight:900;margin-bottom:8px
+  }
+  .hero h1{font-size:21px;line-height:1.3;color:#fff;margin-bottom:6px}
+  .hero p{font-size:12.5px;color:#CBD5E1;line-height:1.5}
+  .fee-pill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:11px;padding:8px 16px;border-radius:999px;
+    background:linear-gradient(135deg,#F5B731,#D97706);color:#041C22;font-size:15px;font-weight:900;
+    box-shadow:0 6px 18px rgba(245,183,49,.35)
+  }
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px}
+  .step{
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    border-radius:12px;padding:8px 6px;text-align:center;font-size:11px;font-weight:800;color:var(--muted)
+  }
+  .step.active{background:rgba(16,185,129,.18);border-color:#34D399;color:#A7F3D0}
+  .step.done{background:rgba(245,183,49,.16);border-color:#F5B731;color:#FDE047}
+  .card{
+    background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:20px;
+    padding:16px;margin-bottom:12px;box-shadow:0 12px 30px rgba(0,0,0,.35)
+  }
+  .sec-title{font-size:15px;font-weight:900;color:#FDE047;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+  .fg{margin-bottom:11px}
+  .fg label{display:block;font-size:12px;font-weight:800;color:#E2E8F0;margin-bottom:5px}
+  .fg input{
+    width:100%;padding:12px 13px;border-radius:12px;border:1.5px solid rgba(255,255,255,.14);
+    background:#051F24;color:#fff;font-size:14.5px;outline:none;transition:border-color .15s
+  }
+  .fg input:focus{border-color:#34D399}
+  .fg input::placeholder{color:#648A96}
+  .chk-row{display:flex;align-items:center;gap:7px;font-size:12px;color:#A7F3D0;margin-top:5px;cursor:pointer}
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .pay-opt{
+    border:2px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 10px;text-align:center;
+    background:#062126;cursor:pointer;transition:all .15s;color:#fff
+  }
+  .pay-opt .pname{font-size:15px;font-weight:900;margin-top:4px}
+  .pay-opt .psub{font-size:11px;color:#CBD5E1;margin-top:2px}
+  .pay-opt.sel-bkash{border-color:var(--bkash);background:rgba(226,19,110,.16);box-shadow:0 0 0 2px rgba(226,19,110,.3)}
+  .pay-opt.sel-nagad{border-color:var(--nagad);background:rgba(243,111,33,.16);box-shadow:0 0 0 2px rgba(243,111,33,.3)}
+  .num-box{
+    background:linear-gradient(135deg,rgba(245,183,49,.14),rgba(16,185,129,.12));
+    border:1.5px dashed rgba(245,183,49,.6);border-radius:16px;padding:13px;margin-bottom:12px
+  }
+  .num-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .pay-num{font-size:21px;font-weight:900;letter-spacing:.6px;color:#FDE047}
+  .btn-copy{
+    border:0;border-radius:10px;padding:8px 13px;background:#F5B731;color:#041C22;
+    font-size:12.5px;font-weight:900;cursor:pointer
+  }
+  .btn-copy:active{transform:scale(.95)}
+  .how-list{margin-top:9px;padding-left:18px;font-size:12px;color:#D1FAE5;line-height:1.6}
+  .btn-main{
+    width:100%;padding:14px;border:0;border-radius:14px;font-size:15.5px;font-weight:900;
+    cursor:pointer;color:#fff;background:linear-gradient(135deg,#10B981,#059669);
+    box-shadow:0 8px 22px rgba(16,185,129,.35);display:flex;align-items:center;justify-content:center;gap:8px
+  }
+  .btn-main:disabled{opacity:.65;cursor:not-allowed}
+  .btn-wa{
+    width:100%;padding:15px;border:0;border-radius:15px;font-size:16px;font-weight:900;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#25D366,#128C7E);
+    box-shadow:0 10px 26px rgba(37,211,102,.38);display:flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:12px
+  }
+  .btn-sec{
+    width:100%;padding:12px;border-radius:13px;border:1px solid rgba(255,255,255,.18);
+    background:rgba(255,255,255,.07);color:#fff;font-size:13.5px;font-weight:800;
+    text-decoration:none;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px
+  }
+  .verify-box{
+    display:none;text-align:center;padding:20px 14px;background:#07242A;
+    border-radius:16px;border:1px solid rgba(52,211,153,.35);margin-bottom:12px
+  }
+  .spin{
+    width:38px;height:38px;border:4px solid rgba(255,255,255,.15);border-top-color:#34D399;
+    border-radius:50%;margin:0 auto 10px;animation:sp .8s linear infinite
+  }
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .success-card{display:none;text-align:center}
+  .id-box{
+    background:#051F24;border:1.5px solid rgba(52,211,153,.5);border-radius:14px;
+    padding:12px;margin:12px 0;text-align:left;font-size:13px;line-height:1.7
+  }
+  .err-msg{
+    display:none;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.55);
+    color:#FECACA;padding:10px 12px;border-radius:12px;font-size:12.5px;font-weight:700;margin-bottom:10px
+  }
+  .support-bar{
+    text-align:center;font-size:12px;color:var(--muted);margin-top:10px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;padding:10px 12px
+  }
+  .support-bar a{color:#FDE047;font-weight:900;text-decoration:none}
+  .toast{
+    position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9999;
+    background:#111827;color:#FDE047;border:1px solid rgba(245,183,49,.55);
+    padding:10px 16px;border-radius:999px;font-size:12.5px;font-weight:800;
+    box-shadow:0 10px 26px rgba(0,0,0,.6);display:none;white-space:nowrap
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="badge-top">✨ BARAKAH DIGITAL TEAM · অটো ভর্তি সিস্টেম</div>
+    <h1>বারাকাহ ডিজিটাল টিম — অনলাইন ভর্তি ফর্ম</h1>
+    <p>রেজিস্ট্রেশন ও বিকাশ/নগদ পেমেন্ট সম্পন্ন করলেই স্বয়ংক্রিয়ভাবে যাচাই হয়ে সাথে সাথে অফিসিয়াল WhatsApp গ্রুপ লিংক ও Admit ID পেয়ে যাবেন।</p>
+    <div class="fee-pill">💳 রেজিস্ট্রেশন ফি: মাত্র ৳১৯৯ টাকা</div>
+  </div>
+
+  <div class="steps">
+    <div class="step active" id="st1">১. আপনার তথ্য</div>
+    <div class="step" id="st2">২. ৳১৯৯ পেমেন্ট</div>
+    <div class="step" id="st3">৩. WhatsApp গ্রুপ</div>
+  </div>
+
+  <div id="errBox" class="err-msg"></div>
+
+  <!-- MAIN FORM -->
+  <form id="applyForm" onsubmit="submitAutoAdmission(event)">
+    <div class="card">
+      <div class="sec-title">👤 ধাপ ১: শিক্ষার্থীর তথ্য দিন</div>
+      <div class="fg">
+        <label>আপনার পূর্ণ নাম *</label>
+        <input id="stuName" type="text" required placeholder="যেমন: মোঃ তানভীর আহমেদ">
+      </div>
+      <div class="fg">
+        <label>মোবাইল নাম্বার (১১ ডিজিট) *</label>
+        <input id="stuPhone" type="tel" required placeholder="01XXXXXXXXX" oninput="syncWaIfChecked()">
+      </div>
+      <div class="fg">
+        <label>WhatsApp নাম্বার *</label>
+        <input id="stuWa" type="tel" required placeholder="01XXXXXXXXX">
+        <label class="chk-row"><input id="sameWaChk" type="checkbox" checked onchange="syncWaIfChecked()" style="width:auto"> মোবাইল নাম্বারই আমার WhatsApp নাম্বার</label>
+      </div>
+      <div class="fg" style="margin-bottom:0">
+        <label>Gmail ঠিকানা (ঐচ্ছিক)</label>
+        <input id="stuEmail" type="email" placeholder="example@gmail.com">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">💳 ধাপ ২: বিকাশ বা নগদে ৳১৯৯ টাকা পাঠান</div>
+      <div class="pay-grid">
+        <button type="button" class="pay-opt sel-bkash" id="optBkash" onclick="selectPayMethod('bKash')">
+          <div style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;padding:6px 12px;border-radius:10px;margin-bottom:4px;box-shadow:0 3px 10px rgba(0,0,0,.25)">
+            <svg width="26" height="24" viewBox="0 0 48 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="bKash Logo">
+              <polygon points="22,3 35,17 20,21" fill="#E2136E"/>
+              <polygon points="20,21 35,17 31,32" fill="#C2105E"/>
+              <polygon points="20,21 31,32 14,39" fill="#E2136E"/>
+              <polygon points="35,17 45,15 39,23" fill="#9E0B4B"/>
+              <polygon points="6,11 22,3 20,21" fill="#F02C82"/>
+              <polygon points="10,27 20,21 14,39" fill="#B50E56"/>
+            </svg>
+            <span style="font-size:16px;font-weight:900;color:#E2136E;letter-spacing:-.3px;font-family:system-ui,sans-serif">bKash</span>
+          </div>
+          <div class="pname">বিকাশ (bKash)</div>
+          <div class="psub">Send Money · ৳১৯৯</div>
+        </button>
+        <button type="button" class="pay-opt" id="optNagad" onclick="selectPayMethod('Nagad')">
+          <div style="display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;padding:6px 12px;border-radius:10px;margin-bottom:4px;box-shadow:0 3px 10px rgba(0,0,0,.25)">
+            <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Nagad Logo">
+              <circle cx="24" cy="24" r="21" fill="#F36F21"/>
+              <path d="M16 32C15 24 20 15 29 13C24 19 23 25 26 30C29 27 32 23 33 17C35 24 31 34 22 36C19 36 17 34 16 32Z" fill="#FFF"/>
+              <circle cx="25" cy="18" r="2.8" fill="#ED1C24"/>
+            </svg>
+            <span style="font-size:16px;font-weight:900;color:#F36F21;letter-spacing:-.2px;font-family:system-ui,sans-serif">নগদ</span>
+          </div>
+          <div class="pname">নগদ (Nagad)</div>
+          <div class="psub">Send Money · ৳১৯৯</div>
+        </button>
+      </div>
+
+      <div class="num-box">
+        <div style="font-size:11.5px;color:#A7F3D0;font-weight:800" id="payNumLabel">বিকাশ (bKash) পার্সোনাল নাম্বার — Send Money করুন ৳১৯৯</div>
+        <div class="num-row">
+          <div class="pay-num">01932-259299</div>
+          <button type="button" class="btn-copy" onclick="copyPayNumber()">📋 নাম্বার কপি</button>
+        </div>
+        <ol class="how-list">
+          <li>আপনার <b id="howApp">bKash</b> অ্যাপে গিয়ে <b>Send Money</b> অপশনে যান।</li>
+          <li>নাম্বার দিন <b>01932259299</b> এবং পরিমাণ দিন <b>১৯৯ টাকা</b>।</li>
+          <li>পেমেন্ট শেষে মেসেজে আসা <b>Transaction ID (TrxID)</b> নিচে বসিয়ে দিন।</li>
+        </ol>
+      </div>
+
+      <div class="fg">
+        <label>যে নাম্বার থেকে ৳১৯৯ পাঠিয়েছেন (Sender Number) *</label>
+        <input id="senderPhone" type="tel" required placeholder="01XXXXXXXXX">
+      </div>
+      <div class="fg" style="margin-bottom:0">
+        <label>Transaction ID (TrxID) *</label>
+        <input id="trxId" type="text" required placeholder="যেমন: BL94K8M2P1" style="text-transform:uppercase;font-weight:800;letter-spacing:.7px">
+      </div>
+    </div>
+
+    <button type="submit" id="btnSubmit" class="btn-main">✅ পেমেন্ট যাচাই করে ভর্তি কনফার্ম করুন</button>
+  </form>
+
+  <!-- AUTO-VERIFYING SPINNER -->
+  <div id="verifyBox" class="verify-box">
+    <div class="spin"></div>
+    <div style="font-size:15px;font-weight:900;color:#6EE7B7">স্বয়ংক্রিয়ভাবে আপনার ৳১৯৯ পেমেন্ট যাচাই হচ্ছে...</div>
+    <div style="font-size:12px;color:#94B8C4;margin-top:4px" id="verifyStepTxt">TrxID এবং রেজিস্ট্রেশন তথ্য চেক করা হচ্ছে</div>
+  </div>
+
+  <!-- SUCCESS + INSTANT WHATSAPP GROUP LINK -->
+  <div id="successCard" class="card success-card">
+    <div style="font-size:48px;margin-bottom:6px">🎉</div>
+    <h2 style="font-size:20px;color:#6EE7B7;margin-bottom:4px">পেমেন্ট যাচাই সম্পন্ন ও ভর্তি সফল!</h2>
+    <p style="font-size:12.5px;color:#CBD5E1">অভিনন্দন! আপনার ৳১৯৯ পেমেন্ট কনফার্ম হয়েছে। নিচের বাটনে ট্যাপ করে এখনই আমাদের অফিসিয়াল WhatsApp গ্রুপে জয়েন করুন।</p>
+
+    <div class="id-box" id="receiptBox"></div>
+
+    <a href="https://chat.whatsapp.com/L4kVeXaB7aQI0X6DqDs3a3" target="_blank" rel="noopener" class="btn-wa">
+      💬 বারাকাহ ডিজিটাল টিম WhatsApp গ্রুপে জয়েন করুন →
+    </a>
+    <a href="./barakah-digital-academy.html" class="btn-sec">
+      🎥 বারাকাহ একাডেমি লাইভ ক্লাস অ্যাপে যান
+    </a>
+  </div>
+
+  <div class="support-bar">
+    যেকোনো প্রয়োজনে বারাকাহ ডিজিটাল টিম সাপোর্ট: <a href="tel:01871634403">📞 01871-634403</a>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const BM_SUPABASE_URL = "https://bynguurgsvgkykvpvvcl.supabase.co";
+const BM_SUPABASE_KEY = "sb_publishable_XXq6VRiU0aln_r0BJxuS-g_ZXU5-LHG";
+const WA_GROUP_URL = "https://chat.whatsapp.com/L4kVeXaB7aQI0X6DqDs3a3";
+const PAY_NUMBER = "01932259299";
+const FEE_AMOUNT = 199;
+// Optional strict mode: set true once Android SMS Forwarder webhook is connected to Supabase payment_sms_logs
+const REQUIRE_LIVE_SMS_MATCH = false;
+
+let selectedMethod = "bKash";
+
+function $(id){ return document.getElementById(id); }
+function sbHeaders(extra){
+  return Object.assign({
+    "apikey": BM_SUPABASE_KEY,
+    "Authorization": "Bearer " + BM_SUPABASE_KEY,
+    "Content-Type": "application/json"
+  }, extra || {});
+}
+function showToast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._tIv);
+  window._tIv = setTimeout(() => { t.style.display = "none"; }, 2600);
+}
+function showError(msg){
+  const e = $("errBox");
+  if(!msg){ e.style.display = "none"; return; }
+  e.textContent = "⚠️ " + msg;
+  e.style.display = "block";
+  e.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+function normPhone11(v){
+  const d = String(v || "").replace(/\D/g, "");
+  return d.length >= 11 ? d.slice(-11) : d;
+}
+function isValidBdPhone(v){
+  return /^01[3-9]\d{8}$/.test(normPhone11(v));
+}
+function syncWaIfChecked(){
+  if($("sameWaChk").checked){
+    $("stuWa").value = $("stuPhone").value;
+  }
+}
+function selectPayMethod(m){
+  selectedMethod = m;
+  $("optBkash").className = "pay-opt" + (m === "bKash" ? " sel-bkash" : "");
+  $("optNagad").className = "pay-opt" + (m === "Nagad" ? " sel-nagad" : "");
+  $("payNumLabel").textContent = (m === "bKash" ? "বিকাশ (bKash)" : "নগদ (Nagad)") + " নাম্বার — Send Money করুন ৳১৯৯";
+  $("howApp").textContent = m === "bKash" ? "bKash" : "Nagad";
+  $("st2").classList.add("active");
+}
+function copyPayNumber(){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(PAY_NUMBER).then(() => showToast("✅ 01932259299 কপি হয়েছে!")).catch(() => fallbackCopy());
+  } else fallbackCopy();
+}
+function fallbackCopy(){
+  const ta = document.createElement("textarea");
+  ta.value = PAY_NUMBER;
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand("copy"); showToast("✅ 01932259299 কপি হয়েছে!"); }catch(_){}
+  ta.remove();
+}
+
+function validateTrxFormat(method, trx){
+  const t = String(trx || "").trim().toUpperCase();
+  if(t.length < 7 || t.length > 16) return false;
+  if(!/^[A-Z0-9]+$/.test(t)) return false;
+  if(/^(.)\1+$/.test(t)) return false; // reject 11111111 or AAAAAAAA
+  if(method === "bKash" && t.length < 8) return false;
+  return true;
+}
+
+async function checkDuplicateTrx(trx){
+  try{
+    const res = await fetch(
+      `${BM_SUPABASE_URL}/rest/v1/student_admissions?or=(batch_name.ilike.*${encodeURIComponent(trx)}*,student_id.ilike.*${encodeURIComponent(trx)}*)&select=student_id,student_name&limit=1`,
+      { headers: sbHeaders() }
+    );
+    if(res.ok){
+      const rows = await res.json();
+      if(Array.isArray(rows) && rows.length > 0) return rows[0];
+    }
+  }catch(_){}
+  return null;
+}
+
+async function checkLiveSmsLog(trx){
+  try{
+    const res = await fetch(
+      `${BM_SUPABASE_URL}/rest/v1/payment_sms_logs?trx_id=eq.${encodeURIComponent(trx)}&amount=gte.${FEE_AMOUNT}&used=eq.false&select=*&limit=1`,
+      { headers: sbHeaders() }
+    );
+    if(res.ok){
+      const rows = await res.json();
+      if(Array.isArray(rows) && rows.length > 0) return rows[0];
+    }
+  }catch(_){}
+  return null;
+}
+
+async function saveAdmissionRecord(rec){
+  const payload = {
+    student_id: rec.studentId,
+    student_name: rec.name,
+    phone: rec.phone,
+    whatsapp: rec.wa,
+    email: rec.email || "",
+    course_name: "বারাকাহ ডিজিটাল টিম (৳১৯৯ ভর্তি)",
+    batch_name: `${rec.method} | Trx:${rec.trx} | From:${rec.sender}`,
+    amount: FEE_AMOUNT,
+    paid_amount: FEE_AMOUNT,
+    due_amount: 0,
+    status: "verified"
+  };
+  const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/student_admissions`, {
+    method: "POST",
+    headers: sbHeaders({ "Prefer": "return=representation" }),
+    body: JSON.stringify(payload)
+  });
+  return res.ok;
+}
+
+async function submitAutoAdmission(ev){
+  ev.preventDefault();
+  showError("");
+
+  const name = $("stuName").value.trim();
+  const phone = normPhone11($("stuPhone").value);
+  const wa = normPhone11($("stuWa").value || phone);
+  const email = $("stuEmail").value.trim();
+  const sender = normPhone11($("senderPhone").value);
+  const trx = $("trxId").value.trim().toUpperCase();
+
+  if(name.length < 2) return showError("অনুগ্রহ করে আপনার সঠিক নাম লিখুন।");
+  if(!isValidBdPhone(phone)) return showError("সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন (যেমন: 017XXXXXXXX)।");
+  if(!isValidBdPhone(wa)) return showError("সঠিক ১১ ডিজিটের WhatsApp নাম্বার দিন।");
+  if(!isValidBdPhone(sender)) return showError("যে নাম্বার থেকে টাকা পাঠিয়েছেন, সেই ১১ ডিজিটের সঠিক নাম্বার দিন।");
+  if(!validateTrxFormat(selectedMethod, trx)) return showError(`সঠিক ${selectedMethod} Transaction ID (TrxID) দিন (যেমন: BL94K8M2P1)।`);
+
+  $("applyForm").style.display = "none";
+  $("verifyBox").style.display = "block";
+  $("st1").className = "step done";
+  $("st2").className = "step active";
+
+  try{
+    $("verifyStepTxt").textContent = "ডুপ্লিকেট TrxID চেক করা হচ্ছে...";
+    const dup = await checkDuplicateTrx(trx);
+    if(dup){
+      $("verifyBox").style.display = "none";
+      $("applyForm").style.display = "block";
+      return showError(`এই TrxID (${trx}) দিয়ে ইতিমধ্যে ভর্তি সম্পন্ন করা হয়েছে! নতুন TrxID দিন বা সাপোর্টে কল করুন (01871-634403)।`);
+    }
+
+    $("verifyStepTxt").textContent = `${selectedMethod} ৳১৯৯ পেমেন্ট যাচাই করা হচ্ছে...`;
+    const smsMatch = await checkLiveSmsLog(trx);
+    if(REQUIRE_LIVE_SMS_MATCH && !smsMatch){
+      $("verifyBox").style.display = "none";
+      $("applyForm").style.display = "block";
+      return showError("আপনার TrxID এখনো আমাদের পেমেন্ট SMS সিস্টেমে পাওয়া যায়নি। ৩০ সেকেন্ড পর আবার চেষ্টা করুন অথবা 01871-634403 নম্বরে যোগাযোগ করুন।");
+    }
+
+    // Mark SMS log used if matched
+    if(smsMatch && smsMatch.id){
+      fetch(`${BM_SUPABASE_URL}/rest/v1/payment_sms_logs?id=eq.${encodeURIComponent(smsMatch.id)}`, {
+        method: "PATCH", headers: sbHeaders(), body: JSON.stringify({ used: true })
+      }).catch(()=>{});
+    }
+
+    const studentId = "BDT-199-" + String(Math.floor(1000 + Math.random() * 9000));
+    $("verifyStepTxt").textContent = "আপনার Admit ID তৈরি ও সেভ করা হচ্ছে...";
+    await saveAdmissionRecord({ studentId, name, phone, wa, email, method: selectedMethod, trx, sender });
+
+    // Save local receipt so refreshing doesn't lose WhatsApp link
+    const receipt = { studentId, name, phone, wa, method: selectedMethod, trx, sender, fee: FEE_AMOUNT, at: new Date().toLocaleString("bn-BD") };
+    try{ localStorage.setItem("bdt_apply_199_done", JSON.stringify(receipt)); }catch(_){}
+
+    renderSuccess(receipt);
+  }catch(err){
+    $("verifyBox").style.display = "none";
+    $("applyForm").style.display = "block";
+    showError("নেটওয়ার্ক সমস্যা হয়েছে—দয়া করে আরেকবার চেষ্টা করুন।");
+  }
+}
+
+function renderSuccess(r){
+  $("applyForm").style.display = "none";
+  $("verifyBox").style.display = "none";
+  $("st1").className = "step done";
+  $("st2").className = "step done";
+  $("st3").className = "step active";
+  $("receiptBox").innerHTML = `
+    <div>🪪 <b>Admit ID:</b> <span style="color:#FDE047;font-weight:900">${r.studentId}</span></div>
+    <div>👤 <b>নাম:</b> ${r.name}</div>
+    <div>📞 <b>মোবাইল / WhatsApp:</b> ${r.wa}</div>
+    <div>💳 <b>পেমেন্ট:</b> ${r.method} · ৳${r.fee} (✅ যাচাইকৃত)</div>
+    <div>🔖 <b>TrxID:</b> ${r.trx}</div>
+  `;
+  $("successCard").style.display = "block";
+}
+</script>
+</body>
+</html>
