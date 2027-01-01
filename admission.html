@@ -209,7 +209,7 @@
           </div>
           <div class="fg">
             <label>এখন কত টাকা পাঠিয়েছেন (৳) *</label>
-            <input id="fPaid" type="number" min="500" step="100" required value="5000" oninput="updateDuePreview()">
+            <input id="fPaid" type="text" inputmode="numeric" required value="5000" placeholder="যেকোনো অঙ্ক (যেমন: 1450, 1550, 1430)" oninput="updateDuePreview()">
           </div>
         </div>
         <div class="grid2">
@@ -320,14 +320,22 @@ function selectPlan(key){
   document.querySelectorAll(".plan").forEach(el => el.classList.toggle("active", el.dataset.plan === key));
   $("payAmtBadge").textContent = "মোট " + PLANS[key].feeBn;
   $("fPaid").value = PLANS[key].fee;
-  $("fPaid").max = PLANS[key].fee;
+  // any exact amount allowed
   updateDuePreview();
+}
+
+
+function bmParseTaka(v){
+  const bn = "০১২৩৪৫৬৭৮৯";
+  const s = String(v ?? "").replace(/[০-৯]/g, d => String(bn.indexOf(d))).replace(/[^0-9.]/g, "");
+  const n = parseFloat(s);
+  return isFinite(n) && n >= 0 ? Math.round(n) : 0;
 }
 
 function updateDuePreview(){
   const total = PLANS[selectedPlan].fee;
-  let paid = Math.max(0, Number($("fPaid").value || 0));
-  if(paid > total) paid = total;
+  let paid = bmParseTaka($("fPaid").value);
+  // allow any exact amount
   const due = Math.max(0, total - paid);
   $("sumTotal").textContent = "৳" + total.toLocaleString("bn-BD");
   $("sumPaid").textContent = "৳" + paid.toLocaleString("bn-BD");
@@ -403,11 +411,11 @@ async function submitAdmission(e){
   const trx = $("fTrx").value.trim().toUpperCase();
   const plan = PLANS[selectedPlan];
   const totalFee = plan.fee;
-  const paidAmt = Math.min(totalFee, Math.max(0, Number($("fPaid").value || 0)));
+  const paidAmt = bmParseTaka($("fPaid").value);
   const dueAmt = Math.max(0, totalFee - paidAmt);
 
   if(phone.length < 11) return toast("⚠️ সঠিক ১১ ডিজিটের মোবাইল নাম্বার দিন।");
-  if(paidAmt < 500) return toast("⚠️ ন্যূনতম ৳৫০০ জমা দিতে হবে।");
+  if(paidAmt < 1) return toast("⚠️ ন্যূনতম ৳৫০০ জমা দিতে হবে।");
   if(trx.length < 6) return toast("⚠️ সঠিক bKash/Nagad Transaction ID (TrxID) দিন।");
 
   const btn = $("submitBtn");

@@ -293,8 +293,10 @@ CREATE POLICY "allow_public_delete_admission" ON public.student_admissions FOR D
       <option value="5000" selected>৳৫,০০০ — ২ মাসের AI প্রিমিয়াম কোর্স (ইনকাম গ্যারান্টি)</option>
       <option value="10000">৳১০,০০০ — ৬ মাসের AI অ্যাডভান্সড + পার্টনারশিপ কোর্স</option>
     </select>
-    <label>এখন কত টাকা জমা দিচ্ছেন? *</label>
-    <input id="daPaid" type="number" min="0" value="5000" oninput="updateDirectCalc()">
+    <label>মোট কোর্স ফি (ইচ্ছামতো টাকা লিখতে পারবেন, যেমন: 2000, 4000, 1500) *</label>
+    <input id="daTotalFee" type="text" inputmode="numeric" value="5000" oninput="updateDirectCalc()">
+    <label>এখন কত টাকা জমা দিচ্ছেন? (যত দিয়েছে তত লিখুন, যেমন: 1400, 1500) *</label>
+    <input id="daPaid" type="text" inputmode="numeric" value="5000" oninput="updateDirectCalc()">
     <label>পেমেন্ট মাধ্যম</label>
     <select id="daMethod">
       <option value="bKash">bKash</option>
@@ -314,29 +316,38 @@ CREATE POLICY "allow_public_delete_admission" ON public.student_admissions FOR D
 
 <div id="courseSwitchModal" class="bm-modal-bg" onclick="if(event.target===this)closeCourseSwitch()">
   <div class="bm-modal" style="max-height:90vh;overflow-y:auto">
-    <h3>✏️ এডিট ও কোর্স শিফট (আব্দুল্লাহ মাহমুদ)</h3>
+    <h3>✏️ শিক্ষার্থী এডিট ও টাকা সংশোধন</h3>
     <div id="csInfo" class="sub"></div>
-    <label>স্টুডেন্টের নাম</label>
+    <label>স্টুডেন্টের নাম (ভুল হলে ঠিক করুন)</label>
     <input id="csName" type="text" placeholder="স্টুডেন্টের নাম">
     <label>মোবাইল নাম্বার</label>
     <input id="csPhone" type="tel" placeholder="01XXXXXXXXX">
     <label>ব্যাচ</label>
     <input id="csBatch" type="text" placeholder="AI Batch-2026">
-    <label>কোর্স শিফট / পরিবর্তন করুন</label>
-    <select id="csNewPlan" onchange="updateCourseSwitchCalc()">
+    <label>কোর্স প্যাকেজ (বদলাতে চাইলে সিলেক্ট করুন)</label>
+    <select id="csNewPlan" onchange="onCsPlanChange()">
       <option value="2000">৳২,০০০ — ১ মাসের AI ফাউন্ডেশন কোর্স</option>
       <option value="5000">৳৫,০০০ — ২ মাসের AI প্রিমিয়াম কোর্স (ইনকাম গ্যারান্টি)</option>
       <option value="10000">৳১০,০০০ — ৬ মাসের AI অ্যাডভান্সড + পার্টনারশিপ কোর্স</option>
     </select>
-    <label>মোট জমা টাকা (এডিট করতে চাইলে বদলান)</label>
-    <input id="csTotalPaid" type="number" min="0" value="0" oninput="updateCourseSwitchCalc()">
+    <label>মোট কোর্স ফি (ইচ্ছামতো টাকা লিখুন, যেমন: 1400, 1500, 2000, 4000)</label>
+    <input id="csTotalFee" type="text" inputmode="numeric" value="0" oninput="updateCourseSwitchCalc()">
+    <label>মোট জমা দিয়েছে (যত টাকা দিয়েছে তত লিখুন)</label>
+    <input id="csTotalPaid" type="text" inputmode="numeric" value="0" oninput="updateCourseSwitchCalc()">
+    <label>পেমেন্ট মাধ্যম</label>
+    <select id="csMethod">
+      <option value="bKash">bKash</option>
+      <option value="Nagad">Nagad</option>
+      <option value="Cash">Cash (নগদ)</option>
+      <option value="Bank">Bank Transfer</option>
+    </select>
     <label>স্ট্যাটাস</label>
     <select id="csStatus">
       <option value="verified">✅ ভেরিফাইড</option>
       <option value="pending">⏳ পেন্ডিং</option>
       <option value="rejected">❌ বাতিল</option>
     </select>
-    <label>নোট / TrxID (ঐচ্ছিক)</label>
+    <label>TrxID / নোট (ভুল হলে এডিট করুন)</label>
     <input id="csTrx" type="text" placeholder="যেমন: কোর্স শিফট / এডিট নোট">
     <div id="csCalc" class="bm-modal-calc"></div>
     <div class="bm-modal-actions">
@@ -738,6 +749,14 @@ function getLocalRecords(){
   try{ return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]"); }catch(_){ return []; }
 }
 
+
+function bmParseTaka(v){
+  const bn = "০১২৩৪৫৬৭৮৯";
+  const s = String(v ?? "").replace(/[০-৯]/g, d => String(bn.indexOf(d))).replace(/[^0-9.]/g, "");
+  const n = parseFloat(s);
+  return isFinite(n) && n >= 0 ? Math.round(n) : 0;
+}
+
 function normMoney(r){
   const total = Number(r.amount || 0);
   const paid = r.paid_amount != null ? Number(r.paid_amount) : total;
@@ -858,7 +877,7 @@ function renderList(){
         <div class="st-acts">
           ${st !== "verified" ? `<button type="button" class="a-btn a-ok" onclick="updateStatus('${r.student_id}','verified')">✅ Approve</button>` : ""}
           ${m.due > 0 && st !== "rejected" ? `<button type="button" class="a-btn a-due" onclick="addInstallment('${r.student_id}')">💰 বকেয়া জমা নিন</button>` : ""}
-          ${isSuperAdmin() ? `<button type="button" class="a-btn a-sw" onclick="openCourseSwitch('${r.student_id}')">✏️ এডিট / কোর্স শিফট</button>` : ""}
+          ${isSuperAdmin() ? `<button type="button" class="a-btn a-sw" onclick="openCourseSwitch('${r.student_id}')">✏️ এডিট / টাকা বদলান</button>` : ""}
           ${st !== "rejected" ? `<button type="button" class="a-btn a-no" onclick="updateStatus('${r.student_id}','rejected')">❌ বাতিল</button>` : ""}
           <a href="https://wa.me/${waNum}?text=${waMsg}" target="_blank" class="a-btn a-wa">💬 WhatsApp</a>
           ${isSuperAdmin() ? `<button type="button" class="a-btn a-no" onclick="deleteAdmission('${r.student_id}')">🗑️ ডিলিট</button>` : ""}
@@ -873,8 +892,8 @@ async function addInstallment(sid){
   const m = normMoney(rec);
   const amtStr = prompt(`${rec.student_name} (${sid})-এর বাকি ৳${m.due}।\nনতুন কত টাকা জমা নিচ্ছেন?`, String(m.due));
   if(!amtStr) return;
-  const addAmt = Math.max(0, Number(amtStr));
-  if(!addAmt || addAmt > m.due) return toast(`⚠️ ১ থেকে ৳${m.due}-এর মধ্যে সঠিক টাকা লিখুন।`);
+  const addAmt = bmParseTaka(amtStr);
+  if(!addAmt || addAmt <= 0) return toast(`⚠️ সঠিক টাকার পরিমাণ লিখুন।`);
   const newTrx = (prompt("নতুন bKash/Nagad TrxID লিখুন (বা Cash):", "CASH") || "CASH").trim().toUpperCase();
 
   const newPaid = m.paid + addAmt;
@@ -952,6 +971,7 @@ function openDirectAdd(){
   $("daPhone").value = "";
   $("daBatch").value = ($("gBatch") && $("gBatch").value.trim()) || "AI Batch-2026";
   $("daPlan").value = "5000";
+  if($("daTotalFee")) $("daTotalFee").value = "5000";
   $("daPaid").value = "5000";
   $("daMethod").value = "bKash";
   $("daTrx").value = "";
@@ -965,15 +985,17 @@ function closeDirectAdd(){
 
 function onDirectPlanChange(){
   const p = COURSE_PLANS[$("daPlan").value] || COURSE_PLANS["5000"];
+  if($("daTotalFee")) $("daTotalFee").value = String(p.fee);
   $("daPaid").value = String(p.fee);
   updateDirectCalc();
 }
 
 function updateDirectCalc(){
   const p = COURSE_PLANS[$("daPlan").value] || COURSE_PLANS["5000"];
-  const paid = Math.max(0, Number($("daPaid").value || 0));
-  const due = Math.max(0, p.fee - paid);
-  $("daCalc").innerHTML = `কোর্স ফি: <b>৳${p.fee}</b> · জমা: <b>৳${paid}</b> · বাকি থাকবে: <b>৳${due}</b>`;
+  const totalFee = $("daTotalFee") ? bmParseTaka($("daTotalFee").value) : p.fee;
+  const paid = bmParseTaka($("daPaid").value);
+  const due = Math.max(0, totalFee - paid);
+  $("daCalc").innerHTML = `মোট ফি: <b>৳${totalFee}</b> · জমা: <b>৳${paid}</b> · বাকি থাকবে: <b>৳${due}</b>`;
 }
 
 async function saveDirectAdmission(){
@@ -983,8 +1005,9 @@ async function saveDirectAdmission(){
   if(phone.length < 10) return toast("⚠️ সঠিক মোবাইল নাম্বার দিন!");
 
   const plan = COURSE_PLANS[$("daPlan").value] || COURSE_PLANS["5000"];
-  const paid = Math.max(0, Number($("daPaid").value || 0));
-  const due = Math.max(0, plan.fee - paid);
+  const totalFee = $("daTotalFee") ? bmParseTaka($("daTotalFee").value) : plan.fee;
+  const paid = bmParseTaka($("daPaid").value);
+  const due = Math.max(0, totalFee - paid);
   const batch = $("daBatch").value.trim() || "AI Batch-2026";
   const method = $("daMethod").value || "bKash";
   const d = new Date();
@@ -1009,7 +1032,7 @@ async function saveDirectAdmission(){
     counselor: adminLabel,
     course_code: plan.code,
     course_name: plan.name,
-    amount: plan.fee,
+    amount: totalFee,
     paid_amount: paid,
     due_amount: due,
     payment_method: method,
@@ -1060,22 +1083,30 @@ const COURSE_PLANS = {
 let _csTargetSid = null;
 
 function openCourseSwitch(sid){
-  if(!isSuperAdmin()) return toast("🔒 এডিট ও কোর্স শিফট করার অনুমতি শুধু আব্দুল্লাহ মাহমুদের (01932259299)!");
+  if(!isSuperAdmin()) return toast("🔒 এডিট করার অনুমতি শুধু আব্দুল্লাহ মাহমুদের (01932259299)!");
   const rec = allRecords.find(r => r.student_id === sid);
   if(!rec) return;
   _csTargetSid = sid;
   const m = normMoney(rec);
-  $("csInfo").innerHTML = `Student ID: <b>${sid}</b> (একই থাকবে)<br>বর্তমান কোর্স: ${rec.course_name} (৳${m.total})`;
+  $("csInfo").innerHTML = `Student ID: <b>${sid}</b> (একই থাকবে)<br>বর্তমান: ${rec.course_name} · মোট ফি ৳${m.total} · জমা ৳${m.paid}`;
   $("csName").value = rec.student_name || "";
   $("csPhone").value = rec.phone || "";
   $("csBatch").value = rec.batch_name || "";
   const curKey = String(m.total);
   $("csNewPlan").value = COURSE_PLANS[curKey] ? curKey : "5000";
+  if($("csTotalFee")) $("csTotalFee").value = String(m.total);
   $("csTotalPaid").value = String(m.paid);
+  if($("csMethod")) $("csMethod").value = ["bKash","Nagad","Cash","Bank"].includes(rec.payment_method) ? rec.payment_method : "bKash";
   $("csStatus").value = rec.status || "pending";
-  $("csTrx").value = "";
+  $("csTrx").value = rec.trx_id || "";
   updateCourseSwitchCalc();
   $("courseSwitchModal").style.display = "flex";
+}
+
+function onCsPlanChange(){
+  const plan = COURSE_PLANS[$("csNewPlan").value];
+  if(plan && $("csTotalFee")) $("csTotalFee").value = String(plan.fee);
+  updateCourseSwitchCalc();
 }
 
 function closeCourseSwitch(){
@@ -1085,13 +1116,14 @@ function closeCourseSwitch(){
 
 function updateCourseSwitchCalc(){
   const plan = COURSE_PLANS[$("csNewPlan").value] || COURSE_PLANS["5000"];
-  const totalPaid = Math.max(0, Number($("csTotalPaid").value || 0));
-  const newDue = Math.max(0, plan.fee - totalPaid);
+  const totalFee = $("csTotalFee") ? bmParseTaka($("csTotalFee").value) : plan.fee;
+  const totalPaid = bmParseTaka($("csTotalPaid").value);
+  const newDue = Math.max(0, totalFee - totalPaid);
   $("csCalc").innerHTML =
-    `নতুন কোর্স ফি: <b>৳${plan.fee}</b><br>` +
+    `মোট কোর্স ফি: <b>৳${totalFee}</b><br>` +
     `মোট জমা: <b>৳${totalPaid}</b><br>` +
-    `নতুন বকেয়া থাকবে: <b>৳${newDue}</b>` +
-    (totalPaid > plan.fee ? ` <span style="color:#FDE047">(অতিরিক্ত জমা: ৳${totalPaid - plan.fee})</span>` : "");
+    `বাকি থাকবে: <b>৳${newDue}</b>` +
+    (totalPaid > totalFee ? ` <span style="color:#FDE047">(অতিরিক্ত জমা: ৳${totalPaid - totalFee})</span>` : "");
 }
 
 async function saveCourseSwitch(){
@@ -1099,15 +1131,17 @@ async function saveCourseSwitch(){
   const sid = _csTargetSid;
   const rec = allRecords.find(r => r.student_id === sid);
   if(!rec) return;
-  const plan = COURSE_PLANS[$("csNewPlan").value];
-  if(!plan) return;
+  const plan = COURSE_PLANS[$("csNewPlan").value] || COURSE_PLANS["5000"];
   const newName = $("csName").value.trim() || rec.student_name;
   const newPhone = $("csPhone").value.trim() || rec.phone;
   const newBatch = $("csBatch").value.trim() || rec.batch_name;
-  const newPaid = Math.max(0, Number($("csTotalPaid").value || 0));
-  const newDue = Math.max(0, plan.fee - newPaid);
+  const newTotal = $("csTotalFee") ? bmParseTaka($("csTotalFee").value) : plan.fee;
+  const newPaid = bmParseTaka($("csTotalPaid").value);
+  const newDue = Math.max(0, newTotal - newPaid);
+  const newMethod = ($("csMethod") && $("csMethod").value) || rec.payment_method || "bKash";
   const newStatus = $("csStatus").value || rec.status || "verified";
-  const trxNote = ($("csTrx").value || "ADMIN-EDIT").trim().toUpperCase();
+  const newTrx = ($("csTrx").value || rec.trx_id || "ADMIN-EDIT").trim().toUpperCase();
+  const editorName = isSuperAdmin() ? "আব্দুল্লাহ মাহমুদ" : (currentAdmin || "Admin");
 
   const oldCourse = rec.course_name;
   const shifted = oldCourse !== plan.name;
@@ -1115,23 +1149,26 @@ async function saveCourseSwitch(){
   try{ hist = JSON.parse(rec.payment_history || "[]"); }catch(_){}
   hist.push({
     amount: newPaid,
-    method: shifted ? `কোর্স শিফট (${oldCourse} → ${plan.name})` : `অ্যাডমিন এডিট (আব্দুল্লাহ মাহমুদ)`,
-    trx_id: trxNote,
-    by: "আব্দুল্লাহ মাহমুদ (01932259299)",
+    method: `অ্যাডমিন এডিট (${editorName}) · ফি ৳${newTotal}`,
+    trx_id: newTrx,
+    by: editorName,
     date: new Date().toISOString()
   });
 
   rec.student_name = newName;
   rec.phone = newPhone;
+  rec.whatsapp = newPhone;
   rec.batch_name = newBatch;
   rec.course_code = plan.code;
   rec.course_name = plan.name;
-  rec.amount = plan.fee;
+  rec.amount = newTotal;
   rec.paid_amount = newPaid;
   rec.due_amount = newDue;
+  rec.payment_method = newMethod;
+  rec.trx_id = newTrx;
   rec.status = newStatus;
   rec.payment_history = JSON.stringify(hist);
-  rec.verified_by = "আব্দুল্লাহ মাহমুদ";
+  rec.verified_by = editorName;
   rec.verified_at = new Date().toISOString();
 
   const loc = getLocalRecords();
@@ -1149,12 +1186,15 @@ async function saveCourseSwitch(){
       body: JSON.stringify({
         student_name: newName,
         phone: newPhone,
+        whatsapp: newPhone,
         batch_name: newBatch,
         course_code: plan.code,
         course_name: plan.name,
-        amount: plan.fee,
+        amount: newTotal,
         paid_amount: newPaid,
         due_amount: newDue,
+        payment_method: newMethod,
+        trx_id: newTrx,
         status: newStatus,
         payment_history: rec.payment_history,
         verified_by: rec.verified_by,
@@ -1166,7 +1206,7 @@ async function saveCourseSwitch(){
   closeCourseSwitch();
   renderKpis();
   renderList();
-  toast(shifted ? `🔄 ${sid} নতুন কোর্সে শিফট হয়েছে! বকেয়া: ৳${newDue}` : `✅ ${sid}-এর তথ্য আপডেট হয়েছে!`);
+  toast(`✅ ${newName} (${sid}) আপডেট হয়েছে! মোট: ৳${newTotal} · জমা: ৳${newPaid} · বাকি: ৳${newDue}`);
 }
 
 async function deleteAdmission(sid){
