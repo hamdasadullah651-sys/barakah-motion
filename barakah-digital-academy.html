@@ -468,6 +468,49 @@ body:not(.bm-multi-on) .bm-multi-only-btn{display:none !important}
 body:not(.bm-multi-on) .bm-multi-tip-box{display:none !important}
 #ntMultiToggle.multi-active{background:linear-gradient(135deg,#7C3AED,#9333EA) !important;color:#fff !important;border-color:#C084FC !important}
 
+
+/* === MOMENTUM FREE LEADS -> 10,000 BDT PREMIUM ADMISSION PANEL === */
+.mom-kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+@media(max-width:680px){.mom-kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.mom-kpi{background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.22);border-radius:12px;padding:10px 12px;text-align:center}
+.mom-kpi small{display:block;font-size:11px;color:#94A3B8;margin-bottom:3px}
+.mom-kpi strong{font-size:20px;font-weight:800;color:#F8FAFC}
+.mom-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.mom-search{flex:1;min-width:180px;padding:9px 12px;border-radius:10px;border:1px solid rgba(148,163,184,.28);background:rgba(2,6,23,.65);color:#F8FAFC;font-size:13px;font-family:inherit}
+.mom-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.mom-chip{padding:6px 11px;border-radius:999px;border:1px solid rgba(148,163,184,.25);background:rgba(15,23,42,.6);color:#CBD5E1;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.mom-chip.active{background:linear-gradient(135deg,#F59E0B,#D97706);color:#0F172A;border-color:#F59E0B}
+.mom-card{background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.22);border-radius:14px;padding:13px;margin-bottom:10px}
+.mom-card.is-premium{border-color:rgba(245,158,11,.6);background:linear-gradient(135deg,rgba(245,158,11,.09),rgba(15,23,42,.88))}
+.mom-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.mom-name{font-size:15px;font-weight:800;color:#F8FAFC}
+.mom-sub{font-size:12px;color:#94A3B8;margin-top:2px}
+.mom-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800}
+.mom-b-free{background:rgba(56,189,248,.16);color:#7DD3FC;border:1px solid rgba(56,189,248,.35)}
+.mom-b-coun{background:rgba(168,85,247,.18);color:#D8B4FE;border:1px solid rgba(168,85,247,.4)}
+.mom-b-int{background:rgba(251,191,36,.18);color:#FDE047;border:1px solid rgba(251,191,36,.4)}
+.mom-b-prem{background:rgba(34,197,94,.2);color:#86EFAC;border:1px solid rgba(34,197,94,.45)}
+.mom-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:12px;color:#E2E8F0;background:rgba(2,6,23,.45);border-radius:10px;padding:8px 10px;margin-bottom:9px}
+@media(max-width:600px){.mom-meta{grid-template-columns:1fr}}
+.mom-meta b{color:#94A3B8;font-weight:600}
+.mom-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.mom-btn{padding:6px 10px;border-radius:8px;border:1px solid rgba(148,163,184,.25);background:rgba(30,41,59,.85);color:#F8FAFC;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px;font-family:inherit}
+.mom-btn-wa{background:#16A34A;border-color:#16A34A;color:#fff}
+.mom-btn-call{background:#0284C7;border-color:#0284C7;color:#fff}
+.mom-btn-prem{background:linear-gradient(135deg,#F59E0B,#D97706);border-color:#F59E0B;color:#0F172A}
+.mom-btn-edit{background:rgba(99,102,241,.22);border-color:rgba(129,140,248,.45);color:#C7D2FE}
+.mom-btn-del{background:rgba(239,68,68,.18);border-color:rgba(239,68,68,.45);color:#FCA5A5}
+.mom-ro-pill{font-size:11px;color:#94A3B8;background:rgba(148,163,184,.12);padding:4px 8px;border-radius:8px;border:1px solid rgba(148,163,184,.2)}
+.mom-modal-bg{position:fixed;inset:0;background:rgba(2,6,23,.84);z-index:10050;display:none;align-items:center;justify-content:center;padding:12px}
+.mom-modal-bg.open{display:flex}
+.mom-modal{width:100%;max-width:540px;max-height:90vh;overflow-y:auto;background:#0F172A;border:1px solid rgba(148,163,184,.3);border-radius:16px;padding:16px;color:#F8FAFC}
+.mom-modal h3{margin:0 0 10px;font-size:16px;color:#FDE047}
+.mom-fg{margin-bottom:9px}
+.mom-fg label{display:block;font-size:12px;color:#CBD5E1;margin-bottom:4px;font-weight:700}
+.mom-fg input,.mom-fg select,.mom-fg textarea{width:100%;box-sizing:border-box;padding:9px 10px;border-radius:9px;border:1px solid rgba(148,163,184,.3);background:#020617;color:#F8FAFC;font-size:13px;font-family:inherit}
+.mom-qa-row{padding:7px 9px;border-radius:8px;background:rgba(2,6,23,.55);border:1px solid rgba(148,163,184,.16);margin-bottom:6px;font-size:12.5px}
+.mom-qa-row small{display:block;color:#94A3B8;font-size:11px;margin-bottom:2px}
+
 </style>
 </head>
 <body>
@@ -601,6 +644,7 @@ body:not(.bm-multi-on) .bm-multi-tip-box{display:none !important}
       <button type="button" class="ntab" id="ntRecs" onclick="switchTab('recs')">🎬 ক্লাস রেকর্ডিং (A2Z)</button>
       <button type="button" class="ntab" id="ntReport" style="display:none" onclick="switchTab('report')">📊 হাজিরা ও মিনিট রিপোর্ট</button>
       <button type="button" class="ntab" id="ntMaster" style="display:none" onclick="switchTab('master')">👑 মাস্টার ট্রেইনার</button>
+      <button type="button" class="ntab" id="ntMomentum" style="display:none" onclick="switchTab('momentum')">🎯 MOMENTUM লিডস (৳১০,০০০)</button>
     </nav>
 
     <!-- TAB 1: STUDENT ADMIT ID / TRAINER PROFILE -->
@@ -933,6 +977,46 @@ body:not(.bm-multi-on) .bm-multi-tip-box{display:none !important}
         <div id="removedTrainerBox" style="margin-top:12px"></div>
       </div>
     </section>
+
+    <!-- TAB 6: MOMENTUM FREE LEADS -> COUNSELING -> 10,000 BDT PREMIUM ADMISSION -->
+    <section id="tabMomentum" style="display:none">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div>
+            <h2 style="margin:0">🎯 MOMENTUM ফ্রি আবেদন ও প্রিমিয়াম ভর্তি (৳১০,০০০)</h2>
+            <p style="font-size:12px;color:var(--muted);margin:4px 0 0">ফ্রি ফর্ম → ফ্রি ক্লাস → কাউন্সেলিং → ৳১০,০০০ প্রিমিয়াম ভর্তি · দেখতে পারবেন: আব্দুল্লাহ মাহমুদ, আজাদ খান, আয়াতুল্লাহ আল খামেনী ও রবিন হোসাইন · এডিট ও ভর্তি: শুধু আব্দুল্লাহ মাহমুদ</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="mom-btn" onclick="bmLoadMomentumLeads(true)">🔄 রিফ্রেশ</button>
+            <button type="button" id="btnMomCsv" class="mom-btn mom-btn-prem" style="display:none" onclick="bmExportMomentumCsv()">📥 CSV ডাউনলোড</button>
+          </div>
+        </div>
+
+        <div id="momRoleNotice" style="font-size:12px;padding:8px 10px;border-radius:10px;margin-bottom:10px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);color:#BAE6FD"></div>
+
+        <div class="mom-kpi-grid">
+          <div class="mom-kpi"><small>মোট ফ্রি আবেদন</small><strong id="momKpiTotal">0</strong></div>
+          <div class="mom-kpi"><small>🆕 ফ্রি ক্লাস / নতুন</small><strong id="momKpiNew" style="color:#7DD3FC">0</strong></div>
+          <div class="mom-kpi"><small>📞 কাউন্সেলিং চলছে</small><strong id="momKpiCoun" style="color:#D8B4FE">0</strong></div>
+          <div class="mom-kpi"><small>👑 প্রিমিয়াম ভর্তি (৳১০,০০০)</small><strong id="momKpiPrem" style="color:#4ADE80">0</strong></div>
+        </div>
+
+        <div class="mom-toolbar">
+          <input type="text" id="momSearch" class="mom-search" placeholder="নাম, WhatsApp নম্বর, Ref ID বা স্কিল দিয়ে খুঁজুন..." oninput="bmRenderMomentumLeads()">
+        </div>
+
+        <div class="mom-chips">
+          <button type="button" class="mom-chip active" data-mf="all" onclick="bmSetMomFilter('all', this)">সব আবেদন</button>
+          <button type="button" class="mom-chip" data-mf="free_class" onclick="bmSetMomFilter('free_class', this)">🆕 ফ্রি ক্লাস / নতুন</button>
+          <button type="button" class="mom-chip" data-mf="counseling" onclick="bmSetMomFilter('counseling', this)">📞 কাউন্সেলিং চলছে</button>
+          <button type="button" class="mom-chip" data-mf="interested" onclick="bmSetMomFilter('interested', this)">⭐ ভর্তি আগ্রহী</button>
+          <button type="button" class="mom-chip" data-mf="premium" onclick="bmSetMomFilter('premium', this)">👑 প্রিমিয়াম (৳১০,০০০)</button>
+        </div>
+
+        <div id="momLeadsList"><div style="text-align:center;padding:24px;color:#94A3B8">⏳ আবেদনকারীর তালিকা লোড হচ্ছে...</div></div>
+      </div>
+    </section>
+
   </div>
 </div>
 
@@ -1675,6 +1759,7 @@ function openAcademyApp(){
   document.querySelector(".nav-tabs").style.display = isFree ? "none" : "flex";
   $("ntReport").style.display = isTr ? "inline-flex" : "none";
   $("ntMaster").style.display = isM ? "inline-flex" : "none";
+  if($("ntMomentum")) $("ntMomentum").style.display = bmCanViewMomentum() ? "inline-flex" : "none";
   if($("ntMultiToggle")) $("ntMultiToggle").style.display = isTr ? "inline-flex" : "none";
   $("trainerLiveCreator").style.display = isTr ? "block" : "none";
   $("trainerAddRecBox").style.display = isTr ? "block" : "none";
@@ -1890,7 +1975,8 @@ function loginFreeGuest(){
 }
 
 function switchTab(tab, skipPush){
-  const map = { profile:"Profile", live:"Live", recs:"Recs", report:"Report", master:"Master" };
+  const map = { profile:"Profile", live:"Live", recs:"Recs", report:"Report", master:"Master", momentum:"Momentum" };
+  if(tab === "momentum") bmLoadMomentumLeads(false);
   const hasLive = Array.isArray(openRooms) && openRooms.length > 0;
   if(tab !== "live" && document.body.classList.contains("gm-immersive")){
     document.body.classList.remove("gm-immersive");
@@ -4927,6 +5013,361 @@ document.addEventListener("pointerdown", () => {
   }catch(_){}
 }, { passive: true });
 
+
+
+// ==================== MOMENTUM FREE LEADS -> 10,000 BDT PREMIUM ADMISSION ====================
+const BM_MOM_VIEW_PHONES = ["01932259299", "01306561500", "01758202072", "01835851597"]; // আব্দুল্লাহ মাহমুদ, আজাদ খান, আয়াতুল্লাহ আল খামেনী, রবিন হোসাইন
+const BM_MOM_SUPER_EDITOR = "01932259299"; // শুধুমাত্র আব্দুল্লাহ মাহমুদ সব এডিট ও ভর্তি করতে পারবেন
+let _bmMomLeads = [];
+let _bmMomAdmittedMap = {};
+let _bmMomFilter = "all";
+let _bmMomLoadedOnce = false;
+
+function bmGetMyPhone11(){
+  const raw = sessionUser && sessionUser.data && sessionUser.data.phone ? sessionUser.data.phone : "";
+  return normPhone11(raw);
+}
+function bmCanViewMomentum(){
+  if(!sessionUser || sessionUser.mode !== "trainer") return false;
+  return BM_MOM_VIEW_PHONES.includes(bmGetMyPhone11());
+}
+function bmIsMomentumSuperEditor(){
+  if(!sessionUser || sessionUser.mode !== "trainer") return false;
+  return bmGetMyPhone11() === BM_MOM_SUPER_EDITOR;
+}
+function bmParseMomTaka(v){
+  const bn = "০১২৩৪৫৬৭৮৯";
+  let s = String(v == null ? "" : v);
+  for(let i=0;i<10;i++) s = s.split(bn[i]).join(String(i));
+  const cleaned = s.replace(/[^\d.]/g, "");
+  const n = Math.round(Number(cleaned || 0));
+  return isNaN(n) || n < 0 ? 0 : n;
+}
+function bmMomEsc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function bmParseMomMeta(lead){
+  const raw = String(lead.contact_consent || "");
+  let stage = "free_class";
+  let note = "";
+  const mSt = raw.match(/\[STAGE:([a-z_]+)\]/);
+  if(mSt) stage = mSt[1];
+  const mNt = raw.match(/\[NOTE:([^\]]*)\]/);
+  if(mNt) note = mNt[1].trim();
+  const cleanConsent = raw.replace(/\[STAGE:[a-z_]+\]/g,"").replace(/\[NOTE:[^\]]*\]/g,"").trim() || "হ্যাঁ";
+  const ph = normPhone11(lead.whatsapp || "");
+  const adm = ph && _bmMomAdmittedMap[ph] ? _bmMomAdmittedMap[ph] : null;
+  if(adm) stage = "premium";
+  return { stage, note, cleanConsent, adm };
+}
+function bmSetMomFilter(f, btn){
+  _bmMomFilter = f;
+  document.querySelectorAll(".mom-chip").forEach(b => b.classList.toggle("active", b === btn));
+  bmRenderMomentumLeads();
+}
+async function bmLoadMomentumLeads(force){
+  if(!bmCanViewMomentum()){
+    if($("momLeadsList")) $("momLeadsList").innerHTML = '<div style="text-align:center;padding:24px;color:#FCA5A5">🔒 শুধুমাত্র অনুমোদিত ৪ জন অ্যাডমিন এই তালিকা দেখতে পারবেন।</div>';
+    return;
+  }
+  const canEdit = bmIsMomentumSuperEditor();
+  if($("btnMomCsv")) $("btnMomCsv").style.display = canEdit ? "inline-flex" : "none";
+  if($("momRoleNotice")){
+    $("momRoleNotice").innerHTML = canEdit
+      ? "👑 <b>সুপার অ্যাডমিন মোড (আব্দুল্লাহ মাহমুদ):</b> আপনি সব আবেদনকারীর তথ্য দেখা, এডিট, কাউন্সেলিং স্ট্যাটাস আপডেট, ৳১০,০০০ প্রিমিয়াম ভর্তি এবং ডিলিট করতে পারবেন।"
+      : "👁️ <b>অ্যাডমিন ভিউ মোড:</b> আপনি সব ফ্রি আবেদনকারীর সম্পূর্ণ তথ্য দেখতে ও কল/WhatsApp করতে পারবেন। এডিটিং ও প্রিমিয়াম ভর্তি এন্ট্রি শুধুমাত্র <b>আব্দুল্লাহ মাহমুদ</b> করতে পারবেন।";
+  }
+  if(_bmMomLoadedOnce && !force && _bmMomLeads.length){
+    bmRenderMomentumLeads();
+    return;
+  }
+  if($("momLeadsList")) $("momLeadsList").innerHTML = '<div style="text-align:center;padding:24px;color:#94A3B8">⏳ Supabase থেকে আবেদনকারীর তালিকা লোড হচ্ছে...</div>';
+  try{
+    const [resMom, resAdm] = await Promise.all([
+      fetch(`${BM_SUPABASE_URL}/rest/v1/momentum_applications?select=*&order=created_at.desc&limit=500`, { headers: sbHeaders() }),
+      fetch(`${BM_SUPABASE_URL}/rest/v1/student_admissions?select=student_id,student_name,phone,whatsapp,course_name,amount,paid_amount,due_amount,batch_name&order=created_at.desc&limit=500`, { headers: sbHeaders() })
+    ]);
+    _bmMomLeads = resMom.ok ? await resMom.json() : [];
+    const admRows = resAdm.ok ? await resAdm.json() : [];
+    _bmMomAdmittedMap = {};
+    admRows.forEach(a => {
+      const p1 = normPhone11(a.phone || "");
+      const p2 = normPhone11(a.whatsapp || "");
+      const isPrem = /momentum|প্রিমিয়াম|premium/i.test(String(a.course_name||"") + " " + String(a.batch_name||"")) || Number(a.amount||0) >= 8000;
+      if(isPrem){
+        if(p1) _bmMomAdmittedMap[p1] = a;
+        if(p2) _bmMomAdmittedMap[p2] = a;
+      }
+    });
+    _bmMomLoadedOnce = true;
+    bmRenderMomentumLeads();
+  }catch(e){
+    if($("momLeadsList")) $("momLeadsList").innerHTML = '<div style="text-align:center;padding:24px;color:#FCA5A5">⚠️ তালিকা লোড করা যায়নি। ইন্টারনেট চেক করে রিফ্রেশ দিন।</div>';
+  }
+}
+function bmRenderMomentumLeads(){
+  const q = ($("momSearch")?.value || "").trim().toLowerCase();
+  let cTotal = _bmMomLeads.length, cNew = 0, cCoun = 0, cPrem = 0;
+  _bmMomLeads.forEach(l => {
+    const { stage } = bmParseMomMeta(l);
+    if(stage === "premium") cPrem++;
+    else if(stage === "counseling" || stage === "interested") cCoun++;
+    else cNew++;
+  });
+  if($("momKpiTotal")) $("momKpiTotal").textContent = cTotal;
+  if($("momKpiNew")) $("momKpiNew").textContent = cNew;
+  if($("momKpiCoun")) $("momKpiCoun").textContent = cCoun;
+  if($("momKpiPrem")) $("momKpiPrem").textContent = cPrem;
+
+  const filtered = _bmMomLeads.filter(l => {
+    const { stage } = bmParseMomMeta(l);
+    if(_bmMomFilter !== "all" && stage !== _bmMomFilter) return false;
+    if(!q) return true;
+    const hay = [l.full_name, l.whatsapp, l.ref_id, l.current_status, l.designation, l.desired_skills, l.income_goal].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  const list = $("momLeadsList");
+  if(!list) return;
+  if(!filtered.length){
+    list.innerHTML = '<div style="text-align:center;padding:24px;color:#94A3B8">এই ফিল্টারে কোনো আবেদনকারী পাওয়া যায়নি।</div>';
+    return;
+  }
+  const canEdit = bmIsMomentumSuperEditor();
+  const stageBadge = (st, adm) => {
+    if(st === "premium"){
+      const paidTxt = adm ? ` · জমা ৳${Number(adm.paid_amount||0)} / বাকি ৳${Number(adm.due_amount||0)}` : "";
+      return `<span class="mom-badge mom-b-prem">👑 প্রিমিয়াম ভর্তি${paidTxt}</span>`;
+    }
+    if(st === "interested") return '<span class="mom-badge mom-b-int">⭐ ভর্তি আগ্রহী</span>';
+    if(st === "counseling") return '<span class="mom-badge mom-b-coun">📞 কাউন্সেলিং চলছে</span>';
+    return '<span class="mom-badge mom-b-free">🆕 ফ্রি ক্লাস / নতুন</span>';
+  };
+
+  list.innerHTML = filtered.map(l => {
+    const { stage, note, adm } = bmParseMomMeta(l);
+    const ph11 = normPhone11(l.whatsapp || "");
+    const waLink = ph11 ? ("https://wa.me/88" + ph11) : "#";
+    const dt = l.created_at ? new Date(l.created_at).toLocaleString("bn-BD", { dateStyle:"medium", timeStyle:"short" }) : "";
+    const superBtns = canEdit ? `
+      ${stage !== "premium" ? `<button type="button" class="mom-btn mom-btn-prem" onclick="bmOpenMomPremium(${l.id})">👑 প্রিমিয়াম ভর্তি (৳১০,০০০)</button>` : ""}
+      <button type="button" class="mom-btn mom-btn-edit" onclick="bmOpenMomEdit(${l.id})">✏️ এডিট / স্ট্যাটাস</button>
+      <button type="button" class="mom-btn mom-btn-del" onclick="bmDeleteMomLead(${l.id})">🗑️ ডিলিট</button>
+    ` : `<span class="mom-ro-pill">👁️ শুধু দেখার অনুমতি</span>`;
+
+    return `
+      <div class="mom-card ${stage==='premium'?'is-premium':''}">
+        <div class="mom-card-top">
+          <div>
+            <div class="mom-name">${bmMomEsc(l.full_name || "নাম নেই")} <span style="font-size:11px;color:#FBBF24;font-weight:700">(${bmMomEsc(l.ref_id || ("#"+l.id))})</span></div>
+            <div class="mom-sub">📱 ${bmMomEsc(l.whatsapp || "নম্বর নেই")} ${dt ? "· 🕒 " + bmMomEsc(dt) : ""}</div>
+          </div>
+          <div>${stageBadge(stage, adm)}</div>
+        </div>
+        <div class="mom-meta">
+          <div><b>পেশা/অবস্থা:</b> ${bmMomEsc(l.current_status || "-")} ${l.designation ? "(" + bmMomEsc(l.designation) + ")" : ""}</div>
+          <div><b>ইনকাম গোল:</b> ${bmMomEsc(l.income_goal || "-")} ${l.income_timeline ? "(" + bmMomEsc(l.income_timeline) + ")" : ""}</div>
+          <div><b>শিখতে চান:</b> ${bmMomEsc(l.desired_skills || "-")}</div>
+          <div><b>দৈনিক সময়:</b> ${bmMomEsc(l.daily_time || "-")} · <b>প্রস্তুতি:</b> ${bmMomEsc(l.readiness_level || "-")}</div>
+        </div>
+        ${note ? `<div style="font-size:12px;color:#FDE68A;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:6px 9px;margin-bottom:8px">📝 <b>কাউন্সেলিং নোট:</b> ${bmMomEsc(note)}</div>` : ""}
+        <div class="mom-actions">
+          <button type="button" class="mom-btn" onclick="bmShowMomDetails(${l.id})">📋 সব ১৪টি উত্তর</button>
+          <a href="${waLink}" target="_blank" rel="noopener" class="mom-btn mom-btn-wa">💬 WhatsApp</a>
+          ${ph11 ? `<a href="tel:${ph11}" class="mom-btn mom-btn-call">📞 কল</a>` : ""}
+          ${superBtns}
+        </div>
+      </div>`;
+  }).join("");
+}
+function bmShowMomDetails(id){
+  const l = _bmMomLeads.find(x => String(x.id) === String(id));
+  if(!l) return;
+  const { note, cleanConsent, adm } = bmParseMomMeta(l);
+  $("momDetTitle").textContent = `📋 ${l.full_name || "আবেদনকারী"} (${l.ref_id || "#"+l.id})`;
+  const rows = [
+    ["১. পূর্ণ নাম", l.full_name],
+    ["২. WhatsApp নম্বর", l.whatsapp],
+    ["৩. বর্তমান অবস্থা", l.current_status],
+    ["৪. পদবি / শিক্ষাগত তথ্য", l.designation],
+    ["৫. প্রস্তুতির মাত্রা", l.readiness_level],
+    ["৬. মাসিক ইনকাম লক্ষ্য", l.income_goal],
+    ["৭. লক্ষ্য অর্জনের সময়সীমা", l.income_timeline],
+    ["৮. বর্তমান বাধা/প্রতিবন্ধকতা", l.bottlenecks],
+    ["৯. সবচেয়ে বড় চ্যালেঞ্জ", l.biggest_challenge],
+    ["১০. যে স্কিলগুলো শিখতে চান", l.desired_skills],
+    ["১১. দৈনিক সময় দিতে পারবেন", l.daily_time],
+    ["১২. নিয়মিত প্র্যাকটিস প্রস্তুতি", l.practice_ready],
+    ["১৩. আগামী ৯০ দিনের লক্ষ্য", l.ninety_day_goal],
+    ["১৪. যোগাযোগের সম্মতি", cleanConsent]
+  ];
+  let htmlOut = rows.map(([k,v]) => `<div class="mom-qa-row"><small>${k}</small><div>${bmMomEsc(v || "—")}</div></div>`).join("");
+  if(note) htmlOut += `<div class="mom-qa-row" style="border-color:rgba(245,158,11,.45)"><small>📝 কাউন্সেলিং নোট</small><div>${bmMomEsc(note)}</div></div>`;
+  if(adm) htmlOut += `<div class="mom-qa-row" style="border-color:rgba(34,197,94,.5)"><small>👑 প্রিমিয়াম ভর্তি তথ্য</small><div>Student ID: <b>${bmMomEsc(adm.student_id)}</b> · মোট ফি: ৳${Number(adm.amount||0)} · জমা: ৳${Number(adm.paid_amount||0)} · বাকি: ৳${Number(adm.due_amount||0)}</div></div>`;
+  $("momDetBody").innerHTML = htmlOut;
+  $("momDetailModal").classList.add("open");
+}
+function bmOpenMomEdit(id){
+  if(!bmIsMomentumSuperEditor()) return toast("🔒 এডিট করার অনুমতি শুধু আব্দুল্লাহ মাহমুদের!");
+  const l = _bmMomLeads.find(x => String(x.id) === String(id));
+  if(!l) return;
+  const { stage, note } = bmParseMomMeta(l);
+  $("meId").value = l.id;
+  $("meName").value = l.full_name || "";
+  $("meWa").value = l.whatsapp || "";
+  $("meStage").value = stage || "free_class";
+  $("meDesig").value = l.designation || "";
+  $("meGoal").value = l.income_goal || "";
+  $("me90").value = l.ninety_day_goal || "";
+  $("meNote").value = note || "";
+  $("momEditModal").classList.add("open");
+}
+async function bmSaveMomentumEdit(){
+  if(!bmIsMomentumSuperEditor()) return toast("🔒 এডিট করার অনুমতি শুধু আব্দুল্লাহ মাহমুদের!");
+  const id = $("meId").value;
+  const l = _bmMomLeads.find(x => String(x.id) === String(id));
+  if(!l) return;
+  const { cleanConsent } = bmParseMomMeta(l);
+  const stage = $("meStage").value;
+  const note = $("meNote").value.trim().replace(/[\[\]]/g, "");
+  const packedConsent = `${cleanConsent} [STAGE:${stage}]${note ? " [NOTE:"+note+"]" : ""}`;
+  const payload = {
+    full_name: $("meName").value.trim() || l.full_name,
+    whatsapp: $("meWa").value.trim() || l.whatsapp,
+    designation: $("meDesig").value.trim(),
+    income_goal: $("meGoal").value.trim(),
+    ninety_day_goal: $("me90").value.trim(),
+    contact_consent: packedConsent
+  };
+  try{
+    const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/momentum_applications?id=eq.${encodeURIComponent(id)}`, {
+      method: "PATCH", headers: sbHeaders({ "Prefer": "return=representation" }), body: JSON.stringify(payload)
+    });
+    if(!res.ok) throw new Error("PATCH failed");
+    $("momEditModal").classList.remove("open");
+    toast("✅ লিড তথ্য ও কাউন্সেলিং স্ট্যাটাস আপডেট হয়েছে!");
+    await bmLoadMomentumLeads(true);
+  }catch(_){
+    toast("⚠️ আপডেট করা যায়নি, আবার চেষ্টা করুন।");
+  }
+}
+function bmOpenMomPremium(id){
+  if(!bmIsMomentumSuperEditor()) return toast("🔒 প্রিমিয়াম ভর্তি এন্ট্রি শুধু আব্দুল্লাহ মাহমুদ করতে পারবেন!");
+  const l = _bmMomLeads.find(x => String(x.id) === String(id));
+  if(!l) return;
+  $("mpLeadId").value = l.id;
+  $("mpName").value = l.full_name || "";
+  $("mpPhone").value = normPhone11(l.whatsapp || "") || (l.whatsapp || "");
+  $("mpBatch").value = "MOMENTUM প্রিমিয়াম ২০২৭";
+  $("mpTotal").value = "10000";
+  $("mpPaid").value = "10000";
+  $("mpMethod").value = "bKash";
+  $("mpCounselor").value = "আব্দুল্লাহ মাহমুদ";
+  $("mpTrx").value = "";
+  bmUpdatePremDue();
+  $("momPremModal").classList.add("open");
+}
+function bmUpdatePremDue(){
+  const total = bmParseMomTaka($("mpTotal").value);
+  const paid = bmParseMomTaka($("mpPaid").value);
+  const due = Math.max(0, total - paid);
+  const el = $("mpDuePreview");
+  if(!el) return;
+  el.style.color = due > 0 ? "#FBBF24" : "#4ADE80";
+  el.textContent = due > 0 ? `মোট ফি: ৳${total} · জমা: ৳${paid} · বাকি থাকবে: ৳${due}` : `মোট ফি: ৳${total} · জমা: ৳${paid} · বাকি: ৳০ (ফুল পেইড)`;
+}
+async function bmConfirmMomentumPremium(){
+  if(!bmIsMomentumSuperEditor()) return toast("🔒 প্রিমিয়াম ভর্তি এন্ট্রি শুধু আব্দুল্লাহ মাহমুদ করতে পারবেন!");
+  const leadId = $("mpLeadId").value;
+  const name = $("mpName").value.trim();
+  const phone = $("mpPhone").value.replace(/\s+/g,"").trim();
+  if(!name || phone.length < 10) return toast("⚠️ সঠিক নাম ও মোবাইল নম্বর দিন!");
+  const totalFee = bmParseMomTaka($("mpTotal").value) || 10000;
+  const paid = bmParseMomTaka($("mpPaid").value);
+  const due = Math.max(0, totalFee - paid);
+  const batch = $("mpBatch").value.trim() || "MOMENTUM প্রিমিয়াম ২০২৭";
+  const method = $("mpMethod").value || "bKash";
+  const counselor = $("mpCounselor").value || "আব্দুল্লাহ মাহমুদ";
+  const d = new Date();
+  const yr = d.getFullYear();
+  const ymd = String(yr).slice(-2) + String(d.getMonth()+1).padStart(2,"0") + String(d.getDate()).padStart(2,"0");
+  const sid = `MOM-P-${yr}-${Math.floor(1000 + Math.random()*9000)}`;
+  const rawTrx = $("mpTrx").value.trim().toUpperCase();
+  const trxId = rawTrx || `${method.toUpperCase().slice(0,4)}-${ymd}-${Math.floor(10000+Math.random()*90000)}`;
+  const nowIso = d.toISOString();
+
+  const rec = {
+    student_id: sid,
+    lead_id: "MOM-" + leadId,
+    student_name: name,
+    phone: phone,
+    whatsapp: phone,
+    email: "",
+    batch_name: batch,
+    counselor: counselor,
+    course_code: "MOMENTUM_PREMIUM_10K",
+    course_name: "MOMENTUM প্রিমিয়াম কোর্স (৳১০,০০০)",
+    amount: totalFee,
+    paid_amount: paid,
+    due_amount: due,
+    payment_method: method,
+    sender_number: phone,
+    trx_id: trxId,
+    payment_history: JSON.stringify([{ amount: paid, method: `${method} (MOMENTUM প্রিমিয়াম ভর্তি)`, trx_id: trxId, by: "আব্দুল্লাহ মাহমুদ", date: nowIso }]),
+    status: "verified",
+    verified_by: "আব্দুল্লাহ মাহমুদ",
+    verified_at: nowIso,
+    created_at: nowIso
+  };
+  try{
+    const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/student_admissions`, {
+      method: "POST", headers: sbHeaders({ "Prefer": "return=representation" }), body: JSON.stringify(rec)
+    });
+    if(!res.ok) throw new Error("Admission insert failed");
+    const l = _bmMomLeads.find(x => String(x.id) === String(leadId));
+    if(l){
+      const { cleanConsent, note } = bmParseMomMeta(l);
+      const packed = `${cleanConsent} [STAGE:premium]${note ? " [NOTE:"+note+"]" : ""}`;
+      await fetch(`${BM_SUPABASE_URL}/rest/v1/momentum_applications?id=eq.${encodeURIComponent(leadId)}`, {
+        method: "PATCH", headers: sbHeaders(), body: JSON.stringify({ contact_consent: packed })
+      }).catch(()=>{});
+    }
+    $("momPremModal").classList.remove("open");
+    toast(`👑 ${name} প্রিমিয়াম ব্যাচে ভর্তি হয়েছে! ID: ${sid}`);
+    await bmLoadMomentumLeads(true);
+  }catch(_){
+    toast("⚠️ ভর্তি সেভ করা যায়নি, ইন্টারনেট চেক করে আবার চেষ্টা করুন।");
+  }
+}
+async function bmDeleteMomLead(id){
+  if(!bmIsMomentumSuperEditor()) return toast("🔒 ডিলিট করার অনুমতি শুধু আব্দুল্লাহ মাহমুদের!");
+  const l = _bmMomLeads.find(x => String(x.id) === String(id));
+  if(!l) return;
+  if(!confirm(`আপনি কি নিশ্চিতভাবে "${l.full_name || "এই আবেদনকারী"}"-কে তালিকা থেকে স্থায়ীভাবে ডিলিট করবেন?`)) return;
+  try{
+    const res = await fetch(`${BM_SUPABASE_URL}/rest/v1/momentum_applications?id=eq.${encodeURIComponent(id)}`, {
+      method: "DELETE", headers: sbHeaders()
+    });
+    if(!res.ok) throw new Error("DELETE failed");
+    toast("🗑️ আবেদনটি ডিলিট হয়েছে।");
+    await bmLoadMomentumLeads(true);
+  }catch(_){
+    toast("⚠️ ডিলিট করা যায়নি।");
+  }
+}
+function bmExportMomentumCsv(){
+  if(!bmIsMomentumSuperEditor()) return toast("🔒 CSV ডাউনলোড শুধু আব্দুল্লাহ মাহমুদের জন্য!");
+  if(!_bmMomLeads.length) return toast("কোনো ডাটা নেই!");
+  const cols = ["ref_id","full_name","whatsapp","current_status","designation","readiness_level","income_goal","income_timeline","desired_skills","daily_time","ninety_day_goal","created_at"];
+  const esc = v => '"' + String(v == null ? "" : v).replace(/"/g,'""') + '"';
+  const csv = "\uFEFF" + cols.join(",") + "\n" + _bmMomLeads.map(r => cols.map(c => esc(r[c])).join(",")).join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+  a.download = "MOMENTUM-Leads-2027.csv";
+  a.click();
+  toast("📥 CSV ডাউনলোড হয়েছে!");
+}
+
 </script>
 
 <!-- DIRECT IN-CLASS SHARE MODAL (WHATSAPP GROUP, PERSONAL NUMBER, 1-CLICK TEAM & STUDENTS) -->
@@ -4993,6 +5434,84 @@ document.addEventListener("pointerdown", () => {
       <a href="apply.html" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#10b981,#059669);color:#fff;font-weight:800;font-size:13px;text-decoration:none;border:1.5px solid #facc15;box-shadow:0 4px 14px rgba(16,185,129,.35);white-space:nowrap">🎓 ভর্তি হন (৳১৯৯)</a>
       <button type="button" class="btn btn-dark" style="padding:10px;border-radius:12px;font-size:12.5px" onclick="removeProfilePhoto()">🗑️ ছবি মুছুন</button>
       <button type="button" class="btn btn-gold" style="padding:10px;border-radius:12px;font-size:12.5px;font-weight:900" onclick="closeProfilePhotoModal()">✅ সেভ ও বন্ধ</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- MOMENTUM FULL DETAILS MODAL (All 4 Admins) -->
+<div id="momDetailModal" class="mom-modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="mom-modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <h3 style="margin:0" id="momDetTitle">📋 আবেদনকারীর সম্পূর্ণ তথ্য</h3>
+      <button type="button" class="mom-btn" onclick="$('momDetailModal').classList.remove('open')">✕ বন্ধ করুন</button>
+    </div>
+    <div id="momDetBody"></div>
+  </div>
+</div>
+
+<!-- MOMENTUM EDIT & COUNSELING STATUS MODAL (Super Admin: Abdullah Mahmud ONLY) -->
+<div id="momEditModal" class="mom-modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="mom-modal">
+    <h3>✏️ লিড এডিট ও কাউন্সেলিং স্ট্যাটাস (শুধু আব্দুল্লাহ মাহমুদ)</h3>
+    <input type="hidden" id="meId">
+    <div class="mom-fg"><label>পূর্ণ নাম</label><input id="meName" type="text"></div>
+    <div class="mom-fg"><label>WhatsApp নম্বর</label><input id="meWa" type="tel"></div>
+    <div class="mom-fg"><label>কাউন্সেলিং স্ট্যাটাস</label>
+      <select id="meStage">
+        <option value="free_class">🆕 ফ্রি ক্লাস / নতুন আবেদন</option>
+        <option value="counseling">📞 কাউন্সেলিং চলছে</option>
+        <option value="interested">⭐ প্রিমিয়াম ভর্তিতে আগ্রহী</option>
+        <option value="premium">👑 প্রিমিয়াম ভর্তি সম্পন্ন (৳১০,০০০)</option>
+      </select>
+    </div>
+    <div class="mom-fg"><label>বর্তমান পেশা / পদবি</label><input id="meDesig" type="text"></div>
+    <div class="mom-fg"><label>মাসিক ইনকাম গোল</label><input id="meGoal" type="text"></div>
+    <div class="mom-fg"><label>৯০ দিনের লক্ষ্য</label><textarea id="me90" rows="2"></textarea></div>
+    <div class="mom-fg"><label>কাউন্সেলিং নোট (অপশনাল)</label><textarea id="meNote" rows="2" placeholder="যেমন: কাল রাত ৯টায় কল দিয়ে ভর্তি কনফার্ম করবে..."></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+      <button type="button" class="mom-btn" onclick="$('momEditModal').classList.remove('open')">বাতিল</button>
+      <button type="button" class="mom-btn mom-btn-prem" onclick="bmSaveMomentumEdit()">✅ পরিবর্তন সেভ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- MOMENTUM 10,000 BDT PREMIUM ADMISSION MODAL (Super Admin: Abdullah Mahmud ONLY) -->
+<div id="momPremModal" class="mom-modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="mom-modal">
+    <h3>👑 প্রিমিয়াম ব্যাচে ভর্তি করুন (৳১০,০০০)</h3>
+    <p style="font-size:12px;color:#94A3B8;margin:0 0 10px">এখানে সেভ করলে সরাসরি মূল অ্যাডমিশন ও অ্যাকাউন্টস প্যানেলে (student_admissions) স্থায়ীভাবে ভর্তি রেকর্ড হয়ে যাবে।</p>
+    <input type="hidden" id="mpLeadId">
+    <div class="mom-fg"><label>শিক্ষার্থীর নাম</label><input id="mpName" type="text"></div>
+    <div class="mom-fg"><label>মোবাইল / WhatsApp নম্বর</label><input id="mpPhone" type="tel"></div>
+    <div class="mom-fg"><label>কোর্স / ব্যাচ</label><input id="mpBatch" type="text" value="MOMENTUM প্রিমিয়াম ২০২৭"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="mom-fg"><label>মোট প্রিমিয়াম ফি (৳)</label><input id="mpTotal" type="text" value="10000" oninput="bmUpdatePremDue()"></div>
+      <div class="mom-fg"><label>জমা দিলেন (৳)</label><input id="mpPaid" type="text" value="10000" oninput="bmUpdatePremDue()"></div>
+    </div>
+    <div id="mpDuePreview" style="font-size:12px;font-weight:700;color:#4ADE80;margin-bottom:9px">বাকি: ৳০ (ফুল পেইড)</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="mom-fg"><label>পেমেন্ট মাধ্যম</label>
+        <select id="mpMethod">
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Bank">Bank Transfer</option>
+          <option value="Cash">Cash</option>
+        </select>
+      </div>
+      <div class="mom-fg"><label>কাউন্সেলর / অ্যাডমিন</label>
+        <select id="mpCounselor">
+          <option value="আব্দুল্লাহ মাহমুদ">আব্দুল্লাহ মাহমুদ</option>
+          <option value="মোহাম্মদ আজাদ খান">মোহাম্মদ আজাদ খান</option>
+          <option value="আয়াতুল্লাহ আল খামেনী">আয়াতুল্লাহ আল খামেনী</option>
+          <option value="রবিন হোসাইন">রবিন হোসাইন</option>
+        </select>
+      </div>
+    </div>
+    <div class="mom-fg"><label>TrxID / রেফারেন্স (অপশনাল)</label><input id="mpTrx" type="text" placeholder="ফাঁকা রাখলে অটো তৈরি হবে"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+      <button type="button" class="mom-btn" onclick="$('momPremModal').classList.remove('open')">বাতিল</button>
+      <button type="button" class="mom-btn mom-btn-prem" onclick="bmConfirmMomentumPremium()">👑 প্রিমিয়াম ভর্তি কনফার্ম করুন</button>
     </div>
   </div>
 </div>
