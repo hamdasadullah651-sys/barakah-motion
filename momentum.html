@@ -560,6 +560,9 @@
     <a id="waJoinBtn" class="btn-wa" href="https://chat.whatsapp.com/LnQjwz2wXMRKrf8MO1GA8K" target="_blank" rel="noopener">
       💬 MOMENTUM অফিসিয়াল WhatsApp গ্রুপে জয়েন করুন →
     </a>
+    <a id="waAdminBtn" href="https://wa.me/8801871634403" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;padding:12px 16px;border-radius:14px;background:rgba(250,204,21,.12);border:1.5px solid rgba(250,204,21,.42);color:#FDE68A;text-decoration:none;font-weight:700;font-size:14.5px">
+      📲 অ্যাডমিন WhatsApp-এ তথ্য পাঠান (01871-634403)
+    </a>
     <div id="redirectNote" class="countdown-note"></div>
     <p style="font-size:12.5px;color:var(--muted);margin:14px 0 0">
       Your Career. Your Growth. Your Momentum.<br>
@@ -592,7 +595,7 @@ const WA_GROUP_URL = "https://chat.whatsapp.com/LnQjwz2wXMRKrf8MO1GA8K";
 const SB_URL = "https://bynguurgsvgkykvpvvcl.supabase.co";
 const SB_KEY = "sb_publishable_XXq6VRiU0aln_r0BJxuS-g_ZXU5-LHG";
 const LOCAL_LEADS_KEY = "barakah_momentum_2027_leads";
-const ADMIN_PHONE = "01932259299";
+const ADMIN_PHONE = "01871634403";
 
 const STEP_META = {
   1: { label: "SECTION 01 / 04 — PERSONAL INFORMATION", pct: "২৫%", w: "25%" },
@@ -760,6 +763,12 @@ async function submitApplication(){
   $("wizardWrap").classList.remove("active");
   $("okGreet").textContent = `অভিনন্দন ${payload.full_name}! আপনার আবেদন সফলভাবে জমা হয়েছে।`;
   $("okRef").textContent = `Member Ref: ${refId}`;
+  const adminWaMsg = encodeURIComponent(
+    `আসসালামু আলাইকুম! আমি MOMENTUM 2027 ফর্ম পূরণ করেছি।\n` +
+    `Ref: ${refId}\nনাম: ${payload.full_name}\nWhatsApp: ${payload.whatsapp}\n` +
+    `অবস্থান: ${payload.current_status}\nআয়ের লক্ষ্য: ${payload.income_goal}\nস্কিল: ${payload.desired_skills}`
+  );
+  if($("waAdminBtn")) $("waAdminBtn").href = `https://wa.me/8801871634403?text=${adminWaMsg}`;
   $("okSummary").innerHTML =
     `<div>👤 <b>নাম:</b> ${escHtml(payload.full_name)} (${escHtml(payload.current_status)})</div>` +
     `<div>📱 <b>WhatsApp:</b> ${escHtml(payload.whatsapp)}</div>` +
@@ -794,7 +803,7 @@ function escHtml(s){
 async function openAdminLeads(){
   const pin = prompt("অ্যাডমিন মোবাইল নম্বর দিন (আবেদন তালিকা দেখতে):");
   if(normPhone(pin) !== ADMIN_PHONE){
-    return showToast("🔒 শুধু অ্যাডমিন (01932259299) এই তালিকা দেখতে পারবেন।");
+    return showToast("🔒 শুধু অ্যাডমিন (01871634403) এই তালিকা দেখতে পারবেন।");
   }
   $("adminModal").classList.add("open");
   $("adminBody").innerHTML = `<div style="color:var(--muted);padding:14px">⏳ লোড হচ্ছে...</div>`;
